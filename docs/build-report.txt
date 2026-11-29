@@ -1,8 +1,6 @@
 # Build report — sinkron upstream/main 2026-11-29
 
-File ini ditulis ulang (truncate) untuk insiden sinkronisasi 2026-11-29. Riwayat insiden lama tetap tersedia di riwayat git.
-
-Sumber: `upstream/main` `bd590a9` = merge PR #41 (`fe254d9`) plus `e1d5e40` dan `bd590a9`, yang memperluas konten `pelatihan-auditor-internal-cgmp.md`. `main` lokal di-fast-forward ke tip tersebut. Semua gate dijalankan dari `/www/wwwroot/tnvcertification`, sehingga hasil build masuk ke `dist/` docroot.
+Laporan ini hanya mencatat insiden sinkronisasi 2026-11-29. Sumber: `upstream/main` `bd590a9` = merge PR #41 (`fe254d9`) plus `e1d5e40` dan `bd590a9`, yang memperluas konten `pelatihan-auditor-internal-cgmp.md`. `main` lokal di-fast-forward ke tip tersebut. Semua gate dijalankan dari `/www/wwwroot/tnvcertification`, sehingga hasil build masuk ke `dist/` docroot.
 
 ## Ringkasan kegagalan
 
