@@ -7,7 +7,7 @@ updatedDate: "2026-11-30T00:00:00Z"
 draft: false
 id: 13
 featuredImage:
-  src: "/images/illustrations/service-fssc-22000.webp"
+  src: "/images/illustrations/service-en-fssc-22000.svg"
   alt: "FSSC 22000 food safety management system certification is an assessment of a food safety system across the food chain."
 slug: "fssc-22000-certification"
 translationKey: "service-sertifikasi-fssc-22000"
