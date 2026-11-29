@@ -6,7 +6,7 @@
 - Base branch: `main`
 - Completed audit branch: `prep/site-identity-taxonomy-audit` (merged via PR #3)
 - Completed implementation branch: `feat/bilingual-service-taxonomy` (merged at `736bd14`)
-- Validated commit: working tree after `b14c224` (full gate suite; English main-menu pages, PR #37/#38/#39/#40 merged, section JSON-LD, CI step-order, and compiler-binding pin revisions applied)
+- Validated commit: `f42bd37` (schedule pagination merge; full gate suite run from the docroot checkout, 588 tests, 117 built pages, 120 HTML pages; English main-menu pages, PR #37/#38/#39/#40 merged, section JSON-LD, CI step-order, and compiler-binding pin revisions applied)
 
 Permanent rule: internal service-status copy — `Status pengembangan layanan`, `Status layanan`, `Service development status`, and every variant — is prohibited in all content, published or draft. Validators, tests, plans, and specs must not require or generate these blocks. Historical mentions in this file are incident records, not instructions.
 
@@ -60,6 +60,7 @@ The audit branch was merged into `main` by PR #3 (`ab54c88`).
 | P26 | Schema.org PR #37/#38 | Completed; invalid `CourseInstance`/`Organization` fields fixed, section JSON-LD anchored to rendered IDs, full gate suite passed on `5f886f2` |
 | P27 | Quality gates ordering | Completed; PR #39 moved `pnpm build` before dist-dependent `pnpm test`, exact-step regression test added, full gate suite passed on `665462f` |
 | P28 | Native compiler binding pin | Completed; PR #40 pinned `@astrojs/compiler-binding` to `0.5.2`, incident record corrected, full gate suite passed on `b14c224` |
+| P29 | Schedule archive pagination | Completed; Indonesian and English archives paginate server-side at 24 entries per page (14 pages), with crawlable URLs, per-page canonical/hreflang, shared query, and an archive-group image-audit exception; full gate suite passed on `f42bd37` and output built into docroot |
 | Build strategy | Content-first full-build baseline | Verification checkpoint closed for current baseline; timing baseline captured, negative preflight verified in CI; full checks mandatory |
 
 ## Verified repository facts
@@ -805,4 +806,31 @@ Full gate suite passed locally on `main` after merge and documentation correctio
 | `pnpm audit:headings` | PASS, exit `0`, 94 HTML pages |
 
 CI status for `b14c224` is not claimed here.
+
+
+## P29 — Schedule archive pagination (merged 2026-11-29)
+
+Branch `feat/schedule-pagination` was merged locally into `main` at `f42bd37` with `--no-ff`. No PR was opened and nothing was pushed to `upstream/main` or `origin/main`.
+
+- `/schedules/` and `/en/schedules/` now render 24 entries per page; pages 2–14 are generated as `/schedules/page/N/` and `/en/schedules/page/N/` with crawlable anchors, localized Previous/Next labels, and `aria-current="page"`.
+- A shared `src/data/schedules.ts` selector owns publication filtering, sorting, and slicing. No editorial copy, schema, trainings, or dependency changed.
+- Canonical and hreflang alternates resolve to the same page number in both languages; locale-switch links preserve the page number. Paginated sitemap URLs have no fabricated `lastmod`.
+- The page-image audit accepts one archive hero shared by its pagination group; cross-group duplicates and all other image checks remain enforced. The design and implementation plan are recorded in `docs/superpowers/specs/2026-11-29-schedule-pagination-design.md` and `docs/superpowers/plans/2026-11-29-schedule-pagination.md`.
+- The current `dist/` was backed up to `/www/wwwroot/tnvcertification-dist-backups/dist-backup-20261129-154222.tar.gz` before the docroot build.
+
+Fresh validation ran in `/www/wwwroot/tnvcertification`, whose `dist/` is the web server document root:
+
+| Command | Result |
+|---|---|
+| `npm run build` | PASS, exit `0`, 117 pages, 120 HTML files in docroot `dist/` |
+| `npm test` | PASS, exit `0`, 588 tests |
+| `npm run check` | PASS, exit `0` |
+| `npm run typecheck` | PASS, exit `0` |
+| `npm run lint` | PASS, exit `0` |
+| `npm run audit:seo` | PASS, exit `0`, 120 HTML pages, 102 unique canonicals |
+| `npm run audit:blocks` | PASS, exit `0`, 114 sections in 45 pages |
+| `npm run audit:page-images` | PASS, exit `0`, 102 generated URLs |
+| `npm run audit:headings` | PASS, exit `0`, 120 HTML pages |
+
+The first gate attempt after the merge failed three dist-dependent tests because the docroot `dist/` was still the previous artifact; a fresh `npm run build` in the docroot checkout followed by the full gate produced `ALL_GATES_OK`. The build-location rule is recorded in `docs/agent-operational-memory.md`. No CI result is claimed here. External HTTP verification from this environment was unavailable (`curl` returned status `000`), so the live response after the docroot build was not independently confirmed.
 
