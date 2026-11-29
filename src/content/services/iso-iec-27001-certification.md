@@ -5,7 +5,7 @@ metaDescription: "Learn about ISO/IEC 27001:2022, ISMS scope, risk assessment, S
 pubDate: "2026-11-23T00:00:00Z"
 updatedDate: "2026-11-30T00:00:00Z"
 draft: false
-id: 7
+id: 12
 featuredImage:
   src: "/images/illustrations/service-iso-iec-27001.webp"
   alt: "ISO/IEC 27001 information security management system certification is an independent assessment of an organization's ISMS."
