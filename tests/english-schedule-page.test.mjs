@@ -67,16 +67,23 @@ test("English schedules entry satisfies editorial and pairing rules", async () =
   assert.ok(row.includes("/images/illustrations/schedules-calendar-en.webp"));
 });
 
-test("English schedules route uses shared English labels and English date formatting", async () => {
+test("English schedules route delegates localized rendering to shared components", async () => {
   const source = await readFile(routeFile, "utf8");
   assert.match(source, /getPageEntry\("schedules", "en"\)/);
-  assert.match(source, /data\.lang === "en"/);
   assert.match(source, /pageAlternates\("schedules"\)/);
   assert.match(source, /ScheduleArchiveLayout/);
   assert.match(source, /lang="en"/);
-  assert.match(source, /englishLabels\.schedule/);
-  assert.match(source, /scheduleDateLabel\([\s\S]*?locale: "en-US"/);
-  assert.match(source, /trainingPath\(training\.data\)/);
+  assert.match(source, /<ScheduleArchiveList items=\{items\} lang="en" \/>/);
+  assert.match(source, /<SchedulePagination[\s\S]*?root="\/en\/schedules\/" lang="en" \/>/);
+
+  const listSource = await readFile(
+    new URL("../src/components/page/ScheduleArchiveList.astro", import.meta.url),
+    "utf8",
+  );
+  assert.match(listSource, /englishLabels\.schedule/);
+  assert.match(listSource, /lang === "en" \? "en-US" : "id-ID"/);
+  assert.match(listSource, /scheduleDateLabel\(data\.startDate, data\.endDate, \{ locale \}\)/);
+  assert.match(listSource, /trainingPath\(training\.data\)/);
 
   const indonesianLabels = [
     "Pendaftaran dibuka",
@@ -92,6 +99,7 @@ test("English schedules route uses shared English labels and English date format
   ];
   for (const label of indonesianLabels) {
     assert.ok(!source.includes(label), `route must not contain Indonesian label: ${label}`);
+    assert.ok(!listSource.includes(label), `shared list must not hardcode Indonesian label: ${label}`);
   }
 });
 

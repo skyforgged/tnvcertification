@@ -34,3 +34,14 @@ test("paginated schedule URLs have no fabricated sitemap lastmod", () => {
     if (/\/schedules\/page\/\d+\//.test(block)) assert.doesNotMatch(block, /<lastmod>/);
   }
 });
+
+test("English schedule pagination is localized and canonical", () => {
+  const html = readFileSync("dist/en/schedules/page/2/index.html", "utf8");
+  assert.match(html, /<html lang="en">/);
+  assert.match(html, /<link rel="canonical" href="[^"]*\/en\/schedules\/page\/2\/"/);
+  assert.match(html, /rel="alternate" hreflang="id" href="[^"]*\/schedules\/page\/2\/"/);
+  assert.equal((html.match(/Program details/g) ?? []).length, 24);
+  assert.match(html, /href="\/en\/trainings\//);
+  assert.doesNotMatch(html, /href="\/trainings\//);
+  assert.doesNotMatch(html, /Detail program|Pendaftaran dibuka|Pendaftaran ditutup|Kuota terpenuhi|Tatap muka/);
+});
