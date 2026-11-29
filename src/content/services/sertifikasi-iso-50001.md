@@ -3,7 +3,7 @@ title: "Sertifikasi Sistem Manajemen Energi ISO 50001"
 intro: "Sertifikasi Sistem Manajemen Energi ISO 50001 adalah penilaian kesesuaian sistem manajemen energi organisasi terhadap ISO 50001:2018 dan amendemen yang berlaku."
 metaDescription: "Pelajari ISO 50001:2018, ruang lingkup EnMS, tinjauan energi, SEU, EnPI, EnB, pengumpulan data, audit, dan pemeliharaan sertifikasi."
 pubDate: "2026-11-23T00:00:00Z"
-updatedDate: "2026-11-29T00:00:00Z"
+updatedDate: "2026-11-30T00:00:00Z"
 draft: false
 id: 8
 featuredImage:
@@ -35,6 +35,20 @@ blocks:
         description: "EnMS membantu organisasi memahami pola energi, menetapkan prioritas berdasarkan data, mengendalikan proses yang memengaruhi kinerja energi, dan mengevaluasi peningkatan secara berkelanjutan."
       - title: "Pendekatan berbasis proses"
         description: "Sistem menghubungkan kebijakan, sasaran, rencana aksi, sumber daya, pengendalian operasional, pengukuran, dan tinjauan manajemen. Hasilnya bukan sekadar kumpulan prosedur, melainkan bagian dari proses bisnis."
+  - type: "content-section"
+    id: "iso50001-amendemen-iklim"
+    layout: "highlight"
+    surface: "mint"
+    eyebrow: "Amendemen 2024"
+    title: "Mempertimbangkan perubahan iklim dalam konteks organisasi"
+    description: "ISO 50001:2018/Amd 1:2024 menambahkan pertimbangan perubahan iklim pada klausul konteks organisasi. Organisasi perlu menentukan apakah perubahan iklim merupakan isu yang relevan bagi tujuan dan hasil yang diharapkan dari EnMS, serta menyadari bahwa pihak berkepentingan yang relevan dapat memiliki persyaratan terkait perubahan iklim. Amendemen ini tidak mengganti edisi 2018 dan tidak menetapkan target emisi atau pengurangan energi yang seragam."
+    items:
+      - title: "Evaluasi relevansi terhadap EnMS"
+        description: "Pertimbangkan bagaimana kondisi iklim dan perubahan iklim dapat memengaruhi ketersediaan, keandalan, biaya, atau pola penggunaan energi pada lokasi dan proses organisasi. Kesimpulan relevansi perlu didasarkan pada konteks aktual, bukan asumsi umum."
+      - title: "Kebutuhan pihak berkepentingan"
+        description: "Identifikasi apakah pelanggan, regulator, pemilik fasilitas, pemasok energi, investor, atau pihak lain yang relevan memiliki persyaratan terkait perubahan iklim yang berpengaruh pada EnMS."
+      - title: "Konsistensi dengan perencanaan energi"
+        description: "Jika isu iklim relevan, hubungkan hasil evaluasi dengan tinjauan energi, risiko dan peluang, sasaran, rencana aksi, serta kesiapsiagaan operasional yang sesuai. Simpan alasan dan bukti penetapan konteks."
   - type: "content-section"
     id: "iso50001-ruang-lingkup"
     layout: "feature-list"
@@ -203,6 +217,8 @@ blocks:
     items:
       - question: "Apakah ISO 50001:2018 masih berlaku?"
         answer: "Katalog ISO mencantumkan ISO 50001:2018 sebagai edisi yang dikonfirmasi pada 2024. Standar ini memiliki Amd 1:2024 terkait perubahan tindakan iklim. Organisasi perlu menggunakan dokumen standar beserta amendemen yang berlaku."
+      - question: "Apa dampak Amd 1:2024 tentang perubahan iklim pada ISO 50001?"
+        answer: "Amendemen ini meminta organisasi mempertimbangkan apakah perubahan iklim merupakan isu yang relevan dalam konteks EnMS dan menyadari bahwa pihak berkepentingan dapat memiliki persyaratan terkait iklim. Amendemen tidak mengganti ISO 50001:2018 dan tidak menetapkan target energi atau emisi yang sama untuk semua organisasi."
       - question: "Apa yang dimaksud sistem manajemen energi?"
         answer: "Sistem manajemen energi atau EnMS adalah kerangka proses untuk menetapkan kebijakan, sasaran, target energi, rencana aksi, dan pengendalian agar organisasi dapat mengelola serta memperbaiki kinerja energinya."
       - question: "Apa yang dimaksud penggunaan energi signifikan atau SEU?"
