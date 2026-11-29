@@ -116,7 +116,7 @@ Main-menu and corporate page copy is authored in `src/content/pages/*.md` and se
 
 ### Known development-mode limitations
 
-- Paginated article pages inherit title and description from the `articles` entry but keep their distinct `articles-archive-page-2.webp` primary image, because the page-image audit requires one unique primary image per canonical URL.
+- Paginated article pages inherit title and description from the `articles` entry but keep their distinct `articles-archive-page-2.webp` primary image. The page-image audit requires one primary image per canonical URL and uniqueness outside the page's archive group; schedule pagination continuations reuse the schedules hero because they belong to the `/schedules/` or `/en/schedules/` archive group.
 - Markdown bodies of block-only entries (`home`, `services`, `csms`, `trainings`, `schedules`, `articles`) satisfy the editorial schema but are not rendered yet; blocks supply the visible composition. Decide whether to render or drop those bodies before treating this pattern as final.
 - `src/components/HomeHero.astro` is retained as a prop-only template for future hero variants; current routes render `PageHero`. It contains no page-entry copy.
 

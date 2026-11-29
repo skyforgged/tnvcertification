@@ -36,6 +36,7 @@ const SERVICE_DETAIL_PATH = /^\/(?:en\/)?services\/[^/]+\/$/;
 const ARTICLE_DETAIL_PATH = /^\/(?:en\/)?articles\/[^/]+\/$/;
 const TRAINING_DETAIL_PATH = /^\/(?:en\/)?trainings\/[^/]+\/$/;
 const ARTICLE_PAGINATION_PATH = /^\/(en\/)?articles\/page\/(\d+)\/$/;
+const SCHEDULE_PAGINATION_PATH = /^\/(en\/)?schedules\/page\/(\d+)\/$/;
 
 function withTrailingSlash(pathname: string): string {
   return pathname.endsWith("/") ? pathname : `${pathname}/`;
@@ -98,6 +99,14 @@ function counterpartHref(
     if ((lang === "en") === english) return "";
     const page = pagination[2];
     return english ? `/articles/page/${page}/` : `/en/articles/page/${page}/`;
+  }
+
+  const schedulePagination = pathname.match(SCHEDULE_PAGINATION_PATH);
+  if (schedulePagination) {
+    const english = schedulePagination[1] !== undefined;
+    if ((lang === "en") === english) return "";
+    const page = schedulePagination[2];
+    return english ? `/schedules/page/${page}/` : `/en/schedules/page/${page}/`;
   }
 
   if (ARTICLE_DETAIL_PATH.test(pathname)) {
