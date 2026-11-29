@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">ISO 22000 food safety management</title>
+  <desc id="desc">Food supply chain, safety shield and inspection symbols.</desc>
+  <rect width="1200" height="800" rx="48" fill="#eef3fb"/>
+  <circle cx="1020" cy="160" r="118" fill="#d6e2f5"/>
+  <circle cx="160" cy="650" r="130" fill="#d8eee5"/>
+  <rect x="170" y="270" width="860" height="380" rx="34" fill="#fff" stroke="#c8d7e8" stroke-width="8"/>
+  <path d="M245 350h710" stroke="#dce5ef" stroke-width="12" stroke-linecap="round"/>
+  <g fill="#356c9b">
+    <rect x="250" y="405" width="170" height="150" rx="24"/>
+    <rect x="515" y="405" width="170" height="150" rx="24"/>
+    <rect x="780" y="405" width="170" height="150" rx="24"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M335 445c-45 0-60 51-15 88 10 8 15 17 15 17s5-9 15-17c45-37 30-88-15-88z"/>
+    <path d="M600 430l42 20v37c0 29-22 52-42 62-20-10-42-33-42-62v-37z"/>
+    <path d="M820 475h90m-72-30h54m-54 60h54"/>
+  </g>
+  <path d="M420 480h95m170 0h95" stroke="#83a9c9" stroke-width="12" stroke-linecap="round"/>
+  <path d="M600 145l132 56v120c0 108-76 184-132 211-56-27-132-103-132-211V201z" fill="#173d59"/>
+  <path d="M542 326l40 40 82-92" fill="none" stroke="#fff" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="600" y="720" text-anchor="middle" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="#214f77">ISO 22000 • FOOD SAFETY</text>
+</svg>
