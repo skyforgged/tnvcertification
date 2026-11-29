@@ -35,6 +35,14 @@ test("paginated schedule URLs have no fabricated sitemap lastmod", () => {
   }
 });
 
+test("schedule pagination pages reuse the archive hero within one image group", () => {
+  const primarySrc = (html) => html.match(/data-page-image src="([^"]+)"/)?.[1];
+  const indexSrc = primarySrc(readFileSync("dist/schedules/index.html", "utf8"));
+  const secondSrc = primarySrc(readFileSync("dist/schedules/page/2/index.html", "utf8"));
+  assert.ok(indexSrc);
+  assert.equal(secondSrc, indexSrc);
+});
+
 test("English schedule pagination is localized and canonical", () => {
   const html = readFileSync("dist/en/schedules/page/2/index.html", "utf8");
   assert.match(html, /<html lang="en">/);
