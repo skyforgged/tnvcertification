@@ -5,7 +5,7 @@ metaDescription: "Guide to FSSC 22000 Version 7: ISO 22000, sector-specific PRPs
 pubDate: "2026-11-23T00:00:00Z"
 updatedDate: "2026-11-30T00:00:00Z"
 draft: false
-id: 5
+id: 13
 featuredImage:
   src: "/images/illustrations/service-fssc-22000.webp"
   alt: "FSSC 22000 food safety management system certification is an assessment of a food safety system across the food chain."
