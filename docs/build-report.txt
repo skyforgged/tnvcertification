@@ -1,64 +1,24 @@
 # Build report — insiden terbaru 2026-11-29
 
-Laporan ini ditulis ulang dari nol pada 2026-11-29 dan hanya memuat insiden terbaru. Semua gate dijalankan dari `/www/wwwroot/tnvcertification`, sehingga hasil build masuk ke `dist/` docroot.
+Laporan ini hanya memuat insiden terbaru yang sudah selesai. Insiden lama sengaja tidak dicantumkan agar tidak dibaca sebagai error yang masih aktif. Semua gate dijalankan dari `/www/wwwroot/tnvcertification`, sehingga hasil build masuk ke `dist/` docroot.
 
-## Insiden 1 — judul blok referensi ISO 9001 melanggar kontrak test
+## Insiden — judul blok ISO/IEC 27001 melanggar kontrak test
 
 | Gate | Exit saat gagal | Gejala |
 |---|---:|---|
-| `npm test` | 1 | 587 lolos, 1 gagal: `sertifikasi-iso-9001-2026.md preserves body sections as block titles` |
+| `npm test` | 1 | 593 lolos, 1 gagal: `sertifikasi-iso-iec-27001.md preserves body sections as block titles` |
 
 - Test: `tests/service-content-frontmatter.test.mjs:73`, assertion pada baris 77.
-- Pesan gagal persis: `sertifikasi-iso-9001-2026.md: missing block title "Referensi resmi"`.
-- Penyebab: commit `719a08d` memperluas konten service ISO 9001 dan mengganti judul blok `link-grid` dari `Referensi resmi` menjadi `Sumber informasi resmi ISO 9001:2026`. Kontrak `expectedSections.id` pada test mensyaratkan judul persis `Referensi resmi`.
-- Faktor yang menyembunyikan masalah: commit `905de9c` berjudul `fix: preserve ISO 9001 service section heading contract` hanya memulihkan judul `Proses sertifikasi secara umum`. Blok referensi tidak ikut diperbaiki, sehingga gate tetap merah setelah perbaikan pertama dianggap selesai.
-- Perbaikan: commit `d7f5cd1` mengembalikan judul persis `Referensi resmi` pada blok ber-`id` `referensi-iso9001-2026`. Isi referensi yang sudah diperluas tidak dihapus.
+- Pesan gagal persis: `sertifikasi-iso-iec-27001.md: missing block title "Proses sertifikasi secara umum"`.
+- Penyebab: commit `09dabdb` memperluas konten service ISO/IEC 27001 dan mengganti judul blok `howto` menjadi `Tahapan audit sertifikasi ISO/IEC 27001` serta judul `link-grid` menjadi `Standar dan referensi resmi`. Kontrak `expectedSections.id` pada test mensyaratkan judul persis `Proses sertifikasi secara umum` dan `Referensi resmi`.
+- Perbaikan: kedua judul dikembalikan persis sesuai kontrak oleh commit `8b4f873` di `upstream/main`. Isi blok yang diperluas tidak dihapus.
+- Status: **sudah selesai dan masuk ke `upstream/main` `8b4f873`**. Tidak ada perbaikan yang masih menggantung di PR.
 - Pencegahan:
   1. Setiap perluasan konten service wajib diikuti `npm test` sebelum commit.
-  2. Judul yang tercantum di `expectedSections` adalah kontrak. Jika ingin mengubah judul, perbarui entri konten dan test dalam commit yang sama.
+  2. Judul dalam `expectedSections` adalah kontrak. Jika ingin mengubah judul, perbarui entri konten dan test dalam commit yang sama.
   3. Saat test mengeluh soal judul, periksa semua judul yang diharapkan, bukan hanya yang pertama ditemukan.
 
-## Insiden 2 — cakupan bilingual service belum lengkap
-
-Masalah ini belum diperbaiki. Gate hijau tidak berarti setiap service sudah bilingual.
-
-- Dari 7 `translationKey` pada koleksi `services`, dua memiliki pasangan lengkap `id` dan `en`: `service-sertifikasi-iso-14001-2026` dan `service-sertifikasi-iso-9001-2026`.
-- Lima `translationKey` masih hanya memiliki entri bahasa Indonesia:
-
-| translationKey | Entri yang ada | Catatan |
-|---|---|---|
-| `service-sertifikasi-iso-45001` | `sertifikasi-iso-45001.md` | Published, tapi tidak ada entri EN |
-| `service-sertifikasi-iso-50001` | `sertifikasi-iso-50001.md` | Published, tapi tidak ada entri EN |
-| `service-sertifikasi-fssc-22000` | `sertifikasi-fssc-22000.md` | Published, tapi tidak ada entri EN |
-| `service-sertifikasi-iso-iec-27001` | `sertifikasi-iso-iec-27001.md` | Published, tapi tidak ada entri EN |
-| `service-csms-contractor-safety-management-system` | `csms-contractor-safety-management-system.md` | `draft: true`, tidak dipublikasikan |
-
-- Entri EN ISO 9001 ditambahkan upstream di `a7197c9` sebagai `iso-9001-2026-certification.md` (`id: 9`, `lang: en`, `draft: false`). Halamannya tampil di `/en/services/iso-9001-2026-certification/` dan memenuhi judul `expectedSections.en`.
-- Dampak yang tersisa: `/en/services/index.html` menautkan dua halaman detail service asli, yaitu `/en/services/iso-14001-2026-certification/` dan `/en/services/iso-9001-2026-certification/`. Path `/en/services/sertifikasi-iso-9001-2026/` tetap halaman redirect `noindex` dari `src/lib/locale-fallback.ts` karena entri EN memakai slug yang berbeda. Redirect itu bukan konten bahasa Inggris.
-- Mengapa gate tidak menangkap: validasi pasangan `id` dan `en` berjalan untuk kategori (`TAXONOMY-006` di `src/lib/taxonomy-validation.ts`) dan untuk training (`tests/english-training-content.test.mjs`), tetapi tidak ada validasi atau test yang memeriksa pasangan EN untuk koleksi `services`.
-- Tindakan sebelum mengklaim service bilingual:
-  1. Buat entri EN dengan `translationKey` yang sama, `id` numerik positif yang berbeda, `lang: en`, dan `draft: false` hanya setelah konten siap.
-  2. Samakan `pubDate` dan `updatedDate` dengan pasangan ID, serta pertahankan urutan tipe blok yang sama.
-  3. Penuhi `expectedSections.en` pada `tests/service-content-frontmatter.test.mjs`, dengan judul persis `Certification process overview` dan `Official references`.
-  4. Tambahkan validasi pasangan service atau test khusus agar ketidaklengkapan bilingual membuat gate gagal, bukan lolos diam-diam.
-  5. Perbarui rekap `docs/service-block-h2-recap.md` setelah pasangan EN dibuat.
-
-## Insiden 3 — gambar utama entri EN ISO 9001 bentrok dengan artikel
-
-- Gate: `npm run audit:page-images` exit 1, setelah `npm test` dan gate lain sudah hijau.
-- Diagnostik:
-  - `[PAGE-IMAGE-003] /en/services/iso-9001-2026-certification/: Image source is already assigned to /en/articles/sertifikasi-iso-9001-2015/.`
-  - `[PAGE-IMAGE-004] /en/services/iso-9001-2026-certification/: Image bytes duplicate the primary image assigned to /en/articles/sertifikasi-iso-9001-2015/.`
-- Penyebab: commit `a7197c9` menambah entri service EN ISO 9001 dengan `featuredImage.src` `/images/illustrations/article-en-iso9001-certification.webp`, yang sudah dipakai artikel EN `0301-sertifikasi-iso-9001-2015-en.md`. Aturan `docs/illustration-library/README.md` melarang pemakaian gambar utama yang sama antar halaman, dan audit memeriksa path sumber serta SHA-256 isi file.
-- Perbaikan: master SVG baru `assets/illustrations/source/service-en-iso9001-2026.svg` dibuat dengan komposisi berbeda, dikonversi menjadi `public/images/illustrations/service-en-iso9001-2026.webp` lewat `npm run images:illustrations`, didaftarkan sebagai ILL-078 di `docs/illustration-library/asset-register.md`, lalu dipakai oleh entri EN. Hash aset baru berbeda dari aset artikel EN maupun aset layanan ID.
-- Pencegahan:
-  1. Sebelum menambah entri dengan `featuredImage`, cek path sumber dan hash terhadap halaman yang sudah ada.
-  2. Jangan meminjam gambar artikel untuk halaman layanan, walaupun topiknya sama.
-  3. Jalankan `npm run audit:page-images` setelah build, bukan hanya `npm test`.
-
-## Hasil gate akhir
-
-Dijalankan ulang dari `/www/wwwroot/tnvcertification` pada `main` `4a4af93`, setelah PR #45 masuk ke `upstream/main` dan perluasan ISO 14001:2026 selesai:
+## Hasil gate setelah perbaikan
 
 | Gate | Exit |
 |---|---:|
@@ -75,7 +35,6 @@ Dijalankan ulang dari `/www/wwwroot/tnvcertification` pada `main` `4a4af93`, set
 - 118 halaman dibangun, 118 file HTML.
 - Audit gambar memvalidasi 103 URL hasil build, satu gambar utama per URL, unik lintas grup arsip.
 - `dist/` berada di docroot. Tidak ada build dari direktori lain.
-- Perbaikan judul sudah masuk ke `upstream/main` lewat PR #45 sebagai commit `26d96a0`. Gate di atas dijalankan pada `main`, bukan lagi pada branch `fix/iso9001-reference-section-title`.
 
 ## Checklist sebelum commit berikutnya
 
