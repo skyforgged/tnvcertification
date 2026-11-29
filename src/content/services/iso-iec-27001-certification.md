@@ -193,7 +193,7 @@ blocks:
     id: "iso27001-tahapan-audit"
     layout: "timeline"
     surface: "cream"
-    title: "General certification process"
+    title: "Certification process overview"
     steps:
       - title: "Application and application review"
         description: "The organization provides its identity, activities, locations, personnel numbers and categories, technology, processes, and proposed ISMS scope. The certification body reviews the information to determine competence, resources, and the audit programme."
