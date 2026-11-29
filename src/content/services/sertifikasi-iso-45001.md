@@ -229,7 +229,7 @@ blocks:
     id: "iso45001-tahapan-audit"
     layout: "timeline"
     surface: "cream"
-    title: "Tahapan audit sertifikasi ISO 45001"
+    title: "Proses sertifikasi secara umum"
     steps:
       - title: "Permohonan dan penetapan ruang lingkup"
         description: "Organisasi menyampaikan informasi legal, lokasi, jumlah dan kategori pekerja, aktivitas, proses, serta ruang lingkup sistem yang dimohonkan. Lembaga sertifikasi meninjau informasi tersebut untuk menentukan kelayakan dan kebutuhan audit."
