@@ -8,7 +8,7 @@ draft: false
 id: 15
 featuredImage:
   src: "/images/illustrations/service-en-iso-22000.svg"
-  alt: "ISO 22000 food safety management system certification assesses controls for food safety hazards."
+  alt: "ISO 22000 food safety management system certification is an assessment of controls for food safety hazards."
 slug: "iso-22000-certification"
 translationKey: "service-sertifikasi-iso-22000"
 lang: "en"
