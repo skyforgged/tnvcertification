@@ -20,12 +20,6 @@ const sitemapLastmodIntegration = {
 
 export default defineConfig({
   site: siteSettings.url,
-  // Preserve the previous singular directory URL as a permanent redirect.
-  redirects: {
-    "/service/": "/services/",
-    "/schedule/": "/schedules/",
-    "/hal-about-us/": "/about-us/",
-  },
   integrations: [
     contentValidationIntegration,
     sitemap({
