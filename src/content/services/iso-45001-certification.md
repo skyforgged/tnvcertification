@@ -229,7 +229,7 @@ blocks:
     id: "iso45001-tahapan-audit"
     layout: "timeline"
     surface: "cream"
-    title: "General certification process"
+    title: "Certification process overview"
     steps:
       - title: "Application and scope definition"
         description: "The organization provides legal information, locations, worker numbers and categories, activities, processes, and the proposed system scope. The certification body reviews this information to determine eligibility and audit requirements."
