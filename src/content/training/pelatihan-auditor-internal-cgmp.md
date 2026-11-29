@@ -1,7 +1,7 @@
 ---
 id: 100
 title: "Pelatihan Auditor Internal cGMP"
-intro: "Pelatihan Auditor Internal cGMP membekali peserta dengan pemahaman prinsip current Good Manufacturing Practice, kemampuan menilai pengendalian proses produksi, serta keterampilan merencanakan, melaksanakan, dan melaporkan audit internal berbasis bukti."
+intro: "Pelatihan Auditor Internal cGMP adalah program yang membekali peserta dengan pemahaman prinsip current Good Manufacturing Practice, kemampuan menilai pengendalian proses produksi, serta keterampilan merencanakan, melaksanakan, dan melaporkan audit internal berbasis bukti."
 metaDescription: "Pelatihan Auditor Internal cGMP membahas prinsip GMP, area audit produksi, dokumentasi, integritas data, teknik pemeriksaan, temuan, dan tindak lanjut."
 pubDate: "2026-11-23T00:00:00Z"
 updatedDate: "2026-11-29T00:00:00Z"
@@ -17,7 +17,7 @@ blocks:
     id: "hero-auditor-internal-cgmp"
     eyebrow: "Kompetensi audit praktik produksi yang baik"
     title: "Pelatihan Auditor Internal cGMP"
-    description: "Pelatihan Auditor Internal cGMP membekali peserta dengan pemahaman prinsip current Good Manufacturing Practice, kemampuan menilai pengendalian proses produksi, serta keterampilan merencanakan, melaksanakan, dan melaporkan audit internal berbasis bukti."
+    description: "Pelatihan Auditor Internal cGMP adalah program yang membekali peserta dengan pemahaman prinsip current Good Manufacturing Practice, kemampuan menilai pengendalian proses produksi, serta keterampilan merencanakan, melaksanakan, dan melaporkan audit internal berbasis bukti."
   - type: content-section
     id: "memahami-prinsip-cgmp"
     layout: "editorial"
@@ -282,3 +282,4 @@ blocks:
     description: "Diskusikan kebutuhan pelatihan, konteks industri, dan cakupan materi yang relevan dengan proses organisasi Anda bersama tim Intiprima Sertifikasi."
     link:
       label: "Hubungi kami"
+---

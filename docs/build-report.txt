@@ -1,107 +1,77 @@
-# Build report — remote head 03a33f4 (2026-11-23)
+# Build report — sinkron upstream/main 2026-11-29
 
-Aturan permanen: copy status internal — `Status pengembangan layanan`, `Status layanan`, `Service development status`, dan semua variasinya — dilarang di konten apa pun, published maupun draft. Validator, test, rencana, dan spesifikasi tidak boleh mewajibkan atau membuat blok tersebut. Catatan di bawah adalah riwayat insiden, bukan instruksi.
+File ini ditulis ulang (truncate) untuk insiden sinkronisasi 2026-11-29. Riwayat insiden lama tetap tersedia di riwayat git.
 
-Sumber: 10 commit remote dari `5e374d9` sampai `03a33f4`, dimerge ke `main` dengan `git merge --ff-only origin/main`. Semua kegagalan di bawah diamati sebelum perbaikan apa pun.
+Sumber: `upstream/main` `bd590a9` = merge PR #41 (`fe254d9`) plus `e1d5e40` dan `bd590a9`, yang memperluas konten `pelatihan-auditor-internal-cgmp.md`. `main` lokal di-fast-forward ke tip tersebut. Semua gate dijalankan dari `/www/wwwroot/tnvcertification`, sehingga hasil build masuk ke `dist/` docroot.
 
-## Kegagalan gate
+## Ringkasan kegagalan
 
-| Gate | Exit | Penyebab |
-|---|---|---|
-| `npm run check` | 0 | Tidak ada temuan. |
-| `npm run build` | 1 | `CONTENT-013`: terminologi `konsult*` pada `src/content/services/sertifikasi-iso-9001-2026.md`. |
-| `npm run typecheck` | 0 | Tidak ada temuan. |
-| `npm run lint` | 0 | Tidak ada temuan. |
-| `npm run test` | 1 | 3 test gagal, 402 lulus, 3 gagal. |
-| `npm run audit:page-images` | 0 | Tidak ada temuan. |
-| `npm run audit:seo` | 1 | Kaskade dari build gagal: tidak ada sitemap di `dist`, 30 tautan `/sitemap-index.xml` dianggap broken. |
-| `npm run audit:headings` | 0 | Tidak ada temuan. |
-| `npm run audit:blocks` | 0 | Tidak ada temuan. |
+| Gate | Exit saat gagal | Gejala | Akar masalah |
+|---|---:|---|---|
+| `npm run build` | 1 | `Entry requires a positive numeric id.` dari `src/lib/numeric-entry-id.ts:13` | Penutup frontmatter `---` hilang di entri ID cGMP |
+| `npm run check` | 1 | Error loader yang sama | Sumber sama; bukan masalah skema atau `id` ganda |
+| `npm run build` (putaran 2) | 1 | `CONTENT-003` pada field `intro` | Intro tidak diawali judul persis diikuti `adalah` |
+| `npm run test` | 1 | 587 lolos, 1 gagal: `published English training entries pair with ID entries and satisfy editorial rules` | Entri EN cGMP tidak sejajar dengan pasangan ID-nya |
+| `npm run audit:seo` | 1 (kaskade) | Sitemap tidak dihasilkan | Build gagal lebih awal, bukan cacat sitemap mandiri |
 
-## Akar masalah 1 — CONTENT-013
+## Akar masalah 1 — penutup frontmatter hilang
 
-- File: `src/content/services/sertifikasi-iso-9001-2026.md`, baris 112.
-- Teks: `Hubungi TNV Certification untuk informasi layanan, konsultasi kebutuhan sertifikasi, serta proses pengajuan dan penentuan ruang lingkup ISO 9001:2026.`
-- Kata terlarang: `konsultasi`.
-- Error build:
-  `Content policy violation: consultation/consulting terminology is prohibited in public-facing content and components.\n  [CONTENT-013] src/content/services/sertifikasi-iso-9001-2026.md`
-- Build abort di hook `astro:build:done`, sebelum `dist/sitemap-index.xml` dihasilkan. Inilah penyebab `audit:seo` gagal; bukan masalah sitemap mandiri.
+- File: `src/content/training/pelatihan-auditor-internal-cgmp.md`.
+- Dampak: glob loader tidak menemukan delimiter penutup `---`, sehingga frontmatter dianggap kosong dan `generateId` menerima `id` bukan bilangan positif. `numericEntryId` melempar `Entry requires a positive numeric id.`
+- Ini bukan kesalahan `numericEntryId` dan bukan duplikat ID. Validator bekerja sebagaimana mestinya.
+- Perbaikan: menambahkan `---` di akhir file setelah blok `cta`.
+- Pencegahan: setiap file koleksi wajib memiliki pembuka dan penutup frontmatter. Setelah merge konten dari remote, jalankan `npm run build` sebelum commit lanjutan; jangan menganggap merge sukses sebagai build sukses.
 
-## Akar masalah 2 — judul blok yang hilang
+## Akar masalah 2 — intro melanggar CONTENT-003
 
-Test: `tests/service-content-frontmatter.test.mjs:44`, `preserves body sections as block titles`. Lima assertion gagal, tiga terlihat di putaran pertama dan dua lagi muncul setelah tiga pertama diperbaiki:
+- File yang sama, field `intro` dan `blocks[0].description` (`hero`).
+- Aturan: intro harus diawali judul persis diikuti `adalah` untuk `lang: id`, dan `is` untuk `lang: en`.
+- Teks lama: `Pelatihan Auditor Internal cGMP membekali peserta ...`.
+- Perbaikan: `Pelatihan Auditor Internal cGMP adalah program yang membekali peserta ...`, pada kedua field agar hero dan metadata tetap konsisten.
+- Pencegahan: saat menulis atau menyunting konten, cek tiga pasangan ini sebelum commit: `title` + `adalah`/`is` di `intro`, `featuredImage.alt` memakai `adalah`/`is`, dan `hero.description` sama persis dengan `intro`.
 
-1. `iso-14001-2026-certification.md` — missing block title `Service development status`.
-2. `sertifikasi-fssc-22000.md` — missing block title `Tahapan umum menuju sertifikasi FSSC 22000`.
-3. `sertifikasi-iso-9001-2026.md` — missing block title `Status pengembangan layanan`.
-4. `iso-14001-2026-certification.md` — missing block title `Official references` (terselubung oleh assertion pertama pada file yang sama).
-5. `sertifikasi-fssc-22000.md` — missing block title `Referensi resmi dan pembanding layanan` (terselubung oleh assertion pertama pada file yang sama).
+## Akar masalah 3 — pasangan EN tidak mengikuti perubahan ID
 
-Output test putaran pertama: `ℹ tests 402`, `ℹ pass 399`, `ℹ fail 3`.
-Output test putaran kedua: `ℹ tests 402`, `ℹ pass 400`, `ℹ fail 2`.
+- File: `src/content/training/0200-cgmp-en.md`.
+- Tes: `tests/english-training-content.test.mjs:72`, assertion pada baris 99 dan 101.
+- Dua pelanggaran:
+  1. `updatedDate` EN masih `2026-11-23T00:00:00Z`, sedangkan pasangan ID sudah `2026-11-29T00:00:00Z`.
+  2. Urutan tipe blok EN hanya `hero`, `content-section` (2 blok), sedangkan pasangan ID punya 16 blok: 12 `content-section`, 1 `howto`, 1 `faq`, 1 `cta`.
+- Penyebab: pembaruan konten upstream hanya menyentuh entri bahasa Indonesia. Kontrak tes mensyaratkan pasangan EN mengikuti `translationKey` yang sama, tanggal yang sama, dan urutan blok yang sama.
+- Perbaikan: entri EN ditulis ulang dengan 16 blok berbahasa Inggris, urutan tipe identik, semua `id` blok berakhir `-en`, `pubDate`/`updatedDate` disamakan, `metaDescription` tetap unik, dan `featuredImage.alt` tetap memuat nama judul, ` is `, serta lebih pendek dari intro.
+- Pencegahan: setiap perubahan struktur atau tanggal pada satu bahasa harus diikuti pasangannya dalam commit yang sama. Jalankan `npm run test` setelah menyunting satu sisi pasangan terjemahan.
 
-## Akar masalah 3 — aturan editorial FSSC 22000
+## Urutan kegagalan
 
-Muncul setelah `CONTENT-013` diperbaiki; sebelumnya build berhenti lebih awal.
+Kegagalan bersifat berurutan dan saling menyembunyikan:
 
-1. `[CONTENT-003]` `src/content/services/sertifikasi-fssc-22000.md` → `intro`: intro harus diawali judul persis diikuti `adalah`. Berisi `FSSC 22000 adalah ...`, bukan `Sertifikasi Sistem Manajemen Keamanan Pangan FSSC 22000 adalah ...`.
-2. `[CONTENT-008]` file yang sama → `featuredImage.alt`: alt wajib memuat frasa `adalah`. Berisi `... merupakan penilaian sistem manajemen keamanan pangan dalam rantai pangan.`
+1. Frontmatter rusak menghentikan loader, sehingga aturan editorial belum sempat dievaluasi.
+2. Setelah frontmatter dibetulkan, `CONTENT-003` baru terlihat.
+3. Setelah build hijau, tes pasangan EN baru terlihat. Gate build saja tidak cukup untuk kasus ini.
 
-Keduanya menggagalkan `npm run build` (exit `1`) dan membuat `npm run audit:seo` gagal (exit `1`) karena build tidak menghasilkan sitemap. Setelah perbaikan 5 judul blok, `npm run test` sudah lolos: `ℹ tests 402`, `ℹ pass 402`, `ℹ fail 0`.
+## Hasil gate akhir
 
-## CI
+Dijalankan ulang dari `/www/wwwroot/tnvcertification` setelah ketiga perbaikan:
 
-- Check run: `Validate and build`, status `completed`, conclusion `failure`.
-- commit: `03a33f447ba25b7a5fad9d4913b58c577588fd97`
-- run: `45214868125`, job: `137833204473`
-- Log CI mencatat seluruh 3 AssertionError di atas, lalu `Process completed with exit code 1`.
+| Gate | Exit |
+|---|---:|
+| `npm run test` | 0 |
+| `npm run check` | 0 |
+| `npm run lint` | 0 |
+| `npm run build` | 0 |
+| `npm run audit:seo` | 0 |
+| `npm run audit:blocks` | 0 |
+| `npm run audit:page-images` | 0 |
+| `npm run audit:headings` | 0 |
 
-## Perbaikan yang direncanakan
+- `588` test lulus, `0` gagal.
+- `117` halaman dibangun, `117` file HTML.
+- Build menghasilkan `dist/` di docroot; tidak ada build ke direktori worktree lain.
 
-1. Ganti frasa `konsultasi kebutuhan sertifikasi` dengan wording informasi sertifikasi yang diizinkan. Jangan melemahkan validator `CONTENT-013`.
-2. Kembalikan 5 judul blok yang dihapus dengan edit minimal pada konten. Jangan mengubah atau menonaktifkan test.
-3. Jalankan ulang seluruh 9 gate dan catat exit code serta jumlah.
-4. Commit perbaikan secara terpisah, lalu push ke `main`.
+## Checklist sebelum commit berikutnya
 
-## Status perbaikan
-
-- `konsultasi` pada FAQ ISO 9001:2026 sudah diganti dengan `informasi sertifikasi`.
-- Blok `Status pengembangan layanan` (ISO 9001:2026) dan `Service development status` (ISO 14001:2026) sudah dikembalikan dengan deskripsi status netral, tanpa klaim ketersediaan atau kewenangan yang tidak diverifikasi.
-- Judul blok audit FSSC 22000 sudah dikembalikan menjadi `Tahapan umum menuju sertifikasi FSSC 22000`.
-- Judul `Official references` (ISO 14001:2026) dan `Referensi resmi dan pembanding layanan` (FSSC 22000) sudah dikembalikan tanpa tautan keluar baru. Test kini 402/402.
-- `intro` FSSC 22000 kini diawali judul persis diikuti `adalah`; `featuredImage.alt` memakai `adalah` dan tetap lebih pendek dari intro.
-- Gate ulang lengkap lolos: `check=0`, `build=0`, `typecheck=0`, `lint=0`, `test=0`, `page-images=0`, `seo=0`, `headings=0`, `blocks=0`.
-- Jumlah akhir: 402 test lulus / 0 gagal; 66 halaman dibangun; 70 HTML; 35 canonical; 35 URL gambar; 57 section dalam 39 halaman; 0 `konsult*`/`consult*` di sumber dan HTML hasil build.
-
-## Daftar lengkap kegagalan yang diperbaiki
-
-1. `CONTENT-013` — `konsultasi` pada FAQ `sertifikasi-iso-9001-2026.md`.
-2. Test `preserves body sections as block titles` — `Status pengembangan layanan` (`sertifikasi-iso-9001-2026.md`).
-3. Test `preserves body sections as block titles` — `Service development status` (`iso-14001-2026-certification.md`).
-4. Test `preserves body sections as block titles` — `Tahapan umum menuju sertifikasi FSSC 22000` (`sertifikasi-fssc-22000.md`).
-5. Test `preserves body sections as block titles` — `Official references` (`iso-14001-2026-certification.md`).
-6. Test `preserves body sections as block titles` — `Referensi resmi dan pembanding layanan` (`sertifikasi-fssc-22000.md`).
-7. `CONTENT-003` — `intro` FSSC 22000 tidak diawali judul + `adalah`.
-8. `CONTENT-008` — `featuredImage.alt` FSSC 22000 tidak memuat `adalah`.
-9. `audit:seo` — kaskade dari build gagal: sitemap tidak dihasilkan, 30 tautan `/sitemap-index.xml` broken. Hilang dengan sendirinya setelah `build=0`.
-
-Status: selesai, belum di-commit pada saat catatan ini ditutup.
-
-## P24 — pola audit-diri pada konten layanan (2026-11-24)
-
-Temuan pengguna: H2 `status-pengembangan-layanan-heading` pada `/services/sertifikasi-iso-14001-2026` berisi pernyataan internal bahwa layanan "belum dinyatakan tersedia", masih perlu diverifikasi, dan publikasi tidak boleh ditafsirkan sebagai klaim akreditasi. Ini mengaudit layanan sendiri yang dipakai untuk menjual jasa. Pola ini dilarang pada konten layanan, published maupun draft.
-
-Catatan penting: perbaikan P23 sebelumnya salah mengembalikan blok `Status pengembangan layanan` dan `Service development status` demi test lama. Test lama itu mewajibkan judul terlarang, sehingga ikut melanggengkan pola. P24 membalik keputusan itu.
-
-Daftar lengkap temuan P24:
-
-1. `sertifikasi-iso-14001-2026.md` (published) — blok `Status pengembangan layanan` plus FAQ `Apakah TNCV saat ini menerima permohonan sertifikasi ISO 14001:2026?` dengan copy draft/verifikasi.
-2. `sertifikasi-iso-9001-2026.md` (published) — blok `Status pengembangan layanan` plus FAQ `Apakah TNVC saat ini menerima permohonan sertifikasi ISO 9001:2026?`.
-3. `iso-14001-2026-certification.md` (published) — blok `Service development status` plus FAQ `Is TNVC currently accepting applications for ISO 14001:2026 certification?`.
-4. `sertifikasi-iso-45001.md` (draft) — blok `Status pengembangan layanan`, FAQ `Status dan kewenangan TNCV ... masih diverifikasi`, metaDescription `status pengembangan layanan TNCV`.
-5. `sertifikasi-iso-50001.md` (draft) — pola sama seperti ISO 45001.
-6. `sertifikasi-iso-iec-27001.md` (draft) — blok `Status pengembangan layanan`, FAQ `Status dan kewenangan TNCV ... masih diverifikasi`, metaDescription `status layanan TNCV`.
-
-Perbaikan: keenam blok status dihapus; FAQ yang menanyakan ketersediaan/kewenangan perusahaan dihapus; FAQ penerbit sertifikat dibersihkan menjadi pernyataan faktual generik; tiga metaDescription diganti dengan wording persyaratan sertifikasi. Tidak ada test yang dilemahkan: test lama yang mewajibkan judul status dihapus, dan 16 test baru ditambahkan untuk menolak judul status serta 9 frasa audit-diri.
-
-Hasil gate akhir: semua sembilan perintah exit `0`; 418 test lulus / 0 gagal; 66 halaman; 70 HTML; 35 canonical; 35 URL gambar; 0 `konsult*`/`consult*`; 0 frasa audit-diri di HTML hasil build.
+1. `npm run build` dari `/www/wwwroot/tnvcertification`.
+2. `npm run test` — terutama jika menyentuh salah satu bahasa dari pasangan terjemahan.
+3. `npm run check`, `npm run lint`, dan seluruh audit.
+4. Pastikan perubahan konten tidak memperkenalkan `konsult*`/`consult*` atau copy status internal.
+5. Periksa `git diff` agar tidak ada perubahan di luar file yang dimaksud.
