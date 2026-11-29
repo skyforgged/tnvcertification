@@ -201,7 +201,7 @@ blocks:
     layout: "editorial"
     surface: "white"
     eyebrow: "Typical stages"
-    title: "Overview of the ISO 22000 certification process"
+    title: "Certification process overview"
     description: "The actual sequence and duration depend on scope, number of sites, process categories, hazard complexity, FSMS readiness, and the certification body's procedures. Acceptance of an application also depends on the certification body's competence, capacity, and applicable recognition or accreditation scope."
     items:
       - title: "Application and application review"
@@ -280,4 +280,6 @@ blocks:
     description: "Share your product types, processes, sites, activity categories, and proposed scope. Service availability and application acceptance must be confirmed against applicable competence, capacity, recognition, and accreditation scope."
     link:
       label: "Contact the certification team"
+relatedArticles:
+  title: "Related articles"
 ---
