@@ -65,7 +65,7 @@ blocks:
       - title: "Lokasi dan unit organisasi"
         description: "Tentukan entitas hukum, kantor, cabang, proyek, anak perusahaan yang dikendalikan, dan fungsi yang masuk ke dalam sistem."
       - title: "Personel dan rekan bisnis"
-        description: "Identifikasi kelompok personel dan hubungan eksternal yang relevan, termasuk agen, konsultan, perantara, pemasok, distributor, dan mitra usaha."
+        description: "Identifikasi kelompok personel dan hubungan eksternal yang relevan, termasuk agen, penyedia jasa profesional, perantara, pemasok, distributor, dan mitra usaha."
       - title: "Keterkaitan dengan sistem lain"
         description: "Pertimbangkan integrasi dengan manajemen kepatuhan, risiko, mutu, keamanan informasi, dan tata kelola tanpa mengaburkan persyaratan khusus anti-penyuapan."
   - type: "content-section"
