@@ -198,7 +198,7 @@ blocks:
         description: "Pastikan audit internal mencakup seluruh ruang lingkup, temuan ditindaklanjuti, dan tinjauan manajemen menggunakan informasi kinerja yang memadai."
   - type: "content-section"
     id: "iso22000-proses-sertifikasi"
-    layout: "timeline"
+    layout: "editorial"
     surface: "white"
     eyebrow: "Tahapan umum"
     title: "Gambaran proses sertifikasi ISO 22000"
