@@ -7,7 +7,7 @@ updatedDate: "2026-11-30T00:00:00Z"
 draft: false
 id: 12
 featuredImage:
-  src: "/images/illustrations/service-iso-iec-27001.webp"
+  src: "/images/illustrations/service-en-iso-iec-27001.svg"
   alt: "ISO/IEC 27001 information security management system certification is an independent assessment of an organization's ISMS."
 slug: "iso-iec-27001-certification"
 translationKey: "service-sertifikasi-iso-iec-27001"
