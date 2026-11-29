@@ -259,7 +259,7 @@ blocks:
   - type: "link-grid"
     id: "referensi-iso22000"
     surface: "cream"
-    title: "Official ISO 22000 references"
+    title: "Official references"
     items:
       - title: "ISO 22000:2018 catalogue"
         description: "Official ISO information on publication status, edition, scope, and ISO 22000:2018."
