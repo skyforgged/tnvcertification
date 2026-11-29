@@ -301,7 +301,7 @@ blocks:
         href: "https://www.iso.org/standard/88428.html"
       - title: "ISO/TC 283 — Occupational health and safety management"
         description: "Komite teknis ISO yang menangani standar sistem manajemen kesehatan dan keselamatan kerja."
-        href: "https://www.iso.org/committee/4857128.html"
+        href: "https://www.iso.org/committee/4857129.html"
       - title: "International Labour Organization — Occupational safety and health"
         description: "Sumber informasi standar ketenagakerjaan dan keselamatan serta kesehatan kerja."
         href: "https://www.ilo.org/topics-and-sectors/safety-and-health-work"
