@@ -1,6 +1,6 @@
 ---
 title: "ISO 50001 Energy Management System Certification"
-intro: "ISO 50001 certification is an assessment of an organization's energy management system against ISO 50001:2018 and applicable amendments."
+intro: "ISO 50001 Energy Management System Certification is an assessment of an organization's energy management system against ISO 50001:2018 and applicable amendments."
 metaDescription: "Learn about ISO 50001:2018, EnMS scope, energy reviews, SEUs, EnPIs, EnBs, data collection, audits, and maintaining certification."
 pubDate: "2026-11-23T00:00:00Z"
 updatedDate: "2026-11-30T00:00:00Z"
@@ -8,7 +8,7 @@ draft: false
 id: 8
 featuredImage:
   src: "/images/illustrations/service-iso-50001.webp"
-  alt: "ISO 50001 energy management system certification assesses an organization's energy management system."
+  alt: "ISO 50001 energy management system certification is an assessment of an organization's energy management system."
 slug: "iso-50001-certification"
 translationKey: "service-sertifikasi-iso-50001"
 lang: "en"
