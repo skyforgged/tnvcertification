@@ -216,7 +216,6 @@ blocks:
         description: "Personel laboratorium, pemeliharaan, kalibrasi, dan fungsi teknis dapat mempelajari aspek audit yang berkaitan dengan kompetensi, peralatan, metode, dan rekaman."
       - title: "Manajemen dan pemilik proses"
         description: "Manajer serta pemilik proses dapat memahami tanggung jawab dalam menyediakan bukti, merespons temuan, dan memastikan tindakan perbaikan efektif."
-    items:
       - title: "Pemahaman dasar proses kerja"
         description: "Peserta sebaiknya mengenal alur kegiatan dan istilah yang digunakan di area kerjanya agar dapat menghubungkan materi dengan situasi operasional."
       - title: "Pengenalan dokumentasi organisasi"
