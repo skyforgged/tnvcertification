@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { getAdjacentPageHrefs, getPageLinks } from "../src/lib/pagination.ts";
+import { schedulePageAlternates } from "../src/lib/page-alternates.ts";
+import { siteSettings } from "../src/site.ts";
 
 const root = "/articles/";
 
@@ -32,4 +34,12 @@ test("getAdjacentPageHrefs omits Previous on first page and Next on last page", 
     previous: "/articles/page/2/",
     next: null,
   });
+});
+
+test("schedulePageAlternates maps the same page number in both languages", () => {
+  assert.deepEqual(schedulePageAlternates(2).map(({ lang, href }) => [lang, href]), [
+    ["id", `${siteSettings.url}/schedules/page/2/`],
+    ["en", `${siteSettings.url}/en/schedules/page/2/`],
+  ]);
+  assert.deepEqual(schedulePageAlternates(1), []);
 });

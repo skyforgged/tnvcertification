@@ -38,3 +38,14 @@ export function articlePageAlternates(page: number): SeoAlternate[] {
     ).toString(),
   }));
 }
+
+export function schedulePageAlternates(page: number): SeoAlternate[] {
+  if (!Number.isInteger(page) || page < 2) return [];
+  return (["id", "en"] as const).map((lang) => ({
+    lang,
+    href: new URL(
+      lang === "en" ? `/en/schedules/page/${page}/` : `/schedules/page/${page}/`,
+      siteSettings.url,
+    ).toString(),
+  }));
+}
