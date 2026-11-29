@@ -6,7 +6,7 @@ Rekap dibuat 2026-11-29 dari 28 entri di `src/content/training/`, setelah pembar
 
 - 22 dari 28 entri masih memakai struktur yang sama: 2 blok, 1 blok isi di luar `hero`, 1 H2, 3 H3, dan 82 sampai 110 kata isi di luar `hero`.
 - Dua entri paling minim adalah ID 111 dan 112, masing-masing 82 kata isi di luar `hero`.
-- Entri ID 100 dan EN 200 (cGMP), serta ID 104 dan EN 204 (ISO 14001), sudah diperluas menjadi 17 blok, 16 H2, dan 66 H3. Konten ISO 14001 masing-masing memuat 2.165 dan 2.294 kata di luar `hero`.
+- Entri ID 100 dan EN 200 (cGMP) sudah diperluas menjadi 16 blok, 15 H2, dan 72 H3. Entri ID 104 dan EN 204 (ISO 14001) memiliki 17 blok, 16 H2, 66 H3, serta masing-masing 2.165 dan 2.294 kata isi di luar `hero`.
 - Dua entri FSSC 22000 juga berada di luar kategori minim: 16 blok, 15 H2, 61 H3, dan lebih dari 2.200 kata isi di luar `hero`.
 
 Jadi, jika yang dicari adalah entri dengan isi paling sedikit, lihat 22 baris pertama. Enam entri kaya konten berada di bawah.
