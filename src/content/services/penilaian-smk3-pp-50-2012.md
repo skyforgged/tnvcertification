@@ -8,7 +8,7 @@ draft: true
 id: 16
 featuredImage:
   src: "/images/illustrations/service-smk3-pp50-2012.svg"
-  alt: "Penilaian Penerapan SMK3 berdasarkan PP 50 Tahun 2012 adalah evaluasi sistem keselamatan dan kesehatan kerja perusahaan."
+  alt: "Penilaian Penerapan Sistem Manajemen K3 (SMK3) berdasarkan PP 50 Tahun 2012 adalah evaluasi sistem K3 perusahaan."
 slug: "penilaian-smk3-pp-50-2012"
 translationKey: "service-penilaian-smk3-pp50-2012"
 lang: "id"
