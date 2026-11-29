@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Sistem manajemen keamanan pangan ISO 22000</title>
+  <desc id="desc">Ilustrasi rantai pangan, perisai keamanan, dan pemeriksaan mutu.</desc>
+  <rect width="1200" height="800" rx="48" fill="#eaf5f1"/>
+  <circle cx="970" cy="150" r="110" fill="#c9e7dc"/>
+  <circle cx="180" cy="650" r="140" fill="#d8e8f6"/>
+  <path d="M180 260h840v390H180z" rx="28" fill="#fff" stroke="#c5d9d2" stroke-width="8"/>
+  <path d="M240 330h720" stroke="#dbe8e3" stroke-width="12" stroke-linecap="round"/>
+  <g fill="#2f8068">
+    <rect x="260" y="390" width="160" height="150" rx="22"/>
+    <rect x="520" y="390" width="160" height="150" rx="22"/>
+    <rect x="780" y="390" width="160" height="150" rx="22"/>
+  </g>
+  <g fill="#fff">
+    <path d="M340 420c-42 0-58 50-15 86 10 8 15 17 15 17s5-9 15-17c43-36 27-86-15-86z"/>
+    <path d="M600 420l38 18v34c0 28-20 48-38 57-18-9-38-29-38-57v-34z"/>
+    <path d="M825 465h70m-58-25h46m-46 50h46" stroke="#fff" stroke-width="12" stroke-linecap="round" fill="none"/>
+  </g>
+  <path d="M420 465h100m160 0h100" stroke="#80b7a3" stroke-width="12" stroke-linecap="round"/>
+  <path d="M600 170l125 52v115c0 104-72 176-125 203-53-27-125-99-125-203V222z" fill="#143c4b"/>
+  <path d="M545 333l38 38 78-87" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="600" y="720" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#174d43">ISO 22000 • FOOD SAFETY</text>
+</svg>
