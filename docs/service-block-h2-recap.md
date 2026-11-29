@@ -6,8 +6,7 @@ Rekap diperbarui 2026-11-29 dari 9 entri di `src/content/services/` pada `upstre
 
 - 9 entri terdiri dari 7 entri bahasa Indonesia dan 2 entri bahasa Inggris. Satu entri berstatus draft, yaitu CSMS.
 - Entri paling minim secara keseluruhan adalah draft CSMS: 3 blok, 2 H2, 6 H3, dan 93 kata isi di luar `hero`. Entri ini tidak tampil di situs publik.
-- Entri published paling minim adalah `7 · Sertifikasi Sistem Manajemen Keamanan Informasi ISO/IEC 27001`: 16 blok, 15 H2, 59 H3, dan 2.107 kata isi di luar `hero`.
-- Dua entri published berikutnya yang paling ringan adalah FSSC 22000 (2.254 kata) dan ISO 50001 (587 kata) berdasarkan rekap sebelum pengayaan; urutan perlu dibaca ulang setelah perhitungan ulang semua entri.
+- Entri published paling minim adalah `8 · Sertifikasi Sistem Manajemen Energi ISO 50001` (587 kata), disusul `6 · Sertifikasi Sistem Manajemen Kesehatan dan Keselamatan Kerja ISO 45001` (601 kata). Halaman ISO/IEC 27001 kini berada di urutan berikutnya dengan 2.107 kata.
 - Entri paling kaya adalah `3 · Sertifikasi Sistem Manajemen Lingkungan ISO 14001:2026`: 20 blok, 19 H2, 85 H3, dan 4.178 kata isi di luar `hero`.
 - Total seluruh entri: 126 blok, 117 H2 konten, dan 450 H3 konten.
 - Dari standar dan layanan yang terdokumentasi sebagai kandidat, hanya 7 yang sudah punya entri service: ISO 9001, ISO 14001, ISO 45001, ISO/IEC 27001, ISO 50001, FSSC 22000, dan CSMS (draft). Sebanyak 12 standar atau skema tercatat **belum dibuat**; rincinya ada di bagian berikutnya.
@@ -59,9 +58,9 @@ Catatan status: semua skema pada tabel masih berstatus `planned` di `src/data/ce
 | # | Entri | Bahasa | Status | Blok | Non-hero | H2 | H3 | Kata isi tanpa hero | Kata semua blok |
 |---:|---|---|---|---:|---:|---:|---:|---:|---:|
 | 1 | `1 · Penilaian Contractor Safety Management System (CSMS) · csms-contractor-safety-management-system.md` | id | draft | 3 | 2 | 2 | 6 | 93 | 129 |
-| 2 | `7 · Sertifikasi Sistem Manajemen Keamanan Informasi ISO/IEC 27001 · sertifikasi-iso-iec-27001.md` | id | published | 16 | 15 | 15 | 59 | 2.107 | 2.145 |
-| 3 | `8 · Sertifikasi Sistem Manajemen Energi ISO 50001 · sertifikasi-iso-50001.md` | id | published | 8 | 7 | 7 | 16 | 587 | 615 |
-| 4 | `6 · Sertifikasi Sistem Manajemen Kesehatan dan Keselamatan Kerja ISO 45001 · sertifikasi-iso-45001.md` | id | published | 8 | 7 | 7 | 16 | 601 | 638 |
+| 2 | `8 · Sertifikasi Sistem Manajemen Energi ISO 50001 · sertifikasi-iso-50001.md` | id | published | 8 | 7 | 7 | 16 | 587 | 615 |
+| 3 | `6 · Sertifikasi Sistem Manajemen Kesehatan dan Keselamatan Kerja ISO 45001 · sertifikasi-iso-45001.md` | id | published | 8 | 7 | 7 | 16 | 601 | 638 |
+| 4 | `7 · Sertifikasi Sistem Manajemen Keamanan Informasi ISO/IEC 27001 · sertifikasi-iso-iec-27001.md` | id | published | 16 | 15 | 15 | 59 | 2.107 | 2.145 |
 | 5 | `5 · Sertifikasi Sistem Manajemen Keamanan Pangan FSSC 22000 · sertifikasi-fssc-22000.md` | id | published | 17 | 16 | 16 | 62 | 2.254 | 2.294 |
 | 6 | `2 · Sertifikasi Sistem Manajemen Mutu ISO 9001:2026 · sertifikasi-iso-9001-2026.md` | id | published | 17 | 16 | 16 | 66 | 3.361 | 3.396 |
 | 7 | `9 · ISO 9001:2026 Quality Management System Certification · iso-9001-2026-certification.md` | en | published | 17 | 16 | 16 | 66 | 3.658 | 3.698 |
