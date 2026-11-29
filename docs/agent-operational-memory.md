@@ -19,11 +19,14 @@ This file records the operational conventions established during repeated merge 
 - This harness can intercept the literal command text `npm run lint` and print `ESLint output (JSON parse failed: ...)` with exit `2`. The repository's ESLint command resolves local ESLint `10.15.0` and exits `0`. If the parse error appears, rerun the same script through a shell variable, for example `cmd='npm run lint'; $cmd`, and report that evidence.
 - Expected non-fatal build warnings: empty content collections and bilingual category records sharing one slug across Indonesian and English files.
 
-## GitHub authentication
+## GitHub authentication and push targets
 
-- User: `tnvcertification`.
-- Personal access token location: `/home/tnv-certification/.git-pat-tnvcertification`.
-- Read the file into a shell variable and pass it as a temporary `http.extraHeader` on the `git push` command. GitHub git transport requires Basic auth: build `auth=$(printf 'x-access-token:%s' "$token" | base64 -w0)` and use `git -c http.extraHeader="Authorization: Basic $auth" push origin main`. A Bearer header is rejected and makes git prompt for a username. Do not print the token, echo it, write it into git config, or store it in repository files.
+- This agent has push access only to the fork `origin` (`https://github.com/skyforgged/tnvcertification.git`). Treat `upstream` (`https://github.com/tnvcertification/tnvcertification.git`) as fetch and PR only.
+- When the user says "push", push to `origin` (the fork). Do not interpret it as a push to `upstream`.
+- Changes meant for `upstream` go through a pull request: create a branch from the latest `upstream/main`, commit there, push that branch to `origin`, then open the PR against `upstream/main`.
+- The merge-day step that says "push `main`" follows the same rule: it means the fork `origin` unless a PR to upstream is explicitly requested.
+- The fork PAT is at `/home/aapanel/.git-pat-skyforgged`. Read it into a shell variable and pass it as a temporary `http.extraHeader` on the `git push` command. GitHub git transport requires Basic auth: build `auth=$(printf 'x-access-token:%s' "$token" | base64 -w0)` and use `git -c http.extraHeader="Authorization: Basic $auth" push origin <branch>`. A Bearer header is rejected and makes git prompt for a username. Do not print the token, echo it, write it into git config, or store it in repository files.
+- `/home/tnv-certification/.git-pat-tnvcertification` is not present in this environment. Do not assume upstream push access. Verify with `git remote -v` and the available credentials before any push.
 - After pushing, verify remote heads. Deleting a remote branch requires the same temporary auth.
 
 ## Status documentation
