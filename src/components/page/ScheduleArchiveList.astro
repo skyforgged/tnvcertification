@@ -1,0 +1,88 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ButtonLink from "../ButtonLink.astro";
+import type { ScheduleArchiveItem } from "../../data/schedules";
+import { englishLabels } from "../../lib/english-labels";
+import { indonesianScheduleLabels } from "../../lib/schedule-archive-labels";
+import { scheduleDateLabel } from "../../lib/schedule-display";
+import { trainingPath } from "../../lib/training-routing";
+import { trainingScheduleDefaults } from "../../site";
+
+interface Props {
+  items: ScheduleArchiveItem[];
+  lang: "id" | "en";
+}
+
+const { items, lang } = Astro.props;
+const labels = lang === "en"
+  ? {
+      ...englishLabels.schedule,
+      previous: englishLabels.pagination.previous,
+      next: englishLabels.pagination.next,
+    }
+  : indonesianScheduleLabels;
+const locale = lang === "en" ? "en-US" : "id-ID";
+const registrationLabels: Record<string, string> = {
+  open: labels.registrationOpen,
+  closed: labels.registrationClosed,
+  full: labels.quotaFull,
+};
+const locationLabels: Record<string, string> = {
+  online: labels.online,
+  hybrid: labels.hybrid,
+  offline: labels.onSite,
+};
+const statusLabel = (status?: string): string =>
+  registrationLabels[status ?? ""] ?? labels.informationPending;
+const locationLabel = (type?: string): string =>
+  locationLabels[type ?? ""] ?? labels.methodPending;
+const programHref = (training: CollectionEntry<"training">): string =>
+  lang === "en" ? trainingPath(training.data) : `/trainings/${training.data.slug}/`;
+---
+
+<div class="divide-y divide-border border-y border-border">
+  {items.map(({ schedule, training }) => {
+    const data = schedule.data;
+    const usesDefaultVenue = data.locationType === "offline" || data.locationType === "hybrid";
+    const place = [
+      data.venue ?? (usesDefaultVenue ? trainingScheduleDefaults.venue.name : undefined),
+      data.city ?? (usesDefaultVenue ? trainingScheduleDefaults.venue.address.city : undefined),
+      data.province ?? (usesDefaultVenue ? trainingScheduleDefaults.venue.address.province : undefined),
+    ].filter(Boolean).join(", ");
+    const href = programHref(training);
+    return (
+      <article class="grid gap-4 py-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+        <div>
+          <p class="text-sm font-semibold text-ink-muted">
+            {scheduleDateLabel(data.startDate, data.endDate, { locale })}
+          </p>
+          <h2 class="mt-2 text-xl font-semibold tracking-tight text-ink">
+            <a href={href} class="hover:text-brand-blue">{training.data.title}</a>
+          </h2>
+          <p class="mt-2 text-sm text-ink-muted">
+            {locationLabel(data.locationType)}
+            {place && ` · ${place}`}
+          </p>
+          <p class="mt-2 text-sm font-medium text-ink">{statusLabel(data.registrationStatus)}</p>
+          {data.price !== undefined && (
+            <p class="mt-1 text-sm text-ink-muted">
+              {labels.fee}{lang === "en" ? ":" : ""}{" "}
+              {data.currency === "IDR" || !data.currency ? "Rp " : `${data.currency} `}
+              {data.price.toLocaleString(locale)}
+            </p>
+          )}
+        </div>
+        <div class="flex flex-wrap gap-3 md:justify-end">
+          <ButtonLink href={href} variant="secondary" class="px-4 py-2">
+            {labels.programDetail}
+          </ButtonLink>
+          {data.registrationUrl && data.registrationStatus === "open" && (
+            <ButtonLink href={data.registrationUrl} class="px-4 py-2">
+              {labels.register}
+            </ButtonLink>
+          )}
+        </div>
+      </article>
+    );
+  })}
+</div>

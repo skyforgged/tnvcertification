@@ -38,3 +38,10 @@ This file records the operational conventions established during repeated merge 
 - Incident observed on Intel Xeon E5-1410 v2: loading `@astrojs/compiler-binding-linux-x64-gnu@0.5.3` caused `Illegal instruction` (SIGILL, status 132) during `astro sync`, `astro build`, and gate commands. Version `0.5.2` loads on that host. Do not claim a verified range beyond those two versions.
 - Do not rely on a path-based workaround. A native OpenCode worktree had its own `node_modules` and its own native binary inode, separate from the main checkout. Verify the resolved version in the checkout being validated.
 - After a toolchain change, run `pnpm install --frozen-lockfile`, confirm `pnpm why @astrojs/compiler-binding` reports `0.5.2`, then rerun the full gate before attributing a SIGILL to site code.
+
+## Build location
+
+- Always run `npm run build` and the full gate from `/www/wwwroot/tnvcertification`, whose `dist/` is the web server document root. Never build from an OpenCode worktree under `/home/aapanel/.local/share/`; Astro writes `dist/` relative to the checkout it runs in, so a worktree build does not update the live site.
+- The shared gate script at `/tmp/opencode/run-gates.sh` must not hardcode a worktree `cd` path. It now runs in `/www/wwwroot/tnvcertification`. Verify its first lines if it starts producing worktree output again.
+- The gate runs tests before build. On a checkout whose `dist/` is stale, run `npm run build` first from the docroot checkout, then run the gate; otherwise dist-dependent tests fail against the previous artifact.
+- Back up the current `dist/` outside the repository before overwriting it, for example under `/www/wwwroot/tnvcertification-dist-backups/`.

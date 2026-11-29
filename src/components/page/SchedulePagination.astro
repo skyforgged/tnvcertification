@@ -1,0 +1,32 @@
+---
+import { englishLabels } from "../../lib/english-labels";
+import { indonesianScheduleLabels } from "../../lib/schedule-archive-labels";
+import { getAdjacentPageHrefs, getPageLinks } from "../../lib/pagination";
+
+interface Props {
+  page: number;
+  pageCount: number;
+  root: string;
+  lang: "id" | "en";
+}
+
+const { page, pageCount, root, lang } = Astro.props;
+const links = getPageLinks(page, pageCount, root);
+const adjacent = getAdjacentPageHrefs(page, pageCount, root);
+const labels = lang === "en" ? englishLabels.pagination : indonesianScheduleLabels;
+---
+
+{pageCount > 1 && (
+  <nav aria-label="Pagination" class="flex flex-wrap items-center gap-4">
+    {adjacent.previous && (
+      <a href={adjacent.previous} class="underline">{labels.previous}</a>
+    )}
+    {links.map((link) => link.current
+      ? <span aria-current="page" class="font-semibold text-brand-deepblue">{link.label}</span>
+      : <a href={link.href} class="underline">{link.label}</a>
+    )}
+    {adjacent.next && (
+      <a href={adjacent.next} class="underline">{labels.next}</a>
+    )}
+  </nav>
+)}

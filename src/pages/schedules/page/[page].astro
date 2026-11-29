@@ -1,0 +1,48 @@
+---
+import ScheduleArchiveLayout from "../../../layouts/ScheduleArchiveLayout.astro";
+import ListingSection from "../../../components/page/ListingSection.astro";
+import ScheduleArchiveList from "../../../components/page/ScheduleArchiveList.astro";
+import SchedulePagination from "../../../components/page/SchedulePagination.astro";
+import { getScheduleArchivePage } from "../../../data/schedules";
+import {
+  getPageBlocks,
+  getPageEntry,
+  getPageHero,
+  type ListingBlock,
+} from "../../../data/pages";
+import { schedulePageAlternates } from "../../../lib/page-alternates";
+
+export async function getStaticPaths() {
+  const { pageCount } = await getScheduleArchivePage("id", 1);
+  return Array.from({ length: Math.max(0, pageCount - 1) }, (_, index) => {
+    const page = index + 2;
+    return { params: { page: String(page) }, props: { page } };
+  });
+}
+
+const entry = await getPageEntry("schedules");
+const hero = getPageHero(entry);
+const listings = getPageBlocks(entry).filter((block): block is ListingBlock => block.type === "listing");
+const fallbackImage = { src: entry.data.featuredImage.src, alt: entry.data.featuredImage.alt };
+const { page } = Astro.props;
+const { items, pageCount } = await getScheduleArchivePage("id", page);
+const title = `${hero?.title ?? entry.data.title} — Halaman ${page}`;
+---
+
+<ScheduleArchiveLayout
+  title={title}
+  description={hero?.description ?? entry.data.intro}
+  canonical={`/schedules/page/${page}/`}
+  alternates={schedulePageAlternates(page)}
+  lang={entry.data.lang}
+  image={hero?.image ?? fallbackImage.src}
+  imageAlt={hero?.imageAlt ?? fallbackImage.alt}
+  eyebrow={hero?.eyebrow}
+>
+  {listings.map((block) => (
+    <ListingSection block={block} hasItems={items.length > 0}>
+      <ScheduleArchiveList items={items} lang="id" />
+    </ListingSection>
+  ))}
+  <SchedulePagination page={page} pageCount={pageCount} root="/schedules/" lang="id" />
+</ScheduleArchiveLayout>

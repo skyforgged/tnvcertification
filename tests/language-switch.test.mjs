@@ -127,3 +127,8 @@ test("labels follow siteSettings and the active option links to the current path
 test("pathnames are normalized to a trailing slash before matching", () => {
   assert.deepEqual(shape(options("/services")), shape(options("/services/")));
 });
+
+test("schedule pagination links Indonesian to English and back", () => {
+  assert.equal(options("/schedules/page/7/")[1].href, "/en/schedules/page/7/");
+  assert.equal(options("/en/schedules/page/7/", "en")[0].href, "/schedules/page/7/");
+});

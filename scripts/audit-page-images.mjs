@@ -25,6 +25,15 @@ export function isHeroRequiredRoute(route) {
   return mainMenuRoutes.has(route) || /^\/(?:en\/)?(?:services|articles|trainings|csms)\/[^/]+\/$/.test(route);
 }
 
+/**
+ * Pagination continuations reuse their archive hero, so uniqueness is checked
+ * against the archive group instead of against every other canonical URL.
+ */
+export function archiveImageGroup(route) {
+  const match = route.match(/^(\/(?:en\/)?schedules\/)(?:page\/\d+\/)?$/);
+  return match ? match[1] : "";
+}
+
 function walk(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const full = path.join(dir, entry.name);
@@ -89,7 +98,7 @@ function runAudit() {
       continue;
     }
     const hash = createHash("sha256").update(readFileSync(asset)).digest("hex");
-    records.push({ route, src, hash });
+    records.push({ route, src, hash, imageGroup: archiveImageGroup(route) });
   }
 
   errors.push(
@@ -104,7 +113,7 @@ function runAudit() {
   }
 
   console.log(
-    "Page image uniqueness audit passed: " + records.length + " generated URL(s), one unique primary image per URL.",
+    "Page image uniqueness audit passed: " + records.length + " generated URL(s), one primary image per URL, unique across archive groups.",
   );
 }
 
