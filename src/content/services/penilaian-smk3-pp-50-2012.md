@@ -141,7 +141,7 @@ blocks:
     description: "Bukti audit harus sesuai dengan proses, lokasi, risiko, dan tingkat kriteria yang dinilai. Daftar berikut merupakan contoh area bukti, bukan daftar universal yang menggantikan pemeriksaan persyaratan resmi."
     items:
       - title: "Kebijakan dan organisasi K3"
-        description: "Kebijakan tertulis, struktur tanggung jawab, penunjukan personel, konsultasi pekerja, dan bukti komunikasi."
+        description: "Kebijakan tertulis, struktur tanggung jawab, penunjukan personel, pelibatan dan masukan pekerja, dan bukti komunikasi."
       - title: "Identifikasi bahaya dan pengendalian risiko"
         description: "Daftar bahaya, penilaian risiko, pengendalian, izin kerja, inspeksi, dan evaluasi perubahan."
       - title: "Program dan pelatihan"
@@ -214,7 +214,7 @@ blocks:
         answer: "Elemen audit mencakup komitmen, rencana K3, desain dan kontrak, dokumen, pembelian, keamanan bekerja, pemantauan, pelaporan dan perbaikan, material, data, audit internal, serta pengembangan keterampilan dan kemampuan."
       - question: "Siapa yang dapat melaksanakan audit eksternal SMK3?"
         answer: "Audit eksternal dilaksanakan oleh lembaga audit SMK3 independen yang ditunjuk oleh Menteri sesuai ketentuan. Perusahaan perlu memeriksa status penunjukan dan ruang lingkup lembaga audit sebelum menggunakan jasanya."
-      - question: "Apakah penyedia konsultasi dapat menerbitkan sertifikat SMK3?"
+      - question: "Apakah penyedia jasa non-audit dapat menerbitkan sertifikat SMK3?"
         answer: "Tidak otomatis. Pendampingan penerapan, audit internal, dan audit eksternal formal adalah kegiatan yang berbeda. Sertifikat dan bendera penghargaan diberikan melalui mekanisme pemerintah berdasarkan hasil penilaian yang sah."
       - question: "Apakah perusahaan dengan kurang dari 100 pekerja bebas dari SMK3?"
         answer: "Tidak selalu. Perusahaan dengan jumlah pekerja di bawah 100 orang tetap wajib menerapkan SMK3 jika mempunyai tingkat potensi bahaya tinggi sesuai ketentuan peraturan yang berlaku."
