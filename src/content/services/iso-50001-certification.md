@@ -7,7 +7,7 @@ updatedDate: "2026-11-30T00:00:00Z"
 draft: false
 id: 11
 featuredImage:
-  src: "/images/illustrations/service-iso-50001.webp"
+  src: "/images/illustrations/service-en-iso-50001.svg"
   alt: "ISO 50001 energy management system certification is an assessment of an organization's energy management system."
 slug: "iso-50001-certification"
 translationKey: "service-sertifikasi-iso-50001"
