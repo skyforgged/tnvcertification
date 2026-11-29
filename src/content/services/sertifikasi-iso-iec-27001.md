@@ -173,7 +173,7 @@ blocks:
     id: "iso27001-tahapan-audit"
     layout: "timeline"
     surface: "cream"
-    title: "Tahapan audit sertifikasi ISO/IEC 27001"
+    title: "Proses sertifikasi secara umum"
     steps:
       - title: "Pengajuan dan tinjauan aplikasi"
         description: "Organisasi menyampaikan identitas, kegiatan, lokasi, jumlah dan kategori personel, teknologi, proses, serta ruang lingkup ISMS yang diajukan. Lembaga sertifikasi meninjau informasi tersebut untuk menentukan kompetensi, sumber daya, dan program audit."
@@ -216,7 +216,7 @@ blocks:
   - type: "link-grid"
     id: "iso27001-referensi-resmi"
     surface: "cream"
-    title: "Standar dan referensi resmi"
+    title: "Referensi resmi"
     items:
       - title: "ISO/IEC 27001:2022 — Persyaratan sistem manajemen keamanan informasi"
         href: "https://www.iso.org/standard/27001"
