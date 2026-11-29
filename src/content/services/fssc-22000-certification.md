@@ -1,6 +1,6 @@
 ---
 title: "FSSC 22000 Food Safety Management System Certification"
-intro: "FSSC 22000 certification is a food safety system assessment scheme combining ISO 22000, prerequisite programmes (PRPs) appropriate to the food chain category, and additional scheme requirements."
+intro: "FSSC 22000 Food Safety Management System Certification is an assessment scheme combining ISO 22000, prerequisite programmes (PRPs) appropriate to the food chain category, and additional scheme requirements."
 metaDescription: "Guide to FSSC 22000 Version 7: ISO 22000, sector-specific PRPs, HACCP, food defense, food fraud, unannounced audits, packaging design, and transition."
 pubDate: "2026-11-23T00:00:00Z"
 updatedDate: "2026-11-30T00:00:00Z"
@@ -8,7 +8,7 @@ draft: false
 id: 5
 featuredImage:
   src: "/images/illustrations/service-fssc-22000.webp"
-  alt: "FSSC 22000 food safety management system certification assesses a food safety system across the food chain."
+  alt: "FSSC 22000 food safety management system certification is an assessment of a food safety system across the food chain."
 slug: "fssc-22000-certification"
 translationKey: "service-sertifikasi-fssc-22000"
 lang: "en"
