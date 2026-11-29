@@ -259,7 +259,7 @@ blocks:
   - type: "link-grid"
     id: "referensi-iso22000"
     surface: "cream"
-    title: "Referensi resmi ISO 22000"
+    title: "Referensi resmi"
     items:
       - title: "Katalog ISO 22000:2018"
         description: "Status publikasi, edisi, ruang lingkup, dan informasi resmi ISO 22000:2018."
