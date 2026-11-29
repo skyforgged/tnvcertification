@@ -4,12 +4,12 @@ Rekap dibuat 2026-11-29 dari 28 entri di `src/content/training/`, setelah pembar
 
 ## Temuan singkat
 
-- 24 dari 28 entri masih memakai struktur yang sama: 2 blok, 1 blok isi di luar `hero`, 1 H2, 3 H3, dan 82 sampai 110 kata isi di luar `hero`.
-- Tiga entri paling minim adalah ID 104, 111, dan 112, masing-masing 82 kata isi di luar `hero`.
-- Entri ID 100 dan EN 200 sudah diperluas menjadi 16 blok, 15 H2, 72 H3, dan lebih dari 2.600 kata isi di luar `hero`.
+- 22 dari 28 entri masih memakai struktur yang sama: 2 blok, 1 blok isi di luar `hero`, 1 H2, 3 H3, dan 82 sampai 110 kata isi di luar `hero`.
+- Dua entri paling minim adalah ID 111 dan 112, masing-masing 82 kata isi di luar `hero`.
+- Entri ID 100 dan EN 200 (cGMP), serta ID 104 dan EN 204 (ISO 14001), sudah diperluas menjadi 17 blok, 16 H2, dan 66 H3. Konten ISO 14001 masing-masing memuat 2.165 dan 2.294 kata di luar `hero`.
 - Dua entri FSSC 22000 juga berada di luar kategori minim: 16 blok, 15 H2, 61 H3, dan lebih dari 2.200 kata isi di luar `hero`.
 
-Jadi, jika yang dicari adalah entri dengan isi paling sedikit, lihat 24 baris pertama. Keempat entri kaya konten berada di bawah.
+Jadi, jika yang dicari adalah entri dengan isi paling sedikit, lihat 22 baris pertama. Enam entri kaya konten berada di bawah.
 
 ## Cara menghitung
 
@@ -25,34 +25,35 @@ Jadi, jika yang dicari adalah entri dengan isi paling sedikit, lihat 24 baris pe
 
 | # | Entri | Bahasa | Blok | Non-hero | H2 | H3 | Kata isi tanpa hero | Kata semua blok |
 |---:|---|---|---:|---:|---:|---:|---:|---:|
-| 1 | `104 · Pelatihan Auditor Internal ISO 14001 · pelatihan-auditor-internal-iso-14001.md` | id | 2 | 1 | 1 | 3 | 82 | 115 |
-| 2 | `111 · Pelatihan Auditor Internal ISO 50001 · pelatihan-auditor-internal-iso-50001.md` | id | 2 | 1 | 1 | 3 | 82 | 115 |
-| 3 | `112 · Pelatihan Auditor Internal ISO 9001 · pelatihan-auditor-internal-iso-9001.md` | id | 2 | 1 | 1 | 3 | 82 | 115 |
-| 4 | `102 · Pelatihan Auditor Internal IATF 16949 · pelatihan-auditor-internal-iatf-16949.md` | id | 2 | 1 | 1 | 3 | 87 | 121 |
-| 5 | `106 · Pelatihan Auditor Internal ISO 17025 · pelatihan-auditor-internal-iso-17025.md` | id | 2 | 1 | 1 | 3 | 87 | 121 |
-| 6 | `107 · Pelatihan Auditor Internal ISO 22000 · pelatihan-auditor-internal-iso-22000.md` | id | 2 | 1 | 1 | 3 | 87 | 121 |
-| 7 | `108 · Pelatihan Auditor Internal ISO 22301 · pelatihan-auditor-internal-iso-22301.md` | id | 2 | 1 | 1 | 3 | 87 | 121 |
-| 8 | `109 · Pelatihan Auditor Internal ISO 27001 · pelatihan-auditor-internal-iso-27001.md` | id | 2 | 1 | 1 | 3 | 87 | 121 |
-| 9 | `113 · Pelatihan Internal Auditor Migrasi ISO 14001 · pelatihan-internal-auditor-migrasi-iso-14001.md` | id | 2 | 1 | 1 | 3 | 88 | 124 |
-| 10 | `103 · Pelatihan Auditor Internal ISO 13485 · pelatihan-auditor-internal-iso-13485.md` | id | 2 | 1 | 1 | 3 | 92 | 127 |
-| 11 | `105 · Pelatihan Auditor Internal ISO 15189 · pelatihan-auditor-internal-iso-15189.md` | id | 2 | 1 | 1 | 3 | 92 | 127 |
-| 12 | `204 · ISO 14001 Internal Auditor Training · 0204-iso-14001-en.md` | en | 2 | 1 | 1 | 3 | 94 | 127 |
-| 13 | `211 · ISO 50001 Internal Auditor Training · 0211-iso-50001-en.md` | en | 2 | 1 | 1 | 3 | 94 | 127 |
-| 14 | `212 · ISO 9001 Internal Auditor Training · 0212-iso-9001-en.md` | en | 2 | 1 | 1 | 3 | 94 | 127 |
-| 15 | `110 · Pelatihan Auditor Internal ISO 45001 · pelatihan-auditor-internal-iso-45001.md` | id | 2 | 1 | 1 | 3 | 97 | 133 |
-| 16 | `202 · IATF 16949 Internal Auditor Training · 0202-iatf-16949-en.md` | en | 2 | 1 | 1 | 3 | 99 | 133 |
-| 17 | `206 · ISO 17025 Internal Auditor Training · 0206-iso-17025-en.md` | en | 2 | 1 | 1 | 3 | 99 | 133 |
-| 18 | `207 · ISO 22000 Internal Auditor Training · 0207-iso-22000-en.md` | en | 2 | 1 | 1 | 3 | 99 | 133 |
-| 19 | `208 · ISO 22301 Internal Auditor Training · 0208-iso-22301-en.md` | en | 2 | 1 | 1 | 3 | 99 | 133 |
-| 20 | `209 · ISO 27001 Internal Auditor Training · 0209-iso-27001-en.md` | en | 2 | 1 | 1 | 3 | 99 | 133 |
-| 21 | `203 · ISO 13485 Internal Auditor Training · 0203-iso-13485-en.md` | en | 2 | 1 | 1 | 3 | 104 | 139 |
-| 22 | `205 · ISO 15189 Internal Auditor Training · 0205-iso-15189-en.md` | en | 2 | 1 | 1 | 3 | 104 | 139 |
-| 23 | `210 · ISO 45001 Internal Auditor Training · 0210-iso-45001-en.md` | en | 2 | 1 | 1 | 3 | 109 | 145 |
-| 24 | `213 · ISO 14001 Migration Internal Auditor Training · 0213-migrasi-iso-14001-en.md` | en | 2 | 1 | 1 | 3 | 110 | 148 |
-| 25 | `201 · FSSC 22000 Internal Auditor Training · 0201-fssc-22000-en.md` | en | 16 | 15 | 15 | 61 | 2215 | 2252 |
-| 26 | `101 · Pelatihan Auditor Internal FSSC 22000 · pelatihan-auditor-internal-fssc-22000.md` | id | 16 | 15 | 15 | 61 | 2236 | 2274 |
-| 27 | `100 · Pelatihan Auditor Internal cGMP · pelatihan-auditor-internal-cgmp.md` | id | 16 | 15 | 15 | 72 | 2640 | 2681 |
-| 28 | `200 · cGMP Internal Auditor Training · 0200-cgmp-en.md` | en | 16 | 15 | 15 | 72 | 2906 | 2950 |
+| 1 | `111 · Pelatihan Auditor Internal ISO 50001 · pelatihan-auditor-internal-iso-50001.md` | id | 2 | 1 | 1 | 3 | 82 | 115 |
+| 2 | `112 · Pelatihan Auditor Internal ISO 9001 · pelatihan-auditor-internal-iso-9001.md` | id | 2 | 1 | 1 | 3 | 82 | 115 |
+| 3 | `102 · Pelatihan Auditor Internal IATF 16949 · pelatihan-auditor-internal-iatf-16949.md` | id | 2 | 1 | 1 | 3 | 87 | 121 |
+| 4 | `106 · Pelatihan Auditor Internal ISO 17025 · pelatihan-auditor-internal-iso-17025.md` | id | 2 | 1 | 1 | 3 | 87 | 121 |
+| 5 | `107 · Pelatihan Auditor Internal ISO 22000 · pelatihan-auditor-internal-iso-22000.md` | id | 2 | 1 | 1 | 3 | 87 | 121 |
+| 6 | `108 · Pelatihan Auditor Internal ISO 22301 · pelatihan-auditor-internal-iso-22301.md` | id | 2 | 1 | 1 | 3 | 87 | 121 |
+| 7 | `109 · Pelatihan Auditor Internal ISO 27001 · pelatihan-auditor-internal-iso-27001.md` | id | 2 | 1 | 1 | 3 | 87 | 121 |
+| 8 | `113 · Pelatihan Internal Auditor Migrasi ISO 14001 · pelatihan-internal-auditor-migrasi-iso-14001.md` | id | 2 | 1 | 1 | 3 | 88 | 124 |
+| 9 | `103 · Pelatihan Auditor Internal ISO 13485 · pelatihan-auditor-internal-iso-13485.md` | id | 2 | 1 | 1 | 3 | 92 | 127 |
+| 10 | `105 · Pelatihan Auditor Internal ISO 15189 · pelatihan-auditor-internal-iso-15189.md` | id | 2 | 1 | 1 | 3 | 92 | 127 |
+| 11 | `211 · ISO 50001 Internal Auditor Training · 0211-iso-50001-en.md` | en | 2 | 1 | 1 | 3 | 94 | 127 |
+| 12 | `212 · ISO 9001 Internal Auditor Training · 0212-iso-9001-en.md` | en | 2 | 1 | 1 | 3 | 94 | 127 |
+| 13 | `110 · Pelatihan Auditor Internal ISO 45001 · pelatihan-auditor-internal-iso-45001.md` | id | 2 | 1 | 1 | 3 | 97 | 133 |
+| 14 | `202 · IATF 16949 Internal Auditor Training · 0202-iatf-16949-en.md` | en | 2 | 1 | 1 | 3 | 99 | 133 |
+| 15 | `206 · ISO 17025 Internal Auditor Training · 0206-iso-17025-en.md` | en | 2 | 1 | 1 | 3 | 99 | 133 |
+| 16 | `207 · ISO 22000 Internal Auditor Training · 0207-iso-22000-en.md` | en | 2 | 1 | 1 | 3 | 99 | 133 |
+| 17 | `208 · ISO 22301 Internal Auditor Training · 0208-iso-22301-en.md` | en | 2 | 1 | 1 | 3 | 99 | 133 |
+| 18 | `209 · ISO 27001 Internal Auditor Training · 0209-iso-27001-en.md` | en | 2 | 1 | 1 | 3 | 99 | 133 |
+| 19 | `203 · ISO 13485 Internal Auditor Training · 0203-iso-13485-en.md` | en | 2 | 1 | 1 | 3 | 104 | 139 |
+| 20 | `205 · ISO 15189 Internal Auditor Training · 0205-iso-15189-en.md` | en | 2 | 1 | 1 | 3 | 104 | 139 |
+| 21 | `210 · ISO 45001 Internal Auditor Training · 0210-iso-45001-en.md` | en | 2 | 1 | 1 | 3 | 109 | 145 |
+| 22 | `213 · ISO 14001 Migration Internal Auditor Training · 0213-migrasi-iso-14001-en.md` | en | 2 | 1 | 1 | 3 | 110 | 148 |
+| 23 | `201 · FSSC 22000 Internal Auditor Training · 0201-fssc-22000-en.md` | en | 16 | 15 | 15 | 61 | 2215 | 2252 |
+| 24 | `101 · Pelatihan Auditor Internal FSSC 22000 · pelatihan-auditor-internal-fssc-22000.md` | id | 16 | 15 | 15 | 61 | 2236 | 2274 |
+| 25 | `100 · Pelatihan Auditor Internal cGMP · pelatihan-auditor-internal-cgmp.md` | id | 16 | 15 | 15 | 72 | 2640 | 2681 |
+| 26 | `200 · cGMP Internal Auditor Training · 0200-cgmp-en.md` | en | 16 | 15 | 15 | 72 | 2906 | 2950 |
+
+| 27 | `104 · Pelatihan Auditor Internal ISO 14001 · pelatihan-auditor-internal-iso-14001.md` | id | 17 | 16 | 16 | 66 | 2165 | 2207 |
+| 28 | `204 · ISO 14001 Internal Auditor Training · 0204-iso-14001-en.md` | en | 17 | 16 | 16 | 66 | 2294 | 2340 |
 
 ## Sumber data
 
