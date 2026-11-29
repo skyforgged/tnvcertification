@@ -227,7 +227,7 @@ blocks:
   - type: "content-section"
     id: "iso50001-proses-sertifikasi"
     surface: "navy"
-    title: "General certification process"
+    title: "Certification process overview"
     description: "Energy management system certification generally includes application, scope definition, audit planning, and assessment of EnMS implementation. Audits examine how the organization conducts energy reviews, identifies SEUs, manages EnPIs and EnBs, controls operations, and monitors performance. Findings are addressed before the certification decision. After a certificate is issued, conformity is monitored through surveillance and recertification according to the certification cycle. Detailed processes follow the standard, relevant accreditation rules, and the certification body's procedures."
   - type: "faq"
     id: "iso50001-faq"
