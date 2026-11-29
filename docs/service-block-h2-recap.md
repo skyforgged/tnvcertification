@@ -58,7 +58,6 @@ Catatan status: semua skema pada tabel masih berstatus `planned` di `src/data/ce
 | # | Entri | Bahasa | Status | Blok | Non-hero | H2 | H3 | Kata isi tanpa hero | Kata semua blok |
 |---:|---|---|---|---:|---:|---:|---:|---:|---:|
 | 1 | `1 · Penilaian Contractor Safety Management System (CSMS) · csms-contractor-safety-management-system.md` | id | draft | 3 | 2 | 2 | 6 | 93 | 129 |
-| 3 | `8 · Sertifikasi Sistem Manajemen Energi ISO 50001 · sertifikasi-iso-50001.md` | id | published | 16 | 15 | 14 | 52 | 1.918 | 1.946 |
 | 2 | `6 · Sertifikasi Sistem Manajemen Kesehatan dan Keselamatan Kerja ISO 45001 · sertifikasi-iso-45001.md` | id | published | 8 | 7 | 7 | 16 | 601 | 638 |
 | 3 | `8 · Sertifikasi Sistem Manajemen Energi ISO 50001 · sertifikasi-iso-50001.md` | id | published | 16 | 15 | 14 | 52 | 1.918 | 1.946 |
 | 4 | `5 · Sertifikasi Sistem Manajemen Keamanan Pangan FSSC 22000 · sertifikasi-fssc-22000.md` | id | published | 17 | 16 | 16 | 62 | 2.254 | 2.294 |
