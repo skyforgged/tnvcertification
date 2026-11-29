@@ -198,7 +198,7 @@ blocks:
         description: "Ensure internal audits cover the full scope, findings are followed up, and management review uses adequate performance information."
   - type: "content-section"
     id: "iso22000-proses-sertifikasi"
-    layout: "timeline"
+    layout: "editorial"
     surface: "white"
     eyebrow: "Typical stages"
     title: "Overview of the ISO 22000 certification process"
