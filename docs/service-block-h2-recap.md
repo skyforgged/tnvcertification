@@ -1,6 +1,6 @@
 # Rekap isi konten service per entri
 
-Rekap diperbarui 2026-11-29 dari 9 entri di `src/content/services/` pada `upstream/main` `4a4af93`. Tabel di bawah diurutkan dari konten paling sedikit ke paling banyak, sehingga entri yang perlu diperluas berada di atas.
+Rekap diperbarui 2026-11-29 dari 9 entri di `src/content/services/` pada `upstream/main` `ffeb2df`. Tabel di bawah diurutkan dari konten paling sedikit ke paling banyak, sehingga entri yang perlu diperluas berada di atas.
 
 ## Temuan singkat
 
@@ -9,7 +9,7 @@ Rekap diperbarui 2026-11-29 dari 9 entri di `src/content/services/` pada `upstre
 - Entri published paling minim adalah `7 · Sertifikasi Sistem Manajemen Keamanan Informasi ISO/IEC 27001`: 8 blok, 7 H2, 16 H3, dan 583 kata isi di luar `hero`.
 - Dua entri published berikutnya yang paling ringan adalah ISO 50001 (587 kata) dan ISO 45001 (601 kata).
 - Entri paling kaya adalah `3 · Sertifikasi Sistem Manajemen Lingkungan ISO 14001:2026`: 20 blok, 19 H2, 85 H3, dan 4.178 kata isi di luar `hero`.
-- Total seluruh entri: 108 blok, 99 H2 konten, dan 359 H3 konten.
+- Total seluruh entri: 118 blok, 109 H2 konten, dan 407 H3 konten.
 - Dari standar dan layanan yang terdokumentasi sebagai kandidat, hanya 7 yang sudah punya entri service: ISO 9001, ISO 14001, ISO 45001, ISO/IEC 27001, ISO 50001, FSSC 22000, dan CSMS (draft). Sebanyak 12 standar atau skema tercatat **belum dibuat**; rincinya ada di bagian berikutnya.
 
 Jika yang dicari adalah entri published dengan isi paling sedikit, lihat baris 2 sampai 4. Baris 1 adalah draft dan tidak dipublikasikan.
@@ -62,10 +62,10 @@ Catatan status: semua skema pada tabel masih berstatus `planned` di `src/data/ce
 | 2 | `7 · Sertifikasi Sistem Manajemen Keamanan Informasi ISO/IEC 27001 · sertifikasi-iso-iec-27001.md` | id | published | 8 | 7 | 7 | 16 | 583 | 614 |
 | 3 | `8 · Sertifikasi Sistem Manajemen Energi ISO 50001 · sertifikasi-iso-50001.md` | id | published | 8 | 7 | 7 | 16 | 587 | 615 |
 | 4 | `6 · Sertifikasi Sistem Manajemen Kesehatan dan Keselamatan Kerja ISO 45001 · sertifikasi-iso-45001.md` | id | published | 8 | 7 | 7 | 16 | 601 | 638 |
-| 5 | `4 · ISO 14001:2026 Environmental Management System Certification · iso-14001-2026-certification.md` | en | published | 10 | 9 | 9 | 26 | 1.061 | 1.096 |
-| 6 | `5 · Sertifikasi Sistem Manajemen Keamanan Pangan FSSC 22000 · sertifikasi-fssc-22000.md` | id | published | 17 | 16 | 16 | 62 | 2.254 | 2.294 |
-| 7 | `2 · Sertifikasi Sistem Manajemen Mutu ISO 9001:2026 · sertifikasi-iso-9001-2026.md` | id | published | 17 | 16 | 16 | 66 | 3.361 | 3.396 |
-| 8 | `9 · ISO 9001:2026 Quality Management System Certification · iso-9001-2026-certification.md` | en | published | 17 | 16 | 16 | 66 | 3.658 | 3.698 |
+| 5 | `5 · Sertifikasi Sistem Manajemen Keamanan Pangan FSSC 22000 · sertifikasi-fssc-22000.md` | id | published | 17 | 16 | 16 | 62 | 2.254 | 2.294 |
+| 6 | `2 · Sertifikasi Sistem Manajemen Mutu ISO 9001:2026 · sertifikasi-iso-9001-2026.md` | id | published | 17 | 16 | 16 | 66 | 3.361 | 3.396 |
+| 7 | `9 · ISO 9001:2026 Quality Management System Certification · iso-9001-2026-certification.md` | en | published | 17 | 16 | 16 | 66 | 3.658 | 3.698 |
+| 8 | `4 · ISO 14001:2026 Environmental Management System Certification · iso-14001-2026-certification.md` | en | published | 20 | 19 | 19 | 74 | 4.057 | 4.092 |
 | 9 | `3 · Sertifikasi Sistem Manajemen Lingkungan ISO 14001:2026 · sertifikasi-iso-14001-2026.md` | id | published | 20 | 19 | 19 | 85 | 4.178 | 4.208 |
 
 ## Sumber data
