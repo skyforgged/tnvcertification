@@ -5,7 +5,7 @@ metaDescription: "Guide to ISO 45001:2018 and Amd 1:2024, OH&S management system
 pubDate: "2026-11-23T00:00:00Z"
 updatedDate: "2026-11-30T00:00:00Z"
 draft: false
-id: 6
+id: 10
 featuredImage:
   src: "/images/illustrations/service-iso-45001.webp"
   alt: "ISO 45001 occupational health and safety management system certification is an assessment of an organization's OH&S management system."
