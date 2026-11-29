@@ -30,7 +30,7 @@ blocks:
     description: "ISO 9001:2026 adalah standar internasional yang menetapkan persyaratan sistem manajemen mutu atau quality management system (QMS). Standar ini membantu organisasi menetapkan proses yang saling terhubung untuk memahami kebutuhan pelanggan, mengendalikan mutu produk dan layanan, mengevaluasi kinerja, serta meningkatkan efektivitas secara berkelanjutan. Standar ini dapat diterapkan oleh organisasi dari berbagai ukuran dan sektor; penerapannya disesuaikan dengan konteks, kompleksitas proses, produk, layanan, dan kewajiban yang relevan."
     items:
       - title: "Mengelola mutu sebagai sebuah sistem"
-        description: "Mutu tidak hanya diperiksa pada produk akhir. Organisasi perlu mengendalikan rangkaian kegiatan sejak memahami kebutuhan, merancang atau merencanakan layanan, memperoleh sumber daya, menjalankan operasi, menyerahkan keluaran, hingga menangani umpan balik dan ketidaksesuaian. Pendekatan sistem membantu organisasi melihat hubungan ant proses dan dampak perubahan pada hasil."
+        description: "Mutu tidak hanya diperiksa pada produk akhir. Organisasi perlu mengendalikan rangkaian kegiatan sejak memahami kebutuhan, merancang atau merencanakan layanan, memperoleh sumber daya, menjalankan operasi, menyerahkan keluaran, hingga menangani umpan balik dan ketidaksesuaian. Pendekatan sistem membantu organisasi melihat hubungan antarproses dan dampak perubahan pada hasil."
       - title: "Menjaga konsistensi hasil"
         description: "QMS menyediakan kerangka untuk menetapkan kriteria proses, tanggung jawab, sumber daya, metode pemantauan, dan tindakan ketika hasil tidak sesuai. Konsistensi bukan berarti semua pekerjaan harus identik, melainkan keluaran memenuhi persyaratan yang telah ditentukan secara terkendali."
       - title: "Meningkatkan kepuasan pelanggan"
@@ -268,7 +268,7 @@ blocks:
       - question: "Apa langkah pertama untuk mengajukan sertifikasi?"
         answer: "Langkah awal adalah menetapkan organisasi dan kegiatan yang akan masuk ruang lingkup, menyiapkan informasi lokasi, personel, proses, serta produk atau layanan, kemudian mengajukan permohonan untuk ditinjau. Persyaratan dan jadwal berikutnya ditentukan berdasarkan hasil peninjauan serta prosedur sertifikasi yang berlaku."
   - type: "link-grid"
-    id: "referensi-resmi"
+    id: "referensi-iso9001-2026"
     surface: "cream"
     title: "Sumber informasi resmi ISO 9001:2026"
     items:
@@ -282,7 +282,7 @@ blocks:
         description: "Informasi perubahan dan tonggak transisi untuk ISO 9001:2026."
         href: "https://committee.iso.org/sites/tc176sc2/home/news/content-left-area/news-and-updates/news-2.html"
   - type: "cta"
-    id: "cta-iso9001-sertifikasi"
+    id: "cta-iso9001-hubungi"
     surface: "navy"
     title: "Diskusikan kebutuhan sertifikasi ISO 9001:2026"
     description: "Sampaikan jenis kegiatan, lokasi, jumlah personel, dan ruang lingkup yang ingin dinilai. Tim kami dapat memberikan informasi awal mengenai persyaratan permohonan, tahapan proses, dan hal yang perlu dipersiapkan sesuai layanan serta ruang lingkup yang tersedia."
