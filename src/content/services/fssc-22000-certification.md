@@ -167,7 +167,7 @@ blocks:
     layout: "numbered-grid"
     surface: "white"
     eyebrow: "Assessment process"
-    title: "Typical stages towards FSSC 22000 certification"
+    title: "Certification process overview"
     description: "Certification audits are conducted by an FSSC-licensed Certification Body (CB). Audits use objective evidence and sampling; auditors do not inspect every product, record, or transaction. Certification decisions are made through a review process separate from audit activities."
     items:
       - title: "Application and scope definition"
