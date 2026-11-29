@@ -5,7 +5,7 @@ metaDescription: "Learn about ISO 50001:2018, EnMS scope, energy reviews, SEUs, 
 pubDate: "2026-11-23T00:00:00Z"
 updatedDate: "2026-11-30T00:00:00Z"
 draft: false
-id: 8
+id: 11
 featuredImage:
   src: "/images/illustrations/service-iso-50001.webp"
   alt: "ISO 50001 energy management system certification is an assessment of an organization's energy management system."
