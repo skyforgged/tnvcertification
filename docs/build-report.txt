@@ -58,7 +58,7 @@ Masalah ini belum diperbaiki. Gate hijau tidak berarti setiap service sudah bili
 
 ## Hasil gate akhir
 
-Dijalankan ulang dari `/www/wwwroot/tnvcertification` setelah perbaikan judul referensi:
+Dijalankan ulang dari `/www/wwwroot/tnvcertification` pada `main` `4a4af93`, setelah PR #45 masuk ke `upstream/main` dan perluasan ISO 14001:2026 selesai:
 
 | Gate | Exit |
 |---|---:|
@@ -75,7 +75,7 @@ Dijalankan ulang dari `/www/wwwroot/tnvcertification` setelah perbaikan judul re
 - 118 halaman dibangun, 118 file HTML.
 - Audit gambar memvalidasi 103 URL hasil build, satu gambar utama per URL, unik lintas grup arsip.
 - `dist/` berada di docroot. Tidak ada build dari direktori lain.
-- Perbaikan judul masih menunggu PR #45 untuk masuk ke `upstream/main`. Gate di atas dijalankan pada branch `fix/iso9001-reference-section-title`.
+- Perbaikan judul sudah masuk ke `upstream/main` lewat PR #45 sebagai commit `26d96a0`. Gate di atas dijalankan pada `main`, bukan lagi pada branch `fix/iso9001-reference-section-title`.
 
 ## Checklist sebelum commit berikutnya
 

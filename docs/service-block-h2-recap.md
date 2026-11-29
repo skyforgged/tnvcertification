@@ -1,18 +1,18 @@
 # Rekap isi konten service per entri
 
-Rekap dibuat 2026-11-29 dari 8 entri di `src/content/services/`. Tabel di bawah diurutkan dari konten paling sedikit ke paling banyak, sehingga entri yang perlu diperluas berada di atas.
+Rekap diperbarui 2026-11-29 dari 9 entri di `src/content/services/` pada `upstream/main` `4a4af93`. Tabel di bawah diurutkan dari konten paling sedikit ke paling banyak, sehingga entri yang perlu diperluas berada di atas.
 
 ## Temuan singkat
 
-- 8 entri terdiri dari 7 entri bahasa Indonesia dan 1 entri bahasa Inggris. Satu entri berstatus draft, yaitu CSMS.
+- 9 entri terdiri dari 7 entri bahasa Indonesia dan 2 entri bahasa Inggris. Satu entri berstatus draft, yaitu CSMS.
 - Entri paling minim secara keseluruhan adalah draft CSMS: 3 blok, 2 H2, 6 H3, dan 93 kata isi di luar `hero`. Entri ini tidak tampil di situs publik.
-- Entri published paling minim adalah `8 · Sertifikasi Sistem Manajemen Energi ISO 50001`: 8 blok, 7 H2, 16 H3, dan 597 kata isi di luar `hero`.
-- Dua entri published berikutnya yang paling ringan adalah ISO 45001 (611 kata) dan ISO/IEC 27001 (612 kata).
-- Entri paling kaya adalah FSSC 22000: 17 blok, 16 H2, 62 H3, dan 2.263 kata isi di luar `hero`.
-- Total seluruh entri: 73 blok, 65 H2 konten, dan 185 H3 konten.
+- Entri published paling minim adalah `7 · Sertifikasi Sistem Manajemen Keamanan Informasi ISO/IEC 27001`: 8 blok, 7 H2, 16 H3, dan 583 kata isi di luar `hero`.
+- Dua entri published berikutnya yang paling ringan adalah ISO 50001 (587 kata) dan ISO 45001 (601 kata).
+- Entri paling kaya adalah `3 · Sertifikasi Sistem Manajemen Lingkungan ISO 14001:2026`: 20 blok, 19 H2, 85 H3, dan 4.178 kata isi di luar `hero`.
+- Total seluruh entri: 108 blok, 99 H2 konten, dan 359 H3 konten.
 - Dari standar dan layanan yang terdokumentasi sebagai kandidat, hanya 7 yang sudah punya entri service: ISO 9001, ISO 14001, ISO 45001, ISO/IEC 27001, ISO 50001, FSSC 22000, dan CSMS (draft). Sebanyak 12 standar atau skema tercatat **belum dibuat**; rincinya ada di bagian berikutnya.
 
-Jika yang dicari adalah entri published dengan isi paling sedikit, lihat baris 2 sampai 5. Baris 1 adalah draft dan tidak dipublikasikan.
+Jika yang dicari adalah entri published dengan isi paling sedikit, lihat baris 2 sampai 4. Baris 1 adalah draft dan tidak dipublikasikan.
 
 ## Layanan yang belum dibuat
 
@@ -49,7 +49,7 @@ Catatan status: semua skema pada tabel masih berstatus `planned` di `src/data/ce
 - **Non-hero** adalah jumlah blok setelah `hero` dibuang.
 - **H2 konten** mengikuti aturan `parseFrontmatterContent` di `src/lib/content-validation.ts`. `hero` menghasilkan H1, bukan H2. `content-section`, `link-grid`, `listing`, `upcoming-schedules`, dan `contact` menghasilkan H2 hanya jika punya `title` atau `eyebrow`. `faq`, `howto`, dan `cta` selalu menghasilkan H2.
 - **H3 konten** adalah jumlah `items` pada `content-section` dan `link-grid`, ditambah `steps` pada `howto`.
-- **Kata isi** dihitung dari kolom teks editorial pada blok: `eyebrow`, `title`, `description`, `question`, `answer`, `alt`, `caption`, `actionLabel`, `emptyTitle`, `emptyDescription`, `emptyActionLabel`, `label`, `email`, `phone`, dan `address`. Kolom teknis seperti `type`, `id`, `surface`, `layout`, `schema`, `src`, `href`, `url`, `source`, dan `variant` tidak dihitung.
+- **Kata isi** dihitung dari kolom teks editorial pada blok: `eyebrow`, `title`, `description`, `question`, `answer`, `alt`, `caption`, `actionLabel`, `emptyTitle`, `emptyDescription`, `emptyActionLabel`, `label`, `email`, `phone`, dan `address`. Kolom teknis seperti `type`, `id`, `surface`, `layout`, `schema`, `src`, `href`, `url`, `source`, dan `variant` tidak dihitung. Penelusuran bersifat rekursif sampai ke `items` pada `content-section` dan `link-grid` serta `steps` pada `howto`; hanya nilai string di bawah kunci editorial yang dihitung sebagai kata.
 - **Kata isi tanpa hero** memakai aturan yang sama dengan blok `hero` dibuang. Ini angka utama untuk menilai kedalaman isi.
 - **Kata semua blok** masih menyertakan teks `hero`, terutama judul dan deskripsi pembuka.
 - **Status** mengikuti field `draft` di frontmatter. Entri draft tidak boleh dianggap sebagai halaman publik yang sudah lengkap.
@@ -58,14 +58,15 @@ Catatan status: semua skema pada tabel masih berstatus `planned` di `src/data/ce
 
 | # | Entri | Bahasa | Status | Blok | Non-hero | H2 | H3 | Kata isi tanpa hero | Kata semua blok |
 |---:|---|---|---|---:|---:|---:|---:|---:|---:|
-| 1 | `1 · Penilaian Contractor Safety Management System (CSMS) · csms-contractor-safety-management-system.md` | id | draft | 3 | 2 | 2 | 6 | 93 | 128 |
-| 2 | `8 · Sertifikasi Sistem Manajemen Energi ISO 50001 · sertifikasi-iso-50001.md` | id | published | 8 | 7 | 7 | 16 | 597 | 626 |
-| 3 | `6 · Sertifikasi Sistem Manajemen Kesehatan dan Keselamatan Kerja ISO 45001 · sertifikasi-iso-45001.md` | id | published | 8 | 7 | 7 | 16 | 611 | 649 |
-| 4 | `7 · Sertifikasi Sistem Manajemen Keamanan Informasi ISO/IEC 27001 · sertifikasi-iso-iec-27001.md` | id | published | 8 | 7 | 7 | 16 | 612 | 647 |
-| 5 | `2 · Sertifikasi Sistem Manajemen Mutu ISO 9001:2026 · sertifikasi-iso-9001-2026.md` | id | published | 9 | 8 | 8 | 16 | 629 | 665 |
-| 6 | `3 · Sertifikasi Sistem Manajemen Lingkungan ISO 14001:2026 · sertifikasi-iso-14001-2026.md` | id | published | 10 | 9 | 9 | 27 | 895 | 927 |
-| 7 | `4 · ISO 14001:2026 Environmental Management System Certification · iso-14001-2026-certification.md` | en | published | 10 | 9 | 9 | 26 | 1.075 | 1.112 |
-| 8 | `5 · Sertifikasi Sistem Manajemen Keamanan Pangan FSSC 22000 · sertifikasi-fssc-22000.md` | id | published | 17 | 16 | 16 | 62 | 2.263 | 2.303 |
+| 1 | `1 · Penilaian Contractor Safety Management System (CSMS) · csms-contractor-safety-management-system.md` | id | draft | 3 | 2 | 2 | 6 | 93 | 129 |
+| 2 | `7 · Sertifikasi Sistem Manajemen Keamanan Informasi ISO/IEC 27001 · sertifikasi-iso-iec-27001.md` | id | published | 8 | 7 | 7 | 16 | 583 | 614 |
+| 3 | `8 · Sertifikasi Sistem Manajemen Energi ISO 50001 · sertifikasi-iso-50001.md` | id | published | 8 | 7 | 7 | 16 | 587 | 615 |
+| 4 | `6 · Sertifikasi Sistem Manajemen Kesehatan dan Keselamatan Kerja ISO 45001 · sertifikasi-iso-45001.md` | id | published | 8 | 7 | 7 | 16 | 601 | 638 |
+| 5 | `4 · ISO 14001:2026 Environmental Management System Certification · iso-14001-2026-certification.md` | en | published | 10 | 9 | 9 | 26 | 1.061 | 1.096 |
+| 6 | `5 · Sertifikasi Sistem Manajemen Keamanan Pangan FSSC 22000 · sertifikasi-fssc-22000.md` | id | published | 17 | 16 | 16 | 62 | 2.254 | 2.294 |
+| 7 | `2 · Sertifikasi Sistem Manajemen Mutu ISO 9001:2026 · sertifikasi-iso-9001-2026.md` | id | published | 17 | 16 | 16 | 66 | 3.361 | 3.396 |
+| 8 | `9 · ISO 9001:2026 Quality Management System Certification · iso-9001-2026-certification.md` | en | published | 17 | 16 | 16 | 66 | 3.658 | 3.698 |
+| 9 | `3 · Sertifikasi Sistem Manajemen Lingkungan ISO 14001:2026 · sertifikasi-iso-14001-2026.md` | id | published | 20 | 19 | 19 | 85 | 4.178 | 4.208 |
 
 ## Sumber data
 
