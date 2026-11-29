@@ -141,7 +141,7 @@ blocks:
     id: "proses-sertifikasi"
     surface: "mint"
     eyebrow: "Tahapan layanan"
-    title: "Bagaimana proses sertifikasi ISO 9001 berlangsung?"
+    title: "Proses sertifikasi secara umum"
     description: "Urutan berikut menggambarkan alur umum sertifikasi sistem manajemen mutu. Detail pelaksanaan, kebutuhan audit, durasi, sampling, dan keputusan mengikuti prosedur lembaga sertifikasi, ruang lingkup, kompleksitas organisasi, serta ketentuan akreditasi atau skema yang berlaku."
     items:
       - title: "1. Permohonan dan peninjauan awal"
