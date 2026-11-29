@@ -7,7 +7,7 @@ updatedDate: "2026-11-30T00:00:00Z"
 draft: false
 id: 10
 featuredImage:
-  src: "/images/illustrations/service-iso-45001.webp"
+  src: "/images/illustrations/service-en-iso-45001.svg"
   alt: "ISO 45001 occupational health and safety management system certification is an assessment of an organization's OH&S management system."
 slug: "iso-45001-certification"
 translationKey: "service-sertifikasi-iso-45001"
