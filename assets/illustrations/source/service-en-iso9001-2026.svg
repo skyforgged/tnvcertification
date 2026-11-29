@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-labelledby="quality-en-title">
+<title id="quality-en-title">ISO 9001:2026 quality management system certification assessment</title>
+<rect width="800" height="600" rx="40" fill="#eaf8f3"/>
+<circle cx="620" cy="120" r="150" fill="#d5f1e8" opacity=".75"/>
+<circle cx="150" cy="500" r="120" fill="#fff0e6" opacity=".8"/>
+<rect x="150" y="130" width="330" height="340" rx="26" fill="#fff" stroke="#0f7f68" stroke-width="14"/>
+<rect x="200" y="190" width="230" height="18" rx="9" fill="#1736a8" opacity=".85"/>
+<rect x="200" y="232" width="180" height="14" rx="7" fill="#315cff" opacity=".45"/>
+<rect x="200" y="266" width="205" height="14" rx="7" fill="#315cff" opacity=".35"/>
+<rect x="200" y="300" width="150" height="14" rx="7" fill="#315cff" opacity=".28"/>
+<circle cx="500" cy="390" r="74" fill="#1736a8"/>
+<path d="m466 390 24 24 46-52" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170 500h430" stroke="#0f7f68" stroke-width="14" stroke-linecap="round" opacity=".5"/>
+<circle cx="660" cy="300" r="22" fill="#ff6b35"/>
+<circle cx="700" cy="430" r="14" fill="#ffd447"/>
+<circle cx="120" cy="180" r="16" fill="#36c9a5"/>
+</svg>

@@ -7,8 +7,8 @@ updatedDate: "2026-11-29T00:00:00Z"
 draft: false
 id: 9
 featuredImage:
-  src: "/images/illustrations/article-en-iso9001-certification.webp"
-  alt: "ISO 9001:2026 Quality Management System Certification is an independent QMS assessment."
+  src: "/images/illustrations/service-en-iso9001-2026.webp"
+  alt: "ISO 9001:2026 Quality Management System Certification is shown as a checked quality certificate."
 slug: "iso-9001-2026-certification"
 translationKey: "service-sertifikasi-iso-9001-2026"
 lang: "en"

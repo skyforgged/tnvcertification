@@ -270,7 +270,7 @@ blocks:
   - type: "link-grid"
     id: "referensi-iso9001-2026"
     surface: "cream"
-    title: "Sumber informasi resmi ISO 9001:2026"
+    title: "Referensi resmi"
     items:
       - title: "Katalog ISO 9001:2026 — status, edisi, dan informasi standar"
         description: "Informasi publikasi dan status edisi pada katalog resmi ISO."

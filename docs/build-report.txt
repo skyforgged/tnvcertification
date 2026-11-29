@@ -1,59 +1,68 @@
-# Build report — sinkron upstream/main 2026-11-29
+# Build report — insiden terbaru 2026-11-29
 
-Laporan ini hanya mencatat insiden sinkronisasi 2026-11-29. Sumber: `upstream/main` `bd590a9` = merge PR #41 (`fe254d9`) plus `e1d5e40` dan `bd590a9`, yang memperluas konten `pelatihan-auditor-internal-cgmp.md`. `main` lokal di-fast-forward ke tip tersebut. Semua gate dijalankan dari `/www/wwwroot/tnvcertification`, sehingga hasil build masuk ke `dist/` docroot.
+Laporan ini ditulis ulang dari nol pada 2026-11-29 dan hanya memuat insiden terbaru. Semua gate dijalankan dari `/www/wwwroot/tnvcertification`, sehingga hasil build masuk ke `dist/` docroot.
 
-## Ringkasan kegagalan
+## Insiden 1 — judul blok referensi ISO 9001 melanggar kontrak test
 
-| Gate | Exit saat gagal | Gejala | Akar masalah |
-|---|---:|---|---|
-| `npm run build` | 1 | `Entry requires a positive numeric id.` dari `src/lib/numeric-entry-id.ts:13` | Penutup frontmatter `---` hilang di entri ID cGMP |
-| `npm run check` | 1 | Error loader yang sama | Sumber sama; bukan masalah skema atau `id` ganda |
-| `npm run build` (putaran 2) | 1 | `CONTENT-003` pada field `intro` | Intro tidak diawali judul persis diikuti `adalah` |
-| `npm run test` | 1 | 587 lolos, 1 gagal: `published English training entries pair with ID entries and satisfy editorial rules` | Entri EN cGMP tidak sejajar dengan pasangan ID-nya |
-| `npm run audit:seo` | 1 (kaskade) | Sitemap tidak dihasilkan | Build gagal lebih awal, bukan cacat sitemap mandiri |
+| Gate | Exit saat gagal | Gejala |
+|---|---:|---|
+| `npm test` | 1 | 587 lolos, 1 gagal: `sertifikasi-iso-9001-2026.md preserves body sections as block titles` |
 
-## Akar masalah 1 — penutup frontmatter hilang
+- Test: `tests/service-content-frontmatter.test.mjs:73`, assertion pada baris 77.
+- Pesan gagal persis: `sertifikasi-iso-9001-2026.md: missing block title "Referensi resmi"`.
+- Penyebab: commit `719a08d` memperluas konten service ISO 9001 dan mengganti judul blok `link-grid` dari `Referensi resmi` menjadi `Sumber informasi resmi ISO 9001:2026`. Kontrak `expectedSections.id` pada test mensyaratkan judul persis `Referensi resmi`.
+- Faktor yang menyembunyikan masalah: commit `905de9c` berjudul `fix: preserve ISO 9001 service section heading contract` hanya memulihkan judul `Proses sertifikasi secara umum`. Blok referensi tidak ikut diperbaiki, sehingga gate tetap merah setelah perbaikan pertama dianggap selesai.
+- Perbaikan: commit `d7f5cd1` mengembalikan judul persis `Referensi resmi` pada blok ber-`id` `referensi-iso9001-2026`. Isi referensi yang sudah diperluas tidak dihapus.
+- Pencegahan:
+  1. Setiap perluasan konten service wajib diikuti `npm test` sebelum commit.
+  2. Judul yang tercantum di `expectedSections` adalah kontrak. Jika ingin mengubah judul, perbarui entri konten dan test dalam commit yang sama.
+  3. Saat test mengeluh soal judul, periksa semua judul yang diharapkan, bukan hanya yang pertama ditemukan.
 
-- File: `src/content/training/pelatihan-auditor-internal-cgmp.md`.
-- Dampak: glob loader tidak menemukan delimiter penutup `---`, sehingga frontmatter dianggap kosong dan `generateId` menerima `id` bukan bilangan positif. `numericEntryId` melempar `Entry requires a positive numeric id.`
-- Ini bukan kesalahan `numericEntryId` dan bukan duplikat ID. Validator bekerja sebagaimana mestinya.
-- Perbaikan: menambahkan `---` di akhir file setelah blok `cta`.
-- Pencegahan: setiap file koleksi wajib memiliki pembuka dan penutup frontmatter. Setelah merge konten dari remote, jalankan `npm run build` sebelum commit lanjutan; jangan menganggap merge sukses sebagai build sukses.
+## Insiden 2 — cakupan bilingual service belum lengkap
 
-## Akar masalah 2 — intro melanggar CONTENT-003
+Masalah ini belum diperbaiki. Gate hijau tidak berarti setiap service sudah bilingual.
 
-- File yang sama, field `intro` dan `blocks[0].description` (`hero`).
-- Aturan: intro harus diawali judul persis diikuti `adalah` untuk `lang: id`, dan `is` untuk `lang: en`.
-- Teks lama: `Pelatihan Auditor Internal cGMP membekali peserta ...`.
-- Perbaikan: `Pelatihan Auditor Internal cGMP adalah program yang membekali peserta ...`, pada kedua field agar hero dan metadata tetap konsisten.
-- Pencegahan: saat menulis atau menyunting konten, cek tiga pasangan ini sebelum commit: `title` + `adalah`/`is` di `intro`, `featuredImage.alt` memakai `adalah`/`is`, dan `hero.description` sama persis dengan `intro`.
+- Dari 7 `translationKey` pada koleksi `services`, dua memiliki pasangan lengkap `id` dan `en`: `service-sertifikasi-iso-14001-2026` dan `service-sertifikasi-iso-9001-2026`.
+- Lima `translationKey` masih hanya memiliki entri bahasa Indonesia:
 
-## Akar masalah 3 — pasangan EN tidak mengikuti perubahan ID
+| translationKey | Entri yang ada | Catatan |
+|---|---|---|
+| `service-sertifikasi-iso-45001` | `sertifikasi-iso-45001.md` | Published, tapi tidak ada entri EN |
+| `service-sertifikasi-iso-50001` | `sertifikasi-iso-50001.md` | Published, tapi tidak ada entri EN |
+| `service-sertifikasi-fssc-22000` | `sertifikasi-fssc-22000.md` | Published, tapi tidak ada entri EN |
+| `service-sertifikasi-iso-iec-27001` | `sertifikasi-iso-iec-27001.md` | Published, tapi tidak ada entri EN |
+| `service-csms-contractor-safety-management-system` | `csms-contractor-safety-management-system.md` | `draft: true`, tidak dipublikasikan |
 
-- File: `src/content/training/0200-cgmp-en.md`.
-- Tes: `tests/english-training-content.test.mjs:72`, assertion pada baris 99 dan 101.
-- Dua pelanggaran:
-  1. `updatedDate` EN masih `2026-11-23T00:00:00Z`, sedangkan pasangan ID sudah `2026-11-29T00:00:00Z`.
-  2. Urutan tipe blok EN hanya `hero`, `content-section` (2 blok), sedangkan pasangan ID punya 16 blok: 12 `content-section`, 1 `howto`, 1 `faq`, 1 `cta`.
-- Penyebab: pembaruan konten upstream hanya menyentuh entri bahasa Indonesia. Kontrak tes mensyaratkan pasangan EN mengikuti `translationKey` yang sama, tanggal yang sama, dan urutan blok yang sama.
-- Perbaikan: entri EN ditulis ulang dengan 16 blok berbahasa Inggris, urutan tipe identik, semua `id` blok berakhir `-en`, `pubDate`/`updatedDate` disamakan, `metaDescription` tetap unik, dan `featuredImage.alt` tetap memuat nama judul, ` is `, serta lebih pendek dari intro.
-- Pencegahan: setiap perubahan struktur atau tanggal pada satu bahasa harus diikuti pasangannya dalam commit yang sama. Jalankan `npm run test` setelah menyunting satu sisi pasangan terjemahan.
+- Entri EN ISO 9001 ditambahkan upstream di `a7197c9` sebagai `iso-9001-2026-certification.md` (`id: 9`, `lang: en`, `draft: false`). Halamannya tampil di `/en/services/iso-9001-2026-certification/` dan memenuhi judul `expectedSections.en`.
+- Dampak yang tersisa: `/en/services/index.html` menautkan dua halaman detail service asli, yaitu `/en/services/iso-14001-2026-certification/` dan `/en/services/iso-9001-2026-certification/`. Path `/en/services/sertifikasi-iso-9001-2026/` tetap halaman redirect `noindex` dari `src/lib/locale-fallback.ts` karena entri EN memakai slug yang berbeda. Redirect itu bukan konten bahasa Inggris.
+- Mengapa gate tidak menangkap: validasi pasangan `id` dan `en` berjalan untuk kategori (`TAXONOMY-006` di `src/lib/taxonomy-validation.ts`) dan untuk training (`tests/english-training-content.test.mjs`), tetapi tidak ada validasi atau test yang memeriksa pasangan EN untuk koleksi `services`.
+- Tindakan sebelum mengklaim service bilingual:
+  1. Buat entri EN dengan `translationKey` yang sama, `id` numerik positif yang berbeda, `lang: en`, dan `draft: false` hanya setelah konten siap.
+  2. Samakan `pubDate` dan `updatedDate` dengan pasangan ID, serta pertahankan urutan tipe blok yang sama.
+  3. Penuhi `expectedSections.en` pada `tests/service-content-frontmatter.test.mjs`, dengan judul persis `Certification process overview` dan `Official references`.
+  4. Tambahkan validasi pasangan service atau test khusus agar ketidaklengkapan bilingual membuat gate gagal, bukan lolos diam-diam.
+  5. Perbarui rekap `docs/service-block-h2-recap.md` setelah pasangan EN dibuat.
 
-## Urutan kegagalan
+## Insiden 3 — gambar utama entri EN ISO 9001 bentrok dengan artikel
 
-Kegagalan bersifat berurutan dan saling menyembunyikan:
-
-1. Frontmatter rusak menghentikan loader, sehingga aturan editorial belum sempat dievaluasi.
-2. Setelah frontmatter dibetulkan, `CONTENT-003` baru terlihat.
-3. Setelah build hijau, tes pasangan EN baru terlihat. Gate build saja tidak cukup untuk kasus ini.
+- Gate: `npm run audit:page-images` exit 1, setelah `npm test` dan gate lain sudah hijau.
+- Diagnostik:
+  - `[PAGE-IMAGE-003] /en/services/iso-9001-2026-certification/: Image source is already assigned to /en/articles/sertifikasi-iso-9001-2015/.`
+  - `[PAGE-IMAGE-004] /en/services/iso-9001-2026-certification/: Image bytes duplicate the primary image assigned to /en/articles/sertifikasi-iso-9001-2015/.`
+- Penyebab: commit `a7197c9` menambah entri service EN ISO 9001 dengan `featuredImage.src` `/images/illustrations/article-en-iso9001-certification.webp`, yang sudah dipakai artikel EN `0301-sertifikasi-iso-9001-2015-en.md`. Aturan `docs/illustration-library/README.md` melarang pemakaian gambar utama yang sama antar halaman, dan audit memeriksa path sumber serta SHA-256 isi file.
+- Perbaikan: master SVG baru `assets/illustrations/source/service-en-iso9001-2026.svg` dibuat dengan komposisi berbeda, dikonversi menjadi `public/images/illustrations/service-en-iso9001-2026.webp` lewat `npm run images:illustrations`, didaftarkan sebagai ILL-078 di `docs/illustration-library/asset-register.md`, lalu dipakai oleh entri EN. Hash aset baru berbeda dari aset artikel EN maupun aset layanan ID.
+- Pencegahan:
+  1. Sebelum menambah entri dengan `featuredImage`, cek path sumber dan hash terhadap halaman yang sudah ada.
+  2. Jangan meminjam gambar artikel untuk halaman layanan, walaupun topiknya sama.
+  3. Jalankan `npm run audit:page-images` setelah build, bukan hanya `npm test`.
 
 ## Hasil gate akhir
 
-Dijalankan ulang dari `/www/wwwroot/tnvcertification` setelah ketiga perbaikan:
+Dijalankan ulang dari `/www/wwwroot/tnvcertification` setelah perbaikan judul referensi:
 
 | Gate | Exit |
 |---|---:|
-| `npm run test` | 0 |
+| `npm test` | 0 |
 | `npm run check` | 0 |
 | `npm run lint` | 0 |
 | `npm run build` | 0 |
@@ -62,14 +71,16 @@ Dijalankan ulang dari `/www/wwwroot/tnvcertification` setelah ketiga perbaikan:
 | `npm run audit:page-images` | 0 |
 | `npm run audit:headings` | 0 |
 
-- `588` test lulus, `0` gagal.
-- `117` halaman dibangun, `117` file HTML.
-- Build menghasilkan `dist/` di docroot; tidak ada build ke direktori worktree lain.
+- 594 test lulus, 0 gagal.
+- 118 halaman dibangun, 118 file HTML.
+- Audit gambar memvalidasi 103 URL hasil build, satu gambar utama per URL, unik lintas grup arsip.
+- `dist/` berada di docroot. Tidak ada build dari direktori lain.
+- Perbaikan judul masih menunggu PR #45 untuk masuk ke `upstream/main`. Gate di atas dijalankan pada branch `fix/iso9001-reference-section-title`.
 
 ## Checklist sebelum commit berikutnya
 
-1. `npm run build` dari `/www/wwwroot/tnvcertification`.
-2. `npm run test` — terutama jika menyentuh salah satu bahasa dari pasangan terjemahan.
-3. `npm run check`, `npm run lint`, dan seluruh audit.
-4. Pastikan perubahan konten tidak memperkenalkan `konsult*`/`consult*` atau copy status internal.
+1. `npm run build` dari `/www/wwwroot/tnvcertification`, terutama jika `dist/` masih berisi artifact lama.
+2. `npm test`, lalu `npm run check`, `npm run lint`, dan seluruh audit.
+3. Jika menyunting konten service, cek judul pada `expectedSections` dan `sectionOverrides`.
+4. Jika menyunting salah satu sisi pasangan terjemahan, cek pasangannya dalam commit yang sama.
 5. Periksa `git diff` agar tidak ada perubahan di luar file yang dimaksud.

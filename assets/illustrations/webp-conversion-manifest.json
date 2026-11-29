@@ -308,6 +308,10 @@
     "articles-index-en.svg": {
       "source": "b53a0902ec5d6a0ef6c855887c7d6fb55ec6b6f90c7df365601673648ea74579",
       "output": "259dc9041da331d48b9cb85f2b0c896d8128c3932dc9e58e5ed87afbf51b684c"
+    },
+    "service-en-iso9001-2026.svg": {
+      "source": "5a62ccffa32f2fd2b03ffe032493586fe0d3bb865b5863b87a01d4d7f5347016",
+      "output": "e37614da093d1fddd47187950e8d1374f6fd3ed5160df152589f6444c7106414"
     }
   }
 }
