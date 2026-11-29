@@ -75,7 +75,7 @@ blocks:
       - title: "Klausul 4 — Konteks organisasi"
         description: "Memahami isu internal dan eksternal, kebutuhan pekerja serta pihak berkepentingan, dan menetapkan ruang lingkup sistem manajemen K3."
       - title: "Klausul 5 — Kepemimpinan dan partisipasi pekerja"
-        description: "Manajemen puncak menunjukkan kepemimpinan, menetapkan kebijakan dan tanggung jawab, serta memastikan konsultasi dan partisipasi pekerja berjalan efektif."
+        description: "Manajemen puncak menunjukkan kepemimpinan, menetapkan kebijakan dan tanggung jawab, serta memastikan partisipasi pekerja berjalan efektif."
       - title: "Klausul 6 — Perencanaan"
         description: "Menangani risiko dan peluang, mengidentifikasi bahaya, menilai risiko dan peluang K3, menetapkan kewajiban kepatuhan, sasaran K3, dan rencana pencapaiannya."
       - title: "Klausul 7 — Dukungan"
@@ -124,7 +124,7 @@ blocks:
     id: "iso45001-partisipasi-pekerja"
     surface: "navy"
     eyebrow: "Keterlibatan tenaga kerja"
-    title: "Konsultasi dan partisipasi pekerja dalam sistem K3"
+    title: "Pelibatan dan partisipasi pekerja dalam sistem K3"
     description: "Partisipasi pekerja merupakan unsur penting ISO 45001. Organisasi perlu menyediakan waktu, sumber daya, informasi, dan saluran komunikasi agar pekerja dapat berkontribusi tanpa hambatan yang tidak semestinya. Tingkat keterlibatan disesuaikan dengan struktur organisasi dan ketentuan yang berlaku."
     items:
       - title: "Identifikasi bahaya dan penilaian risiko"
