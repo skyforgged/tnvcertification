@@ -8,7 +8,7 @@ draft: true
 id: 17
 featuredImage:
   src: "/images/illustrations/service-en-smk3-pp50-2012.svg"
-  alt: "SMK3 implementation assessment under Government Regulation 50 of 2012 is an evaluation of an organization's occupational safety and health system."
+  alt: "SMK3 Implementation Assessment under Government Regulation No. 50 of 2012 is an evaluation of an organization's occupational safety and health management system."
 slug: "smk3-implementation-assessment"
 translationKey: "service-penilaian-smk3-pp50-2012"
 lang: "en"
@@ -131,7 +131,7 @@ blocks:
       - title: "Reporting and follow-up"
         description: "Audit results are documented. The company addresses findings according to the classification, deadlines, and procedures established by regulation."
       - title: "Outcome determination by the authority"
-        description: "The award of an SMK3 certificate and flag follows the government mechanism and valid assessment results; it is not a unilateral decision by an advisory provider."
+        description: "The award of an SMK3 certificate and flag follows the government mechanism and valid assessment results; it is not a unilateral decision by an service provider."
   - type: "content-section"
     id: "smk3-bukti-audit"
     layout: "feature-list"
@@ -141,7 +141,7 @@ blocks:
     description: "Audit evidence should reflect the processes, locations, risks, and criteria level being assessed. The following are examples of evidence areas, not a universal checklist replacing a review of official requirements."
     items:
       - title: "OSH policy and organization"
-        description: "Written policy, responsibility structure, personnel appointments, worker consultation, and communication evidence."
+        description: "Written policy, responsibility structure, personnel appointments, worker involvement and input, and communication evidence."
       - title: "Hazard identification and risk control"
         description: "Hazard registers, risk assessments, controls, work permits, inspections, and change evaluations."
       - title: "Programmes and training"
@@ -214,7 +214,7 @@ blocks:
         answer: "The elements cover commitment, OSH planning, design and contracts, documents, purchasing, safe work, monitoring, reporting and correction, materials, data, internal audits, and skills and capability development."
       - question: "Who may conduct an SMK3 external audit?"
         answer: "An external audit is conducted by an independent SMK3 audit institution appointed by the Minister under applicable provisions. Companies should verify the institution's appointment status and scope before engaging it."
-      - question: "Can an advisory provider issue an SMK3 certificate?"
+      - question: "Can an service provider issue an SMK3 certificate?"
         answer: "Not automatically. Implementation support, internal audits, and formal external audits are different activities. Certificates and award flags are issued through the government mechanism based on valid assessment results."
       - question: "Are companies with fewer than 100 workers exempt from SMK3?"
         answer: "Not necessarily. A company with fewer than 100 workers must still implement SMK3 if it has a high level of potential hazard under applicable regulations."
