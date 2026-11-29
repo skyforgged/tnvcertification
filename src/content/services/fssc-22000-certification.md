@@ -322,7 +322,7 @@ blocks:
     id: "fssc22000-referensi"
     surface: "cream"
     eyebrow: "Official sources"
-    title: "Official references and service distinctions"
+    title: "Official references"
     description: "Use official Foundation FSSC and ISO publications and applicable scheme documents as the requirements reference. This page explains the certification process and does not replace official scheme provisions."
     items:
       - title: "FSSC scheme documents"
