@@ -11,8 +11,9 @@ Rekap diperbarui 2026-11-30 dari 33 entri di `src/content/services/` setelah pub
 - Dua entri IATF 16949 yang ditambahkan upstream sebagai draft kini dipublikasikan: 12 blok, 11 H2, dan 46 H3 per entri, dengan 1.657 kata (ID) serta 1.701 kata (EN) di luar `hero`.
 - Entri published paling minim berikutnya adalah dua entri ISO/IEC 42001 (987 dan 1.022 kata), dua entri ISO/IEC 27701 (1.142 dan 1.200 kata), dua entri ISO/IEC 20000-1 (1.561 dan 1.639 kata), dua entri IATF 16949 (1.657 dan 1.701 kata), dan `20 · Sertifikasi Sistem Manajemen Kelangsungan Bisnis ISO 22301:2019` (1.925 kata).
 - Entri paling kaya adalah `3 · Sertifikasi Sistem Manajemen Lingkungan ISO 14001:2026`: 20 blok, 19 H2, 85 H3, dan 4.178 kata isi di luar `hero`.
-- Dua entri AS9100 / EN9100 yang baru ditambahkan masing-masing memiliki 11 blok, 10 H2, dan 34 H3.\n- Total seluruh entri: 515 blok, 482 H2 konten, dan 1.821 H3 konten.
-- Seluruh 33 entri kini published, mencakup ISO 9001, ISO 14001, ISO 45001, ISO/IEC 27001, ISO 50001, FSSC 22000, ISO 22000, ISO 37001, ISO 22301, ISO 13485, ISO/IEC 20000-1, ISO/IEC 27701, ISO/IEC 42001, IATF 16949, CSMS, dan SMK3. Tiga standar atau skema belum memiliki entri konten; rincinya ada di bagian berikutnya.
+- Dua entri AS9100 / EN9100 yang baru ditambahkan masing-masing memiliki 11 blok, 10 H2, dan 34 H3.
+- Total seluruh entri: 515 blok, 482 H2 konten, dan 1.821 H3 konten.
+- Seluruh 33 entri kini published, mencakup ISO 9001, ISO 14001, ISO 45001, ISO/IEC 27001, ISO 50001, FSSC 22000, ISO 22000, ISO 37001, ISO 22301, ISO 13485, ISO/IEC 20000-1, ISO/IEC 27701, ISO/IEC 42001, IATF 16949, AS9100 / EN9100, CSMS, dan SMK3. Tiga standar atau skema belum memiliki entri konten; rincinya ada di bagian berikutnya.
 
 Jika yang dicari adalah entri dengan isi paling sedikit, lihat baris 1 sampai 4. CSMS masih jauh lebih ringan daripada entri lain dan menjadi kandidat utama untuk diperluas.
 
@@ -41,7 +42,10 @@ Catatan status: enam skema yang sudah memiliki entri tetapi masih berstatus `pla
 
 ## Tambahan terbaru — AS9100 / EN9100
 
-| Entri | Bahasa | Status | Blok | H2 | H3 |\n|---|---|---|---:|---:|---:|\n| `34 · Layanan Sertifikasi Sistem Manajemen Mutu Dirgantara AS9100 / EN9100 · layanan-sertifikasi-as9100-en9100.md` | id | published | 11 | 10 | 34 |\n| `35 · AS9100 / EN9100 Aerospace Quality Management System Certification Services · as9100-en9100-certification-services.md` | en | published | 11 | 10 | 34 |
+| Entri | Bahasa | Status | Blok | H2 | H3 |
+|---|---|---|---:|---:|---:|
+| `34 · Layanan Sertifikasi Sistem Manajemen Mutu Dirgantara AS9100 / EN9100 · layanan-sertifikasi-as9100-en9100.md` | id | published | 11 | 10 | 34 |
+| `35 · AS9100 / EN9100 Aerospace Quality Management System Certification Services · as9100-en9100-certification-services.md` | en | published | 11 | 10 | 34 |
 
 ## Cara menghitung
 
