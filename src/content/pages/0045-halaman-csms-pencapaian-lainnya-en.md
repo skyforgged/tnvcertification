@@ -17,7 +17,7 @@ blocks:
     id: "hero-csms-pencapaian-lainnya-en"
     eyebrow: "Contractor Safety Management System"
     title: "Additional CSMS Achievement"
-    description: "Other CSMS Achievements are additional recognitions or initiatives beyond the eight preceding elements that help complete the picture of contractor safety performance."
+    description: "Additional CSMS Achievement is a relevant recognition or initiative beyond the eight preceding elements that helps complete the picture of contractor safety performance."
   - type: content-section
     id: "assessment-focus-pencapaian-lainnya-en"
     surface: "white"
