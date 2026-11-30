@@ -119,8 +119,8 @@ blocks:
     layout: "editorial"
     surface: "white"
     eyebrow: "Penilaian sertifikasi"
-    title: "Bagaimana proses audit sertifikasi ISO/IEC 27701"
-    description: "Audit sertifikasi dilakukan secara independen berdasarkan ruang lingkup dan kriteria yang disepakati. Prosesnya menilai kesesuaian sistem manajemen dan bukti penerapan, bukan memberikan jasa konsultasi atau mengambil alih tanggung jawab pengelolaan privasi organisasi."
+    title: "Proses sertifikasi secara umum"
+    description: "Audit sertifikasi dilakukan secara independen berdasarkan ruang lingkup dan kriteria yang disepakati. Prosesnya menilai kesesuaian sistem manajemen dan bukti penerapan serta tidak mengambil alih tanggung jawab pengelolaan privasi organisasi."
     items:
       - title: "Penetapan ruang lingkup dan kesiapan"
         description: "Informasi organisasi, lokasi, aktivitas pemrosesan, peran, dan ruang lingkup sertifikasi ditinjau untuk merencanakan audit."
@@ -162,9 +162,20 @@ blocks:
         description: "Hubungkan kewajiban dengan kebijakan, prosedur, pemilik proses, kontrol, dan bukti pelaksanaan."
       - title: "Pemantauan perubahan"
         description: "Tinjau perubahan peraturan, keputusan regulator, kontrak, dan praktik pemrosesan yang dapat memengaruhi PIMS."
+  - type: "link-grid"
+    id: "referensi-iso27701"
+    surface: "mint"
+    title: "Referensi resmi"
+    items:
+      - title: "ISO/IEC 27701:2025 di ISO Online Browsing Platform"
+        description: "Teks resmi standar edisi kedua tentang sistem manajemen informasi privasi."
+        href: "https://www.iso.org/obp/ui/en/#iso:std:iso-iec:27701:ed-2:v1:en"
   - type: "content-section"
     id: "iso27701-cta"
     surface: "navy"
     eyebrow: "Langkah berikutnya"
     title: "Rencanakan penilaian sertifikasi ISO/IEC 27701"
     description: "Sampaikan gambaran organisasi, aktivitas pemrosesan informasi pribadi, lokasi, dan ruang lingkup yang diharapkan. TNV Certification dapat menindaklanjuti kebutuhan informasi untuk penentuan proses penilaian sertifikasi secara independen."
+relatedArticles:
+  title: "Artikel terkait"
+---

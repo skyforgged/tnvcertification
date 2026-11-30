@@ -6,6 +6,7 @@ File ini ditimpa seluruhnya. Catatan di bawah hanya mencakup kondisi dan masalah
 
 - Basis awal: `upstream/main` / `main` lokal / `origin/main` berada di `10197e2`.
 - Selama pengerjaan upstream bergerak ke `8496c2d`: PR #59 merged dan dua draft ISO/IEC 20000-1 ditambahkan. Cabang kerja di-rebase ke `8496c2d`, dan kedua draft baru itu ikut dipublikasikan.
+- Upstream kemudian bergerak lagi ke `f872547` dengan lima commit yang menambahkan dua entri ISO/IEC 27701 beserta master SVG-nya. `main` di-fast-forward ke commit tersebut, lalu perbaikan dikerjakan di cabang `fix-iso27701-service-content`.
 - Permintaan penulis: seluruh entri dengan `draft: true` diubah menjadi `draft: false`, dan semua syarat teknis serta validasi harus dipenuhi.
 - Perubahan dikerjakan pada cabang `publish-all-drafts` dari `main`. `docs/reviews/` tidak disentuh.
 - Semua perintah dijalankan dari `/www/wwwroot/tnvcertification` dengan `PATH=/tmp/opencode/bin:$PATH` agar `pnpm` tersedia untuk `prebuild`.
@@ -42,25 +43,35 @@ File ini ditimpa seluruhnya. Catatan di bawah hanya mencakup kondisi dan masalah
 
 15. **Dua berkas WebP ISO 13485 hilang setelah cherry-pick ke branch baru.** Berkas tersebut sudah pernah dihasilkan dan di-commit di branch docs, tetapi tidak ikut saat cherry-pick. Keduanya dibuat ulang dengan pipeline yang sama sebelum gate dijalankan ulang.
 
+## Putaran lanjutan: entri ISO/IEC 27701 dari upstream (`f872547`)
+
+16. **Frontmatter kedua entri ISO/IEC 27701 tidak ditutup.** Berakhir pada blok terakhir tanpa delimiter `---` dan tanpa `relatedArticles.title`, sehingga parser test membaca `blocks` sebagai kosong. Delimiter penutup dan judul `relatedArticles` ditambahkan pada kedua berkas (`Artikel terkait` / `Related articles`).
+
+17. **Ada istilah konsultasi yang dilarang.** Deskripsi blok audit memuat `jasa konsultasi` dan `consultancy`. Kalimat ditulis ulang menjadi penjelasan faktual bahwa audit tidak mengambil alih tanggung jawab pengelolaan privasi organisasi.
+
+18. **Judul blok proses tidak sesuai kontrak published.** `Bagaimana proses audit sertifikasi ISO/IEC 27701` / `How the ISO/IEC 27701 certification audit works` diganti menjadi `Proses sertifikasi secara umum` / `Certification process overview`, dan blok `link-grid` referensi resmi ditambahkan memakai tautan ISO Online Browsing Platform untuk ISO/IEC 27701:2025.
+
+19. **WebP dan manifest untuk aset ISO/IEC 27701 belum ada.** Upstream hanya mengirim master SVG dan baris register dengan catatan “WebP conversion pending repository binary upload”. Kedua WebP dibuat lewat `pnpm images:illustrations`, manifest diperbarui otomatis, dan catatan register diselaraskan dengan aset lain.
+
 ## Masalah yang masih perlu keputusan penulis
 
-- `src/data/certification-schemes.ts` masih mencatat ISO 22000, ISO 37001, ISO 22301, dan ISO 13485 sebagai `status: "planned"` dengan `edition: null`, meskipun keempatnya kini memiliki entri konten published. Tidak diubah di sini karena menyangkut status katalog resmi.
-- Tujuh skema pada daftar “Layanan yang belum dibuat” di `docs/service-block-h2-recap.md` masih belum memiliki entri konten.
+- `src/data/certification-schemes.ts` masih mencatat ISO/IEC 27701, ISO 22000, ISO 37001, ISO 22301, dan ISO 13485 sebagai `status: "planned"` dengan `edition: null`, meskipun kelimanya kini memiliki entri konten published. Tidak diubah di sini karena menyangkut status katalog resmi.
+- Enam skema pada daftar “Layanan yang belum dibuat” di `docs/service-block-h2-recap.md` masih belum memiliki entri konten.
 - Status CI GitHub tidak diklaim sukses; hanya gate lokal yang dijalankan dan diverifikasi.
 
 ## Hasil gate akhir
 
-Semua delapan gate exit `0` (`ALL_GATES_OK`) pada kondisi akhir setelah rebase ke `8496c2d`:
+Semua delapan gate exit `0` (`ALL_GATES_OK`) pada kondisi akhir setelah perbaikan entri ISO/IEC 27701 di atas `f872547`:
 
 | Gate | Hasil |
 |---|---|
-| `npm test` | 694/694 lulus, 0 gagal |
+| `npm test` | 706/706 lulus, 0 gagal |
 | `npm run check` | exit 0 |
 | `npm run lint` | exit 0 |
-| `npm run build` | 146 halaman dibangun |
-| `npm run audit:seo` | 146 HTML / 124 canonical unik |
-| `npm run audit:blocks` | 491 section pada 70 halaman |
-| `npm run audit:page-images` | 124 URL, satu gambar utama per URL, unik per grup |
-| `npm run audit:headings` | 146 halaman HTML |
+| `npm run build` | 149 halaman dibangun |
+| `npm run audit:seo` | 149 HTML / 126 canonical unik |
+| `npm run audit:blocks` | 511 section pada 73 halaman |
+| `npm run audit:page-images` | 126 URL, satu gambar utama per URL, unik per grup |
+| `npm run audit:headings` | 149 halaman HTML |
 
-`git diff --check` lolos. Build menghasilkan `dist/sitemap-index.xml` dan `dist/sitemap-0.xml`; jumlah berkas HTML 146. Backup `dist/` dibuat sebelum build akhir.
+`git diff --check` lolos. Build menghasilkan `dist/sitemap-index.xml` dan `dist/sitemap-0.xml`; jumlah berkas HTML 149. Backup `dist/` dibuat sebelum build akhir.

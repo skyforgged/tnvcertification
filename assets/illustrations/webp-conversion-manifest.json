@@ -340,6 +340,14 @@
     "service-iso-20000-1.svg": {
       "source": "08e85f0a058643efe2fa475738292d9013c0c4ac4112382a0f546631f4787a2d",
       "output": "222d5c7143590668e52ae2a2233f7f3772ff4eba3092c581dec96e1be5988443"
+    },
+    "service-en-iso-iec-27701.svg": {
+      "source": "41d75ce115f8c68125d454e6dc3287b642079dd4fdd9b9bbb954dfcb92a4f41d",
+      "output": "abfddaa5377b18512e1e32024b412f69b2a60c74e27d10c64bcf8c0335f52a1e"
+    },
+    "service-iso-iec-27701.svg": {
+      "source": "59948cfd51dd645361157a06a385a1ac03cc9cfd05cec12bb580e2804fef92c1",
+      "output": "91fff4b0ef14bbc0e2b205f500aa7d7a5efe6e6dee3dc42437829c9742aa928b"
     }
   }
 }

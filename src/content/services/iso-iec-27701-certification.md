@@ -119,8 +119,8 @@ blocks:
     layout: "editorial"
     surface: "white"
     eyebrow: "Certification assessment"
-    title: "How the ISO/IEC 27701 certification audit works"
-    description: "Certification audits are conducted independently against an agreed scope and criteria. The process evaluates management system conformity and implementation evidence; it does not provide consultancy or take over the organization's privacy management responsibilities."
+    title: "Certification process overview"
+    description: "Certification audits are conducted independently against an agreed scope and criteria. The process evaluates management system conformity and implementation evidence and does not take over the organization's privacy management responsibilities."
     items:
       - title: "Scope definition and readiness"
         description: "Organizational information, locations, processing activities, roles, and the proposed certification scope are reviewed for audit planning."
@@ -162,9 +162,20 @@ blocks:
         description: "Connect obligations to policies, procedures, process owners, controls, and implementation evidence."
       - title: "Change monitoring"
         description: "Review changes in regulations, regulatory decisions, contracts, and processing practices that may affect the PIMS."
+  - type: "link-grid"
+    id: "referensi-iso27701"
+    surface: "mint"
+    title: "Official references"
+    items:
+      - title: "ISO/IEC 27701:2025 on the ISO Online Browsing Platform"
+        description: "Official text of the second edition of the privacy information management system standard."
+        href: "https://www.iso.org/obp/ui/en/#iso:std:iso-iec:27701:ed-2:v1:en"
   - type: "content-section"
     id: "iso27701-cta"
     surface: "navy"
     eyebrow: "Next step"
     title: "Plan an ISO/IEC 27701 certification assessment"
     description: "Share an overview of your organization, personal information processing activities, locations, and intended scope. TNV Certification can follow up on the information needed to determine an independent certification assessment process."
+relatedArticles:
+  title: "Related articles"
+---
