@@ -1,77 +1,70 @@
-# Build report — perubahan status publikasi 2026-11-30
+# Build report — putaran publikasi dan sinkronisasi 2026-11-30
 
-File ini ditimpa seluruhnya. Catatan di bawah hanya mencakup kondisi dan masalah pada putaran ini, bukan insiden lama yang sudah selesai.
+File ini ditimpa seluruhnya pada akhir putaran. Isinya hanya mencatat kondisi, masalah, dan hasil verifikasi untuk pekerjaan ini. `docs/reviews/` tidak disentuh.
 
-## Konteks
+## Konteks dan kronologi ref
 
-- Basis awal: `upstream/main` / `main` lokal / `origin/main` berada di `10197e2`.
-- Selama pengerjaan upstream bergerak ke `8496c2d`: PR #59 merged dan dua draft ISO/IEC 20000-1 ditambahkan. Cabang kerja di-rebase ke `8496c2d`, dan kedua draft baru itu ikut dipublikasikan.
-- Upstream kemudian bergerak lagi ke `f872547` dengan lima commit yang menambahkan dua entri ISO/IEC 27701 beserta master SVG-nya. `main` di-fast-forward ke commit tersebut, lalu perbaikan dikerjakan di cabang `fix-iso27701-service-content`.
-- Permintaan penulis: seluruh entri dengan `draft: true` diubah menjadi `draft: false`, dan semua syarat teknis serta validasi harus dipenuhi.
-- Perubahan dikerjakan pada cabang `publish-all-drafts` dari `main`. `docs/reviews/` tidak disentuh.
-- Semua perintah dijalankan dari `/www/wwwroot/tnvcertification` dengan `PATH=/tmp/opencode/bin:$PATH` agar `pnpm` tersedia untuk `prebuild`.
+- Awal: `main`, `origin/main`, dan `upstream/main` berada di `10197e2`.
+- Upstream bergerak ke `8496c2d` (PR #59 merged; dua draft ISO/IEC 20000-1 ditambahkan). Cabang kerja `publish-all-drafts` di-rebase ke commit ini.
+- Upstream bergerak ke `f872547` (lima commit: dua entri ISO/IEC 27701 + master SVG). Perbaikan dikerjakan di `fix-iso27701-service-content` dan masuk upstream lewat PR #61 sebagai `54188f8`.
+- Upstream bergerak ke `5dd00fc` (delapan commit: dua entri ISO/IEC 42001, master SVG, WebP, dan pembaruan rekap). `main` lokal di-fast-forward ke commit ini.
+- Permintaan penulis: seluruh entri `draft: true` dipublikasikan, semua syarat teknis/validasi dipenuhi, perbaikan di-commit, build ke `dist/`, lalu push.
+- Semua perintah dijalankan dari `/www/wwwroot/tnvcertification` dengan `PATH=/tmp/opencode/bin:$PATH` agar `pnpm` tersedia pada `prebuild`.
 
 ## Masalah yang ditemukan dan perbaikannya
 
-1. **Tujuh entri masih berstatus draft.** Terdapat lima layanan (CSMS, SMK3 ID, SMK3 EN, ISO 13485 ID, ISO 13485 EN) dan dua artikel (pengendalian dokumen ID/EN). Ketujuhnya kini `draft: false`.
+### Putaran awal (`10197e2` → `8496c2d`)
 
-2. **Dua artikel tidak memenuhi syarat entri terbit.** Keduanya tidak memiliki `pubDate` dan `featuredImage`, yang diwajibkan oleh skema dan aturan CONTENT-007/CONTENT-012. Keduanya diberi `pubDate: 2026-11-30T00:00:00Z` (tanggal publikasi saat ini), `featuredImage` unik, dan alt teks sesuai aturan.
+1. **Tujuh entri masih berstatus draft.** Lima layanan (CSMS, SMK3 ID/EN, ISO 13485 ID/EN) dan dua artikel pengendalian dokumen (ID/EN) diubah menjadi `draft: false`.
+2. **Dua artikel tidak memenuhi syarat entri terbit.** `pubDate` dan `featuredImage` hilang (CONTENT-007/CONTENT-012). Keduanya diberi `pubDate: 2026-11-30T00:00:00Z`, gambar utama unik, dan alt teks sesuai aturan.
+3. **Gambar utama CSMS mengarah ke berkas yang tidak ada.** Nilainya `/images/articles/0004.jpg`; dibuat aset baru dan diarahkan ke `/images/illustrations/service-csms-assessment.webp`.
+4. **Tiga master SVG ilustrasi baru belum ada.** Dibuat `article-document-control.svg`, `article-en-document-control.svg`, dan `service-csms-assessment.svg`; WebP dihasilkan lewat `pnpm images:illustrations`, manifest diperbarui, register memakai ILL-083–ILL-085. Tidak ada image generator berbayar yang dipakai.
+5. **Pasangan artikel Inggris memakai slug berbeda dari versi Indonesia.** `0011-iso-9001-document-control-en.md` diganti menjadi `0011-pengendalian-dokumen-iso-9001-en.md` dengan slug `pengendalian-dokumen-iso-9001` agar hreflang konsisten.
+6. **Sepuluh ID blok artikel Inggris tidak memakai akhiran `-en`.** Semua diselaraskan dengan konvensi pasangan terjemahan.
+7. **Kontrak judul blok service published tidak terpenuhi.** CSMS dan kedua entri SMK3 sebelumnya lolos karena masih draft. Ditambahkan blok proses dan referensi resmi yang substansial; judul lama diselaraskan dengan kontrak.
+8. **Audit keunikan gambar menolak pagination artikel.** `archiveImageGroup()` hanya menangani pagination jadwal. Fungsi diperluas ke arsip artikel ID/EN, dengan test yang diubah lebih dulu untuk menuntut perilaku itu.
+9. **Test lama menolak kondisi terbit.** Pengecekan “artikel harus draft” diganti menjadi pengecekan metadata terbit; hitungan artikel EN 9 → 10, daftar slug, pagination halaman 2, dan referensi ID register disesuaikan. Test baru `tests/published-content-flags.test.mjs` ditulis lebih dulu dan gagal sesuai RED sebelum perbaikan.
+10. **Lint menemukan variabel tak terpakai** pada test baru. Perbaikan dengan menyederhanakan filter dan membatasi pemeriksaan metadata pada entri editorial.
+11. **Upstream menambahkan dua draft ISO/IEC 20000-1 saat perubahan awal selesai.** Cherry-pick menimbulkan konflik manifest, register, dan kedua dokumen. Rebase ke `8496c2d` dipilih; konflik diselesaikan dengan menggabungkan entri dari kedua sisi. Kedua draft ikut dipublikasikan.
+12. **Judul blok proses ISO/IEC 20000-1 tidak sesuai kontrak.** `Gambaran proses sertifikasi` / `Overview of the certification process` diganti menjadi `Proses sertifikasi secara umum` / `Certification process overview`.
+13. **Copy status layanan dan disclaimer otorisasi internal dilarang.** FAQ/CTA ISO/IEC 20000-1 ditulis ulang sebagai penjelasan faktual tentang ruang lingkup, perjanjian tingkat layanan, dan tahapan penilaian.
+14. **Intro dan alt ISO/IEC 20000-1 melanggar CONTENT-003/CONTENT-008.** Keduanya diperbaiki agar diawali judul penuh + `adalah` / `is`; WebP yang belum ada di worktree dihasilkan lewat pipeline.
+15. **Dua WebP ISO 13485 hilang setelah cherry-pick ke branch baru.** Keduanya dibuat ulang dengan pipeline yang sama sebelum gate dijalankan ulang.
 
-3. **Gambar utama CSMS mengarah ke berkas yang tidak ada.** Nilainya adalah `/images/articles/0004.jpg`, tetapi direktori `public/images/articles/` tidak ada. Dibuat aset baru `service-csms-assessment.svg` dan WebP-nya, lalu frontmatter diarahkan ke `/images/illustrations/service-csms-assessment.webp`.
+### Putaran ISO/IEC 27701 (`f872547`, PR #61)
 
-4. **Tiga aset ilustrasi baru belum ada.** Dibuat master SVG `article-document-control.svg`, `article-en-document-control.svg`, dan `service-csms-assessment.svg`. WebP dihasilkan oleh pipeline `pnpm images:illustrations`; manifest konversi bertambah tiga entri dan hash output sesuai berkas. Setelah rebase, register aset memakai ILL-083 sampai ILL-085 karena upstream lebih dulu mendaftarkan ILL-081/082 untuk ISO/IEC 20000-1. Tidak ada pemanggilan image generator berbayar.
+16. **Frontmatter kedua entri tidak ditutup.** Tidak ada delimiter `---` penutup dan `relatedArticles.title`, sehingga parser test membaca `blocks` sebagai kosong. Keduanya ditambahkan (`Artikel terkait` / `Related articles`).
+17. **Istilah konsultasi dilarang.** `jasa konsultasi` / `consultancy` pada deskripsi blok audit ditulis ulang menjadi penjelasan bahwa audit tidak mengambil alih tanggung jawab pengelolaan privasi organisasi.
+18. **Judul blok proses tidak sesuai kontrak published.** Diubah menjadi `Proses sertifikasi secara umum` / `Certification process overview`; blok `link-grid` referensi resmi ditambahkan dengan tautan ISO OBP untuk ISO/IEC 27701:2025.
+19. **WebP dan manifest ISO/IEC 27701 belum ada.** Upstream hanya mengirim master SVG dan catatan “WebP conversion pending repository binary upload”. Kedua WebP dibuat lewat pipeline, manifest diperbarui, dan catatan register diselaraskan.
 
-5. **Pasangan artikel Inggris memakai slug yang berbeda dari versi Indonesia.** Entri `0011-iso-9001-document-control-en.md` memakai slug `iso-9001-document-control`, sedangkan pasangannya memakai `pengendalian-dokumen-iso-9001`. Pola repo memakai slug yang sama untuk pasangan terjemahan. Berkas dan slug diubah menjadi `0011-pengendalian-dokumen-iso-9001-en.md` / `pengendalian-dokumen-iso-9001` agar hreflang dan konvensi URL tetap konsisten.
+### Putaran ISO/IEC 42001 (`5dd00fc`)
 
-6. **ID blok artikel Inggris tidak mengikuti konvensi `-en`.** Sepuluh ID blok pada artikel tersebut diberi akhiran `-en` agar sesuai kontrak pasangan terjemahan.
-
-7. **Kontrak judul blok layanan tidak terpenuhi setelah dipublikasikan.** Test `service-content-frontmatter` hanya memeriksa entri published dan mewajibkan judul `Proses sertifikasi secara umum` / `Referensi resmi` (serta versi Inggrisnya). CSMS serta kedua draft SMK3 sebelumnya lolos karena masih draft. Ditambahkan blok proses dan referensi resmi yang substansif pada ketiga entri; judul referensi SMK3 yang lama diselaraskan dengan kontrak.
-
-8. **Audit keunikan gambar menolak halaman pagination artikel.** Setelah artikel berjumlah 10, `/articles/page/2/` dan `/en/articles/page/2/` muncul dan memakai gambar hero arsip yang sama. `archiveImageGroup()` hanya menangani pagination jadwal. Fungsi diperluas ke arsip artikel (ID dan EN), dengan test terlebih dahulu diubah untuk menuntut perilaku tersebut.
-
-9. **Test yang menolak kondisi lama harus diperbarui.** Test yang menyatakan artikel document-control harus tetap draft diubah menjadi pengecekan metadata terbit. Hitungan artikel Inggris 9 → 10, daftar slug yang diharapkan diperbarui, asersi “tidak ada halaman 2” diganti dengan pemeriksaan pagination baru, dan referensi ID register artikel EN disesuaikan dengan penomoran setelah rebase (ILL-085). Test baru `tests/published-content-flags.test.mjs` ditambahkan lebih dulu dan gagal sesuai RED sebelum perubahan konten diterapkan.
-
-10. **Lint menemukan variabel tak terpakai** pada test baru. Perbaikan dilakukan dengan menyederhanakan filter dan membatasi pemeriksaan metadata pada entri editorial (kategori adalah record taksonomi tanpa `pubDate`/`featuredImage`).
-
-11. **Upstream menambahkan dua draft ISO/IEC 20000-1 setelah perubahan awal selesai.** `main` bergerak dari `10197e2` ke `8496c2d`; cherry-pick awal menghasilkan konflik pada manifest, register aset, dan kedua dokumen. Rebase ke `8496c2d` dipilih, konflik diselesaikan dengan menggabungkan entri manifest/register dari kedua sisi dan memakai rekap terbaru. Kedua draft kemudian ikut dipublikasikan sehingga tidak ada entri `draft: true` yang tertinggal.
-
-12. **Judul blok proses dua entri ISO/IEC 20000-1 tidak sesuai kontrak published.** `Gambaran proses sertifikasi` / `Overview of the certification process` diganti dengan `Proses sertifikasi secara umum` / `Certification process overview` agar lolos `service-content-frontmatter`.
-
-13. **Copy status layanan dan pernyataan otorisasi internal pada dua entri ISO/IEC 20000-1 dilarang.** FAQ dan CTA yang menyatakan ketersediaan penilaian harus dikonfirmasi serta permohonan bukan bukti otorisasi diganti dengan penjelasan faktual tentang ruang lingkup, perjanjian tingkat layanan, dan tahapan penilaian.
-
-14. **Intro dan alt dua entri ISO/IEC 20000-1 melanggar CONTENT-003/CONTENT-008.** Intro harus diawali judul penuh diikuti `adalah` / `is`, dan alt harus memuat judul penuh serta kopula yang sama. Keduanya diperbaiki tanpa mengubah makna. WebP untuk kedua entri belum ada di worktree; keduanya dihasilkan lewat `pnpm images:illustrations` dan dimasukkan ke commit.
-
-15. **Dua berkas WebP ISO 13485 hilang setelah cherry-pick ke branch baru.** Berkas tersebut sudah pernah dihasilkan dan di-commit di branch docs, tetapi tidak ikut saat cherry-pick. Keduanya dibuat ulang dengan pipeline yang sama sebelum gate dijalankan ulang.
-
-## Putaran lanjutan: entri ISO/IEC 27701 dari upstream (`f872547`)
-
-16. **Frontmatter kedua entri ISO/IEC 27701 tidak ditutup.** Berakhir pada blok terakhir tanpa delimiter `---` dan tanpa `relatedArticles.title`, sehingga parser test membaca `blocks` sebagai kosong. Delimiter penutup dan judul `relatedArticles` ditambahkan pada kedua berkas (`Artikel terkait` / `Related articles`).
-
-17. **Ada istilah konsultasi yang dilarang.** Deskripsi blok audit memuat `jasa konsultasi` dan `consultancy`. Kalimat ditulis ulang menjadi penjelasan faktual bahwa audit tidak mengambil alih tanggung jawab pengelolaan privasi organisasi.
-
-18. **Judul blok proses tidak sesuai kontrak published.** `Bagaimana proses audit sertifikasi ISO/IEC 27701` / `How the ISO/IEC 27701 certification audit works` diganti menjadi `Proses sertifikasi secara umum` / `Certification process overview`, dan blok `link-grid` referensi resmi ditambahkan memakai tautan ISO Online Browsing Platform untuk ISO/IEC 27701:2025.
-
-19. **WebP dan manifest untuk aset ISO/IEC 27701 belum ada.** Upstream hanya mengirim master SVG dan baris register dengan catatan “WebP conversion pending repository binary upload”. Kedua WebP dibuat lewat `pnpm images:illustrations`, manifest diperbarui otomatis, dan catatan register diselaraskan dengan aset lain.
+20. **WebP ISO/IEC 42001 yang di-commit upstream adalah berkas 480×320 VP8 berukuran ~1,7 KB**, jauh lebih kecil dan berbeda format dari aset lain (misalnya ISO/IEC 27701 ~35 KB, 1600 px dengan alpha). Kedua berkas dihasilkan ulang dari master SVG lewat `pnpm images:illustrations` menjadi ~25 KB, 1600×1067 dengan alpha.
+21. **Manifest konversi tidak memuat entri `service-iso-iec-42001.svg` dan `service-en-iso-iec-42001.svg`.** Kedua entri ditambahkan oleh pipeline dengan hash sumber/output aktual.
+22. **Rekap `docs/service-block-h2-recap.md` tidak konsisten dengan 29 entri.** Total blok ditulis 467 (aktual 469), ISO/IEC 42001 tidak masuk daftar cakupan, baris ID memakai 765/874 kata (aktual 987/1.030), dan baris EN kosong kolom katanya (aktual 1.022/1.066). Semua dikoreksi dari hitungan aktual.
+23. **Catatan status katalog pada rekap keliru dan belum menyebut ISO/IEC 42001.** Diperjelas bahwa enam skema yang sudah punya entri (ISO/IEC 27701, ISO/IEC 42001, ISO 22000, ISO 37001, ISO 22301, ISO 13485) masih `planned` dengan `edition: null`, sedangkan lima skema pada tabel “belum dibuat” memang tidak ada di `certification-schemes.ts`.
+24. **Build report masih memuat angka gate putaran 27701** (706 test, 149 halaman) setelah upstream maju ke `5dd00fc`. File ini ditimpa seluruhnya dengan hasil gate terbaru.
 
 ## Masalah yang masih perlu keputusan penulis
 
-- `src/data/certification-schemes.ts` masih mencatat ISO/IEC 27701, ISO 22000, ISO 37001, ISO 22301, dan ISO 13485 sebagai `status: "planned"` dengan `edition: null`, meskipun kelimanya kini memiliki entri konten published. Tidak diubah di sini karena menyangkut status katalog resmi.
-- Enam skema pada daftar “Layanan yang belum dibuat” di `docs/service-block-h2-recap.md` masih belum memiliki entri konten.
-- Status CI GitHub tidak diklaim sukses; hanya gate lokal yang dijalankan dan diverifikasi.
+- `src/data/certification-schemes.ts` masih mencatat enam skema yang sudah memiliki entri published sebagai `status: "planned"` dengan `edition: null`. Tidak diubah di sini karena menyangkut status katalog resmi.
+- Lima skema pada daftar “Layanan yang belum dibuat” di `docs/service-block-h2-recap.md` masih belum memiliki entri konten.
+- Status CI GitHub tidak diklaim sukses; yang diverifikasi adalah gate lokal.
 
 ## Hasil gate akhir
 
-Semua delapan gate exit `0` (`ALL_GATES_OK`) pada kondisi akhir setelah perbaikan entri ISO/IEC 27701 di atas `f872547`:
+Semua delapan gate exit `0` (`ALL_GATES_OK`) pada kondisi akhir di atas `upstream/main` `5dd00fc` setelah perbaikan ISO/IEC 42001:
 
 | Gate | Hasil |
 |---|---|
-| `npm test` | 706/706 lulus, 0 gagal |
+| `npm test` | 718/718 lulus, 0 gagal |
 | `npm run check` | exit 0 |
 | `npm run lint` | exit 0 |
-| `npm run build` | 149 halaman dibangun |
-| `npm run audit:seo` | 149 HTML / 126 canonical unik |
-| `npm run audit:blocks` | 511 section pada 73 halaman |
-| `npm run audit:page-images` | 126 URL, satu gambar utama per URL, unik per grup |
-| `npm run audit:headings` | 149 halaman HTML |
+| `npm run build` | 152 halaman dibangun |
+| `npm run audit:seo` | 152 HTML / 128 canonical unik |
+| `npm run audit:blocks` | 529 section pada 76 halaman |
+| `npm run audit:page-images` | 128 URL, satu gambar utama per URL, unik per grup |
+| `npm run audit:headings` | 152 halaman HTML |
 
-`git diff --check` lolos. Build menghasilkan `dist/sitemap-index.xml` dan `dist/sitemap-0.xml`; jumlah berkas HTML 149. Backup `dist/` dibuat sebelum build akhir.
+`git diff --check` lolos. Backup `dist/` dibuat sebelum build akhir. Build akhir ke `dist/` menghasilkan 152 berkas HTML, `dist/sitemap-index.xml`, dan `dist/sitemap-0.xml`.

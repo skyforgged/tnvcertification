@@ -1,6 +1,6 @@
 # Rekap isi konten service per entri
 
-Rekap diperbarui 2026-11-30 dari 29 entri di `src/content/services/` setelah status publikasi semua draft diubah menjadi `draft: false` (basis `main` after ISO/IEC 42001 bilingual content and illustration commits). Tabel di bawah diurutkan dari konten paling sedikit ke paling banyak, sehingga entri yang perlu diperluas berada di atas.
+Rekap diperbarui 2026-11-30 dari 29 entri di `src/content/services/` setelah status publikasi semua draft diubah menjadi `draft: false` (basis `upstream/main` `5dd00fc`). Tabel di bawah diurutkan dari konten paling sedikit ke paling banyak, sehingga entri yang perlu diperluas berada di atas.
 
 ## Temuan singkat
 
@@ -8,10 +8,10 @@ Rekap diperbarui 2026-11-30 dari 29 entri di `src/content/services/` setelah sta
 - Entri paling minim adalah `1 · Penilaian Contractor Safety Management System (CSMS)`: 5 blok, 4 H2, 14 H3, dan 281 kata isi di luar `hero`. Entri ini kini tampil di situs publik.
 - Dua entri ISO/IEC 27701 yang ditambahkan upstream pada putaran ini sudah ikut dipublikasikan: 12 blok, 11 H2, dan 38 H3 per entri, dengan 1.142 kata (ID) serta 1.200 kata (EN) di luar `hero`.
 - Dua entri ISO/IEC 20000-1 yang ditambahkan upstream setelah putaran awal juga ikut dipublikasikan: 13 blok, 12 H2, dan 44 H3 per entri, dengan 1.561 kata (ID) serta 1.639 kata (EN) di luar `hero`.
-- Entri published paling minim berikutnya adalah `20 · Sertifikasi Sistem Manajemen Kelangsungan Bisnis ISO 22301:2019` (1.925 kata), `18 · Sertifikasi Sistem Manajemen Anti-Penyuapan ISO 37001:2025` (1.932 kata), `16 · Penilaian Penerapan Sistem Manajemen K3 (SMK3) berdasarkan PP 50 Tahun 2012` (1.959 kata), `21 · ISO 22301:2019 Business Continuity Management System Certification` (1.986 kata), dan `19 · ISO 37001:2025 Anti-Bribery Management System Certification` (1.997 kata).
+- Entri published paling minim berikutnya adalah dua entri ISO/IEC 42001 (987 dan 1.022 kata), dua entri ISO/IEC 27701 (1.142 dan 1.200 kata), dua entri ISO/IEC 20000-1 (1.561 dan 1.639 kata), `20 · Sertifikasi Sistem Manajemen Kelangsungan Bisnis ISO 22301:2019` (1.925 kata), dan `18 · Sertifikasi Sistem Manajemen Anti-Penyuapan ISO 37001:2025` (1.932 kata).
 - Entri paling kaya adalah `3 · Sertifikasi Sistem Manajemen Lingkungan ISO 14001:2026`: 20 blok, 19 H2, 85 H3, dan 4.178 kata isi di luar `hero`.
-- Total seluruh entri: 467 blok, 440 H2 konten, dan 1.661 H3 konten.
-- Seluruh 29 entri kini published, mencakup ISO 9001, ISO 14001, ISO 45001, ISO/IEC 27001, ISO 50001, FSSC 22000, ISO 22000, ISO 37001, ISO 22301, ISO 13485, ISO/IEC 20000-1, ISO/IEC 27701, CSMS, dan SMK3. Sebanyak 5 standar atau skema tercatat **belum dibuat**; rincinya ada di bagian berikutnya.
+- Total seluruh entri: 469 blok, 440 H2 konten, dan 1.661 H3 konten.
+- Seluruh 29 entri kini published, mencakup ISO 9001, ISO 14001, ISO 45001, ISO/IEC 27001, ISO 50001, FSSC 22000, ISO 22000, ISO 37001, ISO 22301, ISO 13485, ISO/IEC 20000-1, ISO/IEC 27701, ISO/IEC 42001, CSMS, dan SMK3. Sebanyak 5 standar atau skema tercatat **belum dibuat**; rincinya ada di bagian berikutnya.
 
 Jika yang dicari adalah entri dengan isi paling sedikit, lihat baris 1 sampai 4. CSMS masih jauh lebih ringan daripada entri lain dan menjadi kandidat utama untuk diperluas.
 
@@ -36,9 +36,9 @@ Sumber pembanding:
 
 Kasus khusus: **ISO 31000** memang tercantum di `docs/sub-menu-certification.md`, tetapi dokumen yang sama menyatakan standar itu adalah pedoman manajemen risiko dan bukan standar sertifikasi. Karena itu ISO 31000 tidak dihitung sebagai layanan yang "belum dibuat" dan tidak seharusnya dibuatkan halaman sertifikasi.
 
-ISO/IEC 20000-1, ISO/IEC 27701, ISO/IEC 42001, ISO 22000, ISO 37001, ISO 22301, dan ISO 13485 sudah dikeluarkan dari daftar karena kini memiliki entri konten service. Status ISO/IEC 27701, ISO 22000, ISO 37001, ISO 22301, dan ISO 13485 di `src/data/certification-schemes.ts` masih `planned` dengan `edition: null`; ketidaksesuaian antara katalog dan konten ini perlu diverifikasi penulis.
+ISO/IEC 20000-1, ISO/IEC 27701, ISO/IEC 42001, ISO 22000, ISO 37001, ISO 22301, dan ISO 13485 sudah dikeluarkan dari daftar karena kini memiliki entri konten service. Status ISO/IEC 27701, ISO/IEC 42001, ISO 22000, ISO 37001, ISO 22301, dan ISO 13485 di `src/data/certification-schemes.ts` masih `planned` dengan `edition: null`; ketidaksesuaian antara katalog dan konten ini perlu diverifikasi penulis.
 
-Catatan status: semua lima skema pada tabel masih berstatus `planned` di `src/data/certification-schemes.ts`, dengan `edition: null` dan catatan verifikasi. Kata **belum dibuat** di sini hanya berarti belum ada entri konten service, bukan rekomendasi untuk langsung membuat atau mempublikasikan halaman. Sebelum entri dibuat, edisi, cakupan akreditasi, otorisasi, dan model layanan harus diverifikasi sesuai `docs/service-taxonomy-design.md`.
+Catatan status: enam skema yang sudah memiliki entri tetapi masih berstatus `planned` di `src/data/certification-schemes.ts` adalah ISO/IEC 27701, ISO/IEC 42001, ISO 22000, ISO 37001, ISO 22301, dan ISO 13485; semuanya dengan `edition: null` dan catatan verifikasi. Kata **belum dibuat** di tabel di atas hanya berarti belum ada entri konten service, bukan rekomendasi untuk langsung membuat atau mempublikasikan halaman. Sebelum entri dibuat, edisi, cakupan akreditasi, otorisasi, dan model layanan harus diverifikasi sesuai `docs/service-taxonomy-design.md`.
 
 ## Cara menghitung
 
@@ -56,8 +56,8 @@ Catatan status: semua lima skema pada tabel masih berstatus `planned` di `src/da
 | # | Entri | Bahasa | Status | Blok | Non-hero | H2 | H3 | Kata isi tanpa hero | Kata semua blok |
 |---:|---|---|---|---:|---:|---:|---:|---:|---:|
 | 1 | `1 · Penilaian Contractor Safety Management System (CSMS) · csms-contractor-safety-management-system.md` | id | published | 5 | 4 | 4 | 14 | 281 | 317 |
-| 2 | `28 · Sertifikasi Sistem Manajemen Kecerdasan Artifisial ISO/IEC 42001 · sertifikasi-iso-iec-42001.md` | id | published | 11 | 10 | 10 | 34 | 765 | 874 |
-| 3 | `29 · ISO/IEC 42001 Artificial Intelligence Management System Certification · iso-iec-42001-certification.md` | en | published | 11 | 10 | 10 | 34 |  |  |
+| 2 | `28 · Sertifikasi Sistem Manajemen Kecerdasan Artifisial ISO/IEC 42001 · sertifikasi-iso-iec-42001.md` | id | published | 11 | 10 | 10 | 34 | 987 | 1.030 |
+| 3 | `29 · ISO/IEC 42001 Artificial Intelligence Management System Certification · iso-iec-42001-certification.md` | en | published | 11 | 10 | 10 | 34 | 1.022 | 1.066 |
 | 4 | `26 · Sertifikasi Sistem Manajemen Informasi Privasi ISO/IEC 27701 · sertifikasi-iso-iec-27701.md` | id | published | 12 | 11 | 11 | 38 | 1.142 | 1.190 |
 | 5 | `27 · ISO/IEC 27701 Privacy Information Management System Certification · iso-iec-27701-certification.md` | en | published | 12 | 11 | 11 | 38 | 1.200 | 1.248 |
 | 6 | `24 · Sertifikasi Sistem Manajemen Layanan TI ISO/IEC 20000-1 · sertifikasi-iso-iec-20000-1.md` | id | published | 13 | 12 | 12 | 44 | 1.561 | 1.611 |
