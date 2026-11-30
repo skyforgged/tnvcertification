@@ -70,10 +70,12 @@ Setiap submenu/accordion memiliki referensi tersendiri. Sumber primer digunakan 
 - **Kompetitor/pembanding:** [Bureau Veritas — SA8000 Certification Process](https://certification.bureauveritas.com/sa8000-certification-process) (struktur program, pendaftaran database, audit, surveillance, dan recertification).
 - **Catatan editorial:** SA8000 diterbitkan SAI dan bukan standar ISO. PT. Intiprima Sertifikasi dapat memberikan informasi serta fasilitasi administratif, tetapi audit dan sertifikat SA8000 yang diakui hanya berasal dari CAB yang terakreditasi SAAS. Verifikasi status, negara, dan persetujuan audit SA8000:2026 pada daftar SAAS saat pengajuan.
 
-### ISO 15189 — Referensi
-- **Sumber primer:** [ISO — Popular Standards](https://www.iso.org/popular-standards.html) (rujukan keluarga standar ISO dan pencarian metadata ISO 15189; verifikasi edisi yang berlaku).
-- **Kompeten/akreditasi:** [KAN — Komite Akreditasi Nasional](https://kan.or.id/) (rujukan akreditasi laboratorium medis dan skema terkait; cek scope akreditasi aktual).
-- **Kompetitor/pembanding:** [SGS — Certification Process](https://www.sgs.com/en-gb/our-company/about-sgs/sgs-in-united-kingdom/your-certification-process-explained) (katalog conformity assessment; bukan pengganti aturan akreditasi laboratorium medis).
+### ISO 15189 — Referensi (ditinjau 30 November 2026)
+- **Sumber primer:** [ISO — ISO 15189:2022](https://www.iso.org/standard/15189) (edisi keempat, diterbitkan Desember 2022; persyaratan mutu dan kompetensi laboratorium medis, termasuk POCT).
+- **Pengakuan internasional dan badan akreditasi:** [ILAC — KAN Signatory Detail](https://ilac.org/signatory-detail/?id=175) (KAN tercatat sebagai penanda tangan ILAC MRA untuk medical testing ISO 15189); [ILAC — Transition to ISO 15189:2022](https://ilac.org/latest_ilac_news/iso-151892022-for-medical-labs-published/) (masa transisi tiga tahun berakhir Desember 2025).
+- **Regulasi akreditasi fasilitas kesehatan:** [Kemenkes — Kepmenkes HK.01.07/Menkes/321/2026](https://jdih.kemkes.go.id/documents/keputusan-menteri-kesehatan-nomor-hk0107menkes3212026) (daftar LPA untuk rumah sakit, klinik, laboratorium medis, laboratorium kesehatan masyarakat dan unit pengelola darah). Jalur LPA Kemenkes berbeda dari akreditasi kompetensi ISO 15189 oleh KAN; jangan disatukan dalam uraian layanan.
+- **Market reference:** [IAS Indonesia — ISO 15189 brochure](https://ias-indonesia.org/wp-content/uploads/2023/02/Brochure-Cert-ISO15189-Indonesia.pdf) (contoh komunikasi pasar yang harus dikritisi: materi ini menyebut “sertifikasi” dan memuat praktik lama ISO 15189:2012; konten TNVC membedakan akreditasi kompetensi dari sertifikasi sistem manajemen).
+- **Catatan editorial:** ISO 15189 adalah persyaratan mutu dan kompetensi laboratorium medis, bukan sertifikasi generik. KAN menilai dan memutus akreditasi dalam skema yang berada pada kewenangannya. PT. Intiprima Sertifikasi dapat menyediakan informasi dan fasilitasi administratif sesuai kontrak/peran pihak terkait, tanpa mengklaim menerbitkan akreditasi KAN. Akreditasi fasilitas pelayanan kesehatan oleh LPA Kemenkes adalah jalur tersendiri.
 
 ### ISO/IEC 20000-1 — Referensi
 - **Sumber primer:** [ISO — Management System Standards](https://committee.iso.org/management-system-standards.html) (keluarga standar MSS; cari ISO/IEC 20000-1 dan cek edisi/status terkini).
