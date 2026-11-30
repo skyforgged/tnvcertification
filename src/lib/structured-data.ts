@@ -52,11 +52,14 @@ export interface ServiceStructuredDataInput {
   serviceType?: string;
   category?: string;
   lang?: string;
+  /** Visible page blocks; only FAQ/HowTo/content-section nodes with real content are emitted. */
+  blocks?: PageBlock[];
 }
 
 /**
  * JSON-LD graph for a visible, published service page.
- * Only supplied, content-backed optional fields are emitted.
+ * Service is the primary entity; WebPage/BreadcrumbList and supported block nodes
+ * (FAQPage, HowTo, WebPageElement) are included only when backed by rendered content.
  */
 export function servicePageJsonLd(input: ServiceStructuredDataInput) {
   const url = new URL(input.path, siteSettings.url).toString();
@@ -65,6 +68,7 @@ export function servicePageJsonLd(input: ServiceStructuredDataInput) {
   const pageId = `${url}#webpage`;
   const homeCrumb = siteCrumb("/", input.lang);
   const servicesCrumb = siteCrumb("/services/", input.lang);
+  const { entities: blockEntities, pageParts } = blockGraphNodes(input.blocks ?? [], url, input.name);
 
   const service: Record<string, unknown> = {
     "@type": "Service",
@@ -87,8 +91,10 @@ export function servicePageJsonLd(input: ServiceStructuredDataInput) {
       description: input.description,
       mainEntity: { "@id": serviceId },
       breadcrumb: { "@id": breadcrumbId },
+      ...(pageParts.length ? { hasPart: pageParts } : {}),
     },
     service,
+    ...blockEntities,
     {
       "@type": "BreadcrumbList",
       "@id": breadcrumbId,

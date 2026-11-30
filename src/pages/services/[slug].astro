@@ -22,6 +22,10 @@ const otherServices = (await getPublishedServices("id")).map((item) => ({
 const lang = service.data.lang;
 const serviceId = service.data.id;
 const relatedArticles = serviceId ? getRelatedArticles(getPublishedArticles(), serviceId) : [];
+const allBlocks = service.data.blocks ?? [];
+const hero = allBlocks.find((block): block is HeroBlock => block.type === "hero");
+if (!hero) throw new Error(`Service "${serviceId}" is missing a hero block.`);
+const blocks = allBlocks.filter((block) => block.type !== "hero");
 const structuredData = servicePageJsonLd({
   name: service.data.title,
   description: service.data.metaDescription,
@@ -30,11 +34,8 @@ const structuredData = servicePageJsonLd({
   serviceType: service.data.serviceType,
   category: service.data.category,
   lang,
+  blocks,
 });
-const allBlocks = service.data.blocks ?? [];
-const hero = allBlocks.find((block): block is HeroBlock => block.type === "hero");
-if (!hero) throw new Error(`Service "${serviceId}" is missing a hero block.`);
-const blocks = allBlocks.filter((block) => block.type !== "hero");
 const footerDescription = siteSettings.footer.serviceDescription(service.data.title);
 ---
 
