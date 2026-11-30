@@ -1,5 +1,5 @@
 ---
-id: 40
+id: 49
 title: "CSMS Risk Management"
 intro: "CSMS Risk Management is the process of identifying hazards, assessing risks, establishing controls, and monitoring their effectiveness in contractor activities."
 metaDescription: "Explore hazard identification, risk assessment, the hierarchy of controls, and ongoing risk monitoring in a Contractor Safety Management System."

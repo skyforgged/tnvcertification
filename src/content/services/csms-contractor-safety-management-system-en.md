@@ -4,7 +4,7 @@ intro: "Contractor Safety Management System (CSMS) Readiness Assessment is a pla
 metaDescription: "Learn about the planned CSMS readiness assessment, its review areas, assessment stages, and the relationship between contractor safety requirements and ISO 45001."
 pubDate: "2026-11-30T00:00:00Z"
 updatedDate: "2026-11-30T00:00:00Z"
-draft: true
+draft: false
 id: 90
 featuredImage:
   src: "/images/illustrations/service-csms-assessment-en.webp"

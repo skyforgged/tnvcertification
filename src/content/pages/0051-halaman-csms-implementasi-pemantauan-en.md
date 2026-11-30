@@ -1,5 +1,5 @@
 ---
-id: 42
+id: 51
 title: "CSMS Implementation and Monitoring"
 intro: "CSMS Implementation and Monitoring is the application of safety controls at the worksite, supported by supervision, inspections, and follow-up of findings."
 metaDescription: "Learn how contractor safety controls are implemented, supervised, inspected, and followed up through workplace observations and corrective action."

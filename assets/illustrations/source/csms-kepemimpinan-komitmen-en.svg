@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="560" viewBox="0 0 720 560" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Leadership and commitment in CSMS</title>
+  <rect width="720" height="560" rx="36" fill="#EAF0FF"/>
+  <circle cx="636" cy="92" r="86" fill="#315CFF" opacity=".12"/>
+  <rect x="72" y="104" width="576" height="352" rx="28" fill="#FFFFFF"/>
+  <rect x="72" y="104" width="10" height="352" rx="5" fill="#315CFF"/>
+  <text x="112" y="166" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#1736A8">LEADERSHIP</text>
+  <text x="112" y="200" font-family="Arial, sans-serif" font-size="18" fill="#5B718F">CSMS - ENGLISH EDITION</text>
+
+<path d="m360 230 14 29 32 5-23 22 6 32-29-15-29 15 6-32-23-22 32-5 14-29Z" fill="#315CFF"/>
+<path d="M286 352h148" stroke="#12345E" stroke-width="10" stroke-linecap="round"/>
+<circle cx="316" cy="332" r="14" fill="#12345E"/><circle cx="360" cy="318" r="18" fill="#12345E"/><circle cx="404" cy="332" r="14" fill="#12345E"/>
+  <circle cx="600" cy="416" r="30" fill="#315CFF"/>
+  <text x="600" y="425" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">01</text>
+</svg>

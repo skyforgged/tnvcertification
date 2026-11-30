@@ -396,6 +396,42 @@
     "service-en-iso-iec-17025.svg": {
       "source": "f268bcf6553697f9849723b57d5884fd5c66e102f0b2bb5f30541a4b6d336379",
       "output": "f411a9acbc1026fae8b57134a826b1a43971dae2abf69485996d90d3b0a09322"
+    },
+    "csms-audit-tinjauan-en.svg": {
+      "source": "3856fe3958f007b0fd67101b95c0d020007a20b1a4a6baab35c94755de52d103",
+      "output": "57db198bc8d9128fdeb5c2d187949443a6f4e1ac375fe61d3742b3eb17c848c1"
+    },
+    "csms-implementasi-pemantauan-en.svg": {
+      "source": "cdb5bb6ebcba90af87cec08e58655faa815cbc10f9f639e51490fbaa937eb610",
+      "output": "cac92aa839aa3054486adaced8cdfd275f480e88f2f0a33991e3dfbe9ab1c48d"
+    },
+    "csms-kebijakan-sasaran-en.svg": {
+      "source": "7836819531b092720b1f125c190066070ce9e24d2237f7b255449f1b818b92b4",
+      "output": "790f8f2607346e8e2a42602aa6e97fc8647b1a55a630da478095123afa4bc650"
+    },
+    "csms-kepemimpinan-komitmen-en.svg": {
+      "source": "c959344c2fea5079c2f029f3086b5ddfd712e55c1552293a9ab9a5f886891c59",
+      "output": "b4091c499653deb49fc353e769f9137d20fa27227b1826ac4aa93e8dc5907cd1"
+    },
+    "csms-manajemen-risiko-en.svg": {
+      "source": "ca3f53bd714c405a33969b02dd60cae6a2b6a90f5f90d863c72f196fa4316f5b",
+      "output": "aac5c5eb15284824a79b163c030aa8a7874655b9c5110d6bc961194cce0f8e22"
+    },
+    "csms-organisasi-tanggungjawab-en.svg": {
+      "source": "d23bf86aef629f7c0ad7e57cc8693a88d6e1aab0fe0ff5819b68b058ca266c47",
+      "output": "d54f5c546788ad48e219af50afbf2f5768d56a255f141d48964ac4a8444fb146"
+    },
+    "csms-pencapaian-kinerja-en.svg": {
+      "source": "49c21cec7b6d8506e9f9564cfd92e784f63036c8eeed73c1c8a6443e2ee161c6",
+      "output": "1b3ae7de08401c26b1eddf1d75687f3758d1b0a7fedc28ff2d510a3f63feed64"
+    },
+    "csms-pencapaian-lainnya-en.svg": {
+      "source": "f8b1498377819144295383ef20f278f54993546a489262fa6a53861cdef8563d",
+      "output": "fda5a09df05bb2386f045357c39af86ad25e6a5f10fa009dfe76904387ee2e92"
+    },
+    "csms-perencanaan-prosedur-en.svg": {
+      "source": "475afb78fe2febf3cf563afb18f6de1926e70b28a578e8cc54493376c216431f",
+      "output": "d345b39ced940e162a949b9517e804bb3a9ab0c437b0284f44653ea3a3bec92d"
     }
   }
 }

@@ -1,7 +1,7 @@
 ---
-id: 44
+id: 53
 title: "CSMS OHS Performance Achievement"
-intro: "CSMS OHS Performance Achievement describes contractor safety-management results through traceable data, trends, and follow-up improvement actions."
+intro: "CSMS OHS Performance Achievement is the reporting of contractor safety-management results through traceable data, trends, and follow-up improvement actions."
 metaDescription: "Understand OHS performance indicators, incident records, trend analysis, and the use of data to improve contractor safety management."
 pubDate: "2026-11-30T00:00:00Z"
 updatedDate: "2026-11-30T00:00:00Z"

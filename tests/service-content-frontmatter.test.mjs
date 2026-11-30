@@ -84,6 +84,14 @@ const sectionOverrides = {
     "General stages of a laboratory accreditation application",
     "Official references",
   ],
+  "csms-contractor-safety-management-system.md": [
+    "Tahapan penilaian CSMS",
+    "Referensi resmi",
+  ],
+  "csms-contractor-safety-management-system-en.md": [
+    "Typical CSMS assessment stages",
+    "References",
+  ],
 };
 for (const entry of entries.filter((candidate) => candidate.data.draft !== true)) {
   test(`${entry.file} preserves body sections as block titles`, () => {

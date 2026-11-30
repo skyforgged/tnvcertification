@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="560" viewBox="0 0 720 560" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Planning and procedures in CSMS</title>
+  <rect width="720" height="560" rx="36" fill="#EAF0FF"/>
+  <circle cx="636" cy="92" r="86" fill="#8B5CF6" opacity=".12"/>
+  <rect x="72" y="104" width="576" height="352" rx="28" fill="#FFFFFF"/>
+  <rect x="72" y="104" width="10" height="352" rx="5" fill="#8B5CF6"/>
+  <text x="112" y="166" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#1736A8">PLANNING</text>
+  <text x="112" y="200" font-family="Arial, sans-serif" font-size="18" fill="#5B718F">CSMS - ENGLISH EDITION</text>
+
+<rect x="286" y="226" width="148" height="152" rx="14" fill="#8B5CF6"/>
+<path d="M310 264h14v14h-14zm0 36h14v14h-14zm0 36h14v14h-14z" fill="#FFFFFF"/>
+<path d="M342 271h64m-64 36h64m-64 36h64" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity=".75"/>
+  <circle cx="600" cy="416" r="30" fill="#8B5CF6"/>
+  <text x="600" y="425" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">05</text>
+</svg>

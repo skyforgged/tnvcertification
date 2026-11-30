@@ -1,5 +1,5 @@
 ---
-id: 41
+id: 50
 title: "CSMS Planning and Procedures"
 intro: "CSMS Planning and Procedures is the set of work instructions, methods, and control steps contractors use to perform activities safely and consistently."
 metaDescription: "Understand the role of safe work procedures, permits to work, and task planning in contractor safety management."

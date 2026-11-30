@@ -1,21 +1,21 @@
 # Rekap isi konten service per entri
 
-Rekap diperbarui 2026-11-30 dari 39 entri di `src/content/services/` setelah publikasi AS9100 / EN9100, SA8000, ISO 15189, dan ISO/IEC 17025. Tabel peringkat utama masih merekap 31 entri awal; delapan entri AS9100, SA8000, ISO 15189, dan ISO/IEC 17025 ditampilkan pada bagian tambahan terbaru.
+Rekap diperbarui 2026-11-30 dari 40 entri di `src/content/services/` setelah publikasi AS9100 / EN9100, SA8000, ISO 15189, ISO/IEC 17025, dan CSMS bahasa Inggris. Tabel peringkat utama masih merekap 31 entri awal; sembilan entri tambahan ditampilkan pada bagian tambahan terbaru.
 
 ## Temuan singkat
 
-- 39 entri terdiri dari 20 layanan published berbahasa Indonesia dan 19 layanan published berbahasa Inggris. Tidak ada entri yang berstatus draft; CSMS masih menjadi satu-satunya entri yang belum memiliki terjemahan EN.
-- Entri paling minim adalah `1 · Penilaian Contractor Safety Management System (CSMS)`: 5 blok, 4 H2, 14 H3, dan 281 kata isi di luar `hero`. Entri ini kini tampil di situs publik.
+- 40 entri terdiri dari 20 layanan published berbahasa Indonesia dan 20 layanan published berbahasa Inggris. Tidak ada entri yang berstatus draft; CSMS kini memiliki pasangan bahasa Inggris yang dipublikasikan.
+- Entri paling minim adalah pasangan CSMS: `1 · Penilaian Contractor Safety Management System (CSMS)` (5 blok, 4 H2, 14 H3, 280 kata isi di luar `hero`) dan `90 · Contractor Safety Management System (CSMS) Readiness Assessment` (5 blok, 4 H2, 14 H3, 342 kata isi di luar `hero`). Keduanya kini tampil di situs publik.
 - Dua entri ISO/IEC 27701 yang ditambahkan upstream pada putaran ini sudah ikut dipublikasikan: 12 blok, 11 H2, dan 38 H3 per entri, dengan 1.142 kata (ID) serta 1.200 kata (EN) di luar `hero`.
 - Dua entri ISO/IEC 20000-1 yang ditambahkan upstream setelah putaran awal juga ikut dipublikasikan: 13 blok, 12 H2, dan 44 H3 per entri, dengan 1.561 kata (ID) serta 1.639 kata (EN) di luar `hero`.
 - Dua entri IATF 16949 yang ditambahkan upstream sebagai draft kini dipublikasikan: 12 blok, 11 H2, dan 46 H3 per entri, dengan 1.657 kata (ID) serta 1.701 kata (EN) di luar `hero`.
-- Peringkat kata rinci pada tabel berikut masih merekap 31 entri awal sebelum penambahan AS9100 / EN9100, SA8000, ISO 15189, dan ISO/IEC 17025; delapan entri baru ditampilkan terpisah di bagian tambahan terbaru dan belum dimasukkan ke urutan kata.
+- Peringkat kata rinci pada tabel berikut masih merekap 31 entri awal sebelum penambahan AS9100 / EN9100, SA8000, ISO 15189, ISO/IEC 17025, dan CSMS EN; sembilan entri baru ditampilkan terpisah di bagian tambahan terbaru dan belum dimasukkan ke urutan kata.
 - Entri paling kaya adalah `3 · Sertifikasi Sistem Manajemen Lingkungan ISO 14001:2026`: 20 blok, 19 H2, 85 H3, dan 4.178 kata isi di luar `hero`.
 - Dua entri AS9100 / EN9100 masing-masing memiliki 11 blok, 10 H2, dan 34 H3. Dua entri SA8000:2026 masing-masing memiliki 12 blok, 11 H2, dan 51/50 H3. Dua entri ISO 15189:2022 dan dua entri ISO/IEC 17025:2017 masing-masing memiliki 13 blok, 12 H2, dan 45 H3.
-- Total seluruh entri: 591 blok, 552 H2 konten, dan 2.103 H3 konten.
-- Seluruh 39 entri kini published, mencakup ISO 9001, ISO 14001, ISO 45001, ISO/IEC 27001, ISO 50001, FSSC 22000, ISO 22000, ISO 37001, ISO 22301, ISO 13485, ISO/IEC 20000-1, ISO/IEC 27701, ISO/IEC 42001, IATF 16949, AS9100 / EN9100, SA8000, ISO 15189, ISO/IEC 17025, CSMS, dan SMK3. Seluruh kandidat pada daftar submenu kini memiliki entri konten; ISO 31000 tetap dikecualikan karena merupakan pedoman, bukan standar sertifikasi.
+- Total seluruh entri: 596 blok, 556 H2 konten, dan 2.115 H3 konten.
+- Seluruh 40 entri kini published, mencakup ISO 9001, ISO 14001, ISO 45001, ISO/IEC 27001, ISO 50001, FSSC 22000, ISO 22000, ISO 37001, ISO 22301, ISO 13485, ISO/IEC 20000-1, ISO/IEC 27701, ISO/IEC 42001, IATF 16949, AS9100 / EN9100, SA8000, ISO 15189, ISO/IEC 17025, CSMS, dan SMK3. Seluruh kandidat pada daftar submenu kini memiliki entri konten; ISO 31000 tetap dikecualikan karena merupakan pedoman, bukan standar sertifikasi.
 
-Jika yang dicari adalah entri dengan isi paling sedikit, lihat baris 1 sampai 4. CSMS masih jauh lebih ringan daripada entri lain dan menjadi kandidat utama untuk diperluas.
+Jika yang dicari adalah entri dengan isi paling sedikit, lihat baris 1 sampai 4. Kedua entri CSMS masih jauh lebih ringan daripada entri lain dan menjadi kandidat utama untuk diperluas.
 
 ## Layanan yang belum dibuat
 
@@ -29,7 +29,7 @@ Sumber pembanding:
 
 | # | Standar atau layanan | ID katalog internal | Sumber dokumentasi | Catatan |
 |---:|---|---|---|---|
-| — | Tidak ada | — | — | Seluruh kandidat standar yang tercantum pada daftar submenu kini memiliki entri konten. Terpisah dari daftar ini, halaman CSMS masih tersedia dalam bahasa Indonesia saja dan belum memiliki terjemahan EN. ISO 31000 tetap dikecualikan karena merupakan pedoman, bukan standar sertifikasi. |
+| — | Tidak ada | — | — | Seluruh kandidat standar yang tercantum pada daftar submenu kini memiliki entri konten. CSMS kini tersedia dalam bahasa Indonesia dan Inggris. ISO 31000 tetap dikecualikan karena merupakan pedoman, bukan standar sertifikasi. |
 
 
 
@@ -75,7 +75,7 @@ Catatan status: enam skema yang sudah memiliki entri tetapi masih berstatus `pla
 
 | # | Entri | Bahasa | Status | Blok | Non-hero | H2 | H3 | Kata isi tanpa hero | Kata semua blok |
 |---:|---|---|---|---:|---:|---:|---:|---:|---:|
-| 1 | `1 · Penilaian Contractor Safety Management System (CSMS) · csms-contractor-safety-management-system.md` | id | published | 5 | 4 | 4 | 14 | 281 | 317 |
+| 1 | `1 · Penilaian Contractor Safety Management System (CSMS) · csms-contractor-safety-management-system.md` | id | published | 5 | 4 | 4 | 14 | 280 | 316 |
 | 2 | `28 · Sertifikasi Sistem Manajemen Kecerdasan Artifisial ISO/IEC 42001 · sertifikasi-iso-iec-42001.md` | id | published | 11 | 10 | 10 | 34 | 987 | 1.030 |
 | 3 | `29 · ISO/IEC 42001 Artificial Intelligence Management System Certification · iso-iec-42001-certification.md` | en | published | 11 | 10 | 10 | 34 | 1.022 | 1.066 |
 | 4 | `26 · Sertifikasi Sistem Manajemen Informasi Privasi ISO/IEC 27701 · sertifikasi-iso-iec-27701.md` | id | published | 12 | 11 | 11 | 38 | 1.142 | 1.190 |
@@ -126,3 +126,11 @@ Catatan status: enam skema yang sudah memiliki entri tetapi masih berstatus `pla
 | `41 · SNI ISO/IEC 17025:2017 Testing and Calibration Laboratory Accreditation Facilitation · sni-iso-iec-17025-laboratory-accreditation.md` | en | published | 13 | 12 | 45 |
 
 Kedua halaman menjelaskan akreditasi kompetensi laboratorium, batas ruang lingkup, persyaratan teknis dan tata kelola, ketertelusuran metrologi, pengendalian validitas hasil, serta gambaran umum pengajuan melalui KAN. KAN tetap menjadi pihak yang menilai dan memutus akreditasi; PT. Intiprima Sertifikasi dibatasi pada informasi layanan dan fasilitasi administratif sesuai peran serta perjanjian yang berlaku.
+
+## Tambahan terbaru — CSMS (bahasa Inggris)
+
+| Entri | Bahasa | Status | Blok | H2 | H3 |
+|---|---|---|---:|---:|---:|
+| `90 · Contractor Safety Management System (CSMS) Readiness Assessment · csms-contractor-safety-management-system-en.md` | en | published | 5 | 4 | 14 |
+
+Halaman ini adalah pasangan bahasa Inggris dari entri CSMS bahasa Indonesia. Keduanya menjelaskan ruang lingkup penilaian kesiapan kontraktor, area peninjauan, tahapan penilaian, dan referensi resmi dengan batas yang sama: penilaian dilakukan oleh pihak yang berwenang, bukan sebagai kegiatan implementasi sistem manajemen.

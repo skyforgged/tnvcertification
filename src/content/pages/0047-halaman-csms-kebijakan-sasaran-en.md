@@ -1,5 +1,5 @@
 ---
-id: 38
+id: 47
 title: "CSMS Policy and Strategic Objectives"
 intro: "CSMS Policy and Strategic Objectives is the contractor organization's documented direction for connecting occupational health and safety commitments with measurable operational activities."
 metaDescription: "Learn how CSMS policy and strategic objectives connect written commitments with operational risks, measurable indicators, and periodic review."

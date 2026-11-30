@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFile, stat } from "node:fs/promises";
 import test from "node:test";
 import { parse as parseYaml } from "yaml";
@@ -7,7 +8,7 @@ import { parseFrontmatterContent } from "../src/lib/content-validation.ts";
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 const slugs = ["kepemimpinan-komitmen","kebijakan-sasaran","organisasi-tanggungjawab","manajemen-risiko","perencanaan-prosedur","implementasi-pemantauan","audit-tinjauan","pencapaian-kinerja","pencapaian-lainnya"];
 const entries = await Promise.all(slugs.map(async (slug, index) => {
-  const id = 37 + index;
+  const id = 46 + index;
   const path = `../src/content/pages/00${id}-halaman-csms-${slug}-en.md`;
   const raw = await read(path);
   return { slug, path, raw, data: parseYaml(raw.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "{}") };
@@ -48,14 +49,33 @@ for (const { slug, path, raw, data } of entries) {
   });
 }
 
+test("English CSMS topics have dedicated SVG masters with English titles", async () => {
+  for (const slug of slugs) {
+    const master = await read(`../assets/illustrations/source/csms-${slug}-en.svg`).catch(() => null);
+    assert.ok(master, `csms-${slug}-en.svg: missing English SVG master`);
+    const title = master.match(/<title[^>]*>([^<]*)<\/title>/)?.[1] ?? "";
+    assert.ok(title.length > 0, `csms-${slug}-en.svg: empty title`);
+    assert.match(title, /^[A-Za-z0-9 ,'()&\-.]+$/, `csms-${slug}-en.svg: title must be English`);
+  }
+});
+
+test("English CSMS WebP illustrations are not byte-identical to Indonesian ones", async () => {
+  for (const slug of slugs) {
+    const idWebp = await readFile(new URL(`../public/images/illustrations/csms-${slug}.webp`, import.meta.url));
+    const enWebp = await readFile(new URL(`../public/images/illustrations/csms-${slug}-en.webp`, import.meta.url));
+    const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
+    assert.notEqual(hash(enWebp), hash(idWebp), `csms-${slug}-en.webp duplicates csms-${slug}.webp`);
+  }
+});
+
 const idServiceRaw = await read("../src/content/services/csms-contractor-safety-management-system.md");
 const enServiceRaw = await read("../src/content/services/csms-contractor-safety-management-system-en.md");
-const idService = parseYaml(idServiceRaw.match(/^---\\r?\\n([\\s\\S]*?)\\r?\\n---/)?.[1] ?? "{}");
-const enService = parseYaml(enServiceRaw.match(/^---\\r?\\n([\\s\\S]*?)\\r?\\n---/)?.[1] ?? "{}");
+const idService = parseYaml(idServiceRaw.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "{}");
+const enService = parseYaml(enServiceRaw.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "{}");
 
-test("CSMS service language variants remain draft pending governance approval", () => {
-  assert.equal(idService.draft, true);
-  assert.equal(enService.draft, true);
+test("CSMS service language variants are published", () => {
+  assert.equal(idService.draft, false);
+  assert.equal(enService.draft, false);
   assert.equal(idService.slug, enService.slug);
   assert.equal(idService.translationKey, enService.translationKey);
   assert.equal(enService.lang, "en");
