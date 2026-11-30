@@ -1,14 +1,14 @@
 ---
 id: 45
-title: "Other CSMS Achievements"
-intro: "Other CSMS Achievements are additional recognitions or initiatives beyond the eight preceding elements that help complete the picture of contractor safety performance."
+title: "Additional CSMS Achievement"
+intro: "Additional CSMS Achievement is a relevant recognition or initiative beyond the eight preceding elements that helps complete the picture of contractor safety performance."
 metaDescription: "Explore how safety awards, supporting management-system certifications, and additional initiatives contribute to an overall view of CSMS performance."
 pubDate: "2026-11-30T00:00:00Z"
 updatedDate: "2026-11-30T00:00:00Z"
 draft: false
 featuredImage:
   src: "/images/illustrations/csms-pencapaian-lainnya-en.webp"
-  alt: "Other CSMS Achievements is illustrated through additional safety recognition and initiatives."
+  alt: "Additional CSMS Achievement is illustrated through a safety recognition initiative."
 slug: "csms/pencapaian-lainnya"
 translationKey: "page-csms-pencapaian-lainnya"
 lang: "en"
@@ -16,7 +16,7 @@ blocks:
   - type: hero
     id: "hero-csms-pencapaian-lainnya-en"
     eyebrow: "Contractor Safety Management System"
-    title: "Other CSMS Achievements"
+    title: "Additional CSMS Achievement"
     description: "Other CSMS Achievements are additional recognitions or initiatives beyond the eight preceding elements that help complete the picture of contractor safety performance."
   - type: content-section
     id: "assessment-focus-pencapaian-lainnya-en"
