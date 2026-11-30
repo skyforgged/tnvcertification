@@ -1,17 +1,17 @@
 # Rekap isi konten service per entri
 
-Rekap diperbarui 2026-11-30 dari 27 entri di `src/content/services/` setelah status publikasi semua draft diubah menjadi `draft: false` (basis `upstream/main` `f872547`). Tabel di bawah diurutkan dari konten paling sedikit ke paling banyak, sehingga entri yang perlu diperluas berada di atas.
+Rekap diperbarui 2026-11-30 dari 29 entri di `src/content/services/` setelah status publikasi semua draft diubah menjadi `draft: false` (basis `upstream/main` `f872547`). Tabel di bawah diurutkan dari konten paling sedikit ke paling banyak, sehingga entri yang perlu diperluas berada di atas.
 
 ## Temuan singkat
 
-- 27 entri terdiri dari 14 layanan published berbahasa Indonesia dan 13 layanan published berbahasa Inggris. Tidak ada entri yang berstatus draft.
+- 29 entri terdiri dari 15 layanan published berbahasa Indonesia dan 14 layanan published berbahasa Inggris. Tidak ada entri yang berstatus draft.
 - Entri paling minim adalah `1 · Penilaian Contractor Safety Management System (CSMS)`: 5 blok, 4 H2, 14 H3, dan 281 kata isi di luar `hero`. Entri ini kini tampil di situs publik.
 - Dua entri ISO/IEC 27701 yang ditambahkan upstream pada putaran ini sudah ikut dipublikasikan: 12 blok, 11 H2, dan 38 H3 per entri, dengan 1.142 kata (ID) serta 1.200 kata (EN) di luar `hero`.
 - Dua entri ISO/IEC 20000-1 yang ditambahkan upstream setelah putaran awal juga ikut dipublikasikan: 13 blok, 12 H2, dan 44 H3 per entri, dengan 1.561 kata (ID) serta 1.639 kata (EN) di luar `hero`.
 - Entri published paling minim berikutnya adalah `20 · Sertifikasi Sistem Manajemen Kelangsungan Bisnis ISO 22301:2019` (1.925 kata), `18 · Sertifikasi Sistem Manajemen Anti-Penyuapan ISO 37001:2025` (1.932 kata), `16 · Penilaian Penerapan Sistem Manajemen K3 (SMK3) berdasarkan PP 50 Tahun 2012` (1.959 kata), `21 · ISO 22301:2019 Business Continuity Management System Certification` (1.986 kata), dan `19 · ISO 37001:2025 Anti-Bribery Management System Certification` (1.997 kata).
 - Entri paling kaya adalah `3 · Sertifikasi Sistem Manajemen Lingkungan ISO 14001:2026`: 20 blok, 19 H2, 85 H3, dan 4.178 kata isi di luar `hero`.
-- Total seluruh entri: 447 blok, 420 H2 konten, dan 1.593 H3 konten.
-- Seluruh 27 entri kini published, mencakup ISO 9001, ISO 14001, ISO 45001, ISO/IEC 27001, ISO 50001, FSSC 22000, ISO 22000, ISO 37001, ISO 22301, ISO 13485, ISO/IEC 20000-1, ISO/IEC 27701, CSMS, dan SMK3. Sebanyak 6 standar atau skema tercatat **belum dibuat**; rincinya ada di bagian berikutnya.
+- Total seluruh entri: 467 blok, 440 H2 konten, dan 1.661 H3 konten.
+- Seluruh 29 entri kini published, mencakup ISO 9001, ISO 14001, ISO 45001, ISO/IEC 27001, ISO 50001, FSSC 22000, ISO 22000, ISO 37001, ISO 22301, ISO 13485, ISO/IEC 20000-1, ISO/IEC 27701, CSMS, dan SMK3. Sebanyak 5 standar atau skema tercatat **belum dibuat**; rincinya ada di bagian berikutnya.
 
 Jika yang dicari adalah entri dengan isi paling sedikit, lihat baris 1 sampai 4. CSMS masih jauh lebih ringan daripada entri lain dan menjadi kandidat utama untuk diperluas.
 
@@ -27,12 +27,12 @@ Sumber pembanding:
 
 | # | Standar atau layanan | ID katalog internal | Sumber dokumentasi | Catatan |
 |---:|---|---|---|---|
-| 1 | ISO/IEC 42001 | `iso-iec-42001` | Taksonomi bagian 3 | **Belum dibuat.** |
-| 2 | IATF 16949 | Tidak ada | Submenu | **Belum dibuat.** |
-| 3 | ISO/IEC 17025 | Tidak ada | Submenu | **Belum dibuat.** Submenu memosisikannya sebagai akreditasi laboratorium, bukan sertifikasi sistem manajemen generik. |
-| 4 | AS 9100 / EN 9100 series | Tidak ada | Submenu | **Belum dibuat.** |
-| 5 | SA8000 | Tidak ada | Submenu | **Belum dibuat.** |
-| 6 | ISO 15189 | Tidak ada | Submenu | **Belum dibuat.** Submenu memosisikannya sebagai akreditasi laboratorium medis. |
+| 1 | IATF 16949 | Tidak ada | Submenu | **Belum dibuat.** |
+| 2 | ISO/IEC 17025 | Tidak ada | Submenu | **Belum dibuat.** Submenu memosisikannya sebagai akreditasi laboratorium, bukan sertifikasi sistem manajemen generik. |
+| 3 | AS 9100 / EN 9100 series | Tidak ada | Submenu | **Belum dibuat.** |
+| 4 | SA8000 | Tidak ada | Submenu | **Belum dibuat.** |
+| 5 | ISO 15189 | Tidak ada | Submenu | **Belum dibuat.** Submenu memosisikannya sebagai akreditasi laboratorium medis. |
+
 
 Kasus khusus: **ISO 31000** memang tercantum di `docs/sub-menu-certification.md`, tetapi dokumen yang sama menyatakan standar itu adalah pedoman manajemen risiko dan bukan standar sertifikasi. Karena itu ISO 31000 tidak dihitung sebagai layanan yang "belum dibuat" dan tidak seharusnya dibuatkan halaman sertifikasi.
 
@@ -56,7 +56,9 @@ Catatan status: semua enam skema pada tabel masih berstatus `planned` di `src/da
 | # | Entri | Bahasa | Status | Blok | Non-hero | H2 | H3 | Kata isi tanpa hero | Kata semua blok |
 |---:|---|---|---|---:|---:|---:|---:|---:|---:|
 | 1 | `1 · Penilaian Contractor Safety Management System (CSMS) · csms-contractor-safety-management-system.md` | id | published | 5 | 4 | 4 | 14 | 281 | 317 |
-| 2 | `26 · Sertifikasi Sistem Manajemen Informasi Privasi ISO/IEC 27701 · sertifikasi-iso-iec-27701.md` | id | published | 12 | 11 | 11 | 38 | 1.142 | 1.190 |
+| 2 | `28 · Sertifikasi Sistem Manajemen Kecerdasan Artifisial ISO/IEC 42001 · sertifikasi-iso-iec-42001.md` | id | published | 11 | 10 | 10 | 34 |  |  |
+| 3 | `29 · ISO/IEC 42001 Artificial Intelligence Management System Certification · iso-iec-42001-certification.md` | en | published | 11 | 10 | 10 | 34 |  |  |
+| 4 | `26 · Sertifikasi Sistem Manajemen Informasi Privasi ISO/IEC 27701 · sertifikasi-iso-iec-27701.md` | id | published | 12 | 11 | 11 | 38 | 1.142 | 1.190 |
 | 3 | `27 · ISO/IEC 27701 Privacy Information Management System Certification · iso-iec-27701-certification.md` | en | published | 12 | 11 | 11 | 38 | 1.200 | 1.248 |
 | 4 | `24 · Sertifikasi Sistem Manajemen Layanan TI ISO/IEC 20000-1 · sertifikasi-iso-iec-20000-1.md` | id | published | 13 | 12 | 12 | 44 | 1.561 | 1.611 |
 | 5 | `25 · ISO/IEC 20000-1 IT Service Management System Certification · iso-iec-20000-1-certification.md` | en | published | 13 | 12 | 12 | 44 | 1.639 | 1.701 |
