@@ -52,7 +52,7 @@ const relatedCourses = (entry.data.relatedTrainingSlugs ?? []).map((slug) => {
   if (!course) throw new Error(`Article "${entry.data.slug}" references missing or unpublished training "${slug}".`);
   return {
     name: course.data.title,
-    description: course.data.metaDescription,
+    description: course.data.intro,
     path: `/trainings/${course.data.slug}/`,
   };
 });

@@ -235,7 +235,10 @@ function blockGraphNodes(
 
 export interface TrainingStructuredDataInput {
   name: string;
+  /** Intro paragraph — the on-page description that explains the training. */
   description: string;
+  /** SEO meta description for the WebPage node; falls back to description. */
+  metaDescription?: string;
   path: string;
   image?: string;
   lang?: string;
@@ -261,6 +264,7 @@ export function trainingPageJsonLd(input: TrainingStructuredDataInput) {
   const breadcrumbId = `${url}#breadcrumb`;
   const entities: Array<Record<string, unknown>> = [];
   const pageParts: Array<{ "@id": string }> = [];
+  const pageDescription = input.metaDescription ?? input.description;
 
   const relatedServices = (input.relatedServices ?? []).map((service) => {
     const serviceUrl = new URL(service.path, siteSettings.url).toString();
@@ -337,7 +341,7 @@ export function trainingPageJsonLd(input: TrainingStructuredDataInput) {
       "@id": `${url}#webpage`,
       url,
       name: input.name,
-      description: input.description,
+      description: pageDescription,
       inLanguage: input.lang ?? "id",
       mainEntity: { "@id": courseId },
       breadcrumb: { "@id": breadcrumbId },

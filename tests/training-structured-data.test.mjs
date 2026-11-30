@@ -9,7 +9,8 @@ const url = new URL(path, siteSettings.url).toString();
 test("CourseInstance uses only Schema.org properties and is linked from Course", () => {
   const entities = trainingPageJsonLd({
     name: "Pelatihan Auditor Internal FSSC 22000",
-    description: "Pelatihan auditor internal FSSC 22000.",
+    description: "Pelatihan Auditor Internal FSSC 22000 adalah program pelatihan untuk memahami audit internal FSSC 22000.",
+    metaDescription: "Pelatihan auditor internal FSSC 22000 untuk memahami persyaratan dan praktik audit.",
     path,
     blocks: [],
     schedules: [
@@ -23,7 +24,11 @@ test("CourseInstance uses only Schema.org properties and is linked from Course",
 
   const course = entities.find((entity) => entity["@type"] === "Course");
   assert.equal(course["@id"], `${url}#course`);
+  assert.equal(course.description, "Pelatihan Auditor Internal FSSC 22000 adalah program pelatihan untuk memahami audit internal FSSC 22000.");
   assert.deepEqual(course.hasCourseInstance, [{ "@id": instances[0]["@id"] }]);
+
+  const webPage = entities.find((entity) => entity["@type"] === "WebPage");
+  assert.equal(webPage.description, "Pelatihan auditor internal FSSC 22000 untuk memahami persyaratan dan praktik audit.");
 });
 
 test("content-section blocks contribute a WebPageElement anchored to the rendered section id", () => {
