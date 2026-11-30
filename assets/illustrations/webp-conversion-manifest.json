@@ -372,6 +372,14 @@
     "service-en-as9100.svg": {
       "source": "94d458d2db7eb677056362e10964eb2930b362ca10e8e481b690f1b57b979d7d",
       "output": "6fb37f456aeaa07c8c44d1a696c4a54fb72bad1dc159f7cdb3fdc54b21084a01"
+    },
+    "service-sa8000.svg": {
+      "source": "dff3039a67345afbb9a4388b132efe3828a8b703795bd40a245f639a618ae229",
+      "output": "affb2cd0521eed0af3866403dcbc6595e024ce79bceabc3aa463c4bfa9ec0402"
+    },
+    "service-en-sa8000.svg": {
+      "source": "b6e52cd77e30dcc8f5d72fbafa91d86b35bf2e30d0c1b440434b6c15a787ab21",
+      "output": "6203570b6837728475c20be39b6aeb6fd0842555dcfcdbf8435e1e84560717c5"
     }
   }
 }

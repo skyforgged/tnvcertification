@@ -61,9 +61,14 @@ Setiap submenu/accordion memiliki referensi tersendiri. Sumber primer digunakan 
 - **Catatan penulisan:** bedakan 9100 (organisasi penerbangan/antariksa/pertahanan), 9110 (pemeliharaan penerbangan), dan 9120 (distributor/stockist). Jangan mengklaim PT. Intiprima Sertifikasi sebagai penerbit sertifikat ICOP tanpa bukti pengakuan dan ruang lingkup CB yang berlaku.
 - **Kompetitor:** [NQA Indonesia — Standards](https://www.nqa.com/en-id/certification/standards) (layanan aerospace, AS9100/AS9110/AS9120); [SGS — Certification Process](https://www.sgs.com/en-gb/our-company/about-sgs/sgs-in-united-kingdom/your-certification-process-explained) (layanan aerospace).
 
-### SA8000 — Referensi
-- **Pemilik standar:** [Social Accountability International — SA8000](https://sa-intl.org/programs/sa8000/) (persyaratan, program, dan sumber resmi SA8000).
-- **Kompetitor/pembanding:** [NQA — Certification Schemes](https://www.nqa.com/en-us/certification/standards/) (katalog standar dan skema sosial jika tersedia pada scope layanan); [IRCA — Certification Schemes](https://www.quality.org/schemes) (kategori Social Systems dan SA8000 sebagai pembanding skema).
+### SA8000:2026 — Referensi (ditinjau 30 November 2026)
+- **Pemilik standar:** [Social Accountability International — SA8000 Standard](https://sa-intl.org/programs/sa8000/) (tujuh prinsip pekerjaan layak dan sepuluh kriteria sistem manajemen); [SA8000:2026 Standard](https://sa-intl.org/resources/sa8000-standard/) (edisi aktif dan teks standar resmi).
+- **Transisi edisi:** [SAI — Certification Program Timeline](https://sa-intl.org/sa8000-certification-program-timeline/) (jadwal transisi SA8000:2014 ke SA8000:2026; diperbarui 16 Oktober 2026).
+- **Akreditasi dan otorisasi CAB:** [SAAS — Accredited Conformity Assessment Bodies](https://sa-intl.org/resources/sa8000-accredited-conformity-assessment-bodies/) (hanya CAB yang tercantum dengan status akreditasi valid dan ruang lingkup relevan yang dapat menerbitkan sertifikat SA8000 yang diakui).
+- **Proses organisasi:** [SAI — Certification: Getting Started](https://sa-intl.org/resources/sa8000-getting-started/) (registrasi SAI Database, self-assessment, dan pemilihan CAB).
+- **Materi teknis:** [SAI — Indicator Library](https://sa-intl.org/resources/sa8000-indicator-library/) (indikator non-normatif); [SAAS — Document Library](https://sa-intl.org/resources/saas-document-library/) (prosedur dan dokumen skema).
+- **Kompetitor/pembanding:** [Bureau Veritas — SA8000 Certification Process](https://certification.bureauveritas.com/sa8000-certification-process) (struktur program, pendaftaran database, audit, surveillance, dan recertification).
+- **Catatan editorial:** SA8000 diterbitkan SAI dan bukan standar ISO. PT. Intiprima Sertifikasi dapat memberikan informasi serta fasilitasi administratif, tetapi audit dan sertifikat SA8000 yang diakui hanya berasal dari CAB yang terakreditasi SAAS. Verifikasi status, negara, dan persetujuan audit SA8000:2026 pada daftar SAAS saat pengajuan.
 
 ### ISO 15189 — Referensi
 - **Sumber primer:** [ISO — Popular Standards](https://www.iso.org/popular-standards.html) (rujukan keluarga standar ISO dan pencarian metadata ISO 15189; verifikasi edisi yang berlaku).
