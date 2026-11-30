@@ -118,7 +118,7 @@ blocks:
     surface: "navy"
     eyebrow: "Jalur akreditasi"
     title: "Tahapan umum pengajuan akreditasi melalui KAN"
-    description: "Alur aktual mengikuti kebijakan, formulir, dan prosedur KAN yang berlaku saat pengajuan. Secara umum, laboratorium menetapkan ruang lingkup, mengajukan permohonan dan informasi yang diminta, menjalani telaah dokumen serta asesmen, menindaklanjuti temuan, lalu menunggu keputusan KAN. Jadwal, biaya, tim asesmen, dan dokumen harus dikonfirmasi melalui kanal resmi KAN."
+    description: "Alur aktual mengikuti kebijakan, formulir, dan prosedur KAN yang berlaku saat pengajuan. Jalur akreditasi fasilitas pelayanan kesehatan yang ditetapkan Kementerian Kesehatan melalui Lembaga Penyelenggara Akreditasi (LPA) merupakan program tersendiri dan tidak boleh disamakan dengan akreditasi kompetensi ISO 15189 oleh KAN. Secara umum, pengajuan ISO 15189 kepada KAN mencakup penetapan ruang lingkup, permohonan, telaah dokumen, asesmen, tindak lanjut temuan, dan keputusan KAN. Jadwal, biaya, tim asesmen, dan dokumen harus dikonfirmasi melalui kanal resmi KAN."
     items:
       - title: "Penetapan ruang lingkup"
         description: "Petakan lokasi, bidang pemeriksaan, metode, personel, fasilitas, peralatan, dan aktivitas POCT yang diajukan."
@@ -173,7 +173,7 @@ blocks:
       - question: "Apakah POCT termasuk dalam ISO 15189:2022?"
         answer: "Ya. Persyaratan POCT telah diintegrasikan ke ISO 15189:2022. Laboratorium menetapkan pengendalian program dan tanggung jawab atas operator, perangkat, mutu hasil, serta rekamannya."
       - question: "Siapa yang memberikan keputusan akreditasi di Indonesia?"
-        answer: "KAN merupakan badan akreditasi nasional Indonesia. KAN atau badan akreditasi lain yang berwenang sesuai skema melakukan penilaian dan menetapkan keputusan akreditasi secara independen."
+        answer: "Untuk akreditasi kompetensi ISO 15189 dalam skema akreditasi laboratorium, KAN merupakan badan akreditasi nasional Indonesia dan menetapkan keputusan secara independen. Akreditasi fasilitas pelayanan kesehatan oleh LPA yang ditetapkan Kementerian Kesehatan adalah jalur berbeda dengan dasar dan tujuan tersendiri."
       - question: "Apakah PT. Intiprima Sertifikasi menerbitkan sertifikat akreditasi KAN?"
         answer: "Tidak. Sertifikat atau keputusan akreditasi diterbitkan oleh badan akreditasi yang berwenang. PT. Intiprima Sertifikasi dapat menyediakan informasi dan fasilitasi administratif sesuai peran serta perjanjian layanan yang berlaku."
       - question: "Apakah laboratorium dapat memastikan akreditasi akan diberikan?"
