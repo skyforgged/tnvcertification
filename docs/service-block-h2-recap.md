@@ -1,18 +1,18 @@
 # Rekap isi konten service per entri
 
-Rekap diperbarui 2026-11-30 dari 31 entri di `src/content/services/` setelah status publikasi semua draft diubah menjadi `draft: false` (basis `upstream/main` `f41bbff` setelah publikasi IATF 16949). Tabel di bawah diurutkan dari konten paling sedikit ke paling banyak, sehingga entri yang perlu diperluas berada di atas.
+Rekap diperbarui 2026-11-30 dari 33 entri di `src/content/services/` setelah publikasi AS9100 / EN9100. Tabel di bawah diurutkan dari konten paling sedikit ke paling banyak, sehingga entri yang perlu diperluas berada di atas.
 
 ## Temuan singkat
 
-- 31 entri terdiri dari 16 layanan published berbahasa Indonesia dan 15 layanan published berbahasa Inggris. Tidak ada entri yang berstatus draft.
+- 33 entri terdiri dari 17 layanan published berbahasa Indonesia dan 16 layanan published berbahasa Inggris. Tidak ada entri yang berstatus draft.
 - Entri paling minim adalah `1 · Penilaian Contractor Safety Management System (CSMS)`: 5 blok, 4 H2, 14 H3, dan 281 kata isi di luar `hero`. Entri ini kini tampil di situs publik.
 - Dua entri ISO/IEC 27701 yang ditambahkan upstream pada putaran ini sudah ikut dipublikasikan: 12 blok, 11 H2, dan 38 H3 per entri, dengan 1.142 kata (ID) serta 1.200 kata (EN) di luar `hero`.
 - Dua entri ISO/IEC 20000-1 yang ditambahkan upstream setelah putaran awal juga ikut dipublikasikan: 13 blok, 12 H2, dan 44 H3 per entri, dengan 1.561 kata (ID) serta 1.639 kata (EN) di luar `hero`.
 - Dua entri IATF 16949 yang ditambahkan upstream sebagai draft kini dipublikasikan: 12 blok, 11 H2, dan 46 H3 per entri, dengan 1.657 kata (ID) serta 1.701 kata (EN) di luar `hero`.
 - Entri published paling minim berikutnya adalah dua entri ISO/IEC 42001 (987 dan 1.022 kata), dua entri ISO/IEC 27701 (1.142 dan 1.200 kata), dua entri ISO/IEC 20000-1 (1.561 dan 1.639 kata), dua entri IATF 16949 (1.657 dan 1.701 kata), dan `20 · Sertifikasi Sistem Manajemen Kelangsungan Bisnis ISO 22301:2019` (1.925 kata).
 - Entri paling kaya adalah `3 · Sertifikasi Sistem Manajemen Lingkungan ISO 14001:2026`: 20 blok, 19 H2, 85 H3, dan 4.178 kata isi di luar `hero`.
-- Total seluruh entri: 493 blok, 462 H2 konten, dan 1.753 H3 konten.
-- Seluruh 31 entri kini published, mencakup ISO 9001, ISO 14001, ISO 45001, ISO/IEC 27001, ISO 50001, FSSC 22000, ISO 22000, ISO 37001, ISO 22301, ISO 13485, ISO/IEC 20000-1, ISO/IEC 27701, ISO/IEC 42001, IATF 16949, CSMS, dan SMK3. Empat standar atau skema belum memiliki entri konten; rincinya ada di bagian berikutnya.
+- Dua entri AS9100 / EN9100 yang baru ditambahkan masing-masing memiliki 11 blok, 10 H2, dan 34 H3.\n- Total seluruh entri: 515 blok, 482 H2 konten, dan 1.821 H3 konten.
+- Seluruh 33 entri kini published, mencakup ISO 9001, ISO 14001, ISO 45001, ISO/IEC 27001, ISO 50001, FSSC 22000, ISO 22000, ISO 37001, ISO 22301, ISO 13485, ISO/IEC 20000-1, ISO/IEC 27701, ISO/IEC 42001, IATF 16949, CSMS, dan SMK3. Empat standar atau skema belum memiliki entri konten; rincinya ada di bagian berikutnya.
 
 Jika yang dicari adalah entri dengan isi paling sedikit, lihat baris 1 sampai 4. CSMS masih jauh lebih ringan daripada entri lain dan menjadi kandidat utama untuk diperluas.
 
@@ -36,11 +36,11 @@ Sumber pembanding:
 
 Kasus khusus: **ISO 31000** memang tercantum di `docs/sub-menu-certification.md`, tetapi dokumen yang sama menyatakan standar itu adalah pedoman manajemen risiko dan bukan standar sertifikasi. Karena itu ISO 31000 tidak dihitung sebagai layanan yang "belum dibuat" dan tidak seharusnya dibuatkan halaman sertifikasi.
 
-IATF 16949, ISO/IEC 20000-1, ISO/IEC 27701, ISO/IEC 42001, ISO 22000, ISO 37001, ISO 22301, dan ISO 13485 sudah dikeluarkan dari daftar karena kini memiliki entri konten service. Status ISO/IEC 27701, ISO/IEC 42001, ISO 22000, ISO 37001, ISO 22301, dan ISO 13485 di `src/data/certification-schemes.ts` masih `planned` dengan `edition: null`; ketidaksesuaian antara katalog dan konten ini perlu diverifikasi penulis.
+AS9100 / EN9100, IATF 16949, ISO/IEC 20000-1, ISO/IEC 27701, ISO/IEC 42001, ISO 22000, ISO 37001, ISO 22301, dan ISO 13485 sudah dikeluarkan dari daftar karena kini memiliki entri konten service. Status ISO/IEC 27701, ISO/IEC 42001, ISO 22000, ISO 37001, ISO 22301, dan ISO 13485 di `src/data/certification-schemes.ts` masih `planned` dengan `edition: null`; ketidaksesuaian antara katalog dan konten ini perlu diverifikasi penulis.
 
 Catatan status: enam skema yang sudah memiliki entri tetapi masih berstatus `planned` di `src/data/certification-schemes.ts` adalah ISO/IEC 27701, ISO/IEC 42001, ISO 22000, ISO 37001, ISO 22301, dan ISO 13485; semuanya dengan `edition: null` dan catatan verifikasi. Kata **belum dibuat** di tabel di atas hanya berarti belum ada entri konten service, bukan rekomendasi untuk langsung membuat atau mempublikasikan halaman. Sebelum entri dibuat, edisi, cakupan akreditasi, otorisasi, dan model layanan harus diverifikasi sesuai `docs/service-taxonomy-design.md`.
 
-## Cara menghitung
+## Tambahan terbaru — AS9100 / EN9100\n\n| Entri | Bahasa | Status | Blok | H2 | H3 |\n|---|---|---|---:|---:|---:|\n| `34 · Layanan Sertifikasi Sistem Manajemen Mutu Dirgantara AS9100 / EN9100 · layanan-sertifikasi-as9100-en9100.md` | id | published | 11 | 10 | 34 |\n| `35 · AS9100 / EN9100 Aerospace Quality Management System Certification Services · as9100-en9100-certification-services.md` | en | published | 11 | 10 | 34 |\n\n## Cara menghitung
 
 - **Blok** adalah panjang array `blocks` di frontmatter, termasuk `hero`.
 - **Non-hero** adalah jumlah blok setelah `hero` dibuang.
