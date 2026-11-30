@@ -312,6 +312,14 @@
     "service-en-iso9001-2026.svg": {
       "source": "5a62ccffa32f2fd2b03ffe032493586fe0d3bb865b5863b87a01d4d7f5347016",
       "output": "e37614da093d1fddd47187950e8d1374f6fd3ed5160df152589f6444c7106414"
+    },
+    "service-en-iso-13485.svg": {
+      "source": "0dfc4d5b6b5bc5cd4c22371f6a30454cfe269299fee72b34910410034c5d677e",
+      "output": "26023ae9b66f587888bd499df647e68a621d920eade1c959a3692f10bc3536a2"
+    },
+    "service-iso-13485.svg": {
+      "source": "63e5fbb5e51ea6f892f0c8967b0700c07a0ecb53b039d357c5c24209a1f43f0e",
+      "output": "f3ba48263dbb66c1dfc73add58e61ea2e1d68ddc0abb65949eeb555ea3aea9f9"
     }
   }
 }

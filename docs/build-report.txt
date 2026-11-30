@@ -7,9 +7,10 @@ File ini ditimpa seluruhnya pada 2026-11-30 agar insiden lama tidak terbaca seba
 - Awal sinkronisasi: `main` lokal dan fork di `217d2a0`; setelah fetch, `upstream/main` = `d4a300d` (6 commit: merge PR #54, perluasan ISO 50001, dan empat halaman service Inggris).
 - Saat perbaikan disiapkan, upstream maju ke `01fa24b` (21 commit tambahan) dengan perbaikan konten yang setara. PR fork #55 ditutup tanpa merge karena basisnya berubah.
 - PR fork #56 juga ditutup tanpa merge; upstream mengambil alih pembaruan dokumentasi melalui `4ae7769` dan `1061f2f`.
-- PR fork #57 merged upstream sebagai `82f4f3b`.
-- Sinkronisasi terakhir: `upstream/main` maju 30 commit dari `1061f2f` ke `81cb5df`, menambahkan halaman ISO 22000, ISO 37001, ISO 22301, dua draft SMK3, ilustrasinya, dan perbaikan editorial terkait. `main` lokal di-fast-forward ke `81cb5df`.
-- Gate diulang di `81cb5df` dengan hasil hijau. Detail di bagian "Hasil gate akhir".
+- PR fork #57 merged upstream sebagai `82f4f3b`; PR fork #58 merged sebagai `2a58295`.
+- Sinkronisasi sebelumnya: `upstream/main` maju 30 commit dari `1061f2f` ke `81cb5df`, menambahkan halaman ISO 22000, ISO 37001, ISO 22301, dua draft SMK3, ilustrasinya, dan perbaikan editorial terkait.
+- Sinkronisasi terakhir: `upstream/main` maju 5 commit dari `81cb5df` ke `10197e2`, menambahkan dua draft ISO 13485 master ilustrasi, dan pendaftaran aset di `docs/illustration-library/asset-register.md`. `main` lokal di-fast-forward ke `10197e2`.
+- Gate diulang di `81cb5df` dan `10197e2` dengan hasil hijau. Detail di bagian "Hasil gate akhir".
 
 ## Insiden sebelumnya (sudah selesai)
 
@@ -65,13 +66,13 @@ Yang terkena: `fssc-22000-certification.md`, `iso-45001-certification.md`, `iso-
 
 ### 8. Dokumentasi tertinggal dari konten
 
-- Rekap dan build report sebelumnya menggambarkan 13 entri dan 618 test, padahal `81cb5df` memiliki 21 entri service dan 664 test.
-- Rekap sekarang memuat 21 entri (9 published ID, 9 published EN, 3 draft), total 359 blok, 338 H2, dan 1.295 H3. Kesemua 21 baris diverifikasi ulang dengan metode hitung yang terdokumentasi.
-- Daftar "Layanan yang belum dibuat" menyusut dari 12 menjadi 9 karena ISO 22000, ISO 37001, dan ISO 22301 kini memiliki entri.
+- Rekap dan build report sebelumnya menggambarkan 13 entri dan 618 test, padahal `10197e2` memiliki 23 entri service dan 674 test.
+- Rekap sekarang memuat 23 entri (9 published ID, 9 published EN, 5 draft), total 393 blok, 370 H2, dan 1.411 H3. Kesemua 23 baris diverifikasi ulang dengan metode hitung yang terdokumentasi.
+- Daftar "Layanan yang belum dibuat" menyusut dari 12 menjadi 8 karena ISO 22000, ISO 37001, ISO 22301, dan ISO 13485 kini memiliki entri.
 
 ### 9. Status katalog belum mengikuti konten — perlu keputusan penulis
 
-- ISO 22000, ISO 37001, dan ISO 22301 sudah punya entri service, tetapi `src/data/certification-schemes.ts` masih mencatat `status: "planned"` dan `edition: null` untuk ketiganya.
+- ISO 22000, ISO 37001, ISO 22301, dan ISO 13485 sudah punya entri service, tetapi `src/data/certification-schemes.ts` masih mencatat `status: "planned"` dan `edition: null` untuk keempatnya.
 - Ini dicatat sebagai ketidaksesuaian, bukan diperbaiki diam-diam. Penulis perlu memutuskan apakah status katalog harus diperbarui setelah edisi, akreditasi, dan otorisasi diverifikasi.
 
 ### 10. Build final sempat gagal karena PATH
@@ -80,7 +81,13 @@ Yang terkena: `fssc-22000-certification.md`, `iso-45001-certification.md`, `iso-
 - Penyebabnya: shim `pnpm` berada di `/tmp/opencode/bin`, tetapi variabel `PATH` pada pemanggilan shell itu tidak menyertakan direktori tersebut. Test dan gate sebelumnya lolos karena menjalankan `export PATH=/tmp/opencode/bin:$PATH`.
 - Setelah `PATH` dikembalikan, build exit `0`, 131 halaman, `dist/` dan sitemap lengkap. Gate final diulang dengan hasil sama. Tidak ada perubahan kode atau konfigurasi yang diperlukan.
 
-## Hasil gate akhir pada `81cb5df`
+### 11. Aset WebP dan manifest ISO 13485 belum ikut saat master SVG ditambahkan
+
+- Commit `149bcf4`, `7728629`, dan `b49f51f` menambahkan master SVG serta pendaftaran aset, tetapi belum menyertakan `public/images/illustrations/service-iso-13485.webp`, `public/images/illustrations/service-en-iso-13485.webp`, dan dua entri pada `assets/illustrations/webp-conversion-manifest.json`.
+- `prebuild` (`pnpm images:illustrations`) membangkitkan keduanya saat gate dijalankan, sehingga `git status` menjadi kotor. Hash SHA-256 berkas hasil sesuai dengan entri manifest.
+- Kedua berkas WebP dan pembaruan manifest kini di-commit agar tree bersih dan hasil build dapat direproduksi. Master SVG tidak diubah.
+
+## Hasil gate akhir pada `10197e2`
 
 | Gate | Exit |
 |---|---:|
@@ -93,7 +100,7 @@ Yang terkena: `fssc-22000-certification.md`, `iso-45001-certification.md`, `iso-
 | `npm run audit:page-images` | 0 |
 | `npm run audit:headings` | 0 |
 
-- **664/664 test lulus, 0 gagal** pada putaran ini; tidak ada kegagalan test yang perlu diperbaiki.
+- **674/674 test lulus, 0 gagal** pada putaran ini; tidak ada kegagalan test yang perlu diperbaiki.
 - **131 halaman** dibangun; audit SEO memeriksa 131 HTML / 113 canonical unik.
 - Audit blok: 410 section pada 59 halaman. Audit gambar: 113 URL, satu gambar utama per URL, unik lintas grup arsip. Audit heading: 131 halaman.
 - `dist/` berada di docroot, bukan di worktree OpenCode.
@@ -101,7 +108,7 @@ Yang terkena: `fssc-22000-certification.md`, `iso-45001-certification.md`, `iso-
 ## Yang belum diverifikasi
 
 - Status CI GitHub tidak diklaim; check run tidak dijadikan dasar klaim keberhasilan.
-- Empat aset ilustrasi SVG awal dan aset baru untuk ISO 22000, ISO 37001, ISO 22301, serta SMK3 masih menunggu keputusan penulis (poin 7).
+- Empat aset ilustrasi SVG awal dan aset baru untuk ISO 22000, ISO 37001, ISO 22301, SMK3, serta master ISO 13485 masih menunggu keputusan penulis (poin 7).
 
 ## Checklist sebelum commit berikutnya
 
