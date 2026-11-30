@@ -121,7 +121,7 @@ blocks:
   - type: "howto"
     id: "as9100-alur"
     layout: "timeline"
-    title: "Tahapan fasilitasi pengajuan sertifikasi"
+    title: "Proses sertifikasi secara umum"
     steps:
       - title: "Penjajakan ruang lingkup"
         description: "PT. Intiprima Sertifikasi mengumpulkan informasi tentang aktivitas, produk, lokasi, proses desain/manufaktur, pelanggan, dan standar 9100-series yang relevan."
@@ -144,7 +144,7 @@ blocks:
       - question: "Apakah distributor harus menggunakan AS9100?"
         answer: "Tidak selalu. Aktivitas distributor/stockist dapat lebih sesuai dengan 9120, sedangkan organisasi pemeliharaan penerbangan dapat memerlukan 9110. Penentuan harus berdasarkan kegiatan dan persyaratan pelanggan."
       - question: "Apakah PT. Intiprima Sertifikasi menerbitkan sertifikat AS9100 atau EN9100?"
-        answer: "PT. Intiprima Sertifikasi menyediakan informasi dan fasilitasi pengajuan. Audit serta keputusan sertifikasi dilakukan oleh CB yang terakreditasi dan diakui dalam skema IAQG ICOP. Kami tidak menyatakan diri sebagai penerbit sertifikat ICOP tanpa pengakuan dan ruang lingkup yang sesuai."
+        answer: "PT. Intiprima Sertifikasi menyediakan informasi dan fasilitasi pengajuan. Audit serta keputusan sertifikasi dilakukan oleh lembaga sertifikasi yang terakreditasi dan diakui dalam skema IAQG ICOP. Sertifikat ICOP diterbitkan oleh lembaga tersebut setelah penilaian dan peninjauan independen."
       - question: "Apakah sertifikat dapat dijamin terbit?"
         answer: "Tidak. Penerbitan sertifikat bergantung pada hasil audit, penyelesaian ketidaksesuaian, peninjauan independen, dan keputusan CB yang berwenang."
       - question: "Apa itu OASIS?"
@@ -153,7 +153,7 @@ blocks:
     id: "as9100-rujukan"
     surface: "white"
     eyebrow: "Sumber primer"
-    title: "Rujukan resmi AS9100 / EN9100"
+    title: "Referensi resmi"
     items:
       - title: "IAQG — Published Standards"
         description: "Register standar 9100-series dan dokumen standar yang diterbitkan IAQG."
@@ -175,4 +175,6 @@ blocks:
     link:
       label: "Lihat seluruh layanan"
       url: "/services/"
+relatedArticles:
+  title: "Artikel terkait"
 ---

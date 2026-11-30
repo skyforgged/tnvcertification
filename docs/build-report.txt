@@ -1,79 +1,44 @@
-# Build report — putaran publikasi dan sinkronisasi 2026-11-30
+# Build report — putaran sinkronisasi AS9100 / EN9100 2026-11-30
 
 File ini ditimpa seluruhnya pada akhir putaran. Isinya hanya mencatat kondisi, masalah, dan hasil verifikasi untuk pekerjaan ini. `docs/reviews/` tidak disentuh.
 
 ## Konteks dan kronologi ref
 
-- Awal: `main`, `origin/main`, dan `upstream/main` berada di `10197e2`.
-- Upstream bergerak ke `8496c2d` (PR #59 merged; dua draft ISO/IEC 20000-1 ditambahkan). Cabang kerja `publish-all-drafts` di-rebase ke commit ini.
-- Upstream bergerak ke `f872547` (dua entri ISO/IEC 27701 + master SVG). Perbaikan masuk upstream lewat PR #61 sebagai `54188f8`.
-- Upstream bergerak ke `5dd00fc` (dua entri ISO/IEC 42001 + aset + rekap). Perbaikan masuk upstream lewat PR #62 sebagai `bb0f18e`.
-- Upstream bergerak ke `f41bbff` (9 commit: dua draft IATF 16949, master SVG, WebP, dan catatan batas publikasi). `main` lokal di-fast-forward ke commit ini.
-- Permintaan penulis: sinkronkan `main` dengan `upstream/main`, jalankan test, commit jika ada perbaikan, build ke `dist/`, lalu push. Untuk draft IATF yang sengaja ditahan upstream, penulis memutuskan: **perbaiki masalahnya dan publikasikan**.
+- Sebelum putaran ini: `main`, `origin/main`, dan `upstream/main` berada di `13ec1ff`. Logo baru sudah masuk upstream lewat PR #64 (`fe6c5dc`), termasuk perbaikan viewBox `512×287` dari commit `bb2d68a`.
+- `git fetch --all --prune` menunjukkan `upstream/main` bergerak ke `dacaf09` (15 commit: dua entri service AS9100 / EN9100 ID-EN, master SVG, manifest, register, CTA, dan beberapa koreksi rekap).
+- `main` lokal di-fast-forward ke `dacaf09`; fork `origin/main` di-push dari `13ec1ff` ke `dacaf09`.
+- Permintaan penulis: sinkronkan `main` dengan `upstream/main`, jalankan test, commit jika ada perbaikan, build ke `dist/`, lalu push.
 - Semua perintah dijalankan dari `/www/wwwroot/tnvcertification` dengan `PATH=/tmp/opencode/bin:$PATH` agar `pnpm` tersedia pada `prebuild`.
 
 ## Masalah yang ditemukan dan perbaikannya
 
-### Putaran awal (`10197e2` → `8496c2d`)
+1. **Build gagal pada `astro:build:done` (CONTENT-003 dan CONTENT-008).** Entri `as9100-en9100-certification-services.md` memakai intro yang diawali kata jamak `provide`, bukan `<judul> is`, dan `featuredImage.alt` memakai `are illustrated by`, bukan copy dengan `is`. Intro diubah menjadi `<judul> is an information and application facilitation service ...`; alt diubah menjadi `<judul> is illustrated by ...` dan tetap lebih pendek dari intro.
+2. **Kedua entri AS9100 tidak mendeklarasikan `relatedArticles.title`.** Test `service-content-frontmatter.test.mjs` gagal untuk kedua berkas. Ditambahkan `Artikel terkait` pada entri ID dan `Related articles` pada entri EN, mengikuti pola entri published lainnya.
+3. **Judul dua blok wajib tidak sesuai kontrak entri published.** Entri ID memakai `Tahapan fasilitasi pengajuan sertifikasi` dan `Rujukan resmi AS9100 / EN9100`; entri EN memakai `Steps in the certification application facilitation process` dan `Official AS9100 / EN9100 references`. Keduanya diselaraskan menjadi `Proses sertifikasi secara umum` / `Referensi resmi` dan `Certification process overview` / `Official references` tanpa mengubah isi blok. Test kontrak tidak dilonggarkan.
+4. **Manifest konversi WebP AS9100 memuat hash yang tidak cocok dengan aset aktual.** Entri `service-as9100.svg` dan `service-en-as9100.svg` memiliki fingerprint/output lama. Pipeline `pnpm images:illustrations` (lewat `prebuild`) menghitung ulang keduanya dari master SVG yang ada.
+5. **Dua berkas WebP AS9100 tidak ikut di-commit upstream.** `public/images/illustrations/service-as9100.webp` dan `service-en-as9100.webp` hanya muncul sebagai berkas untracked serta tidak ada di `git ls-tree HEAD`. Keduanya dihasilkan pipeline dari master SVG (1600×900, ~24 KB) dan dimasukkan ke perbaikan.
+6. **FAQ kedua entri memuat disclaimer otorisasi internal.** Kalimat `Kami tidak menyatakan diri sebagai penerbit sertifikat ICOP tanpa pengakuan dan ruang lingkup yang sesuai` / `We do not represent ourselves as an ICOP certificate issuer without the relevant recognition and scope` dilarang untuk konten publik. Keduanya ditulis ulang menjadi penjelasan faktual bahwa audit, keputusan, dan penerbitan sertifikat ICOP dilakukan oleh lembaga sertifikasi yang terakreditasi dan diakui dalam skema IAQG ICOP.
+7. **Satu test gagal karena artefak `dist/` lama.** `paginated schedule URLs have no fabricated sitemap lastmod` mengeluhkan `build must emit a sitemap` ketika gate dijalankan sebelum build segar. Setelah `npm run build` dijalankan lebih dulu dari docroot, test lulus tanpa perubahan kode test.
 
-1. **Tujuh entri masih berstatus draft.** Lima layanan (CSMS, SMK3 ID/EN, ISO 13485 ID/EN) dan dua artikel pengendalian dokumen (ID/EN) diubah menjadi `draft: false`.
-2. **Dua artikel tidak memenuhi syarat entri terbit.** `pubDate` dan `featuredImage` hilang (CONTENT-007/CONTENT-012). Keduanya diberi `pubDate: 2026-11-30T00:00:00Z`, gambar utama unik, dan alt teks sesuai aturan.
-3. **Gambar utama CSMS mengarah ke berkas yang tidak ada.** Nilainya `/images/articles/0004.jpg`; dibuat aset baru dan diarahkan ke `/images/illustrations/service-csms-assessment.webp`.
-4. **Tiga master SVG ilustrasi baru belum ada.** Dibuat `article-document-control.svg`, `article-en-document-control.svg`, dan `service-csms-assessment.svg`; WebP dihasilkan lewat `pnpm images:illustrations`, manifest diperbarui, register memakai ILL-083–ILL-085. Tidak ada image generator berbayar yang dipakai.
-5. **Pasangan artikel Inggris memakai slug berbeda dari versi Indonesia.** `0011-iso-9001-document-control-en.md` diganti menjadi `0011-pengendalian-dokumen-iso-9001-en.md` dengan slug `pengendalian-dokumen-iso-9001` agar hreflang konsisten.
-6. **Sepuluh ID blok artikel Inggris tidak memakai akhiran `-en`.** Semua diselaraskan dengan konvensi pasangan terjemahan.
-7. **Kontrak judul blok service published tidak terpenuhi.** CSMS dan kedua entri SMK3 sebelumnya lolos karena masih draft. Ditambahkan blok proses dan referensi resmi yang substansial; judul lama diselaraskan dengan kontrak.
-8. **Audit keunikan gambar menolak pagination artikel.** `archiveImageGroup()` hanya menangani pagination jadwal. Fungsi diperluas ke arsip artikel ID/EN, dengan test yang diubah lebih dulu untuk menuntut perilaku itu.
-9. **Test lama menolak kondisi terbit.** Pengecekan “artikel harus draft” diganti menjadi pengecekan metadata terbit; hitungan artikel EN 9 → 10, daftar slug, pagination halaman 2, dan referensi ID register disesuaikan. Test baru `tests/published-content-flags.test.mjs` ditulis lebih dulu dan gagal sesuai RED sebelum perbaikan.
-10. **Lint menemukan variabel tak terpakai** pada test baru. Perbaikan dengan menyederhanakan filter dan membatasi pemeriksaan metadata pada entri editorial.
-11. **Upstream menambahkan dua draft ISO/IEC 20000-1 saat perubahan awal selesai.** Cherry-pick menimbulkan konflik manifest, register, dan kedua dokumen. Rebase ke `8496c2d` dipilih; konflik diselesaikan dengan menggabungkan entri dari kedua sisi. Kedua draft ikut dipublikasikan.
-12. **Judul blok proses ISO/IEC 20000-1 tidak sesuai kontrak.** `Gambaran proses sertifikasi` / `Overview of the certification process` diganti menjadi `Proses sertifikasi secara umum` / `Certification process overview`.
-13. **Copy status layanan dan disclaimer otorisasi internal dilarang.** FAQ/CTA ISO/IEC 20000-1 ditulis ulang sebagai penjelasan faktual tentang ruang lingkup, perjanjian tingkat layanan, dan tahapan penilaian.
-14. **Intro dan alt ISO/IEC 20000-1 melanggar CONTENT-003/CONTENT-008.** Keduanya diperbaiki agar diawali judul penuh + `adalah` / `is`; WebP yang belum ada di worktree dihasilkan lewat pipeline.
-15. **Dua WebP ISO 13485 hilang setelah cherry-pick ke branch baru.** Keduanya dibuat ulang dengan pipeline yang sama sebelum gate dijalankan ulang.
+## Perbaikan yang tidak dilakukan
 
-### Putaran ISO/IEC 27701 (`f872547`, PR #61)
-
-16. **Frontmatter kedua entri tidak ditutup.** Tidak ada delimiter `---` penutup dan `relatedArticles.title`, sehingga parser test membaca `blocks` sebagai kosong. Keduanya ditambahkan (`Artikel terkait` / `Related articles`).
-17. **Istilah konsultasi dilarang.** `jasa konsultasi` / `consultancy` pada deskripsi blok audit ditulis ulang menjadi penjelasan bahwa audit tidak mengambil alih tanggung jawab pengelolaan privasi organisasi.
-18. **Judul blok proses tidak sesuai kontrak published.** Diubah menjadi `Proses sertifikasi secara umum` / `Certification process overview`; blok `link-grid` referensi resmi ditambahkan dengan tautan ISO OBP untuk ISO/IEC 27701:2025.
-19. **WebP dan manifest ISO/IEC 27701 belum ada.** Upstream hanya mengirim master SVG dan catatan “WebP conversion pending repository binary upload”. Kedua WebP dibuat lewat pipeline, manifest diperbarui, dan catatan register diselaraskan.
-
-### Putaran ISO/IEC 42001 (`5dd00fc`, PR #62)
-
-20. **WebP ISO/IEC 42001 yang di-commit upstream adalah berkas 480×320 VP8 berukuran ~1,7 KB**, jauh lebih kecil dan berbeda format dari aset lain. Kedua berkas dihasilkan ulang dari master SVG lewat `pnpm images:illustrations` menjadi ~25 KB, 1600×1067 dengan alpha.
-21. **Manifest konversi tidak memuat entri `service-iso-iec-42001.svg` dan `service-en-iso-iec-42001.svg`.** Kedua entri ditambahkan oleh pipeline dengan hash sumber/output aktual.
-22. **Rekap tidak konsisten dengan 29 entri.** Total blok ditulis 467 (aktual 469), ISO/IEC 42001 tidak masuk daftar cakupan, baris ID memakai 765/874 kata (aktual 987/1.030), dan baris EN kosong kolom katanya (aktual 1.022/1.066). Semua dikoreksi dari hitungan aktual.
-23. **Catatan status katalog pada rekap keliru dan belum menyebut ISO/IEC 42001.** Diperjelas bahwa enam skema yang sudah punya entri (ISO/IEC 27701, ISO/IEC 42001, ISO 22000, ISO 37001, ISO 22301, ISO 13485) masih `planned` dengan `edition: null`, sedangkan lima skema pada tabel “belum dibuat” memang tidak ada di `certification-schemes.ts`.
-24. **Build report masih memuat angka gate putaran 27701.** File ditimpa seluruhnya dengan hasil gate terbaru.
-
-### Putaran IATF 16949 (`f41bbff`)
-
-25. **Dua entri IATF 16949 sengaja dikirim sebagai `draft: true`** dengan catatan bahwa sertifikat hanya diterbitkan lewat lembaga yang diakui IATF. Test `no content entry remains a draft` dari putaran awal karenanya gagal. Setelah penulis memutuskan “perbaiki masalahnya, publikasikan”, kedua entri diubah menjadi `draft: false`; test tidak dilonggarkan.
-26. **WebP IATF adalah stub 400×267 / ~2,4–2,5 KB dengan nama berkas yang tidak sesuai pipeline** (`service-iatf-16949-id.webp` dan `service-iatf-16949-en.webp`). Kedua stub dihapus; pipeline menghasilkan `service-iatf-16949.webp` dan `service-en-iatf-16949.webp` (1600×1067, ~21–22 KB). Manifest diperbarui otomatis dan dua baris register diselaraskan dengan nama berkas baru.
-27. **Frontmatter kedua entri tidak memenuhi syarat entri terbit.** Setelah status diubah, test published-content-flags dan validasi isi tetap dijalankan; tidak ada pelanggaran CONTENT-003/CONTENT-008/CONTENT-013 karena intro, alt, judul blok, dan referensi resmi sudah sesuai kontrak.
-28. **Rekap dan build report lebih lanjut tertinggal satu putaran.** Rekap diperbarui dari 29 menjadi 31 entri (16 ID, 15 EN; 493 blok, 462 H2, 1.753 H3), daftar “belum dibuat” kembali menjadi empat skema, dan build report ditimpa dengan angka gate terbaru.
-
-## Masalah yang masih perlu keputusan penulis
-
-- `src/data/certification-schemes.ts` masih mencatat enam skema yang sudah memiliki entri published sebagai `status: "planned"` dengan `edition: null`. IATF 16949 tidak tercantum di berkas katalog tersebut. Tidak diubah di sini karena menyangkut status katalog resmi.
-- Empat skema pada daftar “Layanan yang belum dibuat” di `docs/service-block-h2-recap.md` masih belum memiliki entri konten.
-- Publikasi IATF 16949 mengikuti keputusan penulis putaran ini dan menggantikan catatan batas publikasi dari upstream `f41bbff`; dasar pengakuan IATF perlu tetap diverifikasi penulis sebelum klaim komersial.
-- Status CI GitHub tidak diklaim sukses; yang diverifikasi adalah gate lokal.
+- `docs/service-block-h2-recap.md` dari upstream sengaja mempertahankan tabel peringkat kata untuk 31 entri dan menaruh dua entri AS9100 di bagian tambahan terpisah (`docs: clarify AS9100 word-count ranking scope`). Tidak diubah di putaran ini.
+- `src/data/certification-schemes.ts` masih mencatat sejumlah skema yang sudah memiliki entri published sebagai `status: "planned"` dengan `edition: null`. Ini memerlukan keputusan penulis dan tidak diubah di sini.
+- `public/tnv-system-cert.svg` dan `docs/reviews/` tetap tidak disentuh dan tidak di-commit.
 
 ## Hasil gate akhir
 
-Semua delapan gate exit `0` (`ALL_GATES_OK`) pada kondisi akhir di atas `upstream/main` `f41bbff` setelah publikasi IATF 16949 dan perbaikan aset:
+Build segar dijalankan sebelum gate karena gate menjalankan test lebih dulu. Semua delapan gate exit `0` (`ALL_GATES_OK`) pada kondisi akhir di atas `upstream/main` `dacaf09`:
 
 | Gate | Hasil |
 |---|---|
-| `npm test` | 730/730 lulus, 0 gagal |
+| `npm test` | 742/742 lulus, 0 gagal |
 | `npm run check` | exit 0 |
 | `npm run lint` | exit 0 |
-| `npm run build` | 155 halaman dibangun |
-| `npm run audit:seo` | 155 HTML / 130 canonical unik |
-| `npm run audit:blocks` | 549 section pada 79 halaman |
-| `npm run audit:page-images` | 130 URL, satu gambar utama per URL, unik per grup |
-| `npm run audit:headings` | 155 halaman HTML |
+| `npm run build` | 158 halaman dibangun |
+| `npm run audit:seo` | 158 HTML / 132 canonical unik |
+| `npm run audit:blocks` | 567 section pada 82 halaman |
+| `npm run audit:page-images` | 132 URL, satu gambar utama per URL, unik per grup |
+| `npm run audit:headings` | 158 halaman HTML |
 
-`git diff --check` lolos. Backup `dist/` dibuat sebelum build akhir. Build akhir ke `dist/` menghasilkan 155 berkas HTML, `dist/sitemap-index.xml`, dan `dist/sitemap-0.xml`.
+`git diff --check` lolos. Backup `dist/` dibuat sebelum build akhir. Build akhir ke `dist/` menghasilkan 158 berkas HTML, `dist/sitemap-index.xml`, dan `dist/sitemap-0.xml`. Status CI GitHub tidak diklaim; yang diverifikasi adalah gate lokal.

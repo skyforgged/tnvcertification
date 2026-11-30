@@ -1,6 +1,6 @@
 ---
 title: "AS9100 / EN9100 Aerospace Quality Management System Certification Services"
-intro: "AS9100 / EN9100 Aerospace Quality Management System Certification Services provide information and application facilitation for aviation, space, and defense organizations seeking certification through a certification body recognized under the IAQG scheme."
+intro: "AS9100 / EN9100 Aerospace Quality Management System Certification Services is an information and application facilitation service for aviation, space, and defense organizations seeking certification through a certification body recognized under the IAQG scheme."
 metaDescription: "Explore AS9100 Rev D and EN9100:2018, aerospace quality requirements, organizational eligibility, ICOP audit processes, OASIS, and certification facilitation by PT. Intiprima Sertifikasi."
 pubDate: "2026-11-30T00:00:00Z"
 updatedDate: "2026-11-30T00:00:00Z"
@@ -8,7 +8,7 @@ draft: false
 id: 35
 featuredImage:
   src: "/images/illustrations/service-en-as9100.webp"
-  alt: "AS9100 / EN9100 Aerospace Quality Management System Certification Services are illustrated by quality assessment for aviation, space, and defense organizations."
+  alt: "AS9100 / EN9100 Aerospace Quality Management System Certification Services is illustrated by quality assessment for aviation, space, and defense organizations."
 slug: "as9100-en9100-certification-services"
 translationKey: "service-as9100-en9100"
 lang: "en"
@@ -121,7 +121,7 @@ blocks:
   - type: "howto"
     id: "as9100-process"
     layout: "timeline"
-    title: "Steps in the certification application facilitation process"
+    title: "Certification process overview"
     steps:
       - title: "Initial scope discussion"
         description: "PT. Intiprima Sertifikasi gathers information about activities, products, sites, design/manufacturing processes, customers, and the relevant 9100-series standard."
@@ -144,7 +144,7 @@ blocks:
       - question: "Should a distributor use AS9100?"
         answer: "Not necessarily. Distributor or stockist activities may be better aligned with 9120, while aviation maintenance organizations may need 9110. The choice depends on actual activities and customer requirements."
       - question: "Does PT. Intiprima Sertifikasi issue AS9100 or EN9100 certificates?"
-        answer: "PT. Intiprima Sertifikasi provides information and application facilitation. Audits and certification decisions are performed by a certification body accredited and recognized under the IAQG ICOP scheme. We do not represent ourselves as an ICOP certificate issuer without the relevant recognition and scope."
+        answer: "PT. Intiprima Sertifikasi provides information and application facilitation. Audits and certification decisions are performed by a certification body accredited and recognized under the IAQG ICOP scheme. An ICOP certificate is issued by that body after assessment and independent review."
       - question: "Can certification be guaranteed?"
         answer: "No. A certificate depends on audit results, closure of nonconformities, independent review, and the decision of the authorized CB."
       - question: "What is OASIS?"
@@ -153,7 +153,7 @@ blocks:
     id: "as9100-references"
     surface: "white"
     eyebrow: "Primary references"
-    title: "Official AS9100 / EN9100 references"
+    title: "Official references"
     items:
       - title: "IAQG — Published Standards"
         description: "The 9100-series standards register and standards published by IAQG."
@@ -175,4 +175,6 @@ blocks:
     link:
       label: "Explore all services"
       url: "/en/services/"
+relatedArticles:
+  title: "Related articles"
 ---
