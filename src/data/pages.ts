@@ -48,12 +48,12 @@ export function getPageBlocks(entry: PageEntry): PageBlock[] {
 }
 
 /** Published editorial topics rendered by the dedicated /csms/[slug] route. */
-export async function getCsmsTopicEntries(): Promise<PageEntry[]> {
+export async function getCsmsTopicEntries(lang: "id" | "en" = "id"): Promise<PageEntry[]> {
   const entries = await getCollection(
     "pages",
     (entry) =>
       entry.data.draft !== true &&
-      entry.data.lang === "id" &&
+      entry.data.lang === lang &&
       entry.data.slug.startsWith(CSMS_TOPIC_PREFIX),
   );
   return entries.sort((a, b) => a.data.slug.localeCompare(b.data.slug));
