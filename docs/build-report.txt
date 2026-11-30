@@ -1,41 +1,42 @@
-# Build report — putaran SA8000 / sinkronisasi 2026-11-30
+# Build report — putaran ISO 15189 / sinkronisasi 2026-11-30
 
 File ini ditimpa seluruhnya pada akhir putaran. Isinya hanya mencatat kondisi, masalah, dan hasil verifikasi untuk pekerjaan ini. `docs/reviews/` tidak disentuh.
 
 ## Konteks dan kronologi ref
 
-- Sebelum putaran ini: `main`, `origin/main`, dan `upstream/main` berada di `eed8c5a` (PR #65 merged).
-- `git fetch --all --prune` menunjukkan `upstream/main` bergerak ke `f2cdf9e` (PR #66: dua entri service SA8000:2026 ID/EN, master SVG, WebP, manifest, register, rekap, dan submenu).
-- `main` lokal di-fast-forward ke `f2cdf9e`; fork `origin/main` di-push dari `eed8c5a` ke `f2cdf9e`.
+- Sebelum putaran ini: `main`, `origin/main`, dan `upstream/main` berada di `f2cdf9e` (PR #67 merged).
+- `git fetch --all --prune` menunjukkan `upstream/main` bergerak ke `998bd1e` (17 commit: PR #67 plus dua entri layanan akreditasi ISO 15189 ID/EN, master SVG, register, rekap, referensi, dan dukungan judul blok pada test).
+- `main` lokal di-fast-forward ke `998bd1e`; fork `origin/main` di-push dari `f2cdf9e` ke `998bd1e`.
 - Permintaan penulis: sinkronkan `main` dengan `upstream/main`, jalankan test, commit jika ada perbaikan, build ke `dist/`, push, dan laporkan sisa konten layanan.
 - Semua perintah dijalankan dari `/www/wwwroot/tnvcertification` dengan `PATH=/tmp/opencode/bin:$PATH` agar `pnpm` tersedia pada `prebuild`.
 
 ## Masalah yang ditemukan dan perbaikannya
 
-1. **Dua WebP SA8000 yang di-commit tidak sesuai master SVG aktual.** Build dengan `prebuild` (`pnpm images:illustrations`) menghasilkan ulang `service-sa8000.webp` dan `service-en-sa8000.webp`. File upstream berisi versi lama; pipeline menghasilkan 1600×900, ~23,2 KB dan ~22,4 KB dari master SVG yang ada.
-2. **Manifest konversi SA8000 memuat fingerprint/output yang basi.** Entri `service-sa8000.svg` dan `service-en-sa8000.svg` diperbarui pipeline ke nilai aktual. Untuk entri EN, hash output di manifest upstream (`6203570b…`) bahkan tidak cocok dengan berkas yang di-commit (`1f5ced81…`).
-3. **Kedua entri SA8000 sudah memenuhi kontrak konten.** Intro dan alt memakai kopula yang benar (`adalah` / `is`), `draft: false`, judul blok wajib ada, tidak ada copy konsultasi maupun disclaimer otorisasi internal. Tidak ada perubahan konten yang diperlukan.
-4. **Gate lolos sebelum aset diperbaiki, tetapi build tidak idempoten.** Test dan audit tidak memeriksa kecocokan manifest dengan biner WebP, sehingga kegagalan hanya terlihat dari `git status` setelah build. Perbaikan disimpan sebagai commit aset agar build berikutnya tidak mengubah working tree.
+1. **Manifest konversi ISO 15189 memakai placeholder hash_output `0000…`.** Entri `service-iso-15189.svg` dan `service-en-iso-15189.svg` tidak memiliki hash keluaran yang sah. Pipeline menggantinya dengan fingerprint/output aktual dari master SVG.
+2. **Dua WebP layanan ISO 15189 tidak ikut di-commit.** `public/images/illustrations/service-iso-15189.webp` dan `service-en-iso-15189.webp` hanya muncul setelah `prebuild` (`pnpm images:illustrations`), masing-masing 1600×900, ~27,0 KB dan ~26,9 KB. Keduanya dimasukkan ke perbaikan.
+3. **Gate lolos sebelum aset diperbaiki, tetapi build tidak idempoten.** Test dan audit tidak memeriksa kecocokan manifest dengan WebP, sehingga masalah hanya terlihat dari `git status` setelah build. Perbaikan disimpan sebagai commit aset agar build berikutnya tidak mengubah working tree.
+4. **Perluasan `sectionOverrides` pada test oleh upstream masih sesuai kontrak.** Entri ISO 15189 adalah layanan akreditasi, sehingga judul bloknya ditambahkan sebagai pengecualian yang sah (`Tahapan umum akreditasi ISO 15189` / `ISO 15189 accreditation process overview`), bukan pelonggaran validator. Tidak ada perubahan test di sini.
+5. **Kedua entri ISO 15189 sudah memenuhi kontrak konten.** Intro dan alt memakai kopula yang benar, `draft: false`, judul blok wajib tersedia lewat override, dan tidak ada copy konsultasi maupun disclaimer otorisasi internal. Tidak ada perubahan konten.
 
 ## Perbaikan yang tidak dilakukan
 
-- `docs/service-block-h2-recap.md` sudah diperbarui upstream untuk SA8000 dan kini mencantumkan dua skema yang belum dibuat. Tidak diubah di putaran ini.
+- `docs/service-block-h2-recap.md` sudah diperbarui upstream untuk ISO 15189. Tidak diubah di putaran ini.
 - `src/data/certification-schemes.ts` masih perlu keputusan penulis untuk skema yang sudah memiliki entri published tetapi masih berstatus `planned`.
 - `public/tnv-system-cert.svg` dan `docs/reviews/` tetap untracked dan tidak di-commit.
 
 ## Hasil gate
 
-Build segar dijalankan sebelum gate karena gate menjalankan test lebih dulu. Semua delapan gate exit `0` (`ALL_GATES_OK`) pada tree `upstream/main` `f2cdf9e` sebelum perbaikan manifest/WebP; perbaikan hanya menyelaraskan aset dengan hasil pipeline yang sama:
+Build segar dijalankan sebelum gate karena gate menjalankan test lebih dulu. Semua delapan gate exit `0` (`ALL_GATES_OK`) pada tree `upstream/main` `998bd1e`:
 
 | Gate | Hasil |
 |---|---|
-| `npm test` | 754/754 lulus, 0 gagal |
+| `npm test` | 766/766 lulus, 0 gagal |
 | `npm run check` | exit 0 |
 | `npm run lint` | exit 0 |
-| `npm run build` | 161 halaman dibangun |
-| `npm run audit:seo` | 161 HTML / 134 canonical unik |
-| `npm run audit:blocks` | 587 section pada 85 halaman |
-| `npm run audit:page-images` | 134 URL, satu gambar utama per URL, unik per grup |
-| `npm run audit:headings` | 161 halaman HTML |
+| `npm run build` | 164 halaman dibangun |
+| `npm run audit:seo` | 164 HTML / 136 canonical unik |
+| `npm run audit:blocks` | 609 section pada 88 halaman |
+| `npm run audit:page-images` | 136 URL, satu gambar utama per URL, unik per grup |
+| `npm run audit:headings` | 164 halaman HTML |
 
-`git diff --check` lolos. Backup `dist/` dibuat sebelum build. Build ke `dist/` menghasilkan 161 berkas HTML, `dist/sitemap-index.xml`, dan `dist/sitemap-0.xml`. Status CI GitHub tidak diklaim; yang diverifikasi adalah gate lokal.
+`git diff --check` lolos. Backup `dist/` dibuat sebelum build. Build ke `dist/` menghasilkan 164 berkas HTML, `dist/sitemap-index.xml`, dan `dist/sitemap-0.xml`. Status CI GitHub tidak diklaim; yang diverifikasi adalah gate lokal.
