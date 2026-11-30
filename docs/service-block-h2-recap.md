@@ -29,7 +29,6 @@ Sumber pembanding:
 | # | Standar atau layanan | ID katalog internal | Sumber dokumentasi | Catatan |
 |---:|---|---|---|---|
 | 1 | ISO/IEC 17025 | Tidak ada | Submenu | **Belum dibuat.** Submenu memosisikannya sebagai akreditasi laboratorium, bukan sertifikasi sistem manajemen generik. |
-| 2 | AS 9100 / EN 9100 series | Tidak ada | Submenu | **Belum dibuat.** |
 | 2 | SA8000 | Tidak ada | Submenu | **Belum dibuat.** |
 | 3 | ISO 15189 | Tidak ada | Submenu | **Belum dibuat.** Submenu memosisikannya sebagai akreditasi laboratorium medis. |
 
@@ -40,7 +39,11 @@ AS9100 / EN9100, IATF 16949, ISO/IEC 20000-1, ISO/IEC 27701, ISO/IEC 42001, ISO 
 
 Catatan status: enam skema yang sudah memiliki entri tetapi masih berstatus `planned` di `src/data/certification-schemes.ts` adalah ISO/IEC 27701, ISO/IEC 42001, ISO 22000, ISO 37001, ISO 22301, dan ISO 13485; semuanya dengan `edition: null` dan catatan verifikasi. Kata **belum dibuat** di tabel di atas hanya berarti belum ada entri konten service, bukan rekomendasi untuk langsung membuat atau mempublikasikan halaman. Sebelum entri dibuat, edisi, cakupan akreditasi, otorisasi, dan model layanan harus diverifikasi sesuai `docs/service-taxonomy-design.md`.
 
-## Tambahan terbaru — AS9100 / EN9100\n\n| Entri | Bahasa | Status | Blok | H2 | H3 |\n|---|---|---|---:|---:|---:|\n| `34 · Layanan Sertifikasi Sistem Manajemen Mutu Dirgantara AS9100 / EN9100 · layanan-sertifikasi-as9100-en9100.md` | id | published | 11 | 10 | 34 |\n| `35 · AS9100 / EN9100 Aerospace Quality Management System Certification Services · as9100-en9100-certification-services.md` | en | published | 11 | 10 | 34 |\n\n## Cara menghitung
+## Tambahan terbaru — AS9100 / EN9100
+
+| Entri | Bahasa | Status | Blok | H2 | H3 |\n|---|---|---|---:|---:|---:|\n| `34 · Layanan Sertifikasi Sistem Manajemen Mutu Dirgantara AS9100 / EN9100 · layanan-sertifikasi-as9100-en9100.md` | id | published | 11 | 10 | 34 |\n| `35 · AS9100 / EN9100 Aerospace Quality Management System Certification Services · as9100-en9100-certification-services.md` | en | published | 11 | 10 | 34 |
+
+## Cara menghitung
 
 - **Blok** adalah panjang array `blocks` di frontmatter, termasuk `hero`.
 - **Non-hero** adalah jumlah blok setelah `hero` dibuang.
