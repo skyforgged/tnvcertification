@@ -11,13 +11,13 @@ Rekap diperbarui 2026-11-30 dari 29 entri di `src/content/services/` setelah sta
 - Entri published paling minim berikutnya adalah dua entri ISO/IEC 42001 (987 dan 1.022 kata), dua entri ISO/IEC 27701 (1.142 dan 1.200 kata), dua entri ISO/IEC 20000-1 (1.561 dan 1.639 kata), `20 · Sertifikasi Sistem Manajemen Kelangsungan Bisnis ISO 22301:2019` (1.925 kata), dan `18 · Sertifikasi Sistem Manajemen Anti-Penyuapan ISO 37001:2025` (1.932 kata).
 - Entri paling kaya adalah `3 · Sertifikasi Sistem Manajemen Lingkungan ISO 14001:2026`: 20 blok, 19 H2, 85 H3, dan 4.178 kata isi di luar `hero`.
 - Total seluruh entri: 469 blok, 440 H2 konten, dan 1.661 H3 konten.
-- Seluruh 29 entri kini published, mencakup ISO 9001, ISO 14001, ISO 45001, ISO/IEC 27001, ISO 50001, FSSC 22000, ISO 22000, ISO 37001, ISO 22301, ISO 13485, ISO/IEC 20000-1, ISO/IEC 27701, ISO/IEC 42001, CSMS, dan SMK3. Sebanyak 5 standar atau skema tercatat **belum dibuat**; rincinya ada di bagian berikutnya.
+- Seluruh 29 entri kini published, mencakup ISO 9001, ISO 14001, ISO 45001, ISO/IEC 27001, ISO 50001, FSSC 22000, ISO 22000, ISO 37001, ISO 22301, ISO 13485, ISO/IEC 20000-1, ISO/IEC 27701, ISO/IEC 42001, CSMS, dan SMK3. Empat standar atau skema belum memiliki entri konten; IATF 16949 kini memiliki pasangan draft ID/EN yang belum dipublikasikan karena skema sertifikasinya mensyaratkan lembaga sertifikasi yang diakui IATF.
 
 Jika yang dicari adalah entri dengan isi paling sedikit, lihat baris 1 sampai 4. CSMS masih jauh lebih ringan daripada entri lain dan menjadi kandidat utama untuk diperluas.
 
 ## Layanan yang belum dibuat
 
-Daftar ini menjawab pertanyaan "layanan apa saja yang belum dibuat". Sumbernya adalah dokumentasi perencanaan, bukan daftar persetujuan layanan. Suatu standar atau skema masuk daftar jika disebut sebagai kandidat layanan di dokumentasi tetapi tidak ada berkas entri di `src/content/services/`.
+Daftar ini menjawab pertanyaan "layanan apa saja yang belum dibuat atau belum siap dipublikasikan". Sumbernya adalah dokumentasi perencanaan, bukan daftar persetujuan layanan. Suatu standar atau skema masuk daftar jika disebut sebagai kandidat layanan di dokumentasi tetapi tidak ada berkas entri di `src/content/services/`.
 
 Sumber pembanding:
 
@@ -27,7 +27,7 @@ Sumber pembanding:
 
 | # | Standar atau layanan | ID katalog internal | Sumber dokumentasi | Catatan |
 |---:|---|---|---|---|
-| 1 | IATF 16949 | Tidak ada | Submenu | **Belum dibuat.** |
+| 1 | IATF 16949 | Tidak ada | Submenu | **Draft ID/EN tersedia, belum dipublikasikan.** Sertifikat hanya diterbitkan melalui lembaga sertifikasi yang diakui IATF; jangan menyatakan layanan sertifikasi tersedia tanpa dasar pengakuan yang sah. |
 | 2 | ISO/IEC 17025 | Tidak ada | Submenu | **Belum dibuat.** Submenu memosisikannya sebagai akreditasi laboratorium, bukan sertifikasi sistem manajemen generik. |
 | 3 | AS 9100 / EN 9100 series | Tidak ada | Submenu | **Belum dibuat.** |
 | 4 | SA8000 | Tidak ada | Submenu | **Belum dibuat.** |
