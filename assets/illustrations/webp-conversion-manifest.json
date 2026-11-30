@@ -356,6 +356,14 @@
     "service-iso-iec-42001.svg": {
       "source": "09c626d040596247b93a33378a8037ccb108cb30f6e3c3acd7a4856eab26f6af",
       "output": "b2ba6983cb24f27236a7cc3fded1d4eaa0198ae5e3a5edb45def3c90ee1104d7"
+    },
+    "service-iatf-16949.svg": {
+      "source": "efb090bd2cdf9339fdcd3239b80858eb7485df47b2849a75da6345193b138dc2",
+      "output": "ec426bd431ae84c3b1d1cbe9de058f30904816daf121e8f2aade2a00c189fb73"
+    },
+    "service-en-iatf-16949.svg": {
+      "source": "bf8d4885975bfa0d285432d837a52fb7911aa0c40117864b395017b0b424ed2e",
+      "output": "a93333c0e7545a8d3a63d0272c9f91526f8b40ede340dc4d27e4b20fc3d48fe9"
     }
   }
 }
