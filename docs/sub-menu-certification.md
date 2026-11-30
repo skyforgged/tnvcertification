@@ -54,7 +54,11 @@ Setiap submenu/accordion memiliki referensi tersendiri. Sumber primer digunakan 
 - **Kompetitor:** [NQA — Certification Standards](https://www.nqa.com/en-us/certification/standards/) (layanan energy management); [SGS — Certification Process](https://www.sgs.com/en-gb/our-company/about-sgs/sgs-in-united-kingdom/your-certification-process-explained) (cakupan layanan ISO 50001).
 
 ### AS 9100 / EN 9100 series — Referensi
-- **Sumber sektor/skema:** [IAF CertSearch — Standards Dataset](https://support.iafcertsearch.org/accreditation-bodies/iaf-certsearch-data-structure/iaf-certsearch-dataset/standards) (contoh nomenklatur EN 9100/EN 9110/EN 9120; verifikasi skema aktual dan edisi).
+- **Sumber primer / pemilik skema:** [IAQG — Published Standards](https://iaqg.org/standards/) (dokumen 9100-series dan informasi publikasi); [IAQG — Certification Scheme](https://iaqg.org/certification/) (skema ICOP, OASIS, persyaratan CB dan supplier).
+- **Register edisi:** [IAQG Standards Register, February 2026](https://iaqg.org/wp-content/uploads/2026/02/2026-02-13-Standards-Register-for-Publication.pdf) (mencantumkan AS9100 Rev D dan EN9100:2018 sebagai edisi terbit pada register tersebut).
+- **Penerbit standar:** [SAE International — AS9100D](https://saemobilus.sae.org/standards/as9100d-quality-management-systems-requirements-aviation-space-defense-organizations) (metadata penerbit AS9100D dan catatan revisi).
+- **Kompetitor / market reference:** [NQA Indonesia — Standards](https://www.nqa.com/en-id/certification/standards) (layanan aerospace, AS9100/AS9110/AS9120); [SGS — Certification Process](https://www.sgs.com/en-gb/our-company/about-sgs/sgs-in-united-kingdom/your-certification-process-explained) (layanan aerospace).
+- **Catatan penulisan:** bedakan 9100 (organisasi penerbangan/antariksa/pertahanan), 9110 (pemeliharaan penerbangan), dan 9120 (distributor/stockist). Jangan mengklaim PT. Intiprima Sertifikasi sebagai penerbit sertifikat ICOP tanpa bukti pengakuan dan ruang lingkup CB yang berlaku.
 - **Kompetitor:** [NQA Indonesia — Standards](https://www.nqa.com/en-id/certification/standards) (layanan aerospace, AS9100/AS9110/AS9120); [SGS — Certification Process](https://www.sgs.com/en-gb/our-company/about-sgs/sgs-in-united-kingdom/your-certification-process-explained) (layanan aerospace).
 
 ### SA8000 — Referensi
