@@ -28,7 +28,8 @@ if (!hero) throw new Error(`Service "${serviceId}" is missing a hero block.`);
 const blocks = allBlocks.filter((block) => block.type !== "hero");
 const structuredData = servicePageJsonLd({
   name: service.data.title,
-  description: service.data.metaDescription,
+  description: service.data.intro,
+  metaDescription: service.data.metaDescription,
   path: servicePath(service.data),
   image: service.data.featuredImage.src,
   serviceType: service.data.serviceType,

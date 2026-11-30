@@ -6,17 +6,22 @@ import { siteSettings } from "../src/site.ts";
 test("service page graph links a visible service to the canonical organization", () => {
   const graph = servicePageJsonLd({
     name: "Sertifikasi Sistem Manajemen Mutu",
-    description: "Layanan sertifikasi sistem manajemen mutu.",
+    description: "Sertifikasi Sistem Manajemen Mutu adalah penilaian independen terhadap penerapan sistem mutu organisasi.",
+    metaDescription: "Layanan sertifikasi ISO 9001 untuk menilai kesesuaian sistem manajemen mutu organisasi.",
     path: "/services/iso-9001/",
     image: "/images/iso-9001.jpg",
     serviceType: "Certification",
     category: "Quality management",
   });
   const service = graph.find((item) => item["@type"] === "Service");
+  const webPage = graph.find((item) => item["@type"] === "WebPage");
   assert.ok(service);
   assert.equal(service.url, new URL("/services/iso-9001/", siteSettings.url).toString());
+  assert.equal(service.description, "Sertifikasi Sistem Manajemen Mutu adalah penilaian independen terhadap penerapan sistem mutu organisasi.");
   assert.deepEqual(service.provider, { "@id": ORGANIZATION_ID });
   assert.equal(service.image, new URL("/images/iso-9001.jpg", siteSettings.url).toString());
+  assert.ok(webPage);
+  assert.equal(webPage.description, "Layanan sertifikasi ISO 9001 untuk menilai kesesuaian sistem manajemen mutu organisasi.");
   assert.equal(graph.length, 3);
 });
 

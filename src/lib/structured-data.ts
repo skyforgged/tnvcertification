@@ -46,7 +46,10 @@ export function serializeJsonLd(value: unknown): string {
 
 export interface ServiceStructuredDataInput {
   name: string;
+  /** Intro paragraph — the on-page description that explains the service. */
   description: string;
+  /** SEO meta description for the WebPage node; falls back to description. */
+  metaDescription?: string;
   path: string;
   image?: string;
   serviceType?: string;
@@ -69,6 +72,7 @@ export function servicePageJsonLd(input: ServiceStructuredDataInput) {
   const homeCrumb = siteCrumb("/", input.lang);
   const servicesCrumb = siteCrumb("/services/", input.lang);
   const { entities: blockEntities, pageParts } = blockGraphNodes(input.blocks ?? [], url, input.name);
+  const pageDescription = input.metaDescription ?? input.description;
 
   const service: Record<string, unknown> = {
     "@type": "Service",
@@ -88,7 +92,7 @@ export function servicePageJsonLd(input: ServiceStructuredDataInput) {
       "@id": pageId,
       url,
       name: input.name,
-      description: input.description,
+      description: pageDescription,
       mainEntity: { "@id": serviceId },
       breadcrumb: { "@id": breadcrumbId },
       ...(pageParts.length ? { hasPart: pageParts } : {}),

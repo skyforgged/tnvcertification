@@ -46,8 +46,7 @@ if (entry.data.serviceId && !matchedService) {
   throw new Error(`Article "${entry.data.slug}" references missing or unpublished service ID "${entry.data.serviceId}".`);
 }
 const relatedServices = matchedService
-  ? [{ name: matchedService.data.title, description: matchedService.data.metaDescription, path: servicePath(matchedService.data) }]
-  : [];
+  ? [{ name: matchedService.data.title, description: matchedService.data.intro, path: servicePath(matchedService.data) }]  : [];
 const publishedTrainings = await getCollection("training", ({ data }) => data.draft !== true && data.lang === "en");
 const relatedCourses = (entry.data.relatedTrainingSlugs ?? []).map((slug) => {
   const course = publishedTrainings.find((item) => item.data.slug === slug);

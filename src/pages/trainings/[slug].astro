@@ -45,7 +45,7 @@ const relatedServiceSlugs = [...new Set([
 const relatedServices = relatedServiceSlugs.map((slug) => {
   const service = publishedServices.find((item) => item.data.slug === slug);
   if (!service) throw new Error(`Training "${training.data.slug}" references missing or unpublished service "${slug}".`);
-  return { name: service.data.title, description: service.data.metaDescription, path: servicePath(service.data) };
+  return { name: service.data.title, description: service.data.intro, path: servicePath(service.data) };
 });
 const structuredData = trainingPageJsonLd({
   name: training.data.title,

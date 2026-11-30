@@ -53,7 +53,7 @@ const relatedServices = relatedServiceSlugs.flatMap((slug) => {
   const idService = idServicesBySlug.get(slug);
   const service = idService ? enServicesByTranslationKey.get(idService.data.translationKey) : undefined;
   if (!service) return [];
-  return [{ name: service.data.title, description: service.data.metaDescription, path: servicePath(service.data) }];
+  return [{ name: service.data.title, description: service.data.intro, path: servicePath(service.data) }];
 });
 const structuredData = trainingPageJsonLd({
   name: training.data.title,

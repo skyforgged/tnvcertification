@@ -11,7 +11,7 @@ const services = await getPublishedServices("en");
 const structuredData = serviceIndexJsonLd(
   services.map((service) => ({
     name: service.data.title,
-    description: service.data.metaDescription,
+    description: service.data.intro,
     path: servicePath(service.data),
   })),
 );
