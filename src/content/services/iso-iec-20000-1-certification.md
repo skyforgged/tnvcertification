@@ -8,7 +8,7 @@ draft: true
 id: 25
 featuredImage:
   src: "/images/illustrations/service-en-iso-20000-1.webp"
-  alt: "ISO/IEC 20000-1 certification assesses an organization's information technology service management system."
+  alt: "ISO/IEC 20000-1 is an assessment of an organization's IT service management system."
 slug: "iso-iec-20000-1-certification"
 translationKey: "service-sertifikasi-iso-iec-20000-1"
 lang: "en"
