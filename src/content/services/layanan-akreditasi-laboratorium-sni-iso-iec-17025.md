@@ -8,7 +8,7 @@ draft: false
 id: 40
 featuredImage:
   src: "/images/illustrations/service-iso-iec-17025.webp"
-  alt: "Layanan Fasilitasi Akreditasi Laboratorium SNI ISO/IEC 17025:2017 adalah gambaran pengujian, kalibrasi, dan kompetensi teknis."
+  alt: "Layanan Fasilitasi Akreditasi Laboratorium Pengujian dan Kalibrasi SNI ISO/IEC 17025:2017 adalah ilustrasi instrumen dan kompetensi teknis."
 slug: "layanan-akreditasi-laboratorium-sni-iso-iec-17025"
 translationKey: "service-iso-iec-17025-laboratory-accreditation"
 lang: "id"
