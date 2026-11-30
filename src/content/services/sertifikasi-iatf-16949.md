@@ -4,10 +4,10 @@ intro: "Sertifikasi Sistem Manajemen Mutu Otomotif IATF 16949 adalah penilaian k
 metaDescription: "Pelajari IATF 16949:2016, kelayakan pemasok otomotif, persyaratan QMS, CSR, APQP, FMEA, control plan, audit proses, serta pembaruan skema menuju edisi kedua."
 pubDate: "2026-11-30T00:00:00Z"
 updatedDate: "2026-11-30T00:00:00Z"
-draft: true
+draft: false
 id: 30
 featuredImage:
-  src: "/images/illustrations/service-iatf-16949-id.webp"
+  src: "/images/illustrations/service-iatf-16949.webp"
   alt: "Sertifikasi Sistem Manajemen Mutu Otomotif IATF 16949 adalah penilaian sistem mutu proses dan produk otomotif."
 slug: "sertifikasi-iatf-16949"
 translationKey: "service-iatf-16949"

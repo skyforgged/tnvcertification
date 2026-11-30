@@ -4,10 +4,10 @@ intro: "IATF 16949 Automotive Quality Management System Certification is an asse
 metaDescription: "Understand IATF 16949:2016, automotive supplier eligibility, QMS requirements, customer-specific requirements, core tools, process audits and the planned second edition."
 pubDate: "2026-11-30T00:00:00Z"
 updatedDate: "2026-11-30T00:00:00Z"
-draft: true
+draft: false
 id: 31
 featuredImage:
-  src: "/images/illustrations/service-iatf-16949-en.webp"
+  src: "/images/illustrations/service-en-iatf-16949.webp"
   alt: "IATF 16949 Automotive Quality Management System Certification is an assessment of automotive process and product quality systems."
 slug: "iatf-16949-certification"
 translationKey: "service-iatf-16949"
