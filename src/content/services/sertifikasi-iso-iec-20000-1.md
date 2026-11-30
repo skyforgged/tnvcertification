@@ -215,7 +215,7 @@ blocks:
         href: "https://www.iso.org/standard/88434.html"
       - title: "ISO/IEC 20000-2:2019"
         description: "Panduan ISO untuk penerapan sistem manajemen layanan."
-        href: "https://www.iso.org/standard/706 ಸಂಪ.html"
+        href: "https://www.iso.org/standard/72120.html"
   - type: "cta"
     id: "cta-iso20000-1"
     surface: "navy"
