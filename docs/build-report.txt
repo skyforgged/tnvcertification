@@ -1,44 +1,41 @@
-# Build report — putaran sinkronisasi AS9100 / EN9100 2026-11-30
+# Build report — putaran SA8000 / sinkronisasi 2026-11-30
 
 File ini ditimpa seluruhnya pada akhir putaran. Isinya hanya mencatat kondisi, masalah, dan hasil verifikasi untuk pekerjaan ini. `docs/reviews/` tidak disentuh.
 
 ## Konteks dan kronologi ref
 
-- Sebelum putaran ini: `main`, `origin/main`, dan `upstream/main` berada di `13ec1ff`. Logo baru sudah masuk upstream lewat PR #64 (`fe6c5dc`), termasuk perbaikan viewBox `512×287` dari commit `bb2d68a`.
-- `git fetch --all --prune` menunjukkan `upstream/main` bergerak ke `dacaf09` (15 commit: dua entri service AS9100 / EN9100 ID-EN, master SVG, manifest, register, CTA, dan beberapa koreksi rekap).
-- `main` lokal di-fast-forward ke `dacaf09`; fork `origin/main` di-push dari `13ec1ff` ke `dacaf09`.
-- Permintaan penulis: sinkronkan `main` dengan `upstream/main`, jalankan test, commit jika ada perbaikan, build ke `dist/`, lalu push.
+- Sebelum putaran ini: `main`, `origin/main`, dan `upstream/main` berada di `eed8c5a` (PR #65 merged).
+- `git fetch --all --prune` menunjukkan `upstream/main` bergerak ke `f2cdf9e` (PR #66: dua entri service SA8000:2026 ID/EN, master SVG, WebP, manifest, register, rekap, dan submenu).
+- `main` lokal di-fast-forward ke `f2cdf9e`; fork `origin/main` di-push dari `eed8c5a` ke `f2cdf9e`.
+- Permintaan penulis: sinkronkan `main` dengan `upstream/main`, jalankan test, commit jika ada perbaikan, build ke `dist/`, push, dan laporkan sisa konten layanan.
 - Semua perintah dijalankan dari `/www/wwwroot/tnvcertification` dengan `PATH=/tmp/opencode/bin:$PATH` agar `pnpm` tersedia pada `prebuild`.
 
 ## Masalah yang ditemukan dan perbaikannya
 
-1. **Build gagal pada `astro:build:done` (CONTENT-003 dan CONTENT-008).** Entri `as9100-en9100-certification-services.md` memakai intro yang diawali kata jamak `provide`, bukan `<judul> is`, dan `featuredImage.alt` memakai `are illustrated by`, bukan copy dengan `is`. Intro diubah menjadi `<judul> is an information and application facilitation service ...`; alt diubah menjadi `<judul> is illustrated by ...` dan tetap lebih pendek dari intro.
-2. **Kedua entri AS9100 tidak mendeklarasikan `relatedArticles.title`.** Test `service-content-frontmatter.test.mjs` gagal untuk kedua berkas. Ditambahkan `Artikel terkait` pada entri ID dan `Related articles` pada entri EN, mengikuti pola entri published lainnya.
-3. **Judul dua blok wajib tidak sesuai kontrak entri published.** Entri ID memakai `Tahapan fasilitasi pengajuan sertifikasi` dan `Rujukan resmi AS9100 / EN9100`; entri EN memakai `Steps in the certification application facilitation process` dan `Official AS9100 / EN9100 references`. Keduanya diselaraskan menjadi `Proses sertifikasi secara umum` / `Referensi resmi` dan `Certification process overview` / `Official references` tanpa mengubah isi blok. Test kontrak tidak dilonggarkan.
-4. **Manifest konversi WebP AS9100 memuat hash yang tidak cocok dengan aset aktual.** Entri `service-as9100.svg` dan `service-en-as9100.svg` memiliki fingerprint/output lama. Pipeline `pnpm images:illustrations` (lewat `prebuild`) menghitung ulang keduanya dari master SVG yang ada.
-5. **Dua berkas WebP AS9100 tidak ikut di-commit upstream.** `public/images/illustrations/service-as9100.webp` dan `service-en-as9100.webp` hanya muncul sebagai berkas untracked serta tidak ada di `git ls-tree HEAD`. Keduanya dihasilkan pipeline dari master SVG (1600×900, ~24 KB) dan dimasukkan ke perbaikan.
-6. **FAQ kedua entri memuat disclaimer otorisasi internal.** Kalimat `Kami tidak menyatakan diri sebagai penerbit sertifikat ICOP tanpa pengakuan dan ruang lingkup yang sesuai` / `We do not represent ourselves as an ICOP certificate issuer without the relevant recognition and scope` dilarang untuk konten publik. Keduanya ditulis ulang menjadi penjelasan faktual bahwa audit, keputusan, dan penerbitan sertifikat ICOP dilakukan oleh lembaga sertifikasi yang terakreditasi dan diakui dalam skema IAQG ICOP.
-7. **Satu test gagal karena artefak `dist/` lama.** `paginated schedule URLs have no fabricated sitemap lastmod` mengeluhkan `build must emit a sitemap` ketika gate dijalankan sebelum build segar. Setelah `npm run build` dijalankan lebih dulu dari docroot, test lulus tanpa perubahan kode test.
+1. **Dua WebP SA8000 yang di-commit tidak sesuai master SVG aktual.** Build dengan `prebuild` (`pnpm images:illustrations`) menghasilkan ulang `service-sa8000.webp` dan `service-en-sa8000.webp`. File upstream berisi versi lama; pipeline menghasilkan 1600×900, ~23,2 KB dan ~22,4 KB dari master SVG yang ada.
+2. **Manifest konversi SA8000 memuat fingerprint/output yang basi.** Entri `service-sa8000.svg` dan `service-en-sa8000.svg` diperbarui pipeline ke nilai aktual. Untuk entri EN, hash output di manifest upstream (`6203570b…`) bahkan tidak cocok dengan berkas yang di-commit (`1f5ced81…`).
+3. **Kedua entri SA8000 sudah memenuhi kontrak konten.** Intro dan alt memakai kopula yang benar (`adalah` / `is`), `draft: false`, judul blok wajib ada, tidak ada copy konsultasi maupun disclaimer otorisasi internal. Tidak ada perubahan konten yang diperlukan.
+4. **Gate lolos sebelum aset diperbaiki, tetapi build tidak idempoten.** Test dan audit tidak memeriksa kecocokan manifest dengan biner WebP, sehingga kegagalan hanya terlihat dari `git status` setelah build. Perbaikan disimpan sebagai commit aset agar build berikutnya tidak mengubah working tree.
 
 ## Perbaikan yang tidak dilakukan
 
-- `docs/service-block-h2-recap.md` dari upstream sengaja mempertahankan tabel peringkat kata untuk 31 entri dan menaruh dua entri AS9100 di bagian tambahan terpisah (`docs: clarify AS9100 word-count ranking scope`). Tidak diubah di putaran ini.
-- `src/data/certification-schemes.ts` masih mencatat sejumlah skema yang sudah memiliki entri published sebagai `status: "planned"` dengan `edition: null`. Ini memerlukan keputusan penulis dan tidak diubah di sini.
-- `public/tnv-system-cert.svg` dan `docs/reviews/` tetap tidak disentuh dan tidak di-commit.
+- `docs/service-block-h2-recap.md` sudah diperbarui upstream untuk SA8000 dan kini mencantumkan dua skema yang belum dibuat. Tidak diubah di putaran ini.
+- `src/data/certification-schemes.ts` masih perlu keputusan penulis untuk skema yang sudah memiliki entri published tetapi masih berstatus `planned`.
+- `public/tnv-system-cert.svg` dan `docs/reviews/` tetap untracked dan tidak di-commit.
 
-## Hasil gate akhir
+## Hasil gate
 
-Build segar dijalankan sebelum gate karena gate menjalankan test lebih dulu. Semua delapan gate exit `0` (`ALL_GATES_OK`) pada kondisi akhir di atas `upstream/main` `dacaf09`:
+Build segar dijalankan sebelum gate karena gate menjalankan test lebih dulu. Semua delapan gate exit `0` (`ALL_GATES_OK`) pada tree `upstream/main` `f2cdf9e` sebelum perbaikan manifest/WebP; perbaikan hanya menyelaraskan aset dengan hasil pipeline yang sama:
 
 | Gate | Hasil |
 |---|---|
-| `npm test` | 742/742 lulus, 0 gagal |
+| `npm test` | 754/754 lulus, 0 gagal |
 | `npm run check` | exit 0 |
 | `npm run lint` | exit 0 |
-| `npm run build` | 158 halaman dibangun |
-| `npm run audit:seo` | 158 HTML / 132 canonical unik |
-| `npm run audit:blocks` | 567 section pada 82 halaman |
-| `npm run audit:page-images` | 132 URL, satu gambar utama per URL, unik per grup |
-| `npm run audit:headings` | 158 halaman HTML |
+| `npm run build` | 161 halaman dibangun |
+| `npm run audit:seo` | 161 HTML / 134 canonical unik |
+| `npm run audit:blocks` | 587 section pada 85 halaman |
+| `npm run audit:page-images` | 134 URL, satu gambar utama per URL, unik per grup |
+| `npm run audit:headings` | 161 halaman HTML |
 
-`git diff --check` lolos. Backup `dist/` dibuat sebelum build akhir. Build akhir ke `dist/` menghasilkan 158 berkas HTML, `dist/sitemap-index.xml`, dan `dist/sitemap-0.xml`. Status CI GitHub tidak diklaim; yang diverifikasi adalah gate lokal.
+`git diff --check` lolos. Backup `dist/` dibuat sebelum build. Build ke `dist/` menghasilkan 161 berkas HTML, `dist/sitemap-index.xml`, dan `dist/sitemap-0.xml`. Status CI GitHub tidak diklaim; yang diverifikasi adalah gate lokal.
