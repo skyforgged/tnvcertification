@@ -47,3 +47,20 @@ for (const { slug, path, raw, data } of entries) {
     assert.ok((await stat(webpPath)).size > 0);
   });
 }
+
+const idServiceRaw = await read("../src/content/services/csms-contractor-safety-management-system.md");
+const enServiceRaw = await read("../src/content/services/csms-contractor-safety-management-system-en.md");
+const idService = parseYaml(idServiceRaw.match(/^---\\r?\\n([\\s\\S]*?)\\r?\\n---/)?.[1] ?? "{}");
+const enService = parseYaml(enServiceRaw.match(/^---\\r?\\n([\\s\\S]*?)\\r?\\n---/)?.[1] ?? "{}");
+
+test("CSMS service language variants remain draft pending governance approval", () => {
+  assert.equal(idService.draft, true);
+  assert.equal(enService.draft, true);
+  assert.equal(idService.slug, enService.slug);
+  assert.equal(idService.translationKey, enService.translationKey);
+  assert.equal(enService.lang, "en");
+  assert.ok(enService.intro.startsWith(`${enService.title} is`));
+  assert.ok(enService.featuredImage.alt.includes(enService.title));
+  assert.ok(enService.featuredImage.alt.length < enService.intro.length);
+  assert.doesNotMatch(enServiceRaw, /consultation|consulting|consultant/i);
+});
