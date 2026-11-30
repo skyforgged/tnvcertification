@@ -3,7 +3,7 @@ title: "Penilaian Contractor Safety Management System (CSMS)"
 intro: "Penilaian Contractor Safety Management System (CSMS) adalah rencana layanan peninjauan kesiapan kontraktor dalam memenuhi persyaratan keselamatan dan kesehatan kerja yang ditetapkan pemberi kerja atau pemilik proyek."
 metaDescription: "Informasi penilaian Contractor Safety Management System (CSMS) untuk kontraktor, area peninjauan, dan hubungannya dengan ISO 45001."
 pubDate: "2026-11-20T00:00:00Z"
-draft: false
+draft: true
 id: 1
 featuredImage:
   src: "/images/illustrations/service-csms-assessment.webp"
@@ -47,7 +47,7 @@ blocks:
   - type: "content-section"
     id: "proses-penilaian-csms"
     surface: "cream"
-    title: "Proses sertifikasi secara umum"
+    title: "Tahapan penilaian CSMS"
     description: "Penilaian CSMS mengikuti tahapan administrasi, tinjauan dokumen, pemeriksaan lapangan, tindak lanjut temuan, dan pemantauan berkala sesuai persyaratan pemberi kerja atau pemilik proyek."
     items:
       - title: "Permohonan dan penetapan ruang lingkup"
