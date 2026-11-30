@@ -128,9 +128,11 @@ CSMS here means **Contractor Safety Management System**, not the automotive cybe
 
 The internal candidate catalog is maintained in `src/data/certification-schemes.ts`. It contains the 12 standards listed above, each with a stable ID, designation, title, category slug, `planned` status and a verification note.
 
+The catalog separates two distinct states. `status` records approval/authorization readiness and remains `planned` for all 12 schemes. `serviceContent` records editorial publication and is `published` for all 12, with `serviceIds` naming the stable Indonesian and English service entry ids. A published informational page therefore does not imply an approved, authorized, or commercially available certification service. This distinction exists because all 12 schemes already have live bilingual service pages while their editions and authorization have not been verified.
+
 Edition values are deliberately `null` for now. The catalog does not assert current editions, TNCV accreditation, authorization, or that these schemes are commercially available. Confirm each item against the official standards publisher and the applicable accreditation/authorization scope before completing edition metadata or changing status to `active`.
 
-The catalog is not wired to public routes or SEO output. It is a planning data source only. Build-time validation in `src/lib/certification-scheme-validation.ts` checks unique IDs/designations, category references, and prevents an active scheme without a verified edition. CSMS remains a separate planned Contractor Safety service concept, not an ISO standard and not an entry in this ISO shortlist.
+The catalog is not wired to public routes or SEO output. It is a planning data source only. Build-time validation in `src/lib/certification-scheme-validation.ts` checks unique IDs/designations, category references, prevents an active scheme without a verified edition, and enforces that published content has a unique bilingual id pair while planned content declares none. CSMS remains a separate planned Contractor Safety service concept, not an ISO standard and not an entry in this ISO shortlist.
 
 
 ## 10. P6 explicit article/service relationships

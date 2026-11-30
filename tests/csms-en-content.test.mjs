@@ -68,6 +68,15 @@ test("English CSMS WebP illustrations are not byte-identical to Indonesian ones"
   }
 });
 
+test("English CSMS service illustration has its own master and WebP", async () => {
+  const master = await read("../assets/illustrations/source/service-csms-assessment-en.svg");
+  assert.match(master, /<title[^>]*>Contractor Safety Management System Assessment<\/title>/);
+  const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
+  const idWebp = await readFile(new URL("../public/images/illustrations/service-csms-assessment.webp", import.meta.url));
+  const enWebp = await readFile(new URL("../public/images/illustrations/service-csms-assessment-en.webp", import.meta.url));
+  assert.notEqual(hash(enWebp), hash(idWebp), "service-csms-assessment-en.webp duplicates service-csms-assessment.webp");
+});
+
 const idServiceRaw = await read("../src/content/services/csms-contractor-safety-management-system.md");
 const enServiceRaw = await read("../src/content/services/csms-contractor-safety-management-system-en.md");
 const idService = parseYaml(idServiceRaw.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "{}");
@@ -76,7 +85,8 @@ const enService = parseYaml(enServiceRaw.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[
 test("CSMS service language variants are published", () => {
   assert.equal(idService.draft, false);
   assert.equal(enService.draft, false);
-  assert.equal(idService.slug, enService.slug);
+  assert.notEqual(idService.slug, enService.slug);
+  assert.equal(enService.slug, "contractor-safety-management-system-assessment");
   assert.equal(idService.translationKey, enService.translationKey);
   assert.equal(enService.lang, "en");
   assert.ok(enService.intro.startsWith(`${enService.title} is`));

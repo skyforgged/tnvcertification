@@ -59,6 +59,16 @@ for (const { file, data, raw } of entries) {
   });
 }
 
+test("service slugs are unique across the collection", () => {
+  const seen = new Map();
+  for (const { file, data } of entries) {
+    const slug = data.slug;
+    assert.ok(slug, `${file}: missing slug`);
+    assert.ok(!seen.has(slug), `${file}: duplicate slug "${slug}" also used by ${seen.get(slug)}`);
+    seen.set(slug, file);
+  }
+});
+
 const expectedSections = {
   id: ["Proses sertifikasi secara umum", "Referensi resmi"],
   en: ["Certification process overview", "Official references"],

@@ -1,43 +1,56 @@
-# Build report — putaran publikasi CSMS / sinkronisasi 2026-11-30
+# Build report — putaran publikasi CSMS, klarifikasi katalog skema, dan perbaikan build 2026-11-30
 
 File ini ditimpa seluruhnya pada akhir putaran. Isinya hanya mencatat kondisi, masalah, dan hasil verifikasi untuk pekerjaan ini. `docs/reviews/` tidak disentuh.
 
 ## Konteks dan kronologi ref
 
-- Awal putaran: `main`, `origin/main`, dan `upstream/main` berada di `081c650` (PR #69 sudah merged). Fork `origin/main` telah di-fast-forward ke commit ini pada putaran sebelumnya.
-- Permintaan penulis: perbaiki masalah yang tersisa, lalu publikasikan status draft menjadi `false`.
-- Perbaikan dikerjakan di branch `fix-csms-publication` yang dibuat dari `upstream/main` `081c650`, bukan langsung di `main` fork.
-- Semua perintah dijalankan dari `/www/wwwroot/tnvcertification` dengan `PATH=/tmp/opencode/bin:$PATH`. Backup `dist/` dibuat di `/www/wwwroot/tnvcertification-dist-backups/` sebelum build.
+- Awal putaran: `main`, `origin/main`, dan `upstream/main` berada di `081c650` (PR #69 sudah merged).
+- Permintaan penulis: (1) perbaiki masalah yang tersisa lalu publikasikan status draft menjadi `false`; (2) revisi `src/data/certification-schemes.ts` agar skema berstatus `planned` yang entri service-nya sudah published tidak ambigu; (3) ganti salah satu slug CSMS yang bentrok.
+- Perbaikan dikerjakan di branch `fix-csms-publication` yang dibuat dari `upstream/main` `081c650`, bukan langsung di `main` fork. `main`, `origin/main`, dan `upstream/main` tetap di `081c650` sampai PR #70 di-merge.
+- Semua perintah dijalankan dari `/www/wwwroot/tnvcertification` dengan `PATH=/tmp/opencode/bin:$PATH`.
 
 ## Masalah yang ditemukan dan perbaikannya
 
-1. **Dua entri layanan CSMS masih berstatus draft.** `csms-contractor-safety-management-system.md` dan `csms-contractor-safety-management-system-en.md` diubah menjadi `draft: false`. Keduanya kini published; test `published-content-flags` ikut lolos.
+1. **Dua entri layanan CSMS masih berstatus draft.** `csms-contractor-safety-management-system.md` dan `csms-contractor-safety-management-system-en.md` diubah menjadi `draft: false`.
 2. **Test tata kelola draft bertentangan dengan keputusan penulis.** Upstream menambahkan assertion bahwa varian CSMS harus tetap draft. Assertion diubah menjadi `draft === false` sesuai instruksi, bukan mengembalikan konten ke draft.
-3. **Sembilan halaman topik CSMS EN memakai id numerik 37–45.** Id tersebut bertabrakan dengan `about-us-en` (37), `trainings-en` (38), `schedules-en` (39), dan `articles-en` (40), sehingga build gagal dengan `Page entry "about-us" not found or is a draft`. Kesembilan entri dinomori ulang ke 46–54, termasuk nama berkas, agar id collection unik.
-4. **Parser frontmatter di `tests/csms-en-content.test.mjs` ter-escap dua kali.** Regex `/^---\\r?\\n.../` menghasilkan `{}`, sehingga `draft` terbaca `undefined`. Regex diperbaiki menjadi `/^---\r?\n.../`, ekspektasi id diubah ke 46–54, dan test ditambahkan untuk memastikan id halaman unik.
-5. **Satu intro CSMS EN salah kopula.** `CSMS OHS Performance Achievement describes ...` diubah menjadi `CSMS OHS Performance Achievement is ...` agar memenuhi CONTENT-003.
+3. **Sembilan halaman topik CSMS EN memakai id numerik 37–45.** Id tersebut bertabrakan dengan `about-us-en` (37), `trainings-en` (38), `schedules-en` (39), dan `articles-en` (40), sehingga build gagal dengan `Page entry "about-us" not found or is a draft`. Kesembilan entri dinomori ulang ke 46–54, termasuk nama berkas.
+4. **Parser frontmatter di `tests/csms-en-content.test.mjs` ter-escap dua kali.** Regex `/^---\\r?\\n.../` menghasilkan `{}`, sehingga `draft` terbaca `undefined`. Regex diperbaiki dan test id unik halaman ditambahkan.
+5. **Satu intro CSMS EN salah kopula.** `CSMS OHS Performance Achievement describes ...` diubah menjadi `... is ...` agar memenuhi CONTENT-003.
 6. **Judul blok wajib service CSMS belum dikenali test.** Daftar override di `tests/service-content-frontmatter.test.mjs` ditambah untuk pasangan CSMS ID/EN.
-7. **Sembilan WebP topik CSMS EN identik byte-nya dengan versi ID (PAGE-IMAGE-004).** Aset EN sebelumnya ditambahkan sebagai salinan biner tanpa master SVG. Sembilan master `csms-*-en.svg` baru dibuat dengan judul, label, ikon, dan warna aksen yang berbeda, lalu dikonversi lewat `npm run images:illustrations`. Manifest konversi ikut diperbarui. Red-green test sudah diverifikasi: test baru gagal karena master belum ada dan karena hash WebP sama, lalu lolos setelah aset dibuat.
+7. **Sembilan WebP topik CSMS EN identik byte-nya dengan versi ID (PAGE-IMAGE-004).** Sembilan master `csms-*-en.svg` baru dibuat dengan judul, label, ikon, dan warna aksen berbeda, lalu WebP diregenerasi lewat `npm run images:illustrations`.
+8. **Katalog skema ambigu antara status skema dan publikasi konten.** Seluruh 12 skema di `src/data/certification-schemes.ts` berstatus `planned`, tetapi ke-12nya sudah punya halaman layanan ID/EN published. Ditambahkan `serviceContent: "published"` serta `serviceIds` berisi pasangan id layanan, dan `verificationNote` tidak lagi menyatakan "before publication". Validator memperoleh `SCHEME-005` (nilai `serviceContent` harus `published`/`planned`) dan `SCHEME-006` (published wajib memiliki minimal dua id positif unik; planned tidak boleh memiliki id). `status` sengaja **tidak** diubah ke `active` dan `edition` tetap `null`: keduanya menyatakan persetujuan/otorisasi dan edisi terverifikasi yang belum dibuktikan. `docs/service-block-h2-recap.md` dan `docs/service-taxonomy-design.md` §9 diselaraskan dari "enam skema" menjadi seluruh 12.
+9. **Build non-deterministik akibat slug service CSMS ID/EN identik.** Glob-loader Astro menduplikasi slug `csms-contractor-safety-management-system` dan membuang salah satu entri secara acak: `/services/csms-contractor-safety-management-system/` hilang pada 2 dari 3 build. Slug varian EN diganti menjadi `contractor-safety-management-system-assessment`; slug ID dipertahankan karena URL-nya terdokumentasi di `docs/service-catalog.md`. URL EN lama kini menjadi stub redirect fallback bahasa seperti pola situs lainnya. Test uniknya slug lintas collection ditambahkan; tiga build beruntut berturut menghasilkan 168 halaman dengan kedua halaman CSMS hadir dan tanpa peringatan duplikat slug layanan.
+10. **Gambar utama layanan CSMS EN identik byte-nya dengan versi ID (PAGE-IMAGE-004).** Setelah slug dipisah, audit tidak lagi menganggap keduanya satu grup dan menandai duplikasi. Master `service-csms-assessment-en.svg` dibuat dengan judul, warna, dan komposisi berbeda; WebP serta manifest diregenerasi dan test regresi hash ditambahkan.
+
+Setiap perbaikan yang berupa perilaku diverifikasi red-green: test baru gagal lebih dulu, lalu lolos setelah perbaikan diterapkan. Tidak ada aturan test/validator yang dilemahkan.
 
 ## Perbaikan yang tidak dilakukan
 
 - `docs/reviews/` dan `public/tnv-system-cert.svg` tetap untracked dan tidak di-commit.
-- `src/data/certification-schemes.ts` masih memiliki enam skema berstatus `planned` meski entri service sudah published; ini perlu keputusan penulis, tidak diubah di putaran ini.
+- `status` ke-12 skema tetap `planned` dengan sengaja; perubahan ke `active` memerlukan verifikasi edisi dan otorisasi penulis.
 - Status CI GitHub tidak diklaim; yang diverifikasi adalah gate lokal.
 
 ## Hasil gate
 
-Build segar dijalankan sebelum gate karena gate menjalankan test lebih dulu. Delapan gate exit `0` (`ALL_GATES_OK`) setelah build ulang dengan aset CSMS EN yang baru:
+Gate segar dijalankan setelah seluruh perubahan di atas. Delapan gate exit `0` (`ALL_GATES_OK`):
 
 | Gate | Hasil |
 |---|---|
-| `npm test` | 798/798 lulus, 0 gagal |
+| `npm test` | 802/802 lulus, 0 gagal |
 | `npm run check` | exit 0 |
 | `npm run lint` | exit 0 |
-| `npm run build` | 167 halaman dibangun |
-| `npm run audit:seo` | 167 HTML / 147 canonical unik |
-| `npm run audit:blocks` | 631 section pada 91 halaman |
-| `npm run audit:page-images` | 147 URL, satu gambar utama per URL, unik per grup |
-| `npm run audit:headings` | 167 halaman HTML |
+| `npm run build` | 168 halaman dibangun |
+| `npm run audit:seo` | 168 HTML / 148 canonical unik |
+| `npm run audit:blocks` | 634 section pada 92 halaman |
+| `npm run audit:page-images` | 148 URL, satu gambar utama per URL, unik per grup |
+| `npm run audit:headings` | 168 halaman HTML |
 
-`git diff --check` lolos. Build ke `dist/` menghasilkan 167 berkas HTML, termasuk `/en/about-us/` dan kesembilan rute `/en/csms/<topik>/`. `docs/service-block-h2-recap.md` diperbarui menjadi 40 entri (20 ID, 20 EN), 0 draft, dengan tabel "Layanan yang belum dibuat" tetap kosong.
+Bukti: `/tmp/opencode/sync-final2-gates.log`, `/tmp/opencode/gates-*.log`, dan `/tmp/opencode/slug-build-{1,2,3}.log`. `git diff --check` lolos. Build ke `dist/` menghasilkan 168 berkas HTML, termasuk `/en/about-us/`, kesembilan rute `/en/csms/<topik>/`, `/services/csms-contractor-safety-management-system/`, dan `/en/services/contractor-safety-management-system-assessment/`. Satu-satunya peringatan duplikat slug yang tersisa adalah 15 pasangan kategori ID/EN, yang memang memakai slug sama dan divalidasi lewat `taxonomy-validation.ts`, bukan entri layanan.
+
+## Rekap konten
+
+`docs/service-block-h2-recap.md` mencatat 40 entri (20 ID, 20 EN), semuanya published, 0 draft. Tabel "Layanan yang belum dibuat" tetap kosong; ISO 31000 dikecualikan karena merupakan pedoman, bukan standar sertifikasi.
+
+## Pengiriman
+
+PR #70 (publikasi CSMS, commit `f05508d`) sudah di-merge ke `upstream/main` sebagai `c5d2beb`. Karena itu perbaikan lanjutan disusun ulang dari `upstream/main` terbaru di branch `fix-scheme-catalog-clarity` dengan empat commit: `b2370ef` (klarifikasi katalog skema), `60e6f1b` (slug unik layanan EN), `632677b` (ilustrasi layanan EN), dan `b169e57` (dokumentasi putaran ini). Branch di-push ke fork `origin` dan PR baru ditujukan ke `upstream/main`. `main`, `origin/main`, dan `upstream/main` tidak di-commit langsung.

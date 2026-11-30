@@ -9,7 +9,7 @@ id: 90
 featuredImage:
   src: "/images/illustrations/service-csms-assessment-en.webp"
   alt: "Contractor Safety Management System (CSMS) Readiness Assessment is illustrated through a contractor safety review."
-slug: "csms-contractor-safety-management-system"
+slug: "contractor-safety-management-system-assessment"
 translationKey: "service-csms-contractor-safety-management-system"
 lang: "en"
 serviceType: "Assessment"

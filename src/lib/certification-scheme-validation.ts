@@ -36,6 +36,23 @@ export function validateCertificationSchemes(
     if (scheme.status === "active" && !scheme.edition?.trim()) {
       diagnostics.push({ schemeId: scheme.id, field: "edition", rule: "SCHEME-004", reason: "An active scheme must have a verified edition." });
     }
+
+    if (scheme.serviceContent !== "published" && scheme.serviceContent !== "planned") {
+      diagnostics.push({ schemeId: scheme.id, field: "serviceContent", rule: "SCHEME-005", reason: 'Service content state must be "published" or "planned".' });
+    }
+
+    const serviceIds = scheme.serviceIds ?? [];
+    if (scheme.serviceContent === "published") {
+      const validPair =
+        serviceIds.length >= 2 &&
+        new Set(serviceIds).size === serviceIds.length &&
+        serviceIds.every((id) => Number.isInteger(id) && id > 0);
+      if (!validPair) {
+        diagnostics.push({ schemeId: scheme.id, field: "serviceIds", rule: "SCHEME-006", reason: "Published service content requires at least two unique positive service ids." });
+      }
+    } else if (scheme.serviceContent === "planned" && serviceIds.length > 0) {
+      diagnostics.push({ schemeId: scheme.id, field: "serviceIds", rule: "SCHEME-006", reason: "Planned service content must not declare published service ids." });
+    }
   }
 
   return diagnostics;

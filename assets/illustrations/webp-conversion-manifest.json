@@ -432,6 +432,10 @@
     "csms-perencanaan-prosedur-en.svg": {
       "source": "475afb78fe2febf3cf563afb18f6de1926e70b28a578e8cc54493376c216431f",
       "output": "d345b39ced940e162a949b9517e804bb3a9ab0c437b0284f44653ea3a3bec92d"
+    },
+    "service-csms-assessment-en.svg": {
+      "source": "6beb728bea50fee18b5b4ec9340598004357dd0db91efe967c5b1efb35d3484e",
+      "output": "a8678521d4b2c03fe888470a531cba14e5ce9481413e0008357ba66a343609d7"
     }
   }
 }

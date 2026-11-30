@@ -10,11 +10,55 @@ const categorySlugs = [
   "privacy-information-management", "artificial-intelligence-management",
 ];
 
-test("catalog has 12 planned schemes and no unverified editions", () => {
+const publishedIds = {
+  "iso-9001": [2, 9],
+  "iso-14001": [3, 4],
+  "iso-45001": [6, 10],
+  "iso-iec-27001": [7, 12],
+  "iso-iec-20000-1": [24, 25],
+  "iso-22000": [14, 15],
+  "iso-50001": [8, 11],
+  "iso-37001": [18, 19],
+  "iso-22301": [20, 21],
+  "iso-13485": [22, 23],
+  "iso-iec-27701": [26, 27],
+  "iso-iec-42001": [28, 29],
+};
+
+test("catalog separates planned approval from published service content", () => {
   assert.equal(certificationSchemes.length, 12);
-  assert.ok(certificationSchemes.every((scheme) => scheme.status === "planned"));
-  assert.ok(certificationSchemes.every((scheme) => scheme.edition === null));
+  for (const scheme of certificationSchemes) {
+    assert.equal(scheme.status, "planned");
+    assert.equal(scheme.edition, null);
+    assert.equal(scheme.serviceContent, "published");
+    assert.deepEqual(scheme.serviceIds, publishedIds[scheme.id]);
+    assert.doesNotMatch(scheme.verificationNote, /before publication/i);
+  }
   assert.deepEqual(validateCertificationSchemes(certificationSchemes, categorySlugs), []);
+});
+
+test("rejects unknown service content state", () => {
+  const diagnostics = validateCertificationSchemes(
+    [{ ...certificationSchemes[0], serviceContent: "live" }],
+    categorySlugs,
+  );
+  assert.ok(diagnostics.some((item) => item.rule === "SCHEME-005"));
+});
+
+test("requires a unique bilingual id pair for published content", () => {
+  const base = certificationSchemes[0];
+  for (const serviceIds of [[], [2, 2], [2, 0]]) {
+    const diagnostics = validateCertificationSchemes(
+      [{ ...base, serviceIds }],
+      categorySlugs,
+    );
+    assert.ok(diagnostics.some((item) => item.rule === "SCHEME-006"));
+  }
+  const planned = validateCertificationSchemes(
+    [{ ...base, serviceContent: "planned", serviceIds: [2, 9] }],
+    categorySlugs,
+  );
+  assert.ok(planned.some((item) => item.rule === "SCHEME-006"));
 });
 
 test("rejects unknown category references", () => {

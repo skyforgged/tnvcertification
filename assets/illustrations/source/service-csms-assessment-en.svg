@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="560" viewBox="0 0 720 560" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Contractor Safety Management System Assessment</title>
+  <rect width="720" height="560" rx="36" fill="#FDF3EC"/>
+  <circle cx="96" cy="96" r="78" fill="#276B5B" opacity=".14"/>
+  <circle cx="640" cy="472" r="96" fill="#173F52" opacity=".10"/>
+  <rect x="64" y="112" width="592" height="336" rx="28" fill="#FFFFFF" stroke="#E7D6C8" stroke-width="6"/>
+  <rect x="64" y="112" width="592" height="10" rx="5" fill="#276B5B"/>
+  <text x="104" y="176" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#173F52">CSMS READINESS</text>
+  <text x="104" y="208" font-family="Arial, sans-serif" font-size="17" fill="#7A6A60">ENGLISH EDITION - CONTRACTOR SAFETY</text>
+  <path d="M150 350a70 70 0 0 1 140 0v22H150z" fill="#173F52"/>
+  <rect x="134" y="368" width="172" height="24" rx="12" fill="#276B5B"/>
+  <path d="M212 348v-64a18 18 0 0 1 36 0v64" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+  <rect x="356" y="268" width="230" height="150" rx="18" fill="#EAF3EF"/>
+  <rect x="384" y="298" width="174" height="12" rx="6" fill="#276B5B"/>
+  <g fill="none" stroke="#276B5B" stroke-width="7" stroke-linecap="round">
+    <path d="M388 344v18m0 28v18m0 28v18"/>
+    <path d="M416 353l9 9 15-18M416 401l9 9 15-18"/>
+  </g>
+  <rect x="494" y="344" width="72" height="10" rx="5" fill="#B6D1C8"/>
+  <path d="M556 116l86 36v76c0 66-48 112-86 130-38-18-86-64-86-130v-76z" fill="#FF6B35"/>
+  <path d="M522 226l24 24 46-56" fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="360" y="500" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#173F52">ASSESSMENT - EN</text>
+</svg>
