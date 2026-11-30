@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">ISO 13485 medical device quality management</title>
+  <desc id="desc">Medical device, controlled processes, quality records and verification.</desc>
+  <rect width="1200" height="800" rx="48" fill="#f0f3fa"/>
+  <circle cx="1010" cy="155" r="125" fill="#dbe4f4"/>
+  <circle cx="155" cy="660" r="135" fill="#dceee8"/>
+  <rect x="170" y="250" width="860" height="420" rx="34" fill="#fff" stroke="#cbd7e8" stroke-width="8"/>
+  <rect x="235" y="330" width="250" height="260" rx="24" fill="#e8edf8"/>
+  <rect x="280" y="380" width="160" height="160" rx="80" fill="#315d91"/>
+  <path d="M360 405v110m-55-55h110" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
+  <rect x="550" y="330" width="400" height="92" rx="18" fill="#eaf3ef"/>
+  <rect x="550" y="455" width="400" height="92" rx="18" fill="#eef2fa"/>
+  <rect x="550" y="580" width="400" height="40" rx="14" fill="#e0e7f0"/>
+  <g fill="#276b5b"><circle cx="595" cy="376" r="18"/><circle cx="595" cy="501" r="18"/></g>
+  <g fill="none" stroke="#276b5b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M585 376l8 8 15-18"/><path d="M585 501l8 8 15-18"/>
+  </g>
+  <path d="M820 155l115 48v105c0 92-67 157-115 181-48-24-115-89-115-181V203z" fill="#193e62"/>
+  <path d="M770 305l35 35 70-82" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="600" y="735" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#244e7a">ISO 13485 • MEDICAL DEVICE QMS</text>
+</svg>
