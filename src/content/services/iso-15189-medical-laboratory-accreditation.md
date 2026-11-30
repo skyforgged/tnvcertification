@@ -118,7 +118,7 @@ blocks:
     surface: "navy"
     eyebrow: "Accreditation pathway"
     title: "General steps for an accreditation application through KAN"
-    description: "The actual pathway follows KAN policies, forms and procedures in force at the time of application. In general, a laboratory defines its scope, submits an application and requested information, undergoes document review and assessment, addresses findings, and awaits KAN's decision. Confirm schedules, fees, assessment teams and required documents through KAN's official channels."
+    description: "The actual pathway follows KAN policies, forms and procedures in force at the time of application. Healthcare-facility accreditation organised by Ministry of Health-appointed Accreditation Institutions (LPA) is a separate programme and must not be conflated with KAN's ISO 15189 competence accreditation. In general, an ISO 15189 application to KAN involves scope definition, application, document review, assessment, responses to findings and KAN's decision. Confirm schedules, fees, assessment teams and required documents through KAN's official channels."
     items:
       - title: "Define the scope"
         description: "Map locations, examination fields, methods, personnel, facilities, equipment and POCT activities included in the application."
@@ -173,7 +173,7 @@ blocks:
       - question: "Is POCT included in ISO 15189:2022?"
         answer: "Yes. POCT requirements have been incorporated into ISO 15189:2022. Laboratories define programme controls and responsibilities for operators, devices, result quality and records."
       - question: "Who makes accreditation decisions in Indonesia?"
-        answer: "KAN is Indonesia's national accreditation body. KAN or another competent accreditation body under the relevant scheme assesses the laboratory and makes accreditation decisions independently."
+        answer: "For ISO 15189 laboratory competence accreditation, KAN is Indonesia's national accreditation body and makes decisions independently. Healthcare-facility accreditation by a Ministry of Health-appointed LPA is a different programme with a separate basis and purpose."
       - question: "Does PT. Intiprima Sertifikasi issue KAN accreditation certificates?"
         answer: "No. Accreditation certificates or decisions are issued by the competent accreditation body. PT. Intiprima Sertifikasi may provide information and administrative facilitation within the applicable service role and agreement."
       - question: "Can accreditation be guaranteed?"
