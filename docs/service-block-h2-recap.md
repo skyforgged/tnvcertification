@@ -1,15 +1,15 @@
 # Rekap isi konten service per entri
 
-Rekap diperbarui 2026-11-30 dari 37 entri di `src/content/services/` setelah publikasi AS9100 / EN9100 dan SA8000. Tabel peringkat utama masih merekap 31 entri awal; entri AS9100, SA8000, dan ISO 15189 ditampilkan pada bagian tambahan terbaru.
+Rekap diperbarui 2026-11-30 dari 37 entri di `src/content/services/` setelah publikasi AS9100 / EN9100, SA8000, dan ISO 15189. Tabel peringkat utama masih merekap 31 entri awal; entri AS9100, SA8000, dan ISO 15189 ditampilkan pada bagian tambahan terbaru.
 
 ## Temuan singkat
 
-- 35 entri terdiri dari 19 layanan published berbahasa Indonesia dan 18 layanan published berbahasa Inggris. Tidak ada entri yang berstatus draft.
+- 37 entri terdiri dari 19 layanan published berbahasa Indonesia dan 18 layanan published berbahasa Inggris. Tidak ada entri yang berstatus draft.
 - Entri paling minim adalah `1 · Penilaian Contractor Safety Management System (CSMS)`: 5 blok, 4 H2, 14 H3, dan 281 kata isi di luar `hero`. Entri ini kini tampil di situs publik.
 - Dua entri ISO/IEC 27701 yang ditambahkan upstream pada putaran ini sudah ikut dipublikasikan: 12 blok, 11 H2, dan 38 H3 per entri, dengan 1.142 kata (ID) serta 1.200 kata (EN) di luar `hero`.
 - Dua entri ISO/IEC 20000-1 yang ditambahkan upstream setelah putaran awal juga ikut dipublikasikan: 13 blok, 12 H2, dan 44 H3 per entri, dengan 1.561 kata (ID) serta 1.639 kata (EN) di luar `hero`.
 - Dua entri IATF 16949 yang ditambahkan upstream sebagai draft kini dipublikasikan: 12 blok, 11 H2, dan 46 H3 per entri, dengan 1.657 kata (ID) serta 1.701 kata (EN) di luar `hero`.
-- Peringkat kata rinci pada tabel berikut masih merekap 31 entri sebelum penambahan AS9100 / EN9100 dan SA8000; empat entri baru ditampilkan terpisah di bagian tambahan terbaru dan belum dimasukkan ke urutan kata.
+- Peringkat kata rinci pada tabel berikut masih merekap 31 entri awal sebelum penambahan AS9100 / EN9100, SA8000, dan ISO 15189; enam entri baru ditampilkan terpisah di bagian tambahan terbaru dan belum dimasukkan ke urutan kata.
 - Entri paling kaya adalah `3 · Sertifikasi Sistem Manajemen Lingkungan ISO 14001:2026`: 20 blok, 19 H2, 85 H3, dan 4.178 kata isi di luar `hero`.
 - Dua entri AS9100 / EN9100 masing-masing memiliki 11 blok, 10 H2, dan 34 H3. Dua entri SA8000:2026 masing-masing memiliki 12 blok, 11 H2, dan 51/50 H3. Dua entri ISO 15189:2022 masing-masing memiliki 12 blok, 11 H2, dan 41 H3.
 - Total seluruh entri: 563 blok, 526 H2 konten, dan 2.005 H3 konten.
