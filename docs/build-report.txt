@@ -1,16 +1,17 @@
 # Build report — sinkronisasi 2026-11-30
 
-File ini sengaja **ditimpa seluruhnya (truncate)** pada 2026-11-30 agar insiden lama tidak terbaca sebagai error aktif. Semua gate dijalankan dari `/www/wwwroot/tnvcertification`, sehingga `dist/` tetap menjadi docroot.
+File ini ditimpa seluruhnya pada 2026-11-30 agar insiden lama tidak terbaca sebagai error aktif. Semua gate dijalankan dari `/www/wwwroot/tnvcertification`, sehingga `dist/` tetap menjadi docroot.
 
-## Konteks akhir
+## Konteks
 
 - Awal sinkronisasi: `main` lokal dan fork di `217d2a0`; setelah fetch, `upstream/main` = `d4a300d` (6 commit: merge PR #54, perluasan ISO 50001, dan empat halaman service Inggris).
-- Selama perbaikan disiapkan, upstream maju sendiri ke `01fa24b` (21 commit tambahan) dengan perbaikan yang setara. Pada saat itu, `main` lokal dan fork berada di `01fa24b`.
-- PR fork #55 ditutup tanpa merge karena basisnya berubah dan perbaikan kodenya sudah masuk upstream. Hanya dokumentasi yang masih perlu disampaikan.
-- PR fork #56 juga ditutup tanpa merge; upstream mengambil alih pembaruan dokumentasi melalui `4ae7769` dan `1061f2f`. Setelah sinkronisasi berikutnya, `main` lokal dan fork berada di `1061f2f`.
-- Gate akhir pada `01fa24b` lulus, lalu diulang pada `1061f2f` dengan hasil yang sama.
+- Saat perbaikan disiapkan, upstream maju ke `01fa24b` (21 commit tambahan) dengan perbaikan konten yang setara. PR fork #55 ditutup tanpa merge karena basisnya berubah.
+- PR fork #56 juga ditutup tanpa merge; upstream mengambil alih pembaruan dokumentasi melalui `4ae7769` dan `1061f2f`.
+- PR fork #57 merged upstream sebagai `82f4f3b`.
+- Sinkronisasi terakhir: `upstream/main` maju 30 commit dari `1061f2f` ke `81cb5df`, menambahkan halaman ISO 22000, ISO 37001, ISO 22301, dua draft SMK3, ilustrasinya, dan perbaikan editorial terkait. `main` lokal di-fast-forward ke `81cb5df`.
+- Gate diulang di `81cb5df` dengan hasil hijau. Detail di bagian "Hasil gate akhir".
 
-## Permasalahan yang ditemukan
+## Insiden sebelumnya (sudah selesai)
 
 ### 1. Kontrak judul blok dilanggar empat halaman service Inggris
 
@@ -21,60 +22,65 @@ Putaran gate pertama: **618 test, 612 lolos, 6 gagal**.
 - `not ok 536 - iso-50001-certification.md preserves body sections as block titles`
 - `not ok 538 - iso-iec-27001-certification.md preserves body sections as block titles`
 
-`tests/service-content-frontmatter.test.mjs:62` mensyaratkan `expectedSections.en = ["Certification process overview", "Official references"]`. Konten memakai `Typical stages towards FSSC 22000 certification`, `Official references and service distinctions`, dan `General certification process`. Status: **diperbaiki upstream** dalam rangkaian `e272d97`, `31f14ec`, `d39bd27`, `6b53756`, `40dc5fc`.
+`tests/service-content-frontmatter.test.mjs:62` mensyaratkan `expectedSections.en = ["Certification process overview", "Official references"]`. Konten memakai `Typical stages towards FSSC 22000 certification`, `Official references and service distinctions`, dan `General certification process`. Status: diperbaiki upstream dalam `e272d97`, `31f14ec`, `d39bd27`, `6b53756`, `40dc5fc`.
 
 ### 2. Terminologi terlarang CONTENT-013
 
 - `not ok 448 - content validation accepts all public-facing copy and components`
 - Pesan: `Content policy violation: consultation/consulting terminology is prohibited in public-facing content and components.` dengan `[CONTENT-013] src/content/services/iso-45001-certification.md`.
 - Sumber: judul blok `Worker consultation and participation in the OH&S system`. Kebijakan ZERO CONSULTATION tidak dilonggarkan.
-- Status: **diperbaikan upstream** dalam rangkaian commit validasi konten `3ddc0db`, `e217309`, `db34771`, `a1d197e`.
+- Status: diperbaiki upstream dalam `3ddc0db`, `e217309`, `db34771`, `a1d197e`.
 
 ### 3. Intro dan featured-image alt melanggar CONTENT-003 / CONTENT-008 (8 diagnostik)
 
-Setelah judul diperbaiki, test 448 masih gagal dengan **12 isu**:
+Setelah judul diperbaiki, test 448 masih gagal dengan 12 isu:
 
 - 4 × `[CONTENT-003]`: `intro` harus diawali judul halaman persis diikuti ` is `.
 - 4 × `[CONTENT-008]`: `featuredImage.alt` harus memuat ` is ` dan judul halaman.
 
-Yang terkena: `fssc-22000-certification.md`, `iso-45001-certification.md`, `iso-50001-certification.md`, `iso-iec-27001-certification.md`. Status: **diperbaikan upstream** pada commit yang sama seperti poin 2; `hero.description` juga diselaraskan dengan `intro`.
+Yang terkena: `fssc-22000-certification.md`, `iso-45001-certification.md`, `iso-50001-certification.md`, `iso-iec-27001-certification.md`. Status: diperbaikan upstream pada commit yang sama seperti poin 2; `hero.description` juga diselaraskan dengan `intro`.
 
 ### 4. ID numerik service duplikat (4 diagnostik RELATION-002)
 
 - Empat halaman Inggris memakai id `5`, `6`, `8`, `7`, yaitu id pasangan bahasa Indonesianya. Aturan ada di `src/lib/article-service-relations.ts:54`.
-- Pola benar: pasangan terjemahan berbagi `translationKey`, bukan id numerik; halaman Inggris yang lebih lama sudah memakai id unik (`9` vs `2`, `4` vs `3`).
-- Status: **diperbaikan upstream** di `e010633`, `f27f7ff`, `4a63e42`, `185932c` dengan id `13`, `10`, `11`, `12`. Tidak ada artikel yang memakai `serviceId` numerik, sehingga tidak ada relasi yang rusak.
+- Pasangan terjemahan berbagi `translationKey`, bukan id numerik. Status: diperbaiki upstream di `e010633`, `f27f7ff`, `4a63e42`, `185932c` dengan id `13`, `10`, `11`, `12`. Tidak ada artikel yang memakai `serviceId` numerik.
 
 ### 5. Sitemap tidak dihasilkan (test 463) — efek lanjutan
 
 - `not ok 463 - paginated schedule URLs have no fabricated sitemap lastmod`, pesan `build must emit a sitemap`.
-- Penyebabnya hook `astro:build:done` yang gagal karena validasi konten, bukan bug pagination. Setelah validasi lolos, `dist/sitemap-index.xml` dan `dist/sitemap-0.xml` kembali dibuat. Tidak ada kode pagination yang diubah.
+- Penyebabnya hook `astro:build:done` yang gagal karena validasi konten, bukan bug pagination. Setelah validasi lolos, sitemap kembali dibuat. Tidak ada kode pagination yang diubah.
 
 ### 6. Gambar utama duplikat (8 diagnostik PAGE-IMAGE-003 / PAGE-IMAGE-004)
-
-Putaran gate ketiga: `audit-images` exit `1`.
 
 - 4 × `[PAGE-IMAGE-003]`: source gambar sudah dipakai halaman pasangan bahasa Indonesia.
 - 4 × `[PAGE-IMAGE-004]`: byte gambar identik dengan gambar utama halaman lain.
 
-`src/lib/page-image-validation.mjs` mengecualikan grup pagination, bukan pasangan terjemahan. Status: **diperbaikan upstream** dengan empat aset SVG (`service-en-*.svg`) pada `179643c`, `0a66e28`, `de16307`, `026b13e`, lalu `featuredImage.src` disesuaikan di `175c6ae`, `049fa88`, `60635f9`, `01fa24b`. Validator tidak dilonggarkan.
+`src/lib/page-image-validation.mjs` mengecualikan grup pagination, bukan pasangan terjemahan. Status: diperbaikan upstream dengan aset SVG `service-en-*.svg` pada `179643c`, `0a66e28`, `de16307`, `026b13e`, lalu `featuredImage.src` disesuaikan di `175c6ae`, `049fa88`, `60635f9`, `01fa24b`.
 
 ### 7. Kredit pembuat gambar habis — dikembalikan ke penulis
 
 - Empat permintaan `generate_image` gagal: `Insufficient balance. This request is pay-as-you-go, billed to OpenCode Models credits.`
-- Sesuai instruksi penulis, kegagalan ini **dicatat dan diserahkan kembali**, tidak dianggap berhasil. Tidak ada kredit tambahan yang dipakai.
-- Perbaikan sementara di fork berupa empat ilustrasi WebP buatan lokal tidak ikut digabung karena PR #55 ditutup. Aset final yang dipakai upstream adalah SVG. Penulis perlu memutuskan apakah aset SVG upstream sudah final atau diganti aset brand resmi.
+- Sesuai instruksi penulis, kegagalan ini dicatat dan diserahkan kembali, tidak dianggap berhasil. Tidak ada kredit tambahan yang dipakai, dan tidak ada permintaan generator baru pada putaran ini.
+- Perbaikan sementara berupa empat ilustrasi WebP lokal tidak ikut digabung karena PR #55 ditutup. Upstream memakai SVG. Penulis perlu memutuskan apakah aset SVG sudah final atau diganti aset brand resmi.
 
-### 8. Rekap service basi
+### 8. Dokumentasi tertinggal dari konten
 
-- Enam commit awal upstream mengubah konten dan menambah empat entri tanpa memperbarui `docs/service-block-h2-recap.md`.
-- Rekap sekarang diperbarui menjadi **13 entri**: 6 layanan published ID, 6 layanan published EN, dan 1 draft ID (CSMS). Totalnya **229 blok, 216 H2, 863 H3**. Kesemua 13 baris diverifikasi ulang dengan metode hitung yang terdokumentasi terhadap `01fa24b`.
+- Rekap dan build report sebelumnya menggambarkan 13 entri dan 618 test, padahal `81cb5df` memiliki 21 entri service dan 664 test.
+- Rekap sekarang memuat 21 entri (9 published ID, 9 published EN, 3 draft), total 359 blok, 338 H2, dan 1.295 H3. Kesemua 21 baris diverifikasi ulang dengan metode hitung yang terdokumentasi.
+- Daftar "Layanan yang belum dibuat" menyusut dari 12 menjadi 9 karena ISO 22000, ISO 37001, dan ISO 22301 kini memiliki entri.
 
-### 9. Build report lama basi
+### 9. Status katalog belum mengikuti konten — perlu keputusan penulis
 
-- `docs/build-report.txt` masih memuat insiden 2026-11-29 tentang judul ISO/IEC 27001 yang sudah selesai. File ini ditimpa seluruhnya agar tidak ada insiden lama yang terbaca sebagai error aktif.
+- ISO 22000, ISO 37001, dan ISO 22301 sudah punya entri service, tetapi `src/data/certification-schemes.ts` masih mencatat `status: "planned"` dan `edition: null` untuk ketiganya.
+- Ini dicatat sebagai ketidaksesuaian, bukan diperbaiki diam-diam. Penulis perlu memutuskan apakah status katalog harus diperbarui setelah edisi, akreditasi, dan otorisasi diverifikasi.
 
-## Hasil gate akhir pada `01fa24b`
+### 10. Build final sempat gagal karena PATH
+
+- Perintah build terakhir awalnya exit `127` dengan pesan `pnpm: command not found` pada `prebuild` (`pnpm images:illustrations`).
+- Penyebabnya: shim `pnpm` berada di `/tmp/opencode/bin`, tetapi variabel `PATH` pada pemanggilan shell itu tidak menyertakan direktori tersebut. Test dan gate sebelumnya lolos karena menjalankan `export PATH=/tmp/opencode/bin:$PATH`.
+- Setelah `PATH` dikembalikan, build exit `0`, 131 halaman, `dist/` dan sitemap lengkap. Gate final diulang dengan hasil sama. Tidak ada perubahan kode atau konfigurasi yang diperlukan.
+
+## Hasil gate akhir pada `81cb5df`
 
 | Gate | Exit |
 |---|---:|
@@ -87,16 +93,15 @@ Putaran gate ketiga: `audit-images` exit `1`.
 | `npm run audit:page-images` | 0 |
 | `npm run audit:headings` | 0 |
 
-- **618/618 test lulus, 0 gagal** (awalnya 6 gagal, lalu 2 gagal).
-- **122 halaman** dibangun; audit SEO memeriksa 122 HTML / 107 canonical unik.
-- Audit blok: 320 section pada 50 halaman. Audit gambar: 107 URL, satu gambar utama per URL, unik lintas grup arsip. Audit heading: 122 halaman.
-- Gate diulang pada `1061f2f`: `ALL_GATES_OK`, delapan gate exit `0`, 618/618 test, 122 halaman.
+- **664/664 test lulus, 0 gagal** pada putaran ini; tidak ada kegagalan test yang perlu diperbaiki.
+- **131 halaman** dibangun; audit SEO memeriksa 131 HTML / 113 canonical unik.
+- Audit blok: 410 section pada 59 halaman. Audit gambar: 113 URL, satu gambar utama per URL, unik lintas grup arsip. Audit heading: 131 halaman.
 - `dist/` berada di docroot, bukan di worktree OpenCode.
 
 ## Yang belum diverifikasi
 
 - Status CI GitHub tidak diklaim; check run tidak dijadikan dasar klaim keberhasilan.
-- Empat aset ilustrasi SVG upstream masih menunggu keputusan penulis (poin 7).
+- Empat aset ilustrasi SVG awal dan aset baru untuk ISO 22000, ISO 37001, ISO 22301, serta SMK3 masih menunggu keputusan penulis (poin 7).
 
 ## Checklist sebelum commit berikutnya
 
