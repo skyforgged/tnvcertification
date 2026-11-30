@@ -1,10 +1,10 @@
 # Rekap isi konten service per entri
 
-Rekap diperbarui 2026-11-30 dari 39 entri di `src/content/services/` setelah publikasi AS9100 / EN9100, SA8000, ISO 15189, dan ISO/IEC 17025. Tabel peringkat utama masih merekap 31 entri awal; entri AS9100, SA8000, dan ISO 15189 ditampilkan pada bagian tambahan terbaru.
+Rekap diperbarui 2026-11-30 dari 39 entri di `src/content/services/` setelah publikasi AS9100 / EN9100, SA8000, ISO 15189, dan ISO/IEC 17025. Tabel peringkat utama masih merekap 31 entri awal; delapan entri AS9100, SA8000, ISO 15189, dan ISO/IEC 17025 ditampilkan pada bagian tambahan terbaru.
 
 ## Temuan singkat
 
-- 39 entri terdiri dari 20 layanan published berbahasa Indonesia dan 19 layanan published berbahasa Inggris. Tidak ada entri yang berstatus draft.
+- 39 entri terdiri dari 20 layanan published berbahasa Indonesia dan 19 layanan published berbahasa Inggris. Tidak ada entri yang berstatus draft; CSMS masih menjadi satu-satunya entri yang belum memiliki terjemahan EN.
 - Entri paling minim adalah `1 · Penilaian Contractor Safety Management System (CSMS)`: 5 blok, 4 H2, 14 H3, dan 281 kata isi di luar `hero`. Entri ini kini tampil di situs publik.
 - Dua entri ISO/IEC 27701 yang ditambahkan upstream pada putaran ini sudah ikut dipublikasikan: 12 blok, 11 H2, dan 38 H3 per entri, dengan 1.142 kata (ID) serta 1.200 kata (EN) di luar `hero`.
 - Dua entri ISO/IEC 20000-1 yang ditambahkan upstream setelah putaran awal juga ikut dipublikasikan: 13 blok, 12 H2, dan 44 H3 per entri, dengan 1.561 kata (ID) serta 1.639 kata (EN) di luar `hero`.
@@ -29,7 +29,7 @@ Sumber pembanding:
 
 | # | Standar atau layanan | ID katalog internal | Sumber dokumentasi | Catatan |
 |---:|---|---|---|---|
-| — | Tidak ada | — | — | Seluruh kandidat yang tercantum pada daftar submenu kini memiliki entri konten bilingual. ISO 31000 tetap dikecualikan karena merupakan pedoman, bukan standar sertifikasi. |
+| — | Tidak ada | — | — | Seluruh kandidat standar yang tercantum pada daftar submenu kini memiliki entri konten. Terpisah dari daftar ini, halaman CSMS masih tersedia dalam bahasa Indonesia saja dan belum memiliki terjemahan EN. ISO 31000 tetap dikecualikan karena merupakan pedoman, bukan standar sertifikasi. |
 
 
 
