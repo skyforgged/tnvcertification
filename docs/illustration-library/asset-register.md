@@ -97,3 +97,6 @@ Before adding a third-party asset, verify:
 5. The SVG master and generated WebP are stored at the documented paths.
 
 Record the date the license was checked, not merely the date the file was downloaded.
+
+| ILL-079 | Sertifikasi sistem manajemen mutu alat kesehatan ISO 13485 | Original artwork authored for this repository | N/A — original work | Project-owned original artwork; internal website use | 2026-11-30 | SVG master; converted to WebP with the documented pipeline | `assets/illustrations/source/service-iso-13485.svg` | `/images/illustrations/service-iso-13485.webp` | Service detail: ISO 13485 ID | Context-specific alt |
+| ILL-080 | ISO 13485 medical device quality management certification (EN) | Original artwork authored for this repository | N/A — original work | Project-owned original artwork; internal website use | 2026-11-30 | SVG master; converted to WebP with the documented pipeline | `assets/illustrations/source/service-en-iso-13485.svg` | `/images/illustrations/service-en-iso-13485.webp` | Service detail: ISO 13485 EN | Context-specific alt |
