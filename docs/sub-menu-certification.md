@@ -44,10 +44,12 @@ Setiap submenu/accordion memiliki referensi tersendiri. Sumber primer digunakan 
 - **Sumber primer:** [ISO — Popular Standards](https://www.iso.org/popular-standards.html) (metadata dan konteks ISO 13485; cek detail standar).
 - **Kompetitor:** [NQA — Certification Standards](https://www.nqa.com/en-us/certification/standards/) (layanan ISO 13485); [SGS — Certification Process](https://www.sgs.com/en-gb/our-company/about-sgs/sgs-in-united-kingdom/your-certification-process-explained) (layanan medical devices).
 
-### ISO/IEC 17025 — Referensi
-- **Sumber primer:** [ISO — Popular Standards](https://www.iso.org/popular-standards.html) (ISO/IEC 17025:2017, kompetensi laboratorium pengujian dan kalibrasi).
-- **Kompeten/akreditasi:** [KAN — Komite Akreditasi Nasional](https://kan.or.id/) (rujukan nasional untuk akreditasi; cek direktori dan skema laboratorium yang relevan). Jangan menyebutnya sertifikasi sistem manajemen generik.
-- **Kompetitor/pembanding:** [SGS — Certification Process](https://www.sgs.com/en-gb/our-company/about-sgs/sgs-in-united-kingdom/your-certification-process-explained) (katalog layanan dan conformity assessment).
+### ISO/IEC 17025 — Referensi (ditinjau 30 November 2026)
+- **Sumber primer:** [ISO — ISO/IEC 17025:2017](https://www.iso.org/standard/17025) (edisi ketiga, diterbitkan 2017; dikonfirmasi tetap berlaku pada tinjauan 2023); [IEC — ISO/IEC 17025:2017](https://webstore.iec.ch/en/publication/62135) (metadata publikasi dan ruang lingkup).
+- **Adopsi nasional:** [BSN — SNI ISO/IEC 17025:2017](https://pesta.bsn.go.id/produk/detail/11951-sniisoiec170252017) (katalog BSN mencatat status Berlaku).
+- **Badan akreditasi:** [KAN — Komite Akreditasi Nasional](https://kan.or.id/) (badan akreditasi nasional; verifikasi persyaratan, formulir, biaya, dan proses terkini melalui kanal resmi KAN); [ILAC — KAN Signatory Detail](https://ilac.org/signatory-detail/?id=175) (ruang lingkup penandatangan KAN pada ILAC MRA).
+- **Kompetitor/pembanding:** [SGS — Certification Process](https://www.sgs.com/en-gb/our-company/about-sgs/sgs-in-united-kingdom/your-certification-process-explained) (pembanding struktur layanan conformity assessment umum, bukan sumber normatif akreditasi laboratorium).
+- **Catatan editorial:** ISO/IEC 17025 adalah persyaratan kompetensi laboratorium pengujian dan kalibrasi yang digunakan sebagai kriteria akreditasi, bukan sertifikasi sistem manajemen generik. KAN menilai dan memutus akreditasi secara independen. PT. Intiprima Sertifikasi hanya menawarkan informasi layanan dan fasilitasi/koordinasi administratif sesuai kewenangan, kontrak, dan peran pihak terkait; tidak menerbitkan akreditasi KAN dan tidak menjamin keputusan.
 
 ### ISO 50001 — Referensi
 - **Sumber primer:** [ISO — Popular Standards](https://www.iso.org/popular-standards.html) (ISO 50001:2018 dan konteks sistem manajemen energi).

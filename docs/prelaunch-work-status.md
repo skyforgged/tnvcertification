@@ -834,3 +834,12 @@ Fresh validation ran in `/www/wwwroot/tnvcertification`, whose `dist/` is the we
 
 The first gate attempt after the merge failed three dist-dependent tests because the docroot `dist/` was still the previous artifact; a fresh `npm run build` in the docroot checkout followed by the full gate produced `ALL_GATES_OK`. The build-location rule is recorded in `docs/agent-operational-memory.md`. No CI result is claimed here. External HTTP verification from this environment was unavailable (`curl` returned status `000`), so the live response after the docroot build was not independently confirmed.
 
+
+
+## ISO/IEC 17025 bilingual service content — 2026-11-30
+
+- Added published service entries directly to upstream `main`: Indonesian ID 40 at `src/content/services/layanan-akreditasi-laboratorium-sni-iso-iec-17025.md` and English ID 41 at `src/content/services/sni-iso-iec-17025-laboratory-accreditation.md`.
+- Both pages contain 13 frontmatter blocks, 12 section headings (H2) and 45 item headings (H3). The content covers ISO/IEC 17025:2017, testing/calibration activities, scope boundaries, technical competence, impartiality, metrological traceability, result validity and the general KAN accreditation pathway.
+- Added localized original SVG masters and optimized WebP files at `public/images/illustrations/service-iso-iec-17025.webp` and `service-en-iso-iec-17025.webp`; source records ILL-098 and ILL-099. Each language page uses its own image and alt text.
+- Updated the conversion manifest, service recap, submenu references and accreditation-specific section-title test overrides. KAN is clearly identified as the independent accreditation decision-maker; PT. Intiprima Sertifikasi is limited to service information and administrative facilitation within agreed authority.
+- Main commits for content and source illustrations: `8eab255`, `9c3c1e1`, `7dd206a`, and `3674ae4`. The asset and documentation commit is recorded below after creation. CI status is not claimed until the resulting workflow run completes.

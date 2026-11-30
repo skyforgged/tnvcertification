@@ -388,6 +388,14 @@
     "service-en-iso-15189.svg": {
       "source": "740e8b2df182f3bf0b9791d7caac05c7b8477243c1cbf927764270ff5e8f6fcc",
       "output": "58a3dbab466a3cc8c761e34ab4ab04970ef25b2ca10085e6006b67651a58c2f1"
+    },
+    "service-iso-iec-17025.svg": {
+      "source": "dcbe92741e83bf71f120445705d916983b16520f9fa0804112a8348612bf2655",
+      "output": "76a4d6364c8d17dd8c98b90b63131ae2648d2ad8d38b7788efdf0916ba378d20"
+    },
+    "service-en-iso-iec-17025.svg": {
+      "source": "1c0bf4eaf2b4cd61051c81a0e6a36f92ee209325c8ea3dee0c5493dbf82b7dc7",
+      "output": "4a78252bb65611d3de49dfab49459f4235fc888dc35432250164e1d268c972cf"
     }
   }
 }

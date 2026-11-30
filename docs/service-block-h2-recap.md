@@ -1,25 +1,25 @@
 # Rekap isi konten service per entri
 
-Rekap diperbarui 2026-11-30 dari 37 entri di `src/content/services/` setelah publikasi AS9100 / EN9100, SA8000, dan ISO 15189. Tabel peringkat utama masih merekap 31 entri awal; entri AS9100, SA8000, dan ISO 15189 ditampilkan pada bagian tambahan terbaru.
+Rekap diperbarui 2026-11-30 dari 39 entri di `src/content/services/` setelah publikasi AS9100 / EN9100, SA8000, ISO 15189, dan ISO/IEC 17025. Tabel peringkat utama masih merekap 31 entri awal; entri AS9100, SA8000, dan ISO 15189 ditampilkan pada bagian tambahan terbaru.
 
 ## Temuan singkat
 
-- 37 entri terdiri dari 19 layanan published berbahasa Indonesia dan 18 layanan published berbahasa Inggris. Tidak ada entri yang berstatus draft.
+- 39 entri terdiri dari 20 layanan published berbahasa Indonesia dan 19 layanan published berbahasa Inggris. Tidak ada entri yang berstatus draft.
 - Entri paling minim adalah `1 · Penilaian Contractor Safety Management System (CSMS)`: 5 blok, 4 H2, 14 H3, dan 281 kata isi di luar `hero`. Entri ini kini tampil di situs publik.
 - Dua entri ISO/IEC 27701 yang ditambahkan upstream pada putaran ini sudah ikut dipublikasikan: 12 blok, 11 H2, dan 38 H3 per entri, dengan 1.142 kata (ID) serta 1.200 kata (EN) di luar `hero`.
 - Dua entri ISO/IEC 20000-1 yang ditambahkan upstream setelah putaran awal juga ikut dipublikasikan: 13 blok, 12 H2, dan 44 H3 per entri, dengan 1.561 kata (ID) serta 1.639 kata (EN) di luar `hero`.
 - Dua entri IATF 16949 yang ditambahkan upstream sebagai draft kini dipublikasikan: 12 blok, 11 H2, dan 46 H3 per entri, dengan 1.657 kata (ID) serta 1.701 kata (EN) di luar `hero`.
-- Peringkat kata rinci pada tabel berikut masih merekap 31 entri awal sebelum penambahan AS9100 / EN9100, SA8000, dan ISO 15189; enam entri baru ditampilkan terpisah di bagian tambahan terbaru dan belum dimasukkan ke urutan kata.
+- Peringkat kata rinci pada tabel berikut masih merekap 31 entri awal sebelum penambahan AS9100 / EN9100, SA8000, ISO 15189, dan ISO/IEC 17025; delapan entri baru ditampilkan terpisah di bagian tambahan terbaru dan belum dimasukkan ke urutan kata.
 - Entri paling kaya adalah `3 · Sertifikasi Sistem Manajemen Lingkungan ISO 14001:2026`: 20 blok, 19 H2, 85 H3, dan 4.178 kata isi di luar `hero`.
-- Dua entri AS9100 / EN9100 masing-masing memiliki 11 blok, 10 H2, dan 34 H3. Dua entri SA8000:2026 masing-masing memiliki 12 blok, 11 H2, dan 51/50 H3. Dua entri ISO 15189:2022 masing-masing memiliki 13 blok, 12 H2, dan 45 H3.
-- Total seluruh entri: 565 blok, 528 H2 konten, dan 2.013 H3 konten.
-- Seluruh 37 entri kini published, mencakup ISO 9001, ISO 14001, ISO 45001, ISO/IEC 27001, ISO 50001, FSSC 22000, ISO 22000, ISO 37001, ISO 22301, ISO 13485, ISO/IEC 20000-1, ISO/IEC 27701, ISO/IEC 42001, IATF 16949, AS9100 / EN9100, SA8000, ISO 15189, CSMS, dan SMK3. Satu standar belum memiliki entri konten; rinciannya ada di bagian berikutnya.
+- Dua entri AS9100 / EN9100 masing-masing memiliki 11 blok, 10 H2, dan 34 H3. Dua entri SA8000:2026 masing-masing memiliki 12 blok, 11 H2, dan 51/50 H3. Dua entri ISO 15189:2022 dan dua entri ISO/IEC 17025:2017 masing-masing memiliki 13 blok, 12 H2, dan 45 H3.
+- Total seluruh entri: 591 blok, 552 H2 konten, dan 2.103 H3 konten.
+- Seluruh 39 entri kini published, mencakup ISO 9001, ISO 14001, ISO 45001, ISO/IEC 27001, ISO 50001, FSSC 22000, ISO 22000, ISO 37001, ISO 22301, ISO 13485, ISO/IEC 20000-1, ISO/IEC 27701, ISO/IEC 42001, IATF 16949, AS9100 / EN9100, SA8000, ISO 15189, ISO/IEC 17025, CSMS, dan SMK3. Seluruh kandidat pada daftar submenu kini memiliki entri konten; ISO 31000 tetap dikecualikan karena merupakan pedoman, bukan standar sertifikasi.
 
 Jika yang dicari adalah entri dengan isi paling sedikit, lihat baris 1 sampai 4. CSMS masih jauh lebih ringan daripada entri lain dan menjadi kandidat utama untuk diperluas.
 
 ## Layanan yang belum dibuat
 
-Daftar ini menjawab pertanyaan "layanan apa saja yang belum dibuat". Sumbernya adalah dokumentasi perencanaan, bukan daftar persetujuan layanan. ISO 15189 kini memiliki halaman fasilitasi akreditasi bilingual. Suatu standar atau skema masuk daftar jika disebut sebagai kandidat layanan di dokumentasi tetapi tidak ada berkas entri di `src/content/services/`.
+Daftar ini menjawab pertanyaan "layanan apa saja yang belum dibuat". Sumbernya adalah dokumentasi perencanaan, bukan daftar persetujuan layanan. ISO 15189 dan ISO/IEC 17025 kini memiliki halaman fasilitasi akreditasi bilingual. Suatu standar atau skema masuk daftar jika disebut sebagai kandidat layanan di dokumentasi tetapi tidak ada berkas entri di `src/content/services/`.
 
 Sumber pembanding:
 
@@ -29,7 +29,7 @@ Sumber pembanding:
 
 | # | Standar atau layanan | ID katalog internal | Sumber dokumentasi | Catatan |
 |---:|---|---|---|---|
-| 1 | ISO/IEC 17025 | Tidak ada | Submenu | **Belum dibuat.** Submenu memosisikannya sebagai akreditasi laboratorium, bukan sertifikasi sistem manajemen generik. |
+| — | Tidak ada | — | — | Seluruh kandidat yang tercantum pada daftar submenu kini memiliki entri konten bilingual. ISO 31000 tetap dikecualikan karena merupakan pedoman, bukan standar sertifikasi. |
 
 
 
@@ -116,3 +116,13 @@ Catatan status: enam skema yang sudah memiliki entri tetapi masih berstatus `pla
 - `docs/sub-menu-certification.md` untuk daftar submenu sertifikasi
 - `docs/service-catalog.md` untuk layanan CSMS yang direncanakan
 - Hasil build di `dist/services/` tidak dipakai sebagai dasar tabel ini, karena tabel mengukur isi frontmatter sumber
+
+
+## Tambahan terbaru — ISO/IEC 17025:2017
+
+| Entri | Bahasa | Status | Blok | H2 | H3 |
+|---|---|---|---:|---:|---:|
+| `40 · Layanan Fasilitasi Akreditasi Laboratorium Pengujian dan Kalibrasi SNI ISO/IEC 17025:2017 · layanan-akreditasi-laboratorium-sni-iso-iec-17025.md` | id | published | 13 | 12 | 45 |
+| `41 · SNI ISO/IEC 17025:2017 Testing and Calibration Laboratory Accreditation Facilitation · sni-iso-iec-17025-laboratory-accreditation.md` | en | published | 13 | 12 | 45 |
+
+Kedua halaman menjelaskan akreditasi kompetensi laboratorium, batas ruang lingkup, persyaratan teknis dan tata kelola, ketertelusuran metrologi, pengendalian validitas hasil, serta gambaran umum pengajuan melalui KAN. KAN tetap menjadi pihak yang menilai dan memutus akreditasi; PT. Intiprima Sertifikasi dibatasi pada informasi layanan dan fasilitasi administratif sesuai peran serta perjanjian yang berlaku.

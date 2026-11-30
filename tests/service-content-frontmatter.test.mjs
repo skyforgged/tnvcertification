@@ -76,6 +76,14 @@ const sectionOverrides = {
     "ISO 15189 accreditation process overview",
     "Official references",
   ],
+  "layanan-akreditasi-laboratorium-sni-iso-iec-17025.md": [
+    "Tahapan umum pengajuan akreditasi laboratorium",
+    "Referensi resmi",
+  ],
+  "sni-iso-iec-17025-laboratory-accreditation.md": [
+    "General stages of a laboratory accreditation application",
+    "Official references",
+  ],
 };
 for (const entry of entries.filter((candidate) => candidate.data.draft !== true)) {
   test(`${entry.file} preserves body sections as block titles`, () => {
