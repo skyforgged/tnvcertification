@@ -3,7 +3,7 @@
  * `status` records approval/authorization readiness, NOT editorial publication.
  * `serviceContent` records whether informational service pages are published,
  * with `serviceIds` holding their stable Indonesian/English entry ids.
- * Editions remain null until verified against the publisher and TNCV scope.
+ * Editions remain null until verified against the publisher and TNVC scope.
  */
 export type SchemeStatus = "planned" | "active";
 export type SchemeServiceContent = "published" | "planned";
@@ -21,7 +21,7 @@ export interface CertificationScheme {
 }
 
 const pendingVerification =
-  "Informational service pages are published for reference; verify current edition, official title, transition rules and TNCV authorization before claiming an approved certification offering.";
+  "Informational service pages are published for reference; verify current edition, official title, transition rules and TNVC authorization before claiming an approved certification offering.";
 
 export const certificationSchemes: readonly CertificationScheme[] = [
   { id: "iso-9001", designation: "ISO 9001", title: "Quality management systems", categorySlug: "quality-management", edition: null, status: "planned", serviceContent: "published", serviceIds: [2, 9], verificationNote: pendingVerification },
