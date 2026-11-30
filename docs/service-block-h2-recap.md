@@ -11,8 +11,8 @@ Rekap diperbarui 2026-11-30 dari 37 entri di `src/content/services/` setelah pub
 - Dua entri IATF 16949 yang ditambahkan upstream sebagai draft kini dipublikasikan: 12 blok, 11 H2, dan 46 H3 per entri, dengan 1.657 kata (ID) serta 1.701 kata (EN) di luar `hero`.
 - Peringkat kata rinci pada tabel berikut masih merekap 31 entri awal sebelum penambahan AS9100 / EN9100, SA8000, dan ISO 15189; enam entri baru ditampilkan terpisah di bagian tambahan terbaru dan belum dimasukkan ke urutan kata.
 - Entri paling kaya adalah `3 · Sertifikasi Sistem Manajemen Lingkungan ISO 14001:2026`: 20 blok, 19 H2, 85 H3, dan 4.178 kata isi di luar `hero`.
-- Dua entri AS9100 / EN9100 masing-masing memiliki 11 blok, 10 H2, dan 34 H3. Dua entri SA8000:2026 masing-masing memiliki 12 blok, 11 H2, dan 51/50 H3. Dua entri ISO 15189:2022 masing-masing memiliki 12 blok, 11 H2, dan 41 H3.
-- Total seluruh entri: 563 blok, 526 H2 konten, dan 2.005 H3 konten.
+- Dua entri AS9100 / EN9100 masing-masing memiliki 11 blok, 10 H2, dan 34 H3. Dua entri SA8000:2026 masing-masing memiliki 12 blok, 11 H2, dan 51/50 H3. Dua entri ISO 15189:2022 masing-masing memiliki 13 blok, 12 H2, dan 45 H3.
+- Total seluruh entri: 565 blok, 528 H2 konten, dan 2.013 H3 konten.
 - Seluruh 37 entri kini published, mencakup ISO 9001, ISO 14001, ISO 45001, ISO/IEC 27001, ISO 50001, FSSC 22000, ISO 22000, ISO 37001, ISO 22301, ISO 13485, ISO/IEC 20000-1, ISO/IEC 27701, ISO/IEC 42001, IATF 16949, AS9100 / EN9100, SA8000, ISO 15189, CSMS, dan SMK3. Satu standar belum memiliki entri konten; rinciannya ada di bagian berikutnya.
 
 Jika yang dicari adalah entri dengan isi paling sedikit, lihat baris 1 sampai 4. CSMS masih jauh lebih ringan daripada entri lain dan menjadi kandidat utama untuk diperluas.
@@ -57,7 +57,7 @@ Catatan status: enam skema yang sudah memiliki entri tetapi masih berstatus `pla
 
 | Entri | Bahasa | Status | Blok | H2 | H3 |
 |---|---|---|---:|---:|---:|
-| `38 · Layanan Fasilitasi Akreditasi Laboratorium Medis SNI ISO 15189:2022 · layanan-akreditasi-laboratorium-medis-iso-15189.md` | id | published | 12 | 11 | 41 |
+| `38 · Layanan Fasilitasi Akreditasi Laboratorium Medis SNI ISO 15189:2022 · layanan-akreditasi-laboratorium-medis-iso-15189.md` | id | published | 13 | 12 | 45 |
 | `39 · ISO 15189:2022 Medical Laboratory Accreditation Facilitation · iso-15189-medical-laboratory-accreditation.md` | en | published | 12 | 11 | 41 |
 
 ## Cara menghitung
