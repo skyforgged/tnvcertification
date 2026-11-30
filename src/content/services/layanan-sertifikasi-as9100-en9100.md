@@ -173,6 +173,6 @@ blocks:
     title: "Tinjau kebutuhan sertifikasi mutu dirgantara organisasi Anda"
     description: "Sampaikan aktivitas, lokasi, dan ruang lingkup produk atau layanan agar kebutuhan standar serta jalur pengajuan melalui CB yang sesuai dapat ditelaah."
     link:
-      label: "Ajukan informasi layanan"
-      url: "/contact-us/"
+      label: "Lihat seluruh layanan"
+      url: "/services/"
 ---
