@@ -68,6 +68,14 @@ const sectionOverrides = {
     "Tahapan umum menuju sertifikasi FSSC 22000",
     "Referensi resmi dan pembanding layanan",
   ],
+  "layanan-akreditasi-laboratorium-medis-iso-15189.md": [
+    "Tahapan umum akreditasi ISO 15189",
+    "Referensi resmi",
+  ],
+  "iso-15189-medical-laboratory-accreditation.md": [
+    "ISO 15189 accreditation process overview",
+    "Official references",
+  ],
 };
 for (const entry of entries.filter((candidate) => candidate.data.draft !== true)) {
   test(`${entry.file} preserves body sections as block titles`, () => {
