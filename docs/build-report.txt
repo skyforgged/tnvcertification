@@ -1,42 +1,42 @@
-# Build report — putaran ISO 15189 / sinkronisasi 2026-11-30
+# Build report — putaran ISO/IEC 17025 / sinkronisasi 2026-11-30
 
 File ini ditimpa seluruhnya pada akhir putaran. Isinya hanya mencatat kondisi, masalah, dan hasil verifikasi untuk pekerjaan ini. `docs/reviews/` tidak disentuh.
 
 ## Konteks dan kronologi ref
 
-- Sebelum putaran ini: `main`, `origin/main`, dan `upstream/main` berada di `f2cdf9e` (PR #67 merged).
-- `git fetch --all --prune` menunjukkan `upstream/main` bergerak ke `998bd1e` (17 commit: PR #67 plus dua entri layanan akreditasi ISO 15189 ID/EN, master SVG, register, rekap, referensi, dan dukungan judul blok pada test).
-- `main` lokal di-fast-forward ke `998bd1e`; fork `origin/main` di-push dari `f2cdf9e` ke `998bd1e`.
+- Sebelum putaran ini: `main`, `origin/main`, dan `upstream/main` berada di `998bd1e` (PR #68 merged).
+- `git fetch --all --prune` menunjukkan `upstream/main` bergerak ke `adf7e17` (9 commit: PR #68 plus dua entri akreditasi ISO/IEC 17025 ID/EN, master SVG, WebP, rekap, dan catatan hasil gate).
+- `main` lokal di-fast-forward ke `adf7e17`; fork `origin/main` di-push dari `998bd1e` ke `adf7e17`.
 - Permintaan penulis: sinkronkan `main` dengan `upstream/main`, jalankan test, commit jika ada perbaikan, build ke `dist/`, push, dan laporkan sisa konten layanan.
 - Semua perintah dijalankan dari `/www/wwwroot/tnvcertification` dengan `PATH=/tmp/opencode/bin:$PATH` agar `pnpm` tersedia pada `prebuild`.
 
 ## Masalah yang ditemukan dan perbaikannya
 
-1. **Manifest konversi ISO 15189 memakai placeholder hash_output `0000…`.** Entri `service-iso-15189.svg` dan `service-en-iso-15189.svg` tidak memiliki hash keluaran yang sah. Pipeline menggantinya dengan fingerprint/output aktual dari master SVG.
-2. **Dua WebP layanan ISO 15189 tidak ikut di-commit.** `public/images/illustrations/service-iso-15189.webp` dan `service-en-iso-15189.webp` hanya muncul setelah `prebuild` (`pnpm images:illustrations`), masing-masing 1600×900, ~27,0 KB dan ~26,9 KB. Keduanya dimasukkan ke perbaikan.
-3. **Gate lolos sebelum aset diperbaiki, tetapi build tidak idempoten.** Test dan audit tidak memeriksa kecocokan manifest dengan WebP, sehingga masalah hanya terlihat dari `git status` setelah build. Perbaikan disimpan sebagai commit aset agar build berikutnya tidak mengubah working tree.
-4. **Perluasan `sectionOverrides` pada test oleh upstream masih sesuai kontrak.** Entri ISO 15189 adalah layanan akreditasi, sehingga judul bloknya ditambahkan sebagai pengecualian yang sah (`Tahapan umum akreditasi ISO 15189` / `ISO 15189 accreditation process overview`), bukan pelonggaran validator. Tidak ada perubahan test di sini.
-5. **Kedua entri ISO 15189 sudah memenuhi kontrak konten.** Intro dan alt memakai kopula yang benar, `draft: false`, judul blok wajib tersedia lewat override, dan tidak ada copy konsultasi maupun disclaimer otorisasi internal. Tidak ada perubahan konten.
+1. **Dua WebP ISO/IEC 17025 yang di-commit tidak sesuai master SVG aktual.** `prebuild` (`pnpm images:illustrations`) menghasilkan ulang `service-iso-iec-17025.webp` (22,4 KB) dan `service-en-iso-iec-17025.webp` (23,3 KB), keduanya 1600×900. Hash file upstream berturut-turut adalah `76a4d636…` dan `4a78252b…`; hasil pipeline berturut-turut adalah `470c362c…` dan `f411a9ac…`.
+2. **Manifest konversi ISO/IEC 17025 memuat fingerprint/output basi.** Entri `service-iso-iec-17025.svg` dan `service-en-iso-iec-17025.svg` diperbarui ke nilai aktual dari master SVG.
+3. **Gate lolos sebelum aset diperbaiki, tetapi build tidak idempoten.** Test dan audit tidak membandingkan manifest dengan biner WebP, sehingga masalah hanya terlihat dari `git status` setelah build. Perbaikan disimpan sebagai commit aset agar build berikutnya tidak mengubah working tree.
+4. **Kedua entri ISO/IEC 17025 sudah memenuhi kontrak konten.** Intro dan alt memakai kopula yang benar, `draft: false`, judul blok wajib tersedia, dan tidak ada copy konsultasi maupun disclaimer otorisasi internal. Tidak ada perubahan konten.
 
 ## Perbaikan yang tidak dilakukan
 
-- `docs/service-block-h2-recap.md` sudah diperbarui upstream untuk ISO 15189. Tidak diubah di putaran ini.
+- `docs/service-block-h2-recap.md` sudah diperbarui upstream: tabel “Layanan yang belum dibuat” kini kosong. Tidak diubah di putaran ini.
+- CSMS masih hanya memiliki entri bahasa Indonesia; ini adalah kekurangan terjemahan EN, bukan entri baru.
 - `src/data/certification-schemes.ts` masih perlu keputusan penulis untuk skema yang sudah memiliki entri published tetapi masih berstatus `planned`.
 - `public/tnv-system-cert.svg` dan `docs/reviews/` tetap untracked dan tidak di-commit.
 
 ## Hasil gate
 
-Build segar dijalankan sebelum gate karena gate menjalankan test lebih dulu. Semua delapan gate exit `0` (`ALL_GATES_OK`) pada tree `upstream/main` `998bd1e`:
+Build segar dijalankan sebelum gate karena gate menjalankan test lebih dulu. Semua delapan gate exit `0` (`ALL_GATES_OK`) pada tree `upstream/main` `adf7e17`:
 
 | Gate | Hasil |
 |---|---|
-| `npm test` | 766/766 lulus, 0 gagal |
+| `npm test` | 778/778 lulus, 0 gagal |
 | `npm run check` | exit 0 |
 | `npm run lint` | exit 0 |
-| `npm run build` | 164 halaman dibangun |
-| `npm run audit:seo` | 164 HTML / 136 canonical unik |
-| `npm run audit:blocks` | 609 section pada 88 halaman |
-| `npm run audit:page-images` | 136 URL, satu gambar utama per URL, unik per grup |
-| `npm run audit:headings` | 164 halaman HTML |
+| `npm run build` | 167 halaman dibangun |
+| `npm run audit:seo` | 167 HTML / 138 canonical unik |
+| `npm run audit:blocks` | 631 section pada 91 halaman |
+| `npm run audit:page-images` | 138 URL, satu gambar utama per URL, unik per grup |
+| `npm run audit:headings` | 167 halaman HTML |
 
-`git diff --check` lolos. Backup `dist/` dibuat sebelum build. Build ke `dist/` menghasilkan 164 berkas HTML, `dist/sitemap-index.xml`, dan `dist/sitemap-0.xml`. Status CI GitHub tidak diklaim; yang diverifikasi adalah gate lokal.
+`git diff --check` lolos. Backup `dist/` dibuat sebelum build. Build ke `dist/` menghasilkan 167 berkas HTML, `dist/sitemap-index.xml`, dan `dist/sitemap-0.xml`. Status CI GitHub tidak diklaim; yang diverifikasi adalah gate lokal.

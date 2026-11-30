@@ -390,12 +390,12 @@
       "output": "58a3dbab466a3cc8c761e34ab4ab04970ef25b2ca10085e6006b67651a58c2f1"
     },
     "service-iso-iec-17025.svg": {
-      "source": "dcbe92741e83bf71f120445705d916983b16520f9fa0804112a8348612bf2655",
-      "output": "76a4d6364c8d17dd8c98b90b63131ae2648d2ad8d38b7788efdf0916ba378d20"
+      "source": "bd7c6ae6057e4d27d089b29515d863a83a9e77c7ec18d81ec18248d113d450b0",
+      "output": "470c362c056e9833a8d817c45dd7fe3bb3cb2241992c37b8101d861af480c7e1"
     },
     "service-en-iso-iec-17025.svg": {
-      "source": "1c0bf4eaf2b4cd61051c81a0e6a36f92ee209325c8ea3dee0c5493dbf82b7dc7",
-      "output": "4a78252bb65611d3de49dfab49459f4235fc888dc35432250164e1d268c972cf"
+      "source": "f268bcf6553697f9849723b57d5884fd5c66e102f0b2bb5f30541a4b6d336379",
+      "output": "f411a9acbc1026fae8b57134a826b1a43971dae2abf69485996d90d3b0a09322"
     }
   }
 }
