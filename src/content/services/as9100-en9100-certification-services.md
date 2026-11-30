@@ -173,6 +173,6 @@ blocks:
     title: "Review your organization's aerospace quality certification needs"
     description: "Share your activities, locations, and product or service scope so the relevant standard and application route through a suitable CB can be reviewed."
     link:
-      label: "Request service information"
-      url: "/contact-us/"
+      label: "Explore all services"
+      url: "/en/services/"
 ---
