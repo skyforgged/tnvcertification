@@ -30,7 +30,7 @@ export function isHeroRequiredRoute(route) {
  * against the archive group instead of against every other canonical URL.
  */
 export function archiveImageGroup(route) {
-  const match = route.match(/^(\/(?:en\/)?schedules\/)(?:page\/\d+\/)?$/);
+  const match = route.match(/^(\/(?:en\/)?(?:articles|schedules)\/)(?:page\/\d+\/)?$/);
   return match ? match[1] : "";
 }
 

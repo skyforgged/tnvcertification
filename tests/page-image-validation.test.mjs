@@ -19,10 +19,12 @@ test("rejects an archive hero reused outside its pagination group",()=>{
   assert.ok(diagnostics.some(x=>x.rule==="PAGE-IMAGE-003"));
   assert.ok(diagnostics.some(x=>x.rule==="PAGE-IMAGE-004"));
 });
-test("audit groups schedule pagination routes with their archive root",async()=>{
+test("audit groups schedule and article pagination routes with their archive root",async()=>{
   const { archiveImageGroup } = await import("../scripts/audit-page-images.mjs");
   assert.equal(archiveImageGroup("/schedules/"),"/schedules/");
   assert.equal(archiveImageGroup("/schedules/page/2/"),"/schedules/");
   assert.equal(archiveImageGroup("/en/schedules/page/14/"),"/en/schedules/");
-  assert.equal(archiveImageGroup("/articles/page/2/"),"");
+  assert.equal(archiveImageGroup("/articles/"),"/articles/");
+  assert.equal(archiveImageGroup("/articles/page/2/"),"/articles/");
+  assert.equal(archiveImageGroup("/en/articles/page/2/"),"/en/articles/");
 });

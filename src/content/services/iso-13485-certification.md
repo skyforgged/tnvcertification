@@ -4,7 +4,7 @@ intro: "ISO 13485 Medical Device Quality Management System Certification is an a
 metaDescription: "ISO 13485:2016 guide for the medical device industry: QMS scope, risk management, design, suppliers, production, process validation, traceability, regulation, and certification audits."
 pubDate: "2026-11-30T00:00:00Z"
 updatedDate: "2026-11-30T00:00:00Z"
-draft: true
+draft: false
 id: 23
 featuredImage:
   src: "/images/illustrations/service-en-iso-13485.webp"

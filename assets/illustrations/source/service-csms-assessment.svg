@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Penilaian Contractor Safety Management System</title>
+  <desc id="desc">Ilustrasi pemeriksaan keselamatan kontraktor dengan helm, daftar periksa, dan tanda verifikasi.</desc>
+  <rect width="1200" height="800" rx="48" fill="#EDF4F7"/>
+  <circle cx="1000" cy="150" r="125" fill="#D3E6EC"/>
+  <circle cx="160" cy="670" r="135" fill="#DCEBE5"/>
+  <rect x="170" y="240" width="860" height="430" rx="34" fill="#FFFFFF" stroke="#C5D9DF" stroke-width="8"/>
+  <path d="M330 430a110 110 0 0 1 220 0v28H330z" fill="#173F52"/>
+  <rect x="310" y="452" width="260" height="34" rx="17" fill="#276B5B"/>
+  <path d="M420 430v-96a26 26 0 0 1 52 0v96" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"/>
+  <rect x="630" y="326" width="330" height="270" rx="22" fill="#EAF3EF"/>
+  <rect x="672" y="370" width="246" height="18" rx="9" fill="#1D5366"/>
+  <g fill="none" stroke="#276B5B" stroke-width="10" stroke-linecap="round">
+    <path d="M676 440v26m0 42v26m0 42v26"/>
+    <path d="M706 453l12 12 20-24M706 541l12 12 20-24"/>
+  </g>
+  <rect x="774" y="434" width="144" height="14" rx="7" fill="#B6D1C8"/>
+  <rect x="774" y="522" width="120" height="14" rx="7" fill="#B6D1C8"/>
+  <path d="M820 150l112 46v98c0 86-62 146-112 169-50-23-112-83-112-169V196z" fill="#FF6B35"/>
+  <path d="M774 294l32 32 64-76" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="600" y="742" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#17485B">CSMS • CONTRACTOR SAFETY ASSESSMENT</text>
+</svg>

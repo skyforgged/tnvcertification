@@ -3,9 +3,13 @@ id: 10
 title: "Pengendalian Dokumen ISO 9001: Cara Menjaga Informasi Tetap Terkendali"
 intro: "Pengendalian Dokumen ISO 9001: Cara Menjaga Informasi Tetap Terkendali adalah pendekatan organisasi untuk memastikan informasi yang digunakan dalam menjalankan proses tetap akurat, mudah ditemukan, sesuai kebutuhan, dan terlindungi dari penggunaan versi yang keliru."
 metaDescription: "Pelajari cara mengendalikan dokumen sistem manajemen mutu, mulai dari identifikasi, persetujuan, distribusi, perubahan, hingga penyimpanan dan retensi."
-draft: true
+pubDate: "2026-11-30T00:00:00Z"
+draft: false
 categoryIds:
   - "quality-management"
+featuredImage:
+  src: "/images/illustrations/article-document-control.webp"
+  alt: "Pengendalian Dokumen ISO 9001: Cara Menjaga Informasi Tetap Terkendali adalah ilustrasi pengelolaan dokumen dan rekaman mutu."
 slug: "pengendalian-dokumen-iso-9001"
 translationKey: "article-document-control-iso-9001"
 lang: "id"

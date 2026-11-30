@@ -47,6 +47,7 @@ test("published article selector filters by language and keeps ID order", async 
   assert.deepEqual(
     id.map((article) => article.slug),
     [
+      "pengendalian-dokumen-iso-9001",
       "sertifikasi-iso-9001-2015",
       "proses-audit-sertifikasi-iso-9001-2015",
       "manfaat-sertifikasi-iso-9001-2015-bagi-perusahaan",

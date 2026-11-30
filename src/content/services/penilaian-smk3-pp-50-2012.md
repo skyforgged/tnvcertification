@@ -4,7 +4,7 @@ intro: "Penilaian Penerapan Sistem Manajemen K3 (SMK3) berdasarkan PP 50 Tahun 2
 metaDescription: "Panduan penilaian SMK3 berdasarkan PP 50/2012 dan Permenaker 26/2014: kewajiban perusahaan, lima tahapan penerapan, 12 elemen, 64/122/166 kriteria audit, serta mekanisme penilaian."
 pubDate: "2026-11-30T00:00:00Z"
 updatedDate: "2026-11-30T00:00:00Z"
-draft: true
+draft: false
 id: 16
 featuredImage:
   src: "/images/illustrations/service-smk3-pp50-2012.svg"
@@ -222,10 +222,26 @@ blocks:
         answer: "Proses dan bukti tertentu dapat diselaraskan, misalnya identifikasi bahaya, pengendalian risiko, kompetensi, audit, dan tinjauan manajemen. Namun, perusahaan tetap harus memenuhi persyaratan dan mekanisme penilaian masing-masing."
       - question: "Apa langkah awal untuk mempersiapkan penilaian?"
         answer: "Tentukan kewajiban dan tingkat penilaian yang relevan, lakukan tinjauan awal, identifikasi bahaya, susun rencana K3, libatkan pekerja, jalankan pengendalian, dan evaluasi bukti penerapan secara berkala."
+  - type: "content-section"
+    id: "proses-penilaian-smk3"
+    surface: "mint"
+    title: "Proses sertifikasi secara umum"
+    description: "Penilaian penerapan SMK3 berdasarkan PP 50 Tahun 2012 dan Permenaker 26 Tahun 2014 berlangsung melalui tahapan permohonan, tinjauan dokumen, audit eksternal, pembobotan kriteria, laporan hasil, dan tindak lanjut."
+    items:
+      - title: "Permohonan dan penetapan kriteria"
+        description: "Jumlah pekerja dan tingkat potensi bahaya menentukan kategori perusahaan serta jumlah kriteria yang dinilai, yaitu 64, 122, atau 166 kriteria."
+      - title: "Tinjauan dokumen"
+        description: "Kebijakan, program K3, struktur organisasi, prosedur, dan rekaman penerapan diperiksa sebelum kunjungan lapangan."
+      - title: "Audit eksternal"
+        description: "Tim audit menilai penerapan dua belas elemen kriteria melalui observasi, wawancara, dan pemeriksaan bukti di tempat kerja."
+      - title: "Pembobotan dan laporan"
+        description: "Hasil penilaian dibobotkan sesuai ketentuan yang berlaku, kemudian disusun laporan yang memuat temuan dan tingkat penerapan."
+      - title: "Tindak lanjut"
+        description: "Perusahaan menindaklanjuti temuan dan mempertahankan bukti penerapan untuk penilaian atau pengawasan berikutnya."
   - type: "link-grid"
     id: "referensi-smk3"
     surface: "cream"
-    title: "Referensi regulasi resmi"
+    title: "Referensi resmi"
     items:
       - title: "PP Nomor 50 Tahun 2012 — JDIH Kemnaker"
         description: "Peraturan Pemerintah tentang Penerapan Sistem Manajemen Keselamatan dan Kesehatan Kerja, dengan status peraturan pada JDIH."

@@ -4,7 +4,7 @@ intro: "Sertifikasi Sistem Manajemen Mutu Alat Kesehatan ISO 13485 adalah penila
 metaDescription: "Panduan ISO 13485:2016 untuk industri alat kesehatan: ruang lingkup QMS, manajemen risiko, desain, pemasok, produksi, validasi proses, ketertelusuran, regulasi, dan audit sertifikasi."
 pubDate: "2026-11-30T00:00:00Z"
 updatedDate: "2026-11-30T00:00:00Z"
-draft: true
+draft: false
 id: 22
 featuredImage:
   src: "/images/illustrations/service-iso-13485.webp"

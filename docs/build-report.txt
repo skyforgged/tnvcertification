@@ -1,119 +1,66 @@
-# Build report — sinkronisasi 2026-11-30
+# Build report — perubahan status publikasi 2026-11-30
 
-File ini ditimpa seluruhnya pada 2026-11-30 agar insiden lama tidak terbaca sebagai error aktif. Semua gate dijalankan dari `/www/wwwroot/tnvcertification`, sehingga `dist/` tetap menjadi docroot.
+File ini ditimpa seluruhnya. Catatan di bawah hanya mencakup kondisi dan masalah pada putaran ini, bukan insiden lama yang sudah selesai.
 
 ## Konteks
 
-- Awal sinkronisasi: `main` lokal dan fork di `217d2a0`; setelah fetch, `upstream/main` = `d4a300d` (6 commit: merge PR #54, perluasan ISO 50001, dan empat halaman service Inggris).
-- Saat perbaikan disiapkan, upstream maju ke `01fa24b` (21 commit tambahan) dengan perbaikan konten yang setara. PR fork #55 ditutup tanpa merge karena basisnya berubah.
-- PR fork #56 juga ditutup tanpa merge; upstream mengambil alih pembaruan dokumentasi melalui `4ae7769` dan `1061f2f`.
-- PR fork #57 merged upstream sebagai `82f4f3b`; PR fork #58 merged sebagai `2a58295`.
-- Sinkronisasi sebelumnya: `upstream/main` maju 30 commit dari `1061f2f` ke `81cb5df`, menambahkan halaman ISO 22000, ISO 37001, ISO 22301, dua draft SMK3, ilustrasinya, dan perbaikan editorial terkait.
-- Sinkronisasi terakhir: `upstream/main` maju 5 commit dari `81cb5df` ke `10197e2`, menambahkan dua draft ISO 13485 master ilustrasi, dan pendaftaran aset di `docs/illustration-library/asset-register.md`. `main` lokal di-fast-forward ke `10197e2`.
-- Gate diulang di `81cb5df` dan `10197e2` dengan hasil hijau. Detail di bagian "Hasil gate akhir".
+- Basis awal: `upstream/main` / `main` lokal / `origin/main` berada di `10197e2`.
+- Selama pengerjaan upstream bergerak ke `8496c2d`: PR #59 merged dan dua draft ISO/IEC 20000-1 ditambahkan. Cabang kerja di-rebase ke `8496c2d`, dan kedua draft baru itu ikut dipublikasikan.
+- Permintaan penulis: seluruh entri dengan `draft: true` diubah menjadi `draft: false`, dan semua syarat teknis serta validasi harus dipenuhi.
+- Perubahan dikerjakan pada cabang `publish-all-drafts` dari `main`. `docs/reviews/` tidak disentuh.
+- Semua perintah dijalankan dari `/www/wwwroot/tnvcertification` dengan `PATH=/tmp/opencode/bin:$PATH` agar `pnpm` tersedia untuk `prebuild`.
 
-## Insiden sebelumnya (sudah selesai)
+## Masalah yang ditemukan dan perbaikannya
 
-### 1. Kontrak judul blok dilanggar empat halaman service Inggris
+1. **Tujuh entri masih berstatus draft.** Terdapat lima layanan (CSMS, SMK3 ID, SMK3 EN, ISO 13485 ID, ISO 13485 EN) dan dua artikel (pengendalian dokumen ID/EN). Ketujuhnya kini `draft: false`.
 
-Putaran gate pertama: **618 test, 612 lolos, 6 gagal**.
+2. **Dua artikel tidak memenuhi syarat entri terbit.** Keduanya tidak memiliki `pubDate` dan `featuredImage`, yang diwajibkan oleh skema dan aturan CONTENT-007/CONTENT-012. Keduanya diberi `pubDate: 2026-11-30T00:00:00Z` (tanggal publikasi saat ini), `featuredImage` unik, dan alt teks sesuai aturan.
 
-- `not ok 533 - fssc-22000-certification.md preserves body sections as block titles`
-- `not ok 535 - iso-45001-certification.md preserves body sections as block titles`
-- `not ok 536 - iso-50001-certification.md preserves body sections as block titles`
-- `not ok 538 - iso-iec-27001-certification.md preserves body sections as block titles`
+3. **Gambar utama CSMS mengarah ke berkas yang tidak ada.** Nilainya adalah `/images/articles/0004.jpg`, tetapi direktori `public/images/articles/` tidak ada. Dibuat aset baru `service-csms-assessment.svg` dan WebP-nya, lalu frontmatter diarahkan ke `/images/illustrations/service-csms-assessment.webp`.
 
-`tests/service-content-frontmatter.test.mjs:62` mensyaratkan `expectedSections.en = ["Certification process overview", "Official references"]`. Konten memakai `Typical stages towards FSSC 22000 certification`, `Official references and service distinctions`, dan `General certification process`. Status: diperbaiki upstream dalam `e272d97`, `31f14ec`, `d39bd27`, `6b53756`, `40dc5fc`.
+4. **Tiga aset ilustrasi baru belum ada.** Dibuat master SVG `article-document-control.svg`, `article-en-document-control.svg`, dan `service-csms-assessment.svg`. WebP dihasilkan oleh pipeline `pnpm images:illustrations`; manifest konversi bertambah tiga entri dan hash output sesuai berkas. Setelah rebase, register aset memakai ILL-083 sampai ILL-085 karena upstream lebih dulu mendaftarkan ILL-081/082 untuk ISO/IEC 20000-1. Tidak ada pemanggilan image generator berbayar.
 
-### 2. Terminologi terlarang CONTENT-013
+5. **Pasangan artikel Inggris memakai slug yang berbeda dari versi Indonesia.** Entri `0011-iso-9001-document-control-en.md` memakai slug `iso-9001-document-control`, sedangkan pasangannya memakai `pengendalian-dokumen-iso-9001`. Pola repo memakai slug yang sama untuk pasangan terjemahan. Berkas dan slug diubah menjadi `0011-pengendalian-dokumen-iso-9001-en.md` / `pengendalian-dokumen-iso-9001` agar hreflang dan konvensi URL tetap konsisten.
 
-- `not ok 448 - content validation accepts all public-facing copy and components`
-- Pesan: `Content policy violation: consultation/consulting terminology is prohibited in public-facing content and components.` dengan `[CONTENT-013] src/content/services/iso-45001-certification.md`.
-- Sumber: judul blok `Worker consultation and participation in the OH&S system`. Kebijakan ZERO CONSULTATION tidak dilonggarkan.
-- Status: diperbaiki upstream dalam `3ddc0db`, `e217309`, `db34771`, `a1d197e`.
+6. **ID blok artikel Inggris tidak mengikuti konvensi `-en`.** Sepuluh ID blok pada artikel tersebut diberi akhiran `-en` agar sesuai kontrak pasangan terjemahan.
 
-### 3. Intro dan featured-image alt melanggar CONTENT-003 / CONTENT-008 (8 diagnostik)
+7. **Kontrak judul blok layanan tidak terpenuhi setelah dipublikasikan.** Test `service-content-frontmatter` hanya memeriksa entri published dan mewajibkan judul `Proses sertifikasi secara umum` / `Referensi resmi` (serta versi Inggrisnya). CSMS serta kedua draft SMK3 sebelumnya lolos karena masih draft. Ditambahkan blok proses dan referensi resmi yang substansif pada ketiga entri; judul referensi SMK3 yang lama diselaraskan dengan kontrak.
 
-Setelah judul diperbaiki, test 448 masih gagal dengan 12 isu:
+8. **Audit keunikan gambar menolak halaman pagination artikel.** Setelah artikel berjumlah 10, `/articles/page/2/` dan `/en/articles/page/2/` muncul dan memakai gambar hero arsip yang sama. `archiveImageGroup()` hanya menangani pagination jadwal. Fungsi diperluas ke arsip artikel (ID dan EN), dengan test terlebih dahulu diubah untuk menuntut perilaku tersebut.
 
-- 4 × `[CONTENT-003]`: `intro` harus diawali judul halaman persis diikuti ` is `.
-- 4 × `[CONTENT-008]`: `featuredImage.alt` harus memuat ` is ` dan judul halaman.
+9. **Test yang menolak kondisi lama harus diperbarui.** Test yang menyatakan artikel document-control harus tetap draft diubah menjadi pengecekan metadata terbit. Hitungan artikel Inggris 9 → 10, daftar slug yang diharapkan diperbarui, asersi “tidak ada halaman 2” diganti dengan pemeriksaan pagination baru, dan referensi ID register artikel EN disesuaikan dengan penomoran setelah rebase (ILL-085). Test baru `tests/published-content-flags.test.mjs` ditambahkan lebih dulu dan gagal sesuai RED sebelum perubahan konten diterapkan.
 
-Yang terkena: `fssc-22000-certification.md`, `iso-45001-certification.md`, `iso-50001-certification.md`, `iso-iec-27001-certification.md`. Status: diperbaikan upstream pada commit yang sama seperti poin 2; `hero.description` juga diselaraskan dengan `intro`.
+10. **Lint menemukan variabel tak terpakai** pada test baru. Perbaikan dilakukan dengan menyederhanakan filter dan membatasi pemeriksaan metadata pada entri editorial (kategori adalah record taksonomi tanpa `pubDate`/`featuredImage`).
 
-### 4. ID numerik service duplikat (4 diagnostik RELATION-002)
+11. **Upstream menambahkan dua draft ISO/IEC 20000-1 setelah perubahan awal selesai.** `main` bergerak dari `10197e2` ke `8496c2d`; cherry-pick awal menghasilkan konflik pada manifest, register aset, dan kedua dokumen. Rebase ke `8496c2d` dipilih, konflik diselesaikan dengan menggabungkan entri manifest/register dari kedua sisi dan memakai rekap terbaru. Kedua draft kemudian ikut dipublikasikan sehingga tidak ada entri `draft: true` yang tertinggal.
 
-- Empat halaman Inggris memakai id `5`, `6`, `8`, `7`, yaitu id pasangan bahasa Indonesianya. Aturan ada di `src/lib/article-service-relations.ts:54`.
-- Pasangan terjemahan berbagi `translationKey`, bukan id numerik. Status: diperbaiki upstream di `e010633`, `f27f7ff`, `4a63e42`, `185932c` dengan id `13`, `10`, `11`, `12`. Tidak ada artikel yang memakai `serviceId` numerik.
+12. **Judul blok proses dua entri ISO/IEC 20000-1 tidak sesuai kontrak published.** `Gambaran proses sertifikasi` / `Overview of the certification process` diganti dengan `Proses sertifikasi secara umum` / `Certification process overview` agar lolos `service-content-frontmatter`.
 
-### 5. Sitemap tidak dihasilkan (test 463) — efek lanjutan
+13. **Copy status layanan dan pernyataan otorisasi internal pada dua entri ISO/IEC 20000-1 dilarang.** FAQ dan CTA yang menyatakan ketersediaan penilaian harus dikonfirmasi serta permohonan bukan bukti otorisasi diganti dengan penjelasan faktual tentang ruang lingkup, perjanjian tingkat layanan, dan tahapan penilaian.
 
-- `not ok 463 - paginated schedule URLs have no fabricated sitemap lastmod`, pesan `build must emit a sitemap`.
-- Penyebabnya hook `astro:build:done` yang gagal karena validasi konten, bukan bug pagination. Setelah validasi lolos, sitemap kembali dibuat. Tidak ada kode pagination yang diubah.
+14. **Intro dan alt dua entri ISO/IEC 20000-1 melanggar CONTENT-003/CONTENT-008.** Intro harus diawali judul penuh diikuti `adalah` / `is`, dan alt harus memuat judul penuh serta kopula yang sama. Keduanya diperbaiki tanpa mengubah makna. WebP untuk kedua entri belum ada di worktree; keduanya dihasilkan lewat `pnpm images:illustrations` dan dimasukkan ke commit.
 
-### 6. Gambar utama duplikat (8 diagnostik PAGE-IMAGE-003 / PAGE-IMAGE-004)
+15. **Dua berkas WebP ISO 13485 hilang setelah cherry-pick ke branch baru.** Berkas tersebut sudah pernah dihasilkan dan di-commit di branch docs, tetapi tidak ikut saat cherry-pick. Keduanya dibuat ulang dengan pipeline yang sama sebelum gate dijalankan ulang.
 
-- 4 × `[PAGE-IMAGE-003]`: source gambar sudah dipakai halaman pasangan bahasa Indonesia.
-- 4 × `[PAGE-IMAGE-004]`: byte gambar identik dengan gambar utama halaman lain.
+## Masalah yang masih perlu keputusan penulis
 
-`src/lib/page-image-validation.mjs` mengecualikan grup pagination, bukan pasangan terjemahan. Status: diperbaikan upstream dengan aset SVG `service-en-*.svg` pada `179643c`, `0a66e28`, `de16307`, `026b13e`, lalu `featuredImage.src` disesuaikan di `175c6ae`, `049fa88`, `60635f9`, `01fa24b`.
+- `src/data/certification-schemes.ts` masih mencatat ISO 22000, ISO 37001, ISO 22301, dan ISO 13485 sebagai `status: "planned"` dengan `edition: null`, meskipun keempatnya kini memiliki entri konten published. Tidak diubah di sini karena menyangkut status katalog resmi.
+- Tujuh skema pada daftar “Layanan yang belum dibuat” di `docs/service-block-h2-recap.md` masih belum memiliki entri konten.
+- Status CI GitHub tidak diklaim sukses; hanya gate lokal yang dijalankan dan diverifikasi.
 
-### 7. Kredit pembuat gambar habis — dikembalikan ke penulis
+## Hasil gate akhir
 
-- Empat permintaan `generate_image` gagal: `Insufficient balance. This request is pay-as-you-go, billed to OpenCode Models credits.`
-- Sesuai instruksi penulis, kegagalan ini dicatat dan diserahkan kembali, tidak dianggap berhasil. Tidak ada kredit tambahan yang dipakai, dan tidak ada permintaan generator baru pada putaran ini.
-- Perbaikan sementara berupa empat ilustrasi WebP lokal tidak ikut digabung karena PR #55 ditutup. Upstream memakai SVG. Penulis perlu memutuskan apakah aset SVG sudah final atau diganti aset brand resmi.
+Semua delapan gate exit `0` (`ALL_GATES_OK`) pada kondisi akhir setelah rebase ke `8496c2d`:
 
-### 8. Dokumentasi tertinggal dari konten
+| Gate | Hasil |
+|---|---|
+| `npm test` | 694/694 lulus, 0 gagal |
+| `npm run check` | exit 0 |
+| `npm run lint` | exit 0 |
+| `npm run build` | 146 halaman dibangun |
+| `npm run audit:seo` | 146 HTML / 124 canonical unik |
+| `npm run audit:blocks` | 491 section pada 70 halaman |
+| `npm run audit:page-images` | 124 URL, satu gambar utama per URL, unik per grup |
+| `npm run audit:headings` | 146 halaman HTML |
 
-- Rekap dan build report sebelumnya menggambarkan 13 entri dan 618 test, padahal `10197e2` memiliki 23 entri service dan 674 test.
-- Rekap sekarang memuat 23 entri (9 published ID, 9 published EN, 5 draft), total 393 blok, 370 H2, dan 1.411 H3. Kesemua 23 baris diverifikasi ulang dengan metode hitung yang terdokumentasi.
-- Daftar "Layanan yang belum dibuat" menyusut dari 12 menjadi 8 karena ISO 22000, ISO 37001, ISO 22301, dan ISO 13485 kini memiliki entri.
-
-### 9. Status katalog belum mengikuti konten — perlu keputusan penulis
-
-- ISO 22000, ISO 37001, ISO 22301, dan ISO 13485 sudah punya entri service, tetapi `src/data/certification-schemes.ts` masih mencatat `status: "planned"` dan `edition: null` untuk keempatnya.
-- Ini dicatat sebagai ketidaksesuaian, bukan diperbaiki diam-diam. Penulis perlu memutuskan apakah status katalog harus diperbarui setelah edisi, akreditasi, dan otorisasi diverifikasi.
-
-### 10. Build final sempat gagal karena PATH
-
-- Perintah build terakhir awalnya exit `127` dengan pesan `pnpm: command not found` pada `prebuild` (`pnpm images:illustrations`).
-- Penyebabnya: shim `pnpm` berada di `/tmp/opencode/bin`, tetapi variabel `PATH` pada pemanggilan shell itu tidak menyertakan direktori tersebut. Test dan gate sebelumnya lolos karena menjalankan `export PATH=/tmp/opencode/bin:$PATH`.
-- Setelah `PATH` dikembalikan, build exit `0`, 131 halaman, `dist/` dan sitemap lengkap. Gate final diulang dengan hasil sama. Tidak ada perubahan kode atau konfigurasi yang diperlukan.
-
-### 11. Aset WebP dan manifest ISO 13485 belum ikut saat master SVG ditambahkan
-
-- Commit `149bcf4`, `7728629`, dan `b49f51f` menambahkan master SVG serta pendaftaran aset, tetapi belum menyertakan `public/images/illustrations/service-iso-13485.webp`, `public/images/illustrations/service-en-iso-13485.webp`, dan dua entri pada `assets/illustrations/webp-conversion-manifest.json`.
-- `prebuild` (`pnpm images:illustrations`) membangkitkan keduanya saat gate dijalankan, sehingga `git status` menjadi kotor. Hash SHA-256 berkas hasil sesuai dengan entri manifest.
-- Kedua berkas WebP dan pembaruan manifest kini di-commit agar tree bersih dan hasil build dapat direproduksi. Master SVG tidak diubah.
-
-## Hasil gate akhir pada `10197e2`
-
-| Gate | Exit |
-|---|---:|
-| `npm test` | 0 |
-| `npm run check` | 0 |
-| `npm run lint` | 0 |
-| `npm run build` | 0 |
-| `npm run audit:seo` | 0 |
-| `npm run audit:blocks` | 0 |
-| `npm run audit:page-images` | 0 |
-| `npm run audit:headings` | 0 |
-
-- **674/674 test lulus, 0 gagal** pada putaran ini; tidak ada kegagalan test yang perlu diperbaiki.
-- **131 halaman** dibangun; audit SEO memeriksa 131 HTML / 113 canonical unik.
-- Audit blok: 410 section pada 59 halaman. Audit gambar: 113 URL, satu gambar utama per URL, unik lintas grup arsip. Audit heading: 131 halaman.
-- `dist/` berada di docroot, bukan di worktree OpenCode.
-
-## Yang belum diverifikasi
-
-- Status CI GitHub tidak diklaim; check run tidak dijadikan dasar klaim keberhasilan.
-- Empat aset ilustrasi SVG awal dan aset baru untuk ISO 22000, ISO 37001, ISO 22301, SMK3, serta master ISO 13485 masih menunggu keputusan penulis (poin 7).
-
-## Checklist sebelum commit berikutnya
-
-1. Jalankan `npm run build` dari `/www/wwwroot/tnvcertification`, bukan dari worktree.
-2. Jalankan `npm test` lebih dulu, lalu `check`, `lint`, dan keempat audit.
-3. Saat menambah halaman service Inggris, cek `expectedSections.en`, `CONTENT-003`/`CONTENT-008`, id numerik unik, dan gambar utama unik.
-4. Setiap perubahan konten service wajib diikuti pembaruan `docs/service-block-h2-recap.md`.
-5. Periksa `git diff` agar tidak ada perubahan di luar berkas yang dimaksud.
+`git diff --check` lolos. Build menghasilkan `dist/sitemap-index.xml` dan `dist/sitemap-0.xml`; jumlah berkas HTML 146. Backup `dist/` dibuat sebelum build akhir.

@@ -1,17 +1,18 @@
 # Rekap isi konten service per entri
 
-Rekap diperbarui 2026-11-30 dari 23 entri di `src/content/services/` pada `upstream/main` `10197e2`. Tabel di bawah diurutkan dari konten paling sedikit ke paling banyak, sehingga entri yang perlu diperluas berada di atas.
+Rekap diperbarui 2026-11-30 dari 25 entri di `src/content/services/` setelah status publikasi semua draft diubah menjadi `draft: false` (basis `upstream/main` `8496c2d`). Tabel di bawah diurutkan dari konten paling sedikit ke paling banyak, sehingga entri yang perlu diperluas berada di atas.
 
 ## Temuan singkat
 
-- 23 entri terdiri dari 9 layanan published berbahasa Indonesia, 9 layanan published berbahasa Inggris, 3 draft berbahasa Indonesia (CSMS, SMK3, dan ISO 13485), serta 2 draft berbahasa Inggris (SMK3 dan ISO 13485).
-- Entri paling minim secara keseluruhan adalah draft CSMS: 3 blok, 2 H2, 6 H3, dan 93 kata isi di luar `hero`. Entri ini tidak tampil di situs publik.
-- Entri published paling minim adalah `20 · Sertifikasi Sistem Manajemen Kelangsungan Bisnis ISO 22301:2019` (1.925 kata), disusul `18 · Sertifikasi Sistem Manajemen Anti-Penyuapan ISO 37001:2025` (1.932 kata), `21 · ISO 22301:2019 Business Continuity Management System Certification` (1.986 kata), `19 · ISO 37001:2025 Anti-Bribery Management System Certification` (1.997 kata), `14 · Sertifikasi Sistem Manajemen Keamanan Pangan ISO 22000` (2.337 kata), dan `15 · ISO 22000 Food Safety Management System Certification` (2.443 kata).
+- 25 entri terdiri dari 13 layanan published berbahasa Indonesia dan 12 layanan published berbahasa Inggris. Tidak ada entri yang berstatus draft.
+- Entri paling minim adalah `1 · Penilaian Contractor Safety Management System (CSMS)`: 5 blok, 4 H2, 14 H3, dan 281 kata isi di luar `hero`. Entri ini kini tampil di situs publik.
+- Dua entri ISO/IEC 20000-1 yang ditambahkan upstream setelah putaran awal juga ikut dipublikasikan: 13 blok, 12 H2, dan 44 H3 per entri, dengan 1.561 kata (ID) serta 1.639 kata (EN) di luar `hero`.
+- Entri published paling minim berikutnya adalah `20 · Sertifikasi Sistem Manajemen Kelangsungan Bisnis ISO 22301:2019` (1.925 kata), `18 · Sertifikasi Sistem Manajemen Anti-Penyuapan ISO 37001:2025` (1.932 kata), `16 · Penilaian Penerapan Sistem Manajemen K3 (SMK3) berdasarkan PP 50 Tahun 2012` (1.959 kata), `21 · ISO 22301:2019 Business Continuity Management System Certification` (1.986 kata), dan `19 · ISO 37001:2025 Anti-Bribery Management System Certification` (1.997 kata).
 - Entri paling kaya adalah `3 · Sertifikasi Sistem Manajemen Lingkungan ISO 14001:2026`: 20 blok, 19 H2, 85 H3, dan 4.178 kata isi di luar `hero`.
-- Total seluruh entri: 393 blok, 370 H2 konten, dan 1.411 H3 konten.
-- Dari standar dan layanan yang terdokumentasi sebagai kandidat, ada 14 entri service: 9 layanan published (ISO 9001, ISO 14001, ISO 45001, ISO/IEC 27001, ISO 50001, FSSC 22000, ISO 22000, ISO 37001, dan ISO 22301) serta 5 draft (CSMS, dua draft SMK3, dan dua draft ISO 13485). Sebanyak 8 standar atau skema tercatat **belum dibuat**; rincinya ada di bagian berikutnya.
+- Total seluruh entri: 423 blok, 398 H2 konten, dan 1.517 H3 konten.
+- Seluruh 25 entri kini published, mencakup ISO 9001, ISO 14001, ISO 45001, ISO/IEC 27001, ISO 50001, FSSC 22000, ISO 22000, ISO 37001, ISO 22301, ISO 13485, ISO/IEC 20000-1, CSMS, dan SMK3. Sebanyak 7 standar atau skema tercatat **belum dibuat**; rincinya ada di bagian berikutnya.
 
-Jika yang dicari adalah entri published dengan isi paling sedikit, lihat baris 3 sampai 6, 9, dan 11. Baris 1, 2, 7, 8, dan 10 adalah draft dan tidak dipublikasikan.
+Jika yang dicari adalah entri dengan isi paling sedikit, lihat baris 1 sampai 4. CSMS masih jauh lebih ringan daripada entri lain dan menjadi kandidat utama untuk diperluas.
 
 ## Layanan yang belum dibuat
 
@@ -25,20 +26,19 @@ Sumber pembanding:
 
 | # | Standar atau layanan | ID katalog internal | Sumber dokumentasi | Catatan |
 |---:|---|---|---|---|
-| 1 | ISO/IEC 20000-1 | `iso-iec-20000-1` | Taksonomi bagian 3; submenu | **Belum dibuat.** |
-| 2 | ISO/IEC 27701 | `iso-iec-27701` | Taksonomi bagian 3 | **Belum dibuat.** |
-| 3 | ISO/IEC 42001 | `iso-iec-42001` | Taksonomi bagian 3 | **Belum dibuat.** |
-| 4 | IATF 16949 | Tidak ada | Submenu | **Belum dibuat.** |
-| 5 | ISO/IEC 17025 | Tidak ada | Submenu | **Belum dibuat.** Submenu memosisikannya sebagai akreditasi laboratorium, bukan sertifikasi sistem manajemen generik. |
-| 6 | AS 9100 / EN 9100 series | Tidak ada | Submenu | **Belum dibuat.** |
-| 7 | SA8000 | Tidak ada | Submenu | **Belum dibuat.** |
-| 8 | ISO 15189 | Tidak ada | Submenu | **Belum dibuat.** Submenu memosisikannya sebagai akreditasi laboratorium medis. |
+| 1 | ISO/IEC 27701 | `iso-iec-27701` | Taksonomi bagian 3 | **Belum dibuat.** |
+| 2 | ISO/IEC 42001 | `iso-iec-42001` | Taksonomi bagian 3 | **Belum dibuat.** |
+| 3 | IATF 16949 | Tidak ada | Submenu | **Belum dibuat.** |
+| 4 | ISO/IEC 17025 | Tidak ada | Submenu | **Belum dibuat.** Submenu memosisikannya sebagai akreditasi laboratorium, bukan sertifikasi sistem manajemen generik. |
+| 5 | AS 9100 / EN 9100 series | Tidak ada | Submenu | **Belum dibuat.** |
+| 6 | SA8000 | Tidak ada | Submenu | **Belum dibuat.** |
+| 7 | ISO 15189 | Tidak ada | Submenu | **Belum dibuat.** Submenu memosisikannya sebagai akreditasi laboratorium medis. |
 
 Kasus khusus: **ISO 31000** memang tercantum di `docs/sub-menu-certification.md`, tetapi dokumen yang sama menyatakan standar itu adalah pedoman manajemen risiko dan bukan standar sertifikasi. Karena itu ISO 31000 tidak dihitung sebagai layanan yang "belum dibuat" dan tidak seharusnya dibuatkan halaman sertifikasi.
 
-ISO 22000, ISO 37001, ISO 22301, dan ISO 13485 sudah dikeluarkan dari daftar karena kini memiliki entri konten service. Statusnya di `src/data/certification-schemes.ts` masih `planned` dengan `edition: null`; ketidaksesuaian antara katalog dan konten ini perlu diverifikasi penulis.
+ISO/IEC 20000-1, ISO 22000, ISO 37001, ISO 22301, dan ISO 13485 sudah dikeluarkan dari daftar karena kini memiliki entri konten service. Status ISO 22000, ISO 37001, ISO 22301, dan ISO 13485 di `src/data/certification-schemes.ts` masih `planned` dengan `edition: null`; ketidaksesuaian antara katalog dan konten ini perlu diverifikasi penulis.
 
-Catatan status: semua delapan skema pada tabel masih berstatus `planned` di `src/data/certification-schemes.ts`, dengan `edition: null` dan catatan verifikasi. Kata **belum dibuat** di sini hanya berarti belum ada entri konten service, bukan rekomendasi untuk langsung membuat atau mempublikasikan halaman. Sebelum entri dibuat, edisi, cakupan akreditasi, otorisasi, dan model layanan harus diverifikasi sesuai `docs/service-taxonomy-design.md`.
+Catatan status: semua tujuh skema pada tabel masih berstatus `planned` di `src/data/certification-schemes.ts`, dengan `edition: null` dan catatan verifikasi. Kata **belum dibuat** di sini hanya berarti belum ada entri konten service, bukan rekomendasi untuk langsung membuat atau mempublikasikan halaman. Sebelum entri dibuat, edisi, cakupan akreditasi, otorisasi, dan model layanan harus diverifikasi sesuai `docs/service-taxonomy-design.md`.
 
 ## Cara menghitung
 
@@ -55,29 +55,31 @@ Catatan status: semua delapan skema pada tabel masih berstatus `planned` di `src
 
 | # | Entri | Bahasa | Status | Blok | Non-hero | H2 | H3 | Kata isi tanpa hero | Kata semua blok |
 |---:|---|---|---|---:|---:|---:|---:|---:|---:|
-| 1 | `1 · Penilaian Contractor Safety Management System (CSMS) · csms-contractor-safety-management-system.md` | id | draft | 3 | 2 | 2 | 6 | 93 | 129 |
-| 2 | `16 · Penilaian Penerapan Sistem Manajemen K3 (SMK3) berdasarkan PP 50 Tahun 2012 · penilaian-smk3-pp-50-2012.md` | id | draft | 14 | 13 | 13 | 50 | 1.837 | 1.890 |
-| 3 | `20 · Sertifikasi Sistem Manajemen Kelangsungan Bisnis ISO 22301:2019 · sertifikasi-iso-22301.md` | id | published | 17 | 16 | 16 | 56 | 1.925 | 1.975 |
-| 4 | `18 · Sertifikasi Sistem Manajemen Anti-Penyuapan ISO 37001:2025 · sertifikasi-iso-37001.md` | id | published | 17 | 16 | 16 | 55 | 1.932 | 1.978 |
-| 5 | `21 · ISO 22301:2019 Business Continuity Management System Certification · iso-22301-certification.md` | en | published | 17 | 16 | 16 | 56 | 1.986 | 2.035 |
-| 6 | `19 · ISO 37001:2025 Anti-Bribery Management System Certification · iso-37001-certification.md` | en | published | 17 | 16 | 16 | 55 | 1.997 | 2.045 |
-| 7 | `17 · SMK3 Implementation Assessment under Government Regulation No. 50 of 2012 · smk3-implementation-assessment.md` | en | draft | 14 | 13 | 13 | 50 | 2.025 | 2.082 |
-| 8 | `22 · Sertifikasi Sistem Manajemen Mutu Alat Kesehatan ISO 13485 · sertifikasi-iso-13485.md` | id | draft | 17 | 16 | 16 | 58 | 2.297 | 2.355 |
-| 9 | `14 · Sertifikasi Sistem Manajemen Keamanan Pangan ISO 22000 · sertifikasi-iso-22000.md` | id | published | 17 | 16 | 16 | 55 | 2.337 | 2.388 |
-| 10 | `23 · ISO 13485 Medical Device Quality Management System Certification · iso-13485-certification.md` | en | draft | 17 | 16 | 16 | 58 | 2.390 | 2.450 |
-| 11 | `15 · ISO 22000 Food Safety Management System Certification · iso-22000-certification.md` | en | published | 17 | 16 | 16 | 55 | 2.443 | 2.495 |
-| 12 | `8 · Sertifikasi Sistem Manajemen Energi ISO 50001 · sertifikasi-iso-50001.md` | id | published | 18 | 17 | 17 | 63 | 2.751 | 2.779 |
-| 13 | `7 · Sertifikasi Sistem Manajemen Keamanan Informasi ISO/IEC 27001 · sertifikasi-iso-iec-27001.md` | id | published | 17 | 16 | 16 | 68 | 2.865 | 2.899 |
-| 14 | `11 · ISO 50001 Energy Management System Certification · iso-50001-certification.md` | en | published | 18 | 17 | 17 | 63 | 2.878 | 2.904 |
-| 15 | `12 · ISO/IEC 27001 Information Security Management System Certification · iso-iec-27001-certification.md` | en | published | 17 | 16 | 16 | 68 | 2.882 | 2.916 |
-| 16 | `5 · Sertifikasi Sistem Manajemen Keamanan Pangan FSSC 22000 · sertifikasi-fssc-22000.md` | id | published | 20 | 19 | 19 | 75 | 2.926 | 2.966 |
-| 17 | `6 · Sertifikasi Sistem Manajemen Kesehatan dan Keselamatan Kerja ISO 45001 · sertifikasi-iso-45001.md` | id | published | 21 | 20 | 20 | 77 | 2.928 | 2.965 |
-| 18 | `13 · FSSC 22000 Food Safety Management System Certification · fssc-22000-certification.md` | en | published | 20 | 19 | 19 | 75 | 3.009 | 3.049 |
-| 19 | `10 · ISO 45001 Occupational Health and Safety Management System Certification · iso-45001-certification.md` | en | published | 21 | 20 | 20 | 77 | 3.114 | 3.152 |
-| 20 | `2 · Sertifikasi Sistem Manajemen Mutu ISO 9001:2026 · sertifikasi-iso-9001-2026.md` | id | published | 17 | 16 | 16 | 66 | 3.361 | 3.396 |
-| 21 | `9 · ISO 9001:2026 Quality Management System Certification · iso-9001-2026-certification.md` | en | published | 17 | 16 | 16 | 66 | 3.658 | 3.698 |
-| 22 | `4 · ISO 14001:2026 Environmental Management System Certification · iso-14001-2026-certification.md` | en | published | 20 | 19 | 19 | 74 | 4.057 | 4.092 |
-| 23 | `3 · Sertifikasi Sistem Manajemen Lingkungan ISO 14001:2026 · sertifikasi-iso-14001-2026.md` | id | published | 20 | 19 | 19 | 85 | 4.178 | 4.208 |
+| 1 | `1 · Penilaian Contractor Safety Management System (CSMS) · csms-contractor-safety-management-system.md` | id | published | 5 | 4 | 4 | 14 | 281 | 317 |
+| 2 | `24 · Sertifikasi Sistem Manajemen Layanan TI ISO/IEC 20000-1 · sertifikasi-iso-iec-20000-1.md` | id | published | 13 | 12 | 12 | 44 | 1.561 | 1.611 |
+| 3 | `25 · ISO/IEC 20000-1 IT Service Management System Certification · iso-iec-20000-1-certification.md` | en | published | 13 | 12 | 12 | 44 | 1.639 | 1.701 |
+| 4 | `20 · Sertifikasi Sistem Manajemen Kelangsungan Bisnis ISO 22301:2019 · sertifikasi-iso-22301.md` | id | published | 17 | 16 | 16 | 56 | 1.925 | 1.975 |
+| 5 | `18 · Sertifikasi Sistem Manajemen Anti-Penyuapan ISO 37001:2025 · sertifikasi-iso-37001.md` | id | published | 17 | 16 | 16 | 55 | 1.932 | 1.978 |
+| 6 | `16 · Penilaian Penerapan Sistem Manajemen K3 (SMK3) berdasarkan PP 50 Tahun 2012 · penilaian-smk3-pp-50-2012.md` | id | published | 15 | 14 | 14 | 55 | 1.959 | 2.012 |
+| 7 | `21 · ISO 22301:2019 Business Continuity Management System Certification · iso-22301-certification.md` | en | published | 17 | 16 | 16 | 56 | 1.986 | 2.035 |
+| 8 | `19 · ISO 37001:2025 Anti-Bribery Management System Certification · iso-37001-certification.md` | en | published | 17 | 16 | 16 | 55 | 1.997 | 2.045 |
+| 9 | `17 · SMK3 Implementation Assessment under Government Regulation No. 50 of 2012 · smk3-implementation-assessment.md` | en | published | 15 | 14 | 14 | 55 | 2.157 | 2.214 |
+| 10 | `22 · Sertifikasi Sistem Manajemen Mutu Alat Kesehatan ISO 13485 · sertifikasi-iso-13485.md` | id | published | 17 | 16 | 16 | 58 | 2.297 | 2.355 |
+| 11 | `14 · Sertifikasi Sistem Manajemen Keamanan Pangan ISO 22000 · sertifikasi-iso-22000.md` | id | published | 17 | 16 | 16 | 55 | 2.337 | 2.388 |
+| 12 | `23 · ISO 13485 Medical Device Quality Management System Certification · iso-13485-certification.md` | en | published | 17 | 16 | 16 | 58 | 2.390 | 2.450 |
+| 13 | `15 · ISO 22000 Food Safety Management System Certification · iso-22000-certification.md` | en | published | 17 | 16 | 16 | 55 | 2.443 | 2.495 |
+| 14 | `8 · Sertifikasi Sistem Manajemen Energi ISO 50001 · sertifikasi-iso-50001.md` | id | published | 18 | 17 | 17 | 63 | 2.751 | 2.779 |
+| 15 | `7 · Sertifikasi Sistem Manajemen Keamanan Informasi ISO/IEC 27001 · sertifikasi-iso-iec-27001.md` | id | published | 17 | 16 | 16 | 68 | 2.865 | 2.899 |
+| 16 | `11 · ISO 50001 Energy Management System Certification · iso-50001-certification.md` | en | published | 18 | 17 | 17 | 63 | 2.878 | 2.904 |
+| 17 | `12 · ISO/IEC 27001 Information Security Management System Certification · iso-iec-27001-certification.md` | en | published | 17 | 16 | 16 | 68 | 2.882 | 2.916 |
+| 18 | `5 · Sertifikasi Sistem Manajemen Keamanan Pangan FSSC 22000 · sertifikasi-fssc-22000.md` | id | published | 20 | 19 | 19 | 75 | 2.926 | 2.966 |
+| 19 | `6 · Sertifikasi Sistem Manajemen Kesehatan dan Keselamatan Kerja ISO 45001 · sertifikasi-iso-45001.md` | id | published | 21 | 20 | 20 | 77 | 2.928 | 2.965 |
+| 20 | `13 · FSSC 22000 Food Safety Management System Certification · fssc-22000-certification.md` | en | published | 20 | 19 | 19 | 75 | 3.009 | 3.049 |
+| 21 | `10 · ISO 45001 Occupational Health and Safety Management System Certification · iso-45001-certification.md` | en | published | 21 | 20 | 20 | 77 | 3.114 | 3.152 |
+| 22 | `2 · Sertifikasi Sistem Manajemen Mutu ISO 9001:2026 · sertifikasi-iso-9001-2026.md` | id | published | 17 | 16 | 16 | 66 | 3.361 | 3.396 |
+| 23 | `9 · ISO 9001:2026 Quality Management System Certification · iso-9001-2026-certification.md` | en | published | 17 | 16 | 16 | 66 | 3.658 | 3.698 |
+| 24 | `4 · ISO 14001:2026 Environmental Management System Certification · iso-14001-2026-certification.md` | en | published | 20 | 19 | 19 | 74 | 4.057 | 4.092 |
+| 25 | `3 · Sertifikasi Sistem Manajemen Lingkungan ISO 14001:2026 · sertifikasi-iso-14001-2026.md` | id | published | 20 | 19 | 19 | 85 | 4.178 | 4.208 |
 
 ## Sumber data
 

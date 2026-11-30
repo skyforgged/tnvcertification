@@ -4,7 +4,7 @@ intro: "SMK3 Implementation Assessment under Government Regulation No. 50 of 201
 metaDescription: "Guide to SMK3 assessment under Indonesian Government Regulation 50/2012 and Ministerial Regulation 26/2014: employer duties, five implementation stages, 12 audit elements, 64/122/166 criteria, and external audit arrangements."
 pubDate: "2026-11-30T00:00:00Z"
 updatedDate: "2026-11-30T00:00:00Z"
-draft: true
+draft: false
 id: 17
 featuredImage:
   src: "/images/illustrations/service-en-smk3-pp50-2012.svg"
@@ -222,10 +222,26 @@ blocks:
         answer: "Some processes and evidence can be aligned, such as hazard identification, risk control, competence, audits, and management review. The company must still meet the specific requirements and assessment mechanisms of each framework."
       - question: "What is the first step in preparing for an assessment?"
         answer: "Confirm the applicable obligation and assessment level, conduct an initial review, identify hazards, prepare the OSH plan, involve workers, implement controls, and periodically evaluate implementation evidence."
+  - type: "content-section"
+    id: "proses-penilaian-smk3"
+    surface: "mint"
+    title: "Certification process overview"
+    description: "An SMK3 implementation assessment under Government Regulation No. 50 of 2012 and Minister of Manpower Regulation No. 26 of 2014 proceeds through application, document review, external audit, criteria scoring, reporting, and follow-up."
+    items:
+      - title: "Application and criteria scope"
+        description: "The number of workers and the level of potential hazard determine the company category and the applicable set of 64, 122, or 166 assessment criteria."
+      - title: "Document review"
+        description: "OSH policy, programme, organisation, procedures, and implementation records are reviewed before the site visit."
+      - title: "External audit"
+        description: "Auditors assess the twelve SMK3 elements through observation, interviews, and examination of evidence in the workplace."
+      - title: "Scoring and report"
+        description: "Findings are scored under the applicable rules and compiled in a report that records the level of implementation."
+      - title: "Follow-up"
+        description: "The company addresses findings and maintains implementation evidence for later assessment or supervision."
   - type: "link-grid"
     id: "referensi-smk3"
     surface: "cream"
-    title: "Official regulatory references"
+    title: "Official references"
     items:
       - title: "Government Regulation No. 50 of 2012 — Ministry of Manpower Legal Database"
         description: "Government Regulation on the Implementation of the Occupational Safety and Health Management System and its status in the Ministry of Manpower legal database."

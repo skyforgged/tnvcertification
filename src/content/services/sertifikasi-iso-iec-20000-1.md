@@ -1,14 +1,14 @@
 ---
 title: "Sertifikasi Sistem Manajemen Layanan TI ISO/IEC 20000-1"
-intro: "Sertifikasi ISO/IEC 20000-1 menilai sistem manajemen layanan (Service Management System/SMS) organisasi terhadap persyaratan ISO/IEC 20000-1:2018 beserta Amendment 1:2024. Penilaian mencakup pengelolaan layanan TI dari perencanaan dan perancangan hingga transisi, penyampaian, evaluasi, dan peningkatan dalam ruang lingkup yang ditetapkan."
+intro: "Sertifikasi Sistem Manajemen Layanan TI ISO/IEC 20000-1 adalah penilaian sistem manajemen layanan (Service Management System/SMS) organisasi terhadap persyaratan ISO/IEC 20000-1:2018 beserta Amendment 1:2024. Penilaian mencakup pengelolaan layanan TI dari perencanaan dan perancangan hingga transisi, penyampaian, evaluasi, dan peningkatan dalam ruang lingkup yang ditetapkan."
 metaDescription: "Panduan sertifikasi ISO/IEC 20000-1:2018 dan Amendment 1:2024 untuk layanan TI: ruang lingkup SMS, katalog layanan, SLA, insiden, perubahan, pemasok, audit, dan peningkatan."
 pubDate: "2026-11-30T00:00:00Z"
 updatedDate: "2026-11-30T00:00:00Z"
-draft: true
+draft: false
 id: 24
 featuredImage:
   src: "/images/illustrations/service-iso-20000-1.webp"
-  alt: "Sertifikasi ISO/IEC 20000-1 adalah penilaian sistem manajemen layanan teknologi informasi organisasi."
+  alt: "Sertifikasi Sistem Manajemen Layanan TI ISO/IEC 20000-1 adalah gambaran penilaian sistem manajemen layanan teknologi informasi."
 slug: "sertifikasi-iso-iec-20000-1"
 translationKey: "service-sertifikasi-iso-iec-20000-1"
 lang: "id"
@@ -161,7 +161,7 @@ blocks:
     layout: "editorial"
     surface: "cream"
     eyebrow: "Tahapan penilaian"
-    title: "Gambaran proses sertifikasi"
+    title: "Proses sertifikasi secara umum"
     description: "Urutan dan metode audit mengikuti prosedur lembaga sertifikasi serta persyaratan akreditasi yang berlaku. Rincian audit dapat berbeda berdasarkan jumlah lokasi, personel, kompleksitas layanan, proses yang dialihdayakan, dan ruang lingkup yang diajukan."
     items:
       - title: "Permohonan dan tinjauan ruang lingkup"
@@ -200,8 +200,8 @@ blocks:
         answer: "Organisasi perlu melakukan koreksi, menganalisis penyebab, menetapkan tindakan korektif, dan memberikan bukti sesuai prosedur sertifikasi sebelum keputusan dapat dibuat atau dipertahankan."
       - question: "Apakah sertifikasi ISO/IEC 20000-1 otomatis mencakup ISO/IEC 27001?"
         answer: "Tidak. ISO/IEC 20000-1 berfokus pada sistem manajemen layanan, sedangkan ISO/IEC 27001 berfokus pada sistem manajemen keamanan informasi. Keduanya dapat diintegrasikan, tetapi sertifikasi salah satunya tidak otomatis memenuhi yang lain."
-      - question: "Bagaimana memastikan layanan ini tersedia untuk disertifikasi?"
-        answer: "Ketersediaan penilaian oleh lembaga sertifikasi harus dikonfirmasi berdasarkan kompetensi, kapasitas, pengakuan, dan ruang lingkup akreditasi yang berlaku. Permohonan informasi tidak dengan sendirinya menyatakan bahwa sertifikasi telah diotorisasi."
+      - question: "Apakah penilaian mencakup kontrak layanan dengan pelanggan?"
+        answer: "Penilaian berfokus pada sistem manajemen layanan dan pemenuhan persyaratan layanan yang ditetapkan organisasi, termasuk pengelolaan perjanjian tingkat layanan. Kontrak komersial tetap menjadi tanggung jawab organisasi dan pelanggan."
   - type: "link-grid"
     id: "referensi-iso20000-1"
     surface: "cream"
@@ -220,7 +220,7 @@ blocks:
     id: "cta-iso20000-1"
     surface: "navy"
     title: "Ajukan permintaan informasi sertifikasi ISO/IEC 20000-1"
-    description: "Sampaikan jenis layanan, lokasi, unit yang bertanggung jawab, jumlah personel, serta penggunaan penyedia eksternal. Ketersediaan penilaian akan dikonfirmasi berdasarkan kompetensi, kapasitas, pengakuan, dan ruang lingkup akreditasi yang berlaku."
+    description: "Sampaikan jenis layanan, lokasi, unit yang bertanggung jawab, jumlah personel, serta penggunaan penyedia eksternal. Informasi tersebut membantu menetapkan ruang lingkup dan tahapan penilaian yang relevan."
     link:
       label: "Hubungi tim sertifikasi"
 relatedArticles:

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Pengendalian dokumen ISO 9001</title>
+  <desc id="desc">Ilustrasi dokumen tersuatu, penandaan revisi, dan rekaman mutu yang terkendali.</desc>
+  <rect width="720" height="480" rx="32" fill="#FFF5ED"/>
+  <circle cx="96" cy="86" r="44" fill="#FFE0C7"/>
+  <circle cx="632" cy="398" r="62" fill="#DDF1E9"/>
+  <rect x="168" y="74" width="250" height="310" rx="18" fill="#FFFFFF" stroke="#E8CBB6" stroke-width="6"/>
+  <rect x="208" y="118" width="168" height="18" rx="9" fill="#1736A8"/>
+  <rect x="208" y="156" width="130" height="12" rx="6" fill="#C7D3E8"/>
+  <rect x="208" y="184" width="150" height="12" rx="6" fill="#D8E1EE"/>
+  <rect x="208" y="212" width="112" height="12" rx="6" fill="#D8E1EE"/>
+  <rect x="168" y="74" width="72" height="52" rx="18" fill="#FF6B35"/>
+  <rect x="386" y="128" width="166" height="220" rx="16" fill="#FFFFFF" stroke="#B8DCCF" stroke-width="6"/>
+  <rect x="416" y="166" width="106" height="14" rx="7" fill="#36C9A5"/>
+  <rect x="416" y="198" width="78" height="12" rx="6" fill="#CFE8DF"/>
+  <rect x="416" y="226" width="96" height="12" rx="6" fill="#CFE8DF"/>
+  <rect x="416" y="254" width="64" height="12" rx="6" fill="#CFE8DF"/>
+  <g fill="#FFFFFF">
+    <circle cx="468" cy="302" r="20" fill="#36C9A5"/>
+  </g>
+  <path d="M459 302l7 7 12-15" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M556 330c26-18 52-18 78 0s52 18 78 0" stroke="#1736A8" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="614" cy="72" r="26" fill="#FFD447"/>
+</svg>

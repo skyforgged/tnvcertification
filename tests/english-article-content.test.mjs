@@ -23,6 +23,7 @@ const pairs = [
   ["0007-sertifikasi-iso-9001-2015.md", 306, "proses-audit-sertifikasi-iso-9001-2015", "article-en-audit-process", "ILL-075"],
   ["0008-manajemen-kualitas-nononkonformitas.md", 307, "manajemen-kualitas-nononkonformitas", "article-en-nonconformity", "ILL-076"],
   ["0009-sertifikasi-iso-9001-2015.md", 308, "manfaat-sertifikasi-iso-9001-2015-bagi-perusahaan", "article-en-iso9001-benefits", "ILL-077"],
+  ["0011-pengendalian-dokumen-iso-9001-en.md", 11, "pengendalian-dokumen-iso-9001", "article-en-document-control", "ILL-085"],
 ];
 
 async function readEntry(directory, file) {
@@ -37,19 +38,22 @@ function alternateLinks(html) {
     .sort((a, b) => a.lang.localeCompare(b.lang));
 }
 
-test("exactly nine published English articles pair with the Indonesian records", () => {
+test("exactly ten published English articles pair with the Indonesian records", () => {
   const articles = getPublishedArticles("en");
-  assert.equal(articles.length, 9);
+  assert.equal(articles.length, 10);
   assert.deepEqual(
     articles.map((article) => Number(article.id)).sort((a, b) => a - b),
     pairs.map(([, id]) => id).sort((a, b) => a - b),
   );
 });
 
-test("document-control drafts stay unpublished", async () => {
-  for (const file of ["0010-pengendalian-dokumen-iso-9001-id.md", "0011-iso-9001-document-control-en.md"]) {
+test("document-control articles are published with complete metadata", async () => {
+  for (const file of ["0010-pengendalian-dokumen-iso-9001-id.md", "0011-pengendalian-dokumen-iso-9001-en.md"]) {
     const { data } = await readEntry(articleDir, file);
-    assert.equal(data.draft, true, `${file}: must remain a draft`);
+    assert.notEqual(data.draft, true, `${file}: must be published`);
+    assert.ok(data.pubDate, `${file}: pubDate is required`);
+    assert.ok(data.featuredImage?.src, `${file}: featuredImage.src is required`);
+    assert.ok(data.featuredImage?.alt, `${file}: featuredImage.alt is required`);
   }
 });
 
@@ -108,7 +112,7 @@ for (const [idFile, id, slug, assetStem] of pairs) {
 test("English article illustrations are unique and registered", () => {
   const register = readFileSync(registerPath, "utf8");
   const images = pairs.map(([, , , assetStem]) => assetStem);
-  assert.equal(new Set(images).size, 9);
+  assert.equal(new Set(images).size, 10);
   for (const [idFile, , , assetStem, illustrationId] of pairs) {
     const row = register.split("\n").find((line) => line.startsWith(`| ${illustrationId} |`));
     assert.ok(row, `${illustrationId}: missing register row for ${idFile}`);
@@ -196,5 +200,8 @@ test("built article pages are real, localized, and reciprocally linked", () => {
   assert.doesNotMatch(enIndex, /href="\/articles\/posisi-kualitas-sebagai-talenta-kompetitif\/"/);
   assert.doesNotMatch(enIndex, /Sebelumnya|Berikutnya/);
 
-  assert.ok(!existsSync(new URL("../dist/en/articles/page/2/index.html", import.meta.url)));
+  assert.ok(existsSync(new URL("../dist/en/articles/page/2/index.html", import.meta.url)));
+  const enPage2 = readFileSync(new URL("../dist/en/articles/page/2/index.html", import.meta.url), "utf8");
+  assert.match(enPage2, /<link rel="canonical" href="[^"]*\/en\/articles\/page\/2\/"/);
+  assert.match(enPage2, /href="\/en\/articles\/manajemen-kualitas-nononkonformitas\/"/);
 });

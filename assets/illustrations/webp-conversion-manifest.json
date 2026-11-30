@@ -320,6 +320,26 @@
     "service-iso-13485.svg": {
       "source": "63e5fbb5e51ea6f892f0c8967b0700c07a0ecb53b039d357c5c24209a1f43f0e",
       "output": "f3ba48263dbb66c1dfc73add58e61ea2e1d68ddc0abb65949eeb555ea3aea9f9"
+    },
+    "article-document-control.svg": {
+      "source": "2a69a286d2fb70a746fe5029a5ea02e13bb2cb7984efc2e13d34991d4ef24229",
+      "output": "bc9932284147c64ace355320ddd27162e3decb3a27a92a2f170b986297e5e061"
+    },
+    "article-en-document-control.svg": {
+      "source": "19901cd27135a1c4b5a8a492e5c0d4fa3d4a623d07ec590dae4af99ae1444070",
+      "output": "0662cb4a74016cb1df1669a8db6980956ccc027574edcc5f9315b33ca892e3c3"
+    },
+    "service-csms-assessment.svg": {
+      "source": "2b1ebcea9f844a423da1f06ea4f1e23d91e609aa515074f1fe407ed38a4a1b04",
+      "output": "b02ff46e954f87a48d07957c907ee633239f24e5f11190a01337f4575d4cc6b5"
+    },
+    "service-en-iso-20000-1.svg": {
+      "source": "4aef01c153c15fefacbcaed32a74be944f1569ed9356493250e67e046f1e45a5",
+      "output": "e95a7de04e834c0a702c07705bcfd33124b1618aaac2fd4bea2cc713878b1b24"
+    },
+    "service-iso-20000-1.svg": {
+      "source": "08e85f0a058643efe2fa475738292d9013c0c4ac4112382a0f546631f4787a2d",
+      "output": "222d5c7143590668e52ae2a2233f7f3772ff4eba3092c581dec96e1be5988443"
     }
   }
 }

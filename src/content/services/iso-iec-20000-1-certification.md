@@ -1,14 +1,14 @@
 ---
 title: "ISO/IEC 20000-1 IT Service Management System Certification"
-intro: "ISO/IEC 20000-1 certification assesses an organization's service management system (SMS) against ISO/IEC 20000-1:2018 together with Amendment 1:2024. The assessment covers the planning, design, transition, delivery, evaluation, and improvement of IT services within the defined scope."
+intro: "ISO/IEC 20000-1 IT Service Management System Certification is an assessment of an organization's service management system (SMS) against ISO/IEC 20000-1:2018 together with Amendment 1:2024. The assessment covers the planning, design, transition, delivery, evaluation, and improvement of IT services within the defined scope."
 metaDescription: "ISO/IEC 20000-1:2018 and Amendment 1:2024 certification guide for IT services: SMS scope, service catalogue, SLAs, incidents, changes, suppliers, audits, and continual improvement."
 pubDate: "2026-11-30T00:00:00Z"
 updatedDate: "2026-11-30T00:00:00Z"
-draft: true
+draft: false
 id: 25
 featuredImage:
   src: "/images/illustrations/service-en-iso-20000-1.webp"
-  alt: "ISO/IEC 20000-1 is an assessment of an organization's IT service management system."
+  alt: "ISO/IEC 20000-1 IT Service Management System Certification is an illustration of an IT service management assessment."
 slug: "iso-iec-20000-1-certification"
 translationKey: "service-sertifikasi-iso-iec-20000-1"
 lang: "en"
@@ -161,7 +161,7 @@ blocks:
     layout: "editorial"
     surface: "cream"
     eyebrow: "Assessment stages"
-    title: "Overview of the certification process"
+    title: "Certification process overview"
     description: "The audit sequence and method follow the certification body's procedures and applicable accreditation requirements. Audit details may vary according to the number of locations and personnel, service complexity, outsourced processes, and proposed scope."
     items:
       - title: "Application and scope review"
@@ -200,8 +200,8 @@ blocks:
         answer: "The organization needs to correct the issue, analyse its cause, establish corrective action, and provide evidence under the certification procedure before a decision can be made or maintained."
       - question: "Does ISO/IEC 20000-1 certification automatically include ISO/IEC 27001?"
         answer: "No. ISO/IEC 20000-1 focuses on service management, whereas ISO/IEC 27001 focuses on information security management. They can be integrated, but certification to one does not automatically satisfy the other."
-      - question: "How can we confirm whether this service is available for certification?"
-        answer: "Assessment availability by the certification body must be confirmed against applicable competence, capacity, recognition, and accreditation scope. An information request does not itself represent confirmation that certification is authorized."
+      - question: "Does the assessment cover service contracts with customers?"
+        answer: "The assessment focuses on the service management system and the service requirements defined by the organization, including service level agreements. Commercial contracts remain the responsibility of the organization and its customers."
   - type: "link-grid"
     id: "iso20000-official-references"
     surface: "cream"
@@ -220,7 +220,7 @@ blocks:
     id: "cta-iso20000-1"
     surface: "navy"
     title: "Request information about ISO/IEC 20000-1 certification"
-    description: "Share the service types, locations, responsible units, personnel numbers, and use of external providers. Assessment availability will be confirmed against applicable competence, capacity, recognition, and accreditation scope."
+    description: "Share the service types, locations, responsible units, personnel numbers, and use of external providers. This information helps define the scope and the relevant assessment stages."
     link:
       label: "Contact the certification team"
 relatedArticles:
