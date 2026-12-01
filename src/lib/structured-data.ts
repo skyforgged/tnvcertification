@@ -292,10 +292,9 @@ export function trainingPageJsonLd(input: TrainingStructuredDataInput) {
         endDate: schedule.endDate,
         url,
       };
-      if (schedule.locationType) {
-        instance.courseMode = schedule.locationType === "offline" ? "inPerson" : schedule.locationType === "online" ? "online" : "blended";
-      }
-      const usesDefaultVenue = schedule.locationType === "offline" || schedule.locationType === "hybrid";
+      const locationType = schedule.locationType ?? "offline";
+      instance.courseMode = locationType === "offline" ? "inPerson" : locationType === "online" ? "online" : "blended";
+      const usesDefaultVenue = locationType !== "online";
       const venueAddress = trainingScheduleDefaults.venue.address;
       if (schedule.venue || schedule.city || schedule.province || usesDefaultVenue) {
         instance.location = {

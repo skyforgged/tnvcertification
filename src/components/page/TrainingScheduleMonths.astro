@@ -11,7 +11,7 @@ import {
 export interface ScheduleMonthLabels {
   showPast: string; summaryActive: string; summaryAll: string; emptyMonth: string; note: string;
   past: string; ongoing: string; open: string; closed: string; full: string; pending: string;
-  online: string; hybrid: string; offline: string; locationPending: string; register: string;
+  online: string; hybrid: string; offline: string; register: string;
   monthPickerLabel: string; monthButtonLabel: string;
 }
 interface Props {
@@ -47,7 +47,7 @@ const statusLabel = (data: CollectionEntry<"trainingSchedules">["data"]): string
   return registrationLabels[data.registrationStatus ?? ""] ?? labels.pending;
 };
 const locationLabel = (type?: string): string =>
-  ({ online: labels.online, hybrid: labels.hybrid, offline: labels.offline }[type ?? ""] ?? labels.locationPending);
+  ({ online: labels.online, hybrid: labels.hybrid, offline: labels.offline }[type ?? ""] ?? labels.offline);
 const activeCount = ordered.filter((item) => (item.data.endDate ?? "") >= todayKey).length;
 const summaryTemplate = labels.summaryActive.replace("{count}", String(activeCount));
 ---

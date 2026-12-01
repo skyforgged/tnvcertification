@@ -7,7 +7,6 @@ export const indonesianScheduleLabels = {
   onSite: "Tatap muka",
   online: "Online",
   hybrid: "Hybrid",
-  methodPending: "Metode menyusul",
   fee: "Biaya:",
   programDetail: "Detail program",
   register: "Daftar",

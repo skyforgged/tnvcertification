@@ -10,7 +10,6 @@ export const englishLabels = {
     onSite: "On site",
     online: "Online",
     hybrid: "Hybrid",
-    methodPending: "Method to be confirmed",
     fee: "Fee",
     quota: "Quota",
     programDetail: "Program details",
@@ -19,7 +18,6 @@ export const englishLabels = {
   },
   trainingDetail: {
     schedule: "Training schedule",
-    locationPending: "Location to be confirmed",
     register: "Register for training",
     noSchedule: "No published schedule is available for this program yet.",
     scheduleMayChange: "Schedules may change. Confirm the delivery details before registering.",
@@ -33,7 +31,6 @@ export const englishLabels = {
     ongoing: "In progress",
   },
   trainingIndex: {
-    methodPending: "Method to be confirmed",
     registrationOpen: "Registration open",
     registrationClosed: "Registration closed",
     quotaFull: "Quota full",

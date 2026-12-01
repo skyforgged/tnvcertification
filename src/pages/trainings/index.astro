@@ -13,7 +13,7 @@ import {
   type UpcomingSchedulesBlock,
 } from "../../data/pages";
 import { scheduleDateLabel, selectUpcomingSchedules } from "../../lib/schedule-display";
-import { siteSettings } from "../../site";
+import { siteSettings, trainingScheduleDefaults } from "../../site";
 
 const entry = await getPageEntry("trainings");
 const hero = getPageHero(entry);
@@ -38,11 +38,14 @@ const upcomingItems: UpcomingScheduleItem[] = selectUpcomingSchedules(
   const training = trainingBySlug.get(schedule.data.trainingSlug);
   if (!training) return [];
 
-  const locationType = schedule.data.locationType;
-  const methodLabel = locationType
-    ? { offline: "Offline", online: "Online", hybrid: "Hybrid" }[locationType]
-    : "Metode menyusul";
-  const place = [schedule.data.city, schedule.data.venue].filter(Boolean).join(", ");
+  const locationType = schedule.data.locationType ?? "offline";
+  const methodLabel = { offline: "Tatap muka", online: "Online", hybrid: "Hybrid" }[locationType];
+  const usesDefaultVenue = locationType !== "online";
+  const place = [
+    schedule.data.venue ?? (usesDefaultVenue ? trainingScheduleDefaults.venue.name : undefined),
+    schedule.data.city ?? (usesDefaultVenue ? trainingScheduleDefaults.venue.address.city : undefined),
+    schedule.data.province ?? (usesDefaultVenue ? trainingScheduleDefaults.venue.address.province : undefined),
+  ].filter(Boolean).join(", ");
   const registrationStatus = schedule.data.registrationStatus;
   const statusLabel = registrationStatus
     ? {

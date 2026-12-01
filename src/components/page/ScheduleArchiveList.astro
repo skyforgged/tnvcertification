@@ -35,7 +35,7 @@ const locationLabels: Record<string, string> = {
 const statusLabel = (status?: string): string =>
   registrationLabels[status ?? ""] ?? labels.informationPending;
 const locationLabel = (type?: string): string =>
-  locationLabels[type ?? ""] ?? labels.methodPending;
+  locationLabels[type ?? ""] ?? labels.onSite;
 const programHref = (training: CollectionEntry<"training">): string =>
   lang === "en" ? trainingPath(training.data) : `/trainings/${training.data.slug}/`;
 ---
