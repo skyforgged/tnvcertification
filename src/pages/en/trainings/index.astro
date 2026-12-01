@@ -12,11 +12,12 @@ import {
   type ListingBlock,
   type UpcomingSchedulesBlock,
 } from "../../../data/pages";
+import { shouldShowTrainingVenue, trainingVenueLabel } from "../../../data/training-venues.ts";
 import { englishLabels } from "../../../lib/english-labels";
 import { pageAlternates } from "../../../lib/page-alternates";
 import { scheduleDateLabel, selectUpcomingSchedules } from "../../../lib/schedule-display";
 import { trainingIndexPath, trainingPath } from "../../../lib/training-routing";
-import { siteSettings, trainingScheduleDefaults } from "../../../site";
+import { siteSettings } from "../../../site";
 
 const entry = await getPageEntry("trainings", "en");
 const hero = getPageHero(entry);
@@ -47,12 +48,7 @@ const upcomingItems: UpcomingScheduleItem[] = selectUpcomingSchedules(
     online: englishLabels.schedule.online,
     hybrid: englishLabels.schedule.hybrid,
   }[locationType];
-  const usesDefaultVenue = locationType !== "online";
-  const place = [
-    schedule.data.venue ?? (usesDefaultVenue ? trainingScheduleDefaults.venue.name : undefined),
-    schedule.data.city ?? (usesDefaultVenue ? trainingScheduleDefaults.venue.address.city : undefined),
-    schedule.data.province ?? (usesDefaultVenue ? trainingScheduleDefaults.venue.address.province : undefined),
-  ].filter(Boolean).join(", ");
+  const place = shouldShowTrainingVenue(locationType) ? trainingVenueLabel(schedule.data.venueId) : "";
   const registrationStatus = schedule.data.registrationStatus;
   const statusLabel = registrationStatus
     ? {

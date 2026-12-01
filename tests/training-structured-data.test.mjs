@@ -155,3 +155,50 @@ test("content-section without schema keeps the CreativeWork array", () => {
   assert.equal(Array.isArray(section.hasPart), true);
   assert.equal(section.hasPart[0]["@type"], "CreativeWork");
 });
+
+const findInstance = (entities, slug) =>
+  entities.find((entity) => entity["@type"] === "CourseInstance" && entity["@id"].endsWith(slug));
+
+test("CourseInstance uses the default venue when venueId is omitted", () => {
+  const entities = trainingPageJsonLd({
+    name: "Pelatihan", description: "Pelatihan adalah deskripsi.", path, blocks: [],
+    schedules: [{ slug: "default-venue", startDate: "2027-01-13", endDate: "2027-01-14", locationType: "offline" }],
+  });
+  const instance = findInstance(entities, "default-venue");
+  assert.equal(instance.location.name, "IPSI Training Center");
+  assert.equal(instance.location.address.streetAddress, "WTC 3, Lantai 20 R30, Jl. Jendral Sudirman Kav. 29–31");
+  assert.equal(instance.location.address.addressLocality, "Jakarta Selatan");
+  assert.equal(instance.location.address.postalCode, "12920");
+});
+
+test("CourseInstance uses venue 2 address for a hybrid schedule", () => {
+  const entities = trainingPageJsonLd({
+    name: "Pelatihan", description: "Pelatihan adalah deskripsi.", path, blocks: [],
+    schedules: [{
+      slug: "venue-2", startDate: "2027-02-10", endDate: "2027-02-11",
+      locationType: "hybrid", venueId: "ipsi-training-center-2",
+    }],
+  });
+  const instance = findInstance(entities, "venue-2");
+  assert.equal(instance.courseMode, "blended");
+  assert.equal(instance.location.name, "IPSI Training Center 2");
+  assert.equal(instance.location.address.streetAddress,
+    "Apartemen Taman Semanan Indah, Tower Anggrek, Lantai 2 unit 3, Jl. Taman Semanan Raya, Duri Kosambi");
+  assert.equal(instance.location.address.addressLocality, "Jakarta Barat");
+  assert.equal(instance.location.address.addressRegion, "DKI Jakarta");
+  assert.equal(instance.location.address.postalCode, "11750");
+  assert.equal(instance.location.address.addressCountry, "ID");
+});
+
+test("online CourseInstance omits the physical venue even when venueId is present", () => {
+  const entities = trainingPageJsonLd({
+    name: "Pelatihan", description: "Pelatihan adalah deskripsi.", path, blocks: [],
+    schedules: [{
+      slug: "online", startDate: "2027-03-10", endDate: "2027-03-11",
+      locationType: "online", venueId: "ipsi-training-center-2",
+    }],
+  });
+  const instance = findInstance(entities, "online");
+  assert.equal(instance.courseMode, "online");
+  assert.equal("location" in instance, false);
+});

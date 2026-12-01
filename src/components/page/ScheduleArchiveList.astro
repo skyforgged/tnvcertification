@@ -6,7 +6,7 @@ import { englishLabels } from "../../lib/english-labels";
 import { indonesianScheduleLabels } from "../../lib/schedule-archive-labels";
 import { scheduleDateLabel } from "../../lib/schedule-display";
 import { trainingPath } from "../../lib/training-routing";
-import { trainingScheduleDefaults } from "../../site";
+import { shouldShowTrainingVenue, trainingVenueLabel } from "../../data/training-venues.ts";
 
 interface Props {
   items: ScheduleArchiveItem[];
@@ -43,12 +43,7 @@ const programHref = (training: CollectionEntry<"training">): string =>
 <div class="divide-y divide-border border-y border-border">
   {items.map(({ schedule, training }) => {
     const data = schedule.data;
-    const usesDefaultVenue = data.locationType === "offline" || data.locationType === "hybrid";
-    const place = [
-      data.venue ?? (usesDefaultVenue ? trainingScheduleDefaults.venue.name : undefined),
-      data.city ?? (usesDefaultVenue ? trainingScheduleDefaults.venue.address.city : undefined),
-      data.province ?? (usesDefaultVenue ? trainingScheduleDefaults.venue.address.province : undefined),
-    ].filter(Boolean).join(", ");
+    const place = shouldShowTrainingVenue(data.locationType) ? trainingVenueLabel(data.venueId) : "";
     const href = programHref(training);
     return (
       <article class="grid gap-4 py-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">

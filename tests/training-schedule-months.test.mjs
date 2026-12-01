@@ -65,7 +65,7 @@ test("every schedule element exposes a stable semantic class", () => {
 
 test("conditional fields keep their semantic class inside the right branch", () => {
   for (const [condition, className] of [
-    ["data.venue || data.city", "training-schedule-venue"],
+    ['shouldShowTrainingVenue(data.locationType)', "training-schedule-venue"],
     ["data.price !== undefined", "training-schedule-price"],
     ["data.quota !== undefined", "training-schedule-quota"],
     ["data.registrationUrl && data.registrationStatus === \"open\"", "training-schedule-register"],
@@ -82,4 +82,31 @@ test("semantic classes do not displace data hooks or audited block semantics", (
   }
   assert.doesNotMatch(component, /block-section/);
   assert.doesNotMatch(component, /#[0-9a-fA-F]{3,8}\b/);
+});
+
+test("venue rendering uses shared configured helpers", async () => {
+  const archive = await read("src/components/page/ScheduleArchiveList.astro");
+  const idIndex = await read("src/pages/trainings/index.astro");
+  const enIndex = await read("src/pages/en/trainings/index.astro");
+  for (const source of [component, archive, idIndex, enIndex]) {
+    assert.match(source, /trainingVenueLabel\(/);
+    assert.match(source, /shouldShowTrainingVenue\(/);
+    assert.doesNotMatch(source, /data\.venue\b|data\.city\b|data\.province\b/);
+    assert.doesNotMatch(source, /trainingScheduleDefaults\.venue/);
+  }
+});
+
+test("schedule copy never promises a location or method still to be confirmed", async () => {
+  const files = [
+    "src/components/page/TrainingScheduleMonths.astro",
+    "src/components/page/ScheduleArchiveList.astro",
+    "src/pages/trainings/[slug].astro",
+    "src/pages/en/trainings/[slug].astro",
+    "src/lib/english-labels.ts",
+    "src/lib/schedule-archive-labels.ts",
+  ];
+  for (const file of files) {
+    const source = await read(file);
+    assert.doesNotMatch(source, /Lokasi menyusul|Location to be confirmed|Method to be confirmed|Metode menyusul/, file);
+  }
 });

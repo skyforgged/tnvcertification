@@ -67,3 +67,29 @@ test("schedule schema rejects an end date before the start date", () => {
   });
   assert.equal(result.success, false);
 });
+
+test("schedule schema accepts a configured venue id", () => {
+  const result = collections.trainingSchedules.schema.safeParse({
+    ...scheduleInput,
+    venueId: "ipsi-training-center-2",
+  });
+  assert.equal(result.success, true, result.success ? "" : JSON.stringify(result.error.issues));
+});
+
+test("schedule schema rejects an unknown venue id", () => {
+  const result = collections.trainingSchedules.schema.safeParse({
+    ...scheduleInput,
+    venueId: "unknown-venue",
+  });
+  assert.equal(result.success, false);
+});
+
+test("schedule schema rejects free-text venue fields", () => {
+  const result = collections.trainingSchedules.schema.safeParse({
+    ...scheduleInput,
+    venue: "IPSI Training Center 2",
+    city: "Jakarta Barat",
+    province: "DKI Jakarta",
+  });
+  assert.equal(result.success, false);
+});

@@ -2,8 +2,9 @@
  * Canonical JSON-LD entities. Organization is defined once from site.ts and
  * referenced by @id from other entity graphs (for example service pages).
  */
-import { organization, siteSettings, trainingScheduleDefaults } from "../site.ts";
+import { organization, siteSettings } from "../site.ts";
 import { siteCrumb } from "../data/breadcrumbs.ts";
+import { resolveTrainingVenue } from "../data/training-venues.ts";
 import type { PageBlock } from "../data/pages";
 import { blockAnchorId } from "../lib/block-ids.ts";
 
@@ -249,9 +250,7 @@ export interface TrainingStructuredDataInput {
     startDate?: string;
     endDate?: string;
     locationType?: "offline" | "online" | "hybrid";
-    venue?: string;
-    city?: string;
-    province?: string;
+    venueId?: string;
     price?: number;
     currency?: string;
   }>;
@@ -294,19 +293,18 @@ export function trainingPageJsonLd(input: TrainingStructuredDataInput) {
       };
       const locationType = schedule.locationType ?? "offline";
       instance.courseMode = locationType === "offline" ? "inPerson" : locationType === "online" ? "online" : "blended";
-      const usesDefaultVenue = locationType !== "online";
-      const venueAddress = trainingScheduleDefaults.venue.address;
-      if (schedule.venue || schedule.city || schedule.province || usesDefaultVenue) {
+      if (locationType !== "online") {
+        const venue = resolveTrainingVenue(schedule.venueId);
         instance.location = {
           "@type": "Place",
-          name: schedule.venue ?? (usesDefaultVenue ? trainingScheduleDefaults.venue.name : undefined),
+          name: venue.name,
           address: {
             "@type": "PostalAddress",
-            streetAddress: venueAddress.street,
-            addressLocality: schedule.city ?? venueAddress.city,
-            addressRegion: schedule.province ?? venueAddress.province,
-            postalCode: venueAddress.postalCode,
-            addressCountry: venueAddress.countryCode,
+            streetAddress: venue.address.street,
+            addressLocality: venue.address.city,
+            addressRegion: venue.address.province,
+            postalCode: venue.address.postalCode,
+            addressCountry: venue.address.countryCode,
           },
         };
       }

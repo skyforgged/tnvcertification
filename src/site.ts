@@ -39,14 +39,48 @@ export const organization = {
 
 /**
  * Default in-person venue for training scheme events.
- * Its postal address intentionally reuses the organization's registered office.
+ * Keep venue records here so schedules, UI, and structured data share the same IDs and addresses.
  */
-export const trainingScheduleDefaults = {
-  venue: {
+export const trainingVenueIds = ["ipsi-training-center", "ipsi-training-center-2"] as const;
+export type TrainingVenueId = (typeof trainingVenueIds)[number];
+
+export const trainingVenues = {
+  "ipsi-training-center": {
+    id: "ipsi-training-center",
     name: "IPSI Training Center",
     address: organization.contact.address,
     addressCountry: "Indonesia",
   },
+  "ipsi-training-center-2": {
+    id: "ipsi-training-center-2",
+    name: "IPSI Training Center 2",
+    address: {
+      street: "Apartemen Taman Semanan Indah, Tower Anggrek, Lantai 2 unit 3, Jl. Taman Semanan Raya, Duri Kosambi",
+      city: "Jakarta Barat",
+      province: "DKI Jakarta",
+      countryCode: "ID",
+      postalCode: "11750",
+    },
+    addressCountry: "Indonesia",
+  },
+} as const satisfies Record<TrainingVenueId, {
+  id: TrainingVenueId;
+  name: string;
+  address: {
+    street: string;
+    city: string;
+    province: string;
+    countryCode: string;
+    postalCode: string;
+  };
+  addressCountry: string;
+}>;
+
+export const DEFAULT_TRAINING_VENUE_ID = "ipsi-training-center";
+
+export const trainingScheduleDefaults = {
+  venueId: DEFAULT_TRAINING_VENUE_ID,
+  venue: trainingVenues[DEFAULT_TRAINING_VENUE_ID],
 } as const;
 
 export const siteSettings = {

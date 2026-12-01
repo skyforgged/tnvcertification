@@ -1,10 +1,11 @@
 import { defineCollection } from "astro/content/config";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
-import { collectionRegistry } from "./data/collections";
-import { isSupportedLinkUrl } from "./lib/link-url";
-import { numericEntryId } from "./lib/numeric-entry-id";
-import { pageEntryId } from "./lib/page-entry-id";
+import { collectionRegistry } from "./data/collections.ts";
+import { isSupportedLinkUrl } from "./lib/link-url.ts";
+import { numericEntryId } from "./lib/numeric-entry-id.ts";
+import { pageEntryId } from "./lib/page-entry-id.ts";
+import { trainingVenueIds } from "./site.ts";
 
 /**
  * Shared image-object schema (single primary / optional gallery).
@@ -269,9 +270,10 @@ const trainingScheduleSchema = z.object({
   endDate: calendarDateSchema.optional(),
   timezone: z.string().optional(),
   locationType: z.enum(["offline", "online", "hybrid"]).optional(),
-  venue: z.string().optional(),
-  city: z.string().optional(),
-  province: z.string().optional(),
+  venueId: z.enum(trainingVenueIds).optional(),
+  venue: z.never().optional(),
+  city: z.never().optional(),
+  province: z.never().optional(),
   registrationStatus: z
     .enum(["open", "closed", "full", "cancelled"])
     .optional(),
