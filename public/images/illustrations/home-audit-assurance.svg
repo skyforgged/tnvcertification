@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Audit sistem manajemen di lingkungan industri</title>
+<desc id="desc">Auditor dan perwakilan perusahaan meninjau dokumen audit di fasilitas industri modern.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#eaf4fb"/><stop offset="1" stop-color="#c9e0f1"/></linearGradient>
+ <linearGradient id="blue" x2="1" y2="1"><stop stop-color="#073b70"/><stop offset="1" stop-color="#0878bd"/></linearGradient>
+ <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#f9fdff"/><stop offset="1" stop-color="#9fc5dc"/></linearGradient>
+ <linearGradient id="skin" x2="0" y2="1"><stop stop-color="#f3c9a9"/><stop offset="1" stop-color="#c98f70"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<path d="M0 0h610L0 620z" fill="#0a4c88" opacity=".96"/>
+<path d="M0 650Q300 850 720 900H0z" fill="#0878bd" opacity=".92"/>
+<path d="M0 0h390Q180 180 0 390z" fill="#0878bd" opacity=".4"/>
+<!-- factory architecture -->
+<g opacity=".95">
+ <path d="M480 105h1120v595H480z" fill="url(#glass)"/>
+ <path d="M480 105h1120M480 290h1120M480 480h1120M480 670h1120" stroke="#fff" stroke-width="18" opacity=".8"/>
+ <path d="M620 105v595M830 105v595M1040 105v595M1250 105v595M1460 105v595" stroke="#8fb6cd" stroke-width="12" opacity=".8"/>
+ <path d="M560 540h1000v180H560z" fill="#d5e6ef"/>
+ <path d="M600 580h920v120H600z" fill="#8baabd" opacity=".45"/>
+ <g fill="#668ba2"><rect x="650" y="390" width="115" height="190" rx="8"/><rect x="1370" y="350" width="120" height="230" rx="8"/></g>
+ <g fill="#d9edf6"><rect x="670" y="410" width="75" height="140"/><rect x="1390" y="370" width="80" height="180"/></g>
+ <path d="M520 700h1080" stroke="#5c829a" stroke-width="18"/>
+</g>
+<!-- equipment -->
+<g opacity=".75">
+ <rect x="560" y="630" width="160" height="115" rx="10" fill="#527d96"/><rect x="580" y="650" width="120" height="70" rx="5" fill="#b9d3e1"/>
+ <rect x="1310" y="610" width="190" height="135" rx="12" fill="#527d96"/><rect x="1330" y="630" width="150" height="90" rx="6" fill="#b9d3e1"/>
+ <path d="M730 710h560" stroke="#587e96" stroke-width="20" stroke-linecap="round"/>
+</g>
+<ellipse cx="1060" cy="820" rx="490" ry="48" fill="#28506b" opacity=".18" filter="url(#shadow)"/>
+<!-- auditor body -->
+<g>
+ <path d="M720 900q10-205 85-285 68-70 166-35 93 35 115 320z" fill="#142f50"/>
+ <path d="M890 585l78 70 79-72 49 317H820z" fill="#f8fbfd"/>
+ <path d="M912 600l57 55 56-55-28 120h-58z" fill="#0d5c9b"/>
+ <path d="M820 680q-52 30-77 120l-38 100h105l82-160z" fill="#183c63"/>
+ <path d="M1060 680q70 30 108 100l48 120h-108l-80-150z" fill="#183c63"/>
+ <!-- neck/head -->
+ <path d="M916 520h110v105q-52 48-110 0z" fill="url(#skin)"/>
+ <ellipse cx="970" cy="430" rx="104" ry="132" fill="url(#skin)"/>
+ <path d="M868 425q-30-150 91-171 118-14 135 109-38-37-79-40-60-4-105 36-17 19-42 66z" fill="#26364b"/>
+ <path d="M872 433q-35 70 4 151-72-34-63-124 3-99 72-141z" fill="#26364b"/>
+ <path d="M1065 430q34 85-5 145 70-44 59-126-7-73-48-103z" fill="#26364b"/>
+ <path d="M930 456q16-8 31 0M1000 456q16-8 31 0" stroke="#4b3028" stroke-width="7" stroke-linecap="round"/>
+ <path d="M958 510q17 12 34 0" stroke="#9a574b" stroke-width="6" fill="none" stroke-linecap="round"/>
+ <!-- clipboard -->
+ <path d="M880 700l260 35-28 170-260-35z" fill="#182b40"/>
+ <path d="M892 716l230 31-21 132-230-31z" fill="#f7fbfd"/>
+ <path d="M965 720l70 9" stroke="#0a659f" stroke-width="12" stroke-linecap="round"/>
+ <path d="M928 765l145 19M922 797l130 17" stroke="#9bb8ca" stroke-width="8" stroke-linecap="round"/>
+</g>
+<!-- company representative -->
+<g>
+ <path d="M1160 900q-5-170 58-260 57-62 144-35 90 28 113 295z" fill="#39708d"/>
+ <path d="M1280 604l70 55 70-52 45 293h-230z" fill="#d8e5ec"/>
+ <path d="M1320 612l30 47 32-46 20 287h-100z" fill="#2e6488"/>
+ <path d="M1275 545h95v90q-45 38-95 0z" fill="url(#skin)"/>
+ <ellipse cx="1320" cy="420" rx="99" ry="126" fill="url(#skin)"/>
+ <path d="M1225 415q-3-135 106-153 100 4 104 123-45-31-91-32-68-2-119 62z" fill="#202d3a"/>
+ <path d="M1238 430q-18 70 7 110-61-29-52-113 5-92 57-124z" fill="#202d3a"/>
+ <path d="M1280 445q16-8 31 0M1340 445q16-8 31 0" stroke="#49352d" stroke-width="7" stroke-linecap="round"/>
+ <path d="M1308 493q18 12 37 0" stroke="#9a574b" stroke-width="6" fill="none" stroke-linecap="round"/>
+ <path d="M1215 710q-35 35-55 95l-30 70 75 20 76-130z" fill="#39708d"/>
+</g>
+<!-- subtle blue overlay to preserve text-safe left field -->
+<path d="M0 0h510Q300 210 260 460T520 900H0z" fill="#073b70" opacity=".08"/>
+</svg>
