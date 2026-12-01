@@ -363,7 +363,10 @@ export function trainingPageJsonLd(input: TrainingStructuredDataInput) {
 
 export interface ArticleStructuredDataInput {
   name: string;
+  /** Intro paragraph — the on-page description that explains the article. */
   description: string;
+  /** SEO meta description for the WebPage node; falls back to description. */
+  metaDescription?: string;
   path: string;
   image: string;
   lang: string;
@@ -383,6 +386,7 @@ export function articlePageJsonLd(input: ArticleStructuredDataInput) {
   const about: Array<{ "@id": string }> = [];
   const entities: Array<Record<string, unknown>> = [];
   const pageParts: Array<{ "@id": string }> = [];
+  const pageDescription = input.metaDescription ?? input.description;
 
   for (const service of input.relatedServices ?? []) {
     const serviceUrl = new URL(service.path, siteSettings.url).toString();
@@ -437,7 +441,7 @@ export function articlePageJsonLd(input: ArticleStructuredDataInput) {
       "@id": pageId,
       url,
       name: input.name,
-      description: input.description,
+      description: pageDescription,
       inLanguage: input.lang,
       mainEntity: { "@id": articleId },
       breadcrumb: { "@id": breadcrumbId },

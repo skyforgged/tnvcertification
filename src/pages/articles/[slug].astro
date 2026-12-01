@@ -58,7 +58,8 @@ const relatedCourses = (entry.data.relatedTrainingSlugs ?? []).map((slug) => {
 });
 const structuredData = articlePageJsonLd({
   name: entry.data.title,
-  description: entry.data.metaDescription,
+  description: entry.data.intro,
+  metaDescription: entry.data.metaDescription,
   path: canonical,
   image: featuredImage.src,
   lang,

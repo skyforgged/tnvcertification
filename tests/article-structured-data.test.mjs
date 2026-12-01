@@ -8,7 +8,8 @@ const url = new URL(path, siteSettings.url).toString();
 
 const input = {
   name: "Contoh artikel",
-  description: "Deskripsi artikel.",
+  description: "Contoh artikel adalah tulisan informatif yang menjelaskan topik tertentu secara ringkas.",
+  metaDescription: "Deskripsi SEO untuk contoh artikel.",
   path,
   image: "/images/contoh.jpg",
   lang: "id",
@@ -30,7 +31,11 @@ test("article block nodes share the training anchor convention and stay in the g
     `${url}#langkah-audit`,
   ]);
 
+  const article = entities.find((e) => e["@type"] === "Article");
+  assert.equal(article.description, input.description);
+
   const graph = pageJsonLdGraph(entities);
   const page = graph["@graph"].find((e) => e["@type"] === "WebPage");
+  assert.equal(page.description, input.metaDescription);
   assert.deepEqual(page.hasPart, ids.map((id) => ({ "@id": id })));
 });
