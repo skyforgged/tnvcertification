@@ -23,6 +23,7 @@ const ui = uiLang(seo.lang);
     <title>{seo.title}</title>
     <meta name="description" content={seo.description} />
     <meta name="robots" content={seo.robots} />
+    {siteSettings.verification.google && <meta name="google-site-verification" content={siteSettings.verification.google} />}
     <link rel="canonical" href={seo.canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
