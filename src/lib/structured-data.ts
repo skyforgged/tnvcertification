@@ -115,15 +115,19 @@ export function servicePageJsonLd(input: ServiceStructuredDataInput) {
 /** CollectionPage graph for the service directory, using only visible entries. */
 export function serviceIndexJsonLd(
   services: Array<{ name: string; path: string; description: string }>,
+  page?: { name?: string; description?: string; lang?: string },
 ) {
-  const url = new URL("/services/", siteSettings.url).toString();
+  const lang = page?.lang === "en" ? "en" : "id";
+  const url = new URL(lang === "en" ? "/en/services/" : "/services/", siteSettings.url).toString();
   return [
     {
       "@type": "CollectionPage",
       "@id": `${url}#webpage`,
       url,
-      name: "Layanan",
-      description: "Daftar layanan yang tersedia.",
+      name: page?.name ?? (lang === "en" ? "Services" : "Layanan"),
+      description: page?.description ?? (lang === "en"
+        ? "Certification and assessment services."
+        : "Daftar layanan yang tersedia."),
       mainEntity: { "@id": `${url}#itemlist` },
     },
     {
@@ -145,8 +149,13 @@ export function serviceIndexJsonLd(
       "@type": "BreadcrumbList",
       "@id": `${url}#breadcrumb`,
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Beranda", item: siteSettings.url },
-        { "@type": "ListItem", position: 2, name: "Layanan", item: url },
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: lang === "en" ? "Home" : "Beranda",
+          item: new URL(lang === "en" ? "/en/" : "/", siteSettings.url).toString(),
+        },
+        { "@type": "ListItem", position: 2, name: lang === "en" ? "Services" : "Layanan", item: url },
       ],
     },
   ];

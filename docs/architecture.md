@@ -46,7 +46,7 @@ Organize collections by content type, not visual layout. Recommended initial col
 - training-schedules
 - articles
 - pages
-Each collection should define a TypeScript schema using Astro's content APIs and Zod. Use frontmatter for metadata and structured content. Use Markdown body for long-form editorial content. Use MDX only when embedding components in editorial content is a real requirement.
+Each collection should define a TypeScript schema using Astro's content APIs and Zod. Editorial entries contain frontmatter blocks only; a Markdown body is rejected by `CONTENT-014`. Use MDX only when embedding components in editorial content is a real requirement.
 
 ## Layout flexibility
 Do not force all pages into one layout. Choose layouts by purpose and content:

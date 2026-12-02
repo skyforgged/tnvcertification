@@ -21,7 +21,7 @@ blocks:
     id: agenda-jadwal
     source: "schedules"
     emptyTitle: "Belum ada jadwal yang dipublikasikan"
-    emptyDescription: "Agenda pelaksanaan akan ditampilkan setelah tanggal, program terkait, dan informasi pendaftaran dikonfirmasi. Kunjungi katalog untuk mengenal program pelatihan yang sedang disiapkan."
+    emptyDescription: "Agenda pelaksanaan akan ditampilkan setelah tanggal, program terkait, dan informasi pendaftaran dikonfirmasi. Kunjungi katalog untuk mengenal program pelatihan yang tersedia."
     emptyActionLabel: "Lihat katalog pelatihan →"
     emptyActionHref: "/trainings/"
 ---

@@ -7,6 +7,7 @@ import Section from "../../components/Section.astro";
 import { getPublishedArticles } from "../../data/articles";
 import { getPageBlocks, getPageEntry, getPageHero, type ListingBlock } from "../../data/pages";
 import { getAdjacentPageHrefs, getPageLinks } from "../../lib/pagination";
+import { pageAlternates } from "../../lib/page-alternates";
 import { siteSettings } from "../../site";
 
 const entry = await getPageEntry("articles");
@@ -26,6 +27,7 @@ const adjacent = getAdjacentPageHrefs(1, pageCount, "/articles/");
   description={entry.data.metaDescription}
   canonical="/articles/"
   lang={entry.data.lang}
+  alternates={pageAlternates("articles")}
   ogImage={fallbackImage.src}
 >
   {hero && <PageHero slot="fullBleed" block={hero} fallbackImage={fallbackImage} isArticles />}

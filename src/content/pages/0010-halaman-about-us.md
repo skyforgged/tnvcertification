@@ -37,7 +37,7 @@ blocks:
     id: komitmen-informasi-terpercaya
     eyebrow: "Komitmen kami"
     title: "Komitmen terhadap informasi yang dapat dipercaya"
-    description: "Kami memahami bahwa keputusan terkait sertifikasi dan kepatuhan dapat berdampak pada operasional serta reputasi organisasi. Karena itu, informasi layanan perlu dibedakan secara jelas antara layanan yang telah tersedia, yang sedang dikembangkan, dan hal-hal yang masih memerlukan konfirmasi. Kami terus menata informasi agar pengunjung dapat mengenali konteks layanan dan menentukan langkah berikutnya berdasarkan informasi yang relevan. Kepercayaan tumbuh dari kejelasan, ketepatan, dan konsistensi."
+    description: "Kami memahami bahwa keputusan terkait sertifikasi dan kepatuhan dapat berdampak pada operasional serta reputasi organisasi. Karena itu, kami menyampaikan informasi layanan secara jelas, termasuk ruang lingkup, persyaratan, dan proses penilaian yang berlaku bagi setiap skema sertifikasi. Kami terus menata informasi agar pengunjung dapat mengenali konteks layanan dan menentukan langkah berikutnya berdasarkan informasi yang relevan. Kepercayaan tumbuh dari kejelasan, ketepatan, dan konsistensi."
   - type: contact
     id: kontak-intiprima
     eyebrow: "Hubungi kami"

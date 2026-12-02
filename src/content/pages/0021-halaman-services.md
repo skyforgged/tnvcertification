@@ -20,7 +20,7 @@ blocks:
   - type: listing
     id: daftar-layanan
     source: "services"
-    emptyTitle: "Informasi layanan akan segera tersedia."
+    emptyTitle: "Layanan sertifikasi dan penilaian kepatuhan"
   - type: listing
     id: artikel-terbaru-layanan
     source: "articles"

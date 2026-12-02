@@ -1,5 +1,7 @@
 # Node 22 + Review Fixes Implementation Plan
 
+> **Superseded.** This was a historical Node 22 plan. Current toolchain rules are in `docs/toolchain-policy.md` and `AGENTS.md`. Do not apply these version pins.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Make the Astro skeleton build on Node 22 with pnpm and close every Standards/Spec finding from commit `4661a15`.

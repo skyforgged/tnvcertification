@@ -90,6 +90,9 @@ export const siteSettings = {
     "PT. Intiprima Sertifikasi — bagian dari TNV Group. Informasi layanan sertifikasi dan standar sistem manajemen.",
   tagline: "Bagian dari TNV Group",
   defaultLanguage: "id",
+  contentPolicy: {
+    consultation: "disabled",
+  },
   languages: [
     { code: "id", label: "Bahasa Indonesia" },
     { code: "en", label: "English" },

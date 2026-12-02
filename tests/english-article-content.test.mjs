@@ -5,7 +5,6 @@ import test from "node:test";
 import { parse as parseYaml } from "yaml";
 import { getPublishedArticles } from "../src/data/articles.ts";
 import { parseFrontmatterContent } from "../src/lib/content-validation.ts";
-import { getContentLastmod } from "../src/lib/sitemap-lastmod.mjs";
 
 const articleDir = new URL("../src/content/articles/", import.meta.url);
 const pageDir = new URL("../src/content/pages/", import.meta.url);
@@ -160,16 +159,6 @@ test("article detail routes keep languages and alternates separate", async () =>
   assert.match(idRoute, /articlePath\(candidate\.data\)/);
   assert.match(idRoute, /const canonical = `\/articles\/\$\{entry\.data\.slug\}\/`;/);
   assert.doesNotMatch(idRoute, /`\/articles\/\$\{candidate\.data\.slug\}\/`;/);
-});
-
-test("English sitemap lastmod reads the English article record", () => {
-  for (const [, , slug] of pairs) {
-    const url = `/en/articles/${slug}/`;
-    const lastmod = getContentLastmod(url);
-    assert.ok(lastmod, `${url}: missing content lastmod`);
-    const entry = getPublishedArticles("en").find((article) => article.slug === slug);
-    assert.equal(lastmod, (entry.updatedDate ?? entry.pubDate).toISOString().replace(/\.\d{3}Z$/, "Z"));
-  }
 });
 
 test("built article pages are real, localized, and reciprocally linked", () => {

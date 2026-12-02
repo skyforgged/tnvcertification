@@ -218,7 +218,7 @@ blocks:
     surface: "cream"
     eyebrow: "Typical stages"
     title: "Certification process overview"
-    description: "The actual stages and duration depend on scope, locations, personnel, service and dependency complexity, BCMS readiness, and the certification body's procedures. Application acceptance also depends on competence, capacity, and applicable accreditation scope."
+    description: "The actual stages and duration depend on scope, locations, personnel, service and dependency complexity, BCMS readiness, and the certification body's procedures. Application review considers competence, capacity, and applicable accreditation scope."
     items:
       - title: "Application and application review"
         description: "The organization provides its legal identity, activities, locations, personnel, products and services, priority processes, and proposed BCMS scope."
@@ -277,7 +277,7 @@ blocks:
     id: "cta-iso22301"
     surface: "navy"
     title: "Request information about ISO 22301 certification"
-    description: "Share your service types, locations, priority processes, key dependencies, and proposed scope. Service availability and application acceptance must be confirmed against applicable competence, capacity, and accreditation scope."
+    description: "Share your service types, locations, priority processes, key dependencies, and proposed scope. The assessment scope is aligned with applicable competence, capacity, and accreditation scope."
     link:
       label: "Contact the certification team"
 relatedArticles:

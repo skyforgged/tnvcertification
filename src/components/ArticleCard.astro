@@ -30,7 +30,11 @@ const articleLabel = article.lang === "en" ? "Article" : "Artikel";
       class="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
     />
   </figure>
-  <p class="mt-4 text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">{articleLabel}</p>
+  <p class="mt-4 flex flex-wrap items-center gap-x-2 text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">
+    <span>{articleLabel}</span>
+    {article.categories.length > 0 && <span aria-hidden="true">·</span>}
+    {article.categories.length > 0 && <span>{article.categories[0]}</span>}
+  </p>
   <Heading class="mt-2 text-xl font-semibold leading-snug tracking-tight text-ink">
     <a
       href={articlePath(article)}

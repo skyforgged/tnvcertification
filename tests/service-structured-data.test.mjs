@@ -68,6 +68,19 @@ test("service index lists only the supplied visible services", () => {
   assert.equal(list.itemListElement[0].item.url, new URL("/services/a/", siteSettings.url).toString());
 });
 
+test("service index mirrors visible hero copy and card descriptions", () => {
+  const graph = serviceIndexJsonLd(
+    [{ name: "Service A", description: "Visible card intro", path: "/services/a/" }],
+    { name: "Layanan Kami", description: "Visible hero intro", lang: "id" },
+  );
+  const page = graph.find((item) => item["@type"] === "CollectionPage");
+  assert.ok(page);
+  assert.equal(page.name, "Layanan Kami");
+  assert.equal(page.description, "Visible hero intro");
+  const list = graph.find((item) => item["@type"] === "ItemList");
+  assert.equal(list.itemListElement[0].item.description, "Visible card intro");
+});
+
 
 test("page JSON-LD is serialized as a Schema.org graph with the organization", () => {
   const graph = pageJsonLdGraph(servicePageJsonLd({

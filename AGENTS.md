@@ -27,7 +27,7 @@ This combined pattern is still in development and is not a final architecture de
 - `src/data/pages.ts` exports the shared selectors and `routeOwnedPageSlugs`; dedicated routes own their slugs and the generic `[slug].astro` must skip them.
 - Blocks are discriminated and typed: `hero`, `link-grid`, `listing`, `contact`, plus the existing `content-section`, `faq`, `howto`, and `cta`. See `docs/components-blocks-layouts.md`.
 - Editorial `.md` entries (pages, services, articles) contain frontmatter blocks only and no Markdown body. A re-added body is rejected at build time and in changed-content preflight by CONTENT-014. Author the H1, intro and featured image as a `hero` block; `/services/` is the canonical example.
-- Page entries are no longer ID-only: English entries exist for Home, CSMS, and About us, while Services keeps its earlier English pages and the remaining menu routes stay redirect stubs.
+- Page entries are no longer ID-only. English entries exist for every main-menu route: `/en/`, `/en/services/`, `/en/csms/`, `/en/about-us/`, `/en/trainings/`, `/en/schedules/`, and `/en/articles/`.
 
 ## Editorial purpose and research standard
 
@@ -38,9 +38,9 @@ This combined pattern is still in development and is not a final architecture de
 - Do not chase rankings through arbitrary length, keyword repetition, or near-identical pages. Prioritise accuracy, relevance, trust, semantic structure, and consistent topical authority.
 
 ## Mandatory editorial content rules
-- Every publishable content entry must have an introductory paragraph directly after its H1. The intro is exactly one paragraph and must explain the page title, beginning with the title followed by `adalah ...` (for example, `Sertifikasi ISO 9001 adalah ...`). Do not use generic or repeated intro copy across unrelated pages.
+- Every publishable content entry must have an introductory paragraph directly after its H1. The intro is exactly one paragraph. For `lang: id`, it begins with the frontmatter title followed by `adalah ...` (for example, `Sertifikasi ISO 9001 adalah ...`). For `lang: en`, it begins with the frontmatter title followed by `is ...`. Do not use generic or repeated intro copy across unrelated pages.
 - `metaDescription` is a required, separate SEO field. It must be unique, persuasive, relevant to the page, and must not duplicate the intro or featured-image alt text.
-- Every publishable content entry must have exactly one `featuredImage` object. Its `alt` is required, explains the page title using `adalah`, and is shorter and more concise than the intro. Avoid generic alt text and keyword stuffing.
+- Every publishable content entry must have exactly one `featuredImage` object. Its `alt` is required, explains the page title using `adalah` for `lang: id` and `is` for `lang: en`, and is shorter and more concise than the intro. Avoid generic alt text and keyword stuffing.
 - Additional `images` are optional and do not replace `featuredImage`.
 - Enforce required content rules at build time. Invalid content must fail the build with actionable file/field/rule diagnostics; do not treat mandatory rule violations as warnings.
 - Enforce semantic heading hierarchy at build time: heading levels must progress without skipping (H1 → H2 → H3 → H4). For example, H1 may be followed by H2, H2 may be followed by H3 or H2, and H3 may be followed by H4, H3, or a higher-level heading. H1 → H3, H2 → H4, and any other downward level jump are invalid and must fail the build. Heading hierarchy must be validated from the content/rendered document structure, not by string matching.
@@ -48,17 +48,18 @@ This combined pattern is still in development and is not a final architecture de
 ## Business positioning and absolute content restrictions
 
 - The company website represents a certification body / certification service provider. Its public positioning is certification, audit, assessment where formally authorized, and related certification administration only.
-- **ZERO CONSULTATION: the word family and concept are prohibited in all public-facing website content.** Do not use Indonesian forms beginning with `konsult` or English forms beginning with `consult`, including headings, paragraphs, FAQs, metadata, image alt text, CTA labels, button labels, navigation, forms, training pages, schedule pages, service pages, structured-data descriptions, and reusable component copy.
-- Do not offer consulting, advisory, implementation assistance, system-document preparation, or implementation mentoring. Do not imply these activities are part of certification services.
-- CTA language must focus on certification applications, certification information, audit processes, certification status, or administrative requirements. Preferred wording includes “Ajukan Sertifikasi”, “Informasi Sertifikasi”, and “Hubungi Kami” where appropriate.
+- Consultation wording is a single site-wide mode in `site.ts`: `contentPolicy.consultation: "disabled"` or `"enabled"`. A site must not use both consultation and zero-consultation positioning.
+- When the mode is `disabled`, the `konsult`/`consult` word family is prohibited in headings, paragraphs, FAQs, metadata, image alt text, CTA labels, navigation, forms, service pages, training pages, schedule pages, structured data, and reusable component copy.
+- When the mode is `enabled`, zero-consultation claims such as “tanpa konsultasi” or “no consulting” are prohibited. The site must describe the consultation offer consistently.
+- CTA language must match the active mode and remain accurate to certification, audit, assessment, or administrative activities. Preferred certification wording includes “Ajukan Sertifikasi”, “Informasi Sertifikasi”, and “Hubungi Kami” where appropriate.
 - Describe audit and certification activities accurately and independently. Never imply that the certification body implements or advises on the management system it audits.
-- Treat this policy as a build-blocking editorial requirement for both published entries and drafts. Every new or edited content entry must comply before commit.
+- Treat the active policy as a build-blocking editorial requirement for both published entries and drafts. Every new or edited content entry must comply before commit.
 - **NO INTERNAL SERVICE-STATUS COPY: internal development-status, service-availability, and self-audited authorization disclaimers are prohibited in every content entry, published or draft.** Describe certification scope, requirements, and audit process in factual public language instead. Validators, tests, plans, and specs must not require, restore, or generate these blocks. Content validation rejects the pattern as a class.
 
 ## Stack and conventions
-- Astro 7+ stable (confirm actual compatibility and release status before upgrades).
-- TypeScript 7+ stable, strict typing.
-- Tailwind CSS latest stable compatible with the chosen Astro/TypeScript versions.
+- Astro and Tailwind versions follow the target server. Prefer the newest compatible stable versions and confirm compatibility before upgrades.
+- TypeScript follows the target toolchain. Prefer the newest compatible stable version; record any beta exception in `docs/toolchain-policy.md`. Use strict typing.
+- Keep exact resolved versions in `package.json` and the lockfile.
 - Use Astro Content Collections with Zod schemas for validation.
 - Prefer Astro components and typed props; keep dependencies lean.
 - Use semantic HTML, accessible labels, keyboard navigation, appropriate heading hierarchy, and responsive behavior.
@@ -103,7 +104,7 @@ This combined pattern is still in development and is not a final architecture de
 
 ## Article discovery and contextual article sections
 - Homepage (`/`): render an **Artikel Terbaru** section before the footer, showing the first 3 published/valid articles after sorting by `updatedDate DESC` (global ranks 1–3).
-- Service index (`/service/`): render an **Artikel Terbaru** section showing global ranks 4–6 from the same sorted article list. Do not repeat ranks 1–3 shown on the homepage.
+- Service index (`/services/`): render an **Artikel Terbaru** section showing global ranks 4–6 from the same sorted article list. Do not repeat ranks 1–3 shown on the homepage.
 - Service detail (`/services/<slug>`): render an **Artikel Terkait** section filtered to articles whose explicit `serviceId` matches the canonical ID of the current service. Sort matching articles by `updatedDate DESC`. Do not infer associations from categories, titles, or slugs.
 - Only published, valid articles are eligible for these sections; draft/invalid articles must never appear. When `updatedDate` is missing, use `pubDate` as a documented sort fallback. For deterministic ordering when timestamps match, sort by `pubDate DESC`, then stable article ID/slug ascending.
 - Keep these article selection rules in shared data/query logic rather than duplicating sort/filter logic in page components. Homepage and service-index article lists must use the same sorted result so their rank windows remain consistent.

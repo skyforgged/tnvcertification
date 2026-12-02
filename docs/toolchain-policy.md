@@ -15,7 +15,7 @@ This document records the development runtime and package-version policy.
 
 ## TypeScript policy
 
-- TypeScript: `7.1.0-beta`, recorded as an approved beta exception.
+- TypeScript: prefer the newest stable version compatible with the target server. The current pinned version is `7.1.0-beta`, recorded as an approved server/toolchain exception.
 - `@astrojs/ts-content-mapper`: `0.2.0`.
 - TypeScript 6.x is prohibited.
 - `@astrojs/check` is intentionally removed.

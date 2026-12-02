@@ -47,6 +47,12 @@ export interface ContentEntryLike {
   body: string;
 }
 
+export type ConsultationMode = "disabled" | "enabled";
+
+export interface ValidationOptions {
+  consultationMode?: ConsultationMode;
+}
+
 const markdownParser = unified().use(remarkParse);
 
 /** Parse headings and the intro paragraph block from a markdown body. */
@@ -147,12 +153,16 @@ function collectTextValues(value: unknown): string[] {
   return [];
 }
 
-export function validateEntry(entry: ContentEntryLike): Diagnostic[] {
+export function validateEntry(
+  entry: ContentEntryLike,
+  options: ValidationOptions = {},
+): Diagnostic[] {
   const diagnostics: Diagnostic[] = [];
   const data = entry.data ?? {};
   const title = toStr(data.title);
   const introField = toStr(data.intro);
   const metaDescription = toStr(data.metaDescription);
+  const consultationMode = options.consultationMode ?? "disabled";
 
   const add = (
     field: string,
@@ -173,13 +183,45 @@ export function validateEntry(entry: ContentEntryLike): Diagnostic[] {
   // Non-editorial records (for example training schedules) have no page body.
   if (!title) return diagnostics;
 
-  // CONTENT-013: consultation/consulting language is prohibited across all site content.
+  // CONTENT-013: the active site-wide consultation mode decides which wording is prohibited.
   const allContentText = [...collectTextValues(data), entry.body ?? ""].join(" ");
-  if (/(?:konsult\p{L}*|consult\p{L}*)/iu.test(allContentText)) {
+  const consultationTerms = /(?:konsult\p{L}*|consult\p{L}*)/iu;
+  const zeroConsultationClaims =
+    /(?:tidak\s+(?:ada|menyediakan)\s+konsult|tanpa\s+konsult|no\s+consult\p{L}*|zero\s+consult\p{L}*)/iu;
+  const consultationViolation =
+    (consultationMode === "disabled" && consultationTerms.test(allContentText)) ||
+    (consultationMode === "enabled" && zeroConsultationClaims.test(allContentText));
+  if (consultationViolation) {
     add(
       "content",
       "CONTENT-013",
-      "Consultation/consulting terminology is prohibited. Use certification, audit, assessment, or certification-information wording as appropriate.",
+      consultationMode === "disabled"
+        ? "Consultation/consulting terminology is prohibited in this site mode. Use certification, audit, assessment, or certification-information wording as appropriate."
+        : "Zero-consultation claims are prohibited in this site mode. Describe the consultation offer consistently.",
+    );
+  }
+
+  // CONTENT-017: internal development-status, service-availability, and
+  // self-audited authorization disclaimers are prohibited in public copy.
+  // Target concrete status phrases so ordinary discussion of standards under
+  // development is not rejected.
+  const internalStatusPatterns = [
+    /\bketersediaan\s+(?:layanan|penilaian|asesmen|sertifikasi)\b[^.]{0,100}\b(?:dikonfirmasi|bergantung|memerlukan|perlu|harus)\b/iu,
+    /\bpenerimaan\s+permohonan\b/iu,
+    /\b(?:akan\s+segera|belum)\s+tersedia\b/iu,
+    /\b(?:layanan|informasi|halaman|konten|fitur|program)\b[^.]{0,40}\b(?:sedang\s+disiapkan|sedang\s+dikembangkan)\b/iu,
+    /\bmasih\s+memerlukan\s+konfirmasi\b/iu,
+    /\b(?:service|assessment)\s+availability\b[^.]{0,120}\b(?:confirmed|confirm|subject|depends?|dependent|requires?|restricted)\b/iu,
+    /\bapplication\s+acceptance\b[^.]{0,120}\b(?:depends?|confirmed|confirm|subject|requires?|restricted)\b/iu,
+    /\b(?:will\s+be\s+available\s+soon|not\s+yet\s+available)\b/iu,
+    /\b(?:service|information|page|content|feature|program)\b[^.]{0,60}\b(?:is\s+being\s+prepared|is\s+being\s+developed)\b/iu,
+    /\b(?:still|requires?)\s+confirmation\b/iu,
+  ];
+  if (internalStatusPatterns.some((pattern) => pattern.test(allContentText))) {
+    add(
+      "content",
+      "CONTENT-017",
+      "Internal development-status, service-availability, or authorization disclaimers are prohibited. Describe certification scope, requirements, and process in factual public language instead.",
     );
   }
 
@@ -362,14 +404,17 @@ export function validateFrontmatterOnlyEntries(entries: ContentEntryLike[]): Dia
   });
 }
 
-export function validateAllEntries(entries: ContentEntryLike[]): Diagnostic[] {
+export function validateAllEntries(
+  entries: ContentEntryLike[],
+  options: ValidationOptions = {},
+): Diagnostic[] {
   const diagnostics: Diagnostic[] = [];
   const introOwners = new Map<string, string>();
   const metaOwners = new Map<string, string>();
   const slugOwners = new Map<string, string>();
 
   for (const entry of entries) {
-    diagnostics.push(...validateEntry(entry));
+    diagnostics.push(...validateEntry(entry, options));
 
     const data = entry.data ?? {};
     const intro = (toStr(data.intro) || parseContent(entry.body ?? "").intro || "").trim();

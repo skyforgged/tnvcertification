@@ -8,6 +8,7 @@ import { readFileSync } from "node:fs";
 import { parse as parseYaml } from "yaml";
 import { validateEntry, validateFrontmatterOnlyEntries } from "../src/lib/content-validation.ts";
 import { editorialCollections } from "../src/data/collections.ts";
+import { siteSettings } from "../src/site.ts";
 
 const [base, head = "HEAD"] = process.argv.slice(2);
 
@@ -76,7 +77,7 @@ try {
   const diagnostics = files.flatMap(({ path, collection }) => {
     const entry = parseEntry(path, collection);
     return [
-      ...validateEntry(entry),
+      ...validateEntry(entry, { consultationMode: siteSettings.contentPolicy.consultation }),
       ...validateFrontmatterOnlyEntries([entry]),
     ];
   });

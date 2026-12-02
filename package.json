@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "postbuild": "node scripts/audit-heading-hierarchy.mjs",
     "typecheck": "tsc --noEmit --runExternalCode",
     "check": "astro sync && tsc --noEmit --runExternalCode",
     "lint": "eslint .",

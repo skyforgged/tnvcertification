@@ -69,7 +69,7 @@ export function validateBlockIds(entries: readonly BlockIdEntry[]): BlockIdDiagn
         entry: entry.path,
         path: entry.path,
         field: `blocks[${index}].id`,
-        rule: "CONTENT-014",
+        rule: "CONTENT-015",
         reason: `Duplicate block id "${id}" in this entry; block ids must be unique.`,
       });
     }

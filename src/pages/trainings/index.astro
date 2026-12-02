@@ -14,6 +14,7 @@ import {
 } from "../../data/pages";
 import { shouldShowTrainingVenue, trainingVenueLabel } from "../../data/training-venues.ts";
 import { scheduleDateLabel, selectUpcomingSchedules } from "../../lib/schedule-display";
+import { pageAlternates } from "../../lib/page-alternates";
 import { siteSettings } from "../../site";
 
 const entry = await getPageEntry("trainings");
@@ -68,6 +69,7 @@ const upcomingItems: UpcomingScheduleItem[] = selectUpcomingSchedules(
   description={entry.data.metaDescription}
   canonical="/trainings/"
   lang={entry.data.lang}
+  alternates={pageAlternates("trainings")}
   ogImage={fallbackImage.src}
 >
   {hero && <PageHero slot="fullBleed" block={hero} fallbackImage={fallbackImage} isTrainings />}

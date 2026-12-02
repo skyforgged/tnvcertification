@@ -218,7 +218,7 @@ blocks:
     surface: "cream"
     eyebrow: "Tahapan umum"
     title: "Proses sertifikasi secara umum"
-    description: "Tahapan dan durasi aktual bergantung pada ruang lingkup, lokasi, jumlah personel, kompleksitas layanan dan ketergantungan, kesiapan BCMS, serta prosedur lembaga sertifikasi. Penerimaan permohonan juga bergantung pada kompetensi, kapasitas, dan ruang lingkup akreditasi yang berlaku."
+    description: "Tahapan dan durasi aktual bergantung pada ruang lingkup, lokasi, jumlah personel, kompleksitas layanan dan ketergantungan, kesiapan BCMS, serta prosedur lembaga sertifikasi. Tinjauan permohonan mempertimbangkan kompetensi, kapasitas, dan ruang lingkup akreditasi yang berlaku."
     items:
       - title: "Permohonan dan tinjauan aplikasi"
         description: "Organisasi menyampaikan identitas hukum, kegiatan, lokasi, personel, produk dan layanan, proses prioritas, serta ruang lingkup BCMS."
@@ -277,7 +277,7 @@ blocks:
     id: "cta-iso22301"
     surface: "navy"
     title: "Tanyakan informasi sertifikasi ISO 22301"
-    description: "Sampaikan jenis layanan, lokasi, proses prioritas, ketergantungan utama, dan ruang lingkup yang direncanakan. Ketersediaan layanan dan penerimaan permohonan perlu dikonfirmasi berdasarkan kompetensi, kapasitas, serta ruang lingkup akreditasi yang berlaku."
+    description: "Sampaikan jenis layanan, lokasi, proses prioritas, ketergantungan utama, dan ruang lingkup yang direncanakan. Ruang lingkup penilaian disesuaikan dengan kompetensi, kapasitas, serta ruang lingkup akreditasi yang berlaku."
     link:
       label: "Hubungi tim sertifikasi"
 relatedArticles:

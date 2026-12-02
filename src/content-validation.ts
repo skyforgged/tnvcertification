@@ -9,13 +9,14 @@
 import { globSync } from "tinyglobby";
 import { readFileSync } from "node:fs";
 import { parse as parseYaml } from "yaml";
-import { validateAllEntries, validateFrontmatterOnlyEntries, type ContentEntryLike } from "./lib/content-validation";
+import { validateAllEntries, validateFrontmatterOnlyEntries, type ConsultationMode, type ContentEntryLike } from "./lib/content-validation";
 import { validateTaxonomy, type TaxonomyRecordLike } from "./lib/taxonomy-validation";
 import { certificationSchemes } from "./data/certification-schemes";
 import { validateCertificationSchemes } from "./lib/certification-scheme-validation";
 import { validateArticleServiceRelations } from "./lib/article-service-relations";
 import { validateBlockIds } from "./lib/block-ids";
 import { collectionRegistry, editorialCollections } from "./data/collections";
+import { siteSettings } from "./site";
 
 function readFrontmatter(filePath: string): FrontmatterPayload | null {
   const raw = readFileSync(filePath, "utf8");
@@ -72,23 +73,36 @@ function loadCategoryEntries(): TaxonomyRecordLike[] {
   });
 }
 
-function findRestrictedLanguageFiles(): string[] {
+function findRestrictedLanguageFiles(mode: ConsultationMode): string[] {
   const files = globSync(
     ["src/content/**/*.{md,mdx}", "src/pages/**/*.astro", "src/components/**/*.astro", "src/layouts/**/*.astro", "src/site.ts"],
     { onlyFiles: true },
   );
-  const restrictedTerms = /(?:konsult\p{L}*|consult\p{L}*)/iu;
-  return files.filter((file) => restrictedTerms.test(readFileSync(file, "utf8")));
+  const prohibitedPattern = mode === "disabled"
+    ? /(?:konsult\p{L}*|consult\p{L}*)/iu
+    : /(?:tidak\s+(?:ada|menyediakan)\s+konsult|tanpa\s+konsult|no\s+consult\p{L}*|zero\s+consult\p{L}*)/iu;
+  return files.filter((file) => {
+    const source = readFileSync(file, "utf8");
+    // `contentPolicy.consultation` is the site-wide mode declaration, not public copy.
+    const scannable = file === "src/site.ts"
+      ? source.replace(/^\s*consultation\s*:\s*["'][^"']*["'],?\s*$/gm, "")
+      : source;
+    return prohibitedPattern.test(scannable);
+  });
 }
 
 export const contentValidationIntegration = {
   name: "validate-content",
   hooks: {
     "astro:build:done": async () => {
-      const restrictedLanguageFiles = findRestrictedLanguageFiles();
+      const consultationMode = siteSettings.contentPolicy.consultation;
+      const restrictedLanguageFiles = findRestrictedLanguageFiles(consultationMode);
       if (restrictedLanguageFiles.length > 0) {
+        const message = consultationMode === "disabled"
+          ? "Content policy violation: consultation/consulting terminology is prohibited in public-facing content and components."
+          : "Content policy violation: zero-consultation claims are prohibited in public-facing content and components.";
         throw new Error([
-          "Content policy violation: consultation/consulting terminology is prohibited in public-facing content and components.",
+          message,
           ...restrictedLanguageFiles.map((file) => `  [CONTENT-013] ${file}`),
         ].join("\\n"));
       }
@@ -96,7 +110,7 @@ export const contentValidationIntegration = {
       const contentEntries = loadContentEntries();
       const categories = loadCategoryEntries();
       const diagnostics = [
-        ...validateAllEntries(contentEntries),
+        ...validateAllEntries(contentEntries, { consultationMode }),
         ...validateFrontmatterOnlyEntries(contentEntries),
         ...validateTaxonomy(categories, contentEntries),
         ...validateBlockIds(contentEntries.map((entry) => ({ path: entry.path ?? entry.id, data: entry.data }))),

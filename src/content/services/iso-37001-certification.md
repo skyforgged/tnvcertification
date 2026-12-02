@@ -218,7 +218,7 @@ blocks:
     surface: "cream"
     eyebrow: "Typical stages"
     title: "Certification process overview"
-    description: "The actual stages and duration depend on scope, locations, personnel, risk complexity, ABMS readiness, and the certification body's procedures. Application acceptance also depends on competence, capacity, and applicable accreditation scope."
+    description: "The actual stages and duration depend on scope, locations, personnel, risk complexity, ABMS readiness, and the certification body's procedures. Application review considers competence, capacity, and applicable accreditation scope."
     items:
       - title: "Application and application review"
         description: "The organization provides its legal identity, activities, locations, personnel, processes, business associates, and proposed ABMS scope."
@@ -272,7 +272,7 @@ blocks:
     id: "cta-iso37001"
     surface: "navy"
     title: "Request information about ISO 37001:2025 certification"
-    description: "Share your activities, locations, business relationships, bribery risk profile, and proposed scope. Service availability and application acceptance must be confirmed against applicable competence, capacity, and accreditation scope."
+    description: "Share your activities, locations, business relationships, bribery risk profile, and proposed scope. The assessment scope is aligned with applicable competence, capacity, and accreditation scope."
     link:
       label: "Contact the certification team"
 relatedArticles:

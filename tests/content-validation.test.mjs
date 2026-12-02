@@ -213,6 +213,34 @@ test("certification-focused wording passes consultation terminology validation",
   assert.equal(diagnostics.filter((d) => d.rule === "CONTENT-013").length, 0);
 });
 
+test("service availability and internal preparation copy is rejected as CONTENT-017", () => {
+  const diagnostics = validateEntry(makeEntry({
+    data: {
+      blocks: [{
+        type: "cta",
+        title: "Informasi Sertifikasi",
+        description: "Ketersediaan layanan dan penerimaan permohonan perlu dikonfirmasi.",
+        link: { label: "Hubungi Kami", url: "https://example.com" },
+      }],
+    },
+  }));
+  assert.ok(diagnostics.some((d) => d.rule === "CONTENT-017"));
+});
+
+test("factual certification language passes the status-copy policy", () => {
+  const diagnostics = validateEntry(makeEntry({
+    data: {
+      blocks: [{
+        type: "cta",
+        title: "Informasi Sertifikasi",
+        description: "Sampaikan ruang lingkup, lokasi, dan proses yang akan dinilai.",
+        link: { label: "Hubungi Kami", url: "https://example.com" },
+      }],
+    },
+  }));
+  assert.equal(diagnostics.filter((d) => d.rule === "CONTENT-017").length, 0);
+});
+
 test("body-less hero without a description reports CONTENT-002 on blocks", () => {
   const diagnostics = validateEntry(makeEntry({
     body: "",

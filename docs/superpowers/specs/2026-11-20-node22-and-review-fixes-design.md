@@ -1,5 +1,7 @@
 # Node 22 + review fixes — design
 
+> **Superseded.** This was a historical Node 22 design. Current toolchain rules are in `docs/toolchain-policy.md`.
+
 ## Intent
 Make the committed Astro skeleton build with the documented toolchain and close
 the Standards/Spec gaps found in commit `4661a15`. User approved the recommended

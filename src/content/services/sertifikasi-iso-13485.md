@@ -284,7 +284,7 @@ blocks:
     id: "cta-iso13485"
     surface: "navy"
     title: "Tanyakan informasi ISO 13485"
-    description: "Sampaikan kategori produk, aktivitas, lokasi, proses desain atau produksi, status steril, dan pasar tujuan. Ketersediaan penilaian harus dikonfirmasi berdasarkan kompetensi, kapasitas, pengakuan, dan ruang lingkup akreditasi yang berlaku."
+    description: "Sampaikan kategori produk, aktivitas, lokasi, proses desain atau produksi, status steril, dan pasar tujuan. Penilaian dilakukan sesuai kompetensi, kapasitas, pengakuan, dan ruang lingkup akreditasi yang berlaku."
     link:
       label: "Hubungi tim sertifikasi"
 relatedArticles:

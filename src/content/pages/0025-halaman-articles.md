@@ -20,5 +20,5 @@ blocks:
   - type: listing
     id: arsip-artikel
     source: "articles"
-    emptyTitle: "Artikel belum tersedia."
+    emptyTitle: "Belum ada artikel yang dipublikasikan"
 ---

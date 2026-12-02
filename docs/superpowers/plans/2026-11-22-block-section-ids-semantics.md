@@ -1,5 +1,7 @@
 # Block Section IDs and Semantics Implementation Plan
 
+> **Superseded rule code.** Duplicate block ids now use `CONTENT-015`. `CONTENT-014` is reserved for a Markdown body in an editorial entry.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Make every rendered service/training block addressable by a stable `id` and a named semantic class, with `aria-labelledby` linking each section to its heading.

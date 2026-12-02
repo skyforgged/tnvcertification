@@ -61,7 +61,7 @@ test("validateBlockIds reports duplicate ids with the file and field", () => {
   ]);
 
   assert.equal(diagnostics.length, 1);
-  assert.equal(diagnostics[0].rule, "CONTENT-014");
+  assert.equal(diagnostics[0].rule, "CONTENT-015");
   assert.equal(diagnostics[0].path, "src/content/services/a.md");
   assert.equal(diagnostics[0].field, "blocks[5].id");
   assert.match(diagnostics[0].reason, /faq/);

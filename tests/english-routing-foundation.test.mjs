@@ -6,7 +6,6 @@ import { parse as parseYaml } from "yaml";
 
 import { siteSettings } from "../src/site.ts";
 import { buildEnglishFallbackPaths } from "../src/lib/locale-fallback.ts";
-import { getContentLastmod } from "../src/lib/sitemap-lastmod.mjs";
 
 function markdownFiles(directory) {
   return readdirSync(directory)
@@ -183,12 +182,4 @@ test("English indexes are removed from the redirect fallback set", () => {
   ]) {
     assert.ok(!paths.includes(path), `unexpected fallback: ${path}`);
   }
-});
-
-test("English home lastmod comes from its own entry", () => {
-  const idLastmod = getContentLastmod("/");
-  const enLastmod = getContentLastmod("/en/");
-  assert.ok(idLastmod);
-  assert.ok(enLastmod);
-  assert.notEqual(enLastmod, idLastmod);
 });

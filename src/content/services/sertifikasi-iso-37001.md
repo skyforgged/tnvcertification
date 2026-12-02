@@ -218,7 +218,7 @@ blocks:
     surface: "cream"
     eyebrow: "Tahapan umum"
     title: "Proses sertifikasi secara umum"
-    description: "Tahapan dan durasi aktual bergantung pada ruang lingkup, lokasi, jumlah personel, kompleksitas risiko, kesiapan ABMS, serta prosedur lembaga sertifikasi. Penerimaan permohonan juga bergantung pada kompetensi, kapasitas, dan ruang lingkup akreditasi yang berlaku."
+    description: "Tahapan dan durasi aktual bergantung pada ruang lingkup, lokasi, jumlah personel, kompleksitas risiko, kesiapan ABMS, serta prosedur lembaga sertifikasi. Tinjauan permohonan mempertimbangkan kompetensi, kapasitas, dan ruang lingkup akreditasi yang berlaku."
     items:
       - title: "Permohonan dan tinjauan aplikasi"
         description: "Organisasi menyampaikan identitas hukum, kegiatan, lokasi, personel, proses, rekan bisnis, dan ruang lingkup ABMS yang diajukan."
@@ -272,7 +272,7 @@ blocks:
     id: "cta-iso37001"
     surface: "navy"
     title: "Tanyakan informasi sertifikasi ISO 37001:2025"
-    description: "Sampaikan kegiatan, lokasi, hubungan bisnis, profil risiko penyuapan, dan ruang lingkup yang direncanakan. Ketersediaan layanan dan penerimaan permohonan perlu dikonfirmasi berdasarkan kompetensi, kapasitas, serta ruang lingkup akreditasi yang berlaku."
+    description: "Sampaikan kegiatan, lokasi, hubungan bisnis, profil risiko penyuapan, dan ruang lingkup yang direncanakan. Ruang lingkup penilaian disesuaikan dengan kompetensi, kapasitas, serta ruang lingkup akreditasi yang berlaku."
     link:
       label: "Hubungi tim sertifikasi"
 relatedArticles:

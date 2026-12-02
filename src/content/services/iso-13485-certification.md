@@ -284,7 +284,7 @@ blocks:
     id: "cta-iso13485"
     surface: "navy"
     title: "Request information about ISO 13485"
-    description: "Share product categories, activities, sites, design or production processes, sterile status, and target markets. Assessment availability must be confirmed against competence, capacity, recognition, and applicable accreditation scope."
+    description: "Share product categories, activities, sites, design or production processes, sterile status, and target markets. Assessment is delivered according to competence, capacity, recognition, and applicable accreditation scope."
     link:
       label: "Contact the certification team"
 relatedArticles:

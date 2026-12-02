@@ -202,7 +202,7 @@ blocks:
     surface: "white"
     eyebrow: "Tahapan umum"
     title: "Proses sertifikasi secara umum"
-    description: "Urutan dan durasi aktual ditentukan oleh ruang lingkup, jumlah lokasi, kategori proses, kompleksitas bahaya, kesiapan FSMS, dan prosedur lembaga sertifikasi. Penerimaan permohonan juga bergantung pada kompetensi, kapasitas, serta ruang lingkup pengakuan atau akreditasi yang berlaku bagi lembaga sertifikasi."
+    description: "Urutan dan durasi aktual ditentukan oleh ruang lingkup, jumlah lokasi, kategori proses, kompleksitas bahaya, kesiapan FSMS, dan prosedur lembaga sertifikasi. Tinjauan permohonan mempertimbangkan kompetensi, kapasitas, serta ruang lingkup pengakuan atau akreditasi yang berlaku bagi lembaga sertifikasi."
     items:
       - title: "Permohonan dan tinjauan aplikasi"
         description: "Organisasi menyampaikan identitas hukum, kegiatan, produk, lokasi, jumlah personel, proses, serta ruang lingkup FSMS. Informasi ditinjau untuk menentukan kelayakan dan dasar perencanaan audit."
@@ -277,7 +277,7 @@ blocks:
     id: "cta-iso22000"
     surface: "navy"
     title: "Tanyakan informasi sertifikasi ISO 22000"
-    description: "Sampaikan jenis produk, proses, lokasi, kategori kegiatan, dan ruang lingkup yang direncanakan. Ketersediaan layanan dan penerimaan permohonan perlu dikonfirmasi berdasarkan kompetensi, kapasitas, serta ruang lingkup pengakuan atau akreditasi yang berlaku."
+    description: "Sampaikan jenis produk, proses, lokasi, kategori kegiatan, dan ruang lingkup yang direncanakan. Ruang lingkup penilaian disesuaikan dengan kompetensi, kapasitas, serta ruang lingkup pengakuan atau akreditasi yang berlaku."
     link:
       label: "Hubungi tim sertifikasi"
 relatedArticles:

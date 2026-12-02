@@ -277,7 +277,7 @@ blocks:
     id: "cta-iso22000"
     surface: "navy"
     title: "Request information about ISO 22000 certification"
-    description: "Share your product types, processes, sites, activity categories, and proposed scope. Service availability and application acceptance must be confirmed against applicable competence, capacity, recognition, and accreditation scope."
+    description: "Share your product types, processes, sites, activity categories, and proposed scope. The assessment scope is aligned with applicable competence, capacity, recognition, and accreditation scope."
     link:
       label: "Contact the certification team"
 relatedArticles:

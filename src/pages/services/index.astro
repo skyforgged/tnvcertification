@@ -23,6 +23,7 @@ const structuredData = serviceIndexJsonLd(
     description: service.data.intro,
     path: servicePath(service.data),
   })),
+  { name: hero?.title, description: hero?.description, lang: entry.data.lang },
 );
 ---
 

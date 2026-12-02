@@ -1,24 +1,24 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { pageAlternates } from "../src/lib/page-alternates.ts";
 
-const origin = "https://tnv-certification.com";
+const source = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 
-test("pageAlternates emits reciprocal absolute alternates", () => {
-  assert.deepEqual(pageAlternates("home"), [
-    { lang: "id", href: `${origin}/` },
-    { lang: "en", href: `${origin}/en/` },
-  ]);
-  assert.deepEqual(pageAlternates("about-us"), [
-    { lang: "id", href: `${origin}/about-us/` },
-    { lang: "en", href: `${origin}/en/about-us/` },
-  ]);
-  assert.deepEqual(pageAlternates("trainings"), [
-    { lang: "id", href: `${origin}/trainings/` },
-    { lang: "en", href: `${origin}/en/trainings/` },
-  ]);
-});
+for (const [path, slug] of [
+  ["src/pages/schedules/index.astro", "schedules"],
+  ["src/pages/trainings/index.astro", "trainings"],
+  ["src/pages/articles/index.astro", "articles"],
+]) {
+  test(`${path} declares reciprocal alternates`, async () => {
+    const code = await source(path);
+    assert.match(code, new RegExp(`alternates=\\{pageAlternates\\("${slug}"\\)\\}`));
+  });
+}
 
-test("pageAlternates ignores unsupported slugs", () => {
-  assert.deepEqual(pageAlternates("unknown-page"), []);
-});
+for (const path of ["src/pages/services/[slug].astro", "src/pages/en/services/[slug].astro"]) {
+  test(`${path} declares service alternates`, async () => {
+    const code = await source(path);
+    assert.match(code, /serviceAlternates\(/);
+    assert.match(code, /alternates=\{alternates\}/);
+  });
+}

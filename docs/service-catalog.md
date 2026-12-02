@@ -305,7 +305,7 @@ When approved for publication, the service detail page may cover:
 - Documents to prepare (based on verified requirements).
 - Benefits for contractors.
 - FAQs.
-- Consultation CTA.
+- Certification information CTA.
 
 Suggested URL: `/services/csms-contractor-safety-management-system/`.
 

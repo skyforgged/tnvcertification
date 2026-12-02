@@ -2,7 +2,7 @@
 
 ## Version policy
 - Astro `7.4.13`.
-- TypeScript `7.0.2` only. No compiler aliases and no TypeScript 6 packages. Strict mode enabled.
+- TypeScript: newest stable version compatible with the target server; current pin is `7.1.0-beta`. No compiler aliases and no TypeScript 6 packages. Strict mode enabled.
 - Tailwind CSS and `@tailwindcss/vite`: `4.3.5`.
 - Node.js `26.13.1` (`.nvmrc` and `.node-version`); engine range `>=26.13.1 <27`.
 - pnpm `12.21.0` via Corepack (`packageManager` in `package.json`).
@@ -18,7 +18,7 @@
 
 ## Content
 - Astro Content Collections and Zod schemas for validated content.
-- Markdown as default authoring format.
+- Frontmatter-only Markdown for editorial entries; a Markdown body is rejected by `CONTENT-014`.
 - MDX only when embedding components in content is justified.
 - Indonesian (id) and English (en) localization.
 

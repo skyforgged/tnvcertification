@@ -6,6 +6,7 @@ import { globSync } from "tinyglobby";
 import { readFileSync } from "node:fs";
 import { parse as parseYaml } from "yaml";
 import { siteSettings } from "../site";
+import { categoryTitles } from "./categories";
 import type { ArticleLang } from "../lib/article-routing.ts";
 import { numericEntryId } from "../lib/numeric-entry-id.ts";
 import type { SeoAlternate } from "../lib/seo";
@@ -23,6 +24,7 @@ export interface Article {
   translationKey: string;
   featuredImage: { src: string; alt: string; caption?: string };
   categoryIds: string[];
+  categories: string[];
   serviceId?: number;
   body: string;
 }
@@ -79,6 +81,9 @@ function toArticle(data: Record<string, unknown>, body: string): Article | null 
   if (typeof image.src !== "string" || typeof image.alt !== "string") return null;
 
   const updatedDate = asDate(data.updatedDate);
+  const categoryIds = Array.isArray(data.categoryIds)
+    ? data.categoryIds.filter((value): value is string => typeof value === "string")
+    : [];
   return {
     id: numericEntryId(data),
     slug: data.slug,
@@ -95,9 +100,8 @@ function toArticle(data: Record<string, unknown>, body: string): Article | null 
       alt: image.alt,
       ...(typeof image.caption === "string" ? { caption: image.caption } : {}),
     },
-    categoryIds: Array.isArray(data.categoryIds)
-      ? data.categoryIds.filter((value): value is string => typeof value === "string")
-      : [],
+    categoryIds,
+    categories: categoryTitles(categoryIds, data.lang),
     ...(typeof data.serviceId === "number" ? { serviceId: data.serviceId } : {}),
     body,
   };

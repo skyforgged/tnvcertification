@@ -1,7 +1,7 @@
 # Design: stable block IDs and semantic section classes
 
 Date: 2026-11-22
-Status: approved (short design)
+Status: superseded (duplicate block ids now use `CONTENT-015`)
 
 ## Intent
 
