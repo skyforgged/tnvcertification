@@ -13,13 +13,12 @@ const STATIC_PAGE_SLUGS = new Set([
 ]);
 
 function xmlEscape(value: string): string {
-  return value.replace(/[<>&'"\\]/g, (character) => ({
+  return value.replace(/[<>&'"]/g, (character) => ({
     "<": "&lt;",
     ">": "&gt;",
     "&": "&amp;",
     "'": "&apos;",
     '"': "&quot;",
-    "\\": "&quot;",
   })[character] ?? character);
 }
 
@@ -45,17 +44,14 @@ function pagePath(slug: string, lang: SitemapLanguage): string {
     return lang === "en" ? `/en/csms/${topic}/` : `/csms/${topic}/`;
   }
   if (STATIC_PAGE_SLUGS.has(slug)) {
-    const localized = lang === "en" ? `/en/${slug}/` : `/${slug}/`;
-    return localized;
+    return lang === "en" ? `/en/${slug}/` : `/${slug}/`;
   }
   return lang === "en" ? `/en/${slug}/` : `/${slug}/`;
 }
 
 function urlEntry(path: string, updatedDate?: Date, pubDate?: Date): SitemapUrl {
-  return {
-    loc: absoluteUrl(path),
-    ...(isoDate(updatedDate ?? pubDate) ? { lastmod: isoDate(updatedDate ?? pubDate) } : {}),
-  };
+  const lastmod = isoDate(updatedDate ?? pubDate);
+  return { loc: absoluteUrl(path), ...(lastmod ? { lastmod } : {}) };
 }
 
 export async function buildLanguageSitemap(lang: SitemapLanguage): Promise<string> {
@@ -69,13 +65,11 @@ export async function buildLanguageSitemap(lang: SitemapLanguage): Promise<strin
   const urls: SitemapUrl[] = [];
 
   for (const entry of pages) {
-    const { slug, updatedDate, pubDate } = entry.data;
-    if (slug.startsWith("csms/") || STATIC_PAGE_SLUGS.has(slug) || slug === "about-us") {
-      urls.push(urlEntry(pagePath(slug, lang), updatedDate, pubDate));
-      continue;
-    }
-    // Generic editorial pages are routed by the language-specific page route.
-    urls.push(urlEntry(pagePath(slug, lang), updatedDate, pubDate));
+    urls.push(urlEntry(
+      pagePath(entry.data.slug, lang),
+      entry.data.updatedDate,
+      entry.data.pubDate,
+    ));
   }
 
   for (const entry of services) {
@@ -112,8 +106,8 @@ export async function buildLanguageSitemap(lang: SitemapLanguage): Promise<strin
       `    <loc>${xmlEscape(entry.loc)}</loc>`,
       ...(entry.lastmod ? [`    <lastmod>${entry.lastmod}</lastmod>`] : []),
       "  </url>",
-    ].join("\\n"))
-    .join("\\n");
+    ].join("\n"))
+    .join("\n");
 
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -121,7 +115,7 @@ export async function buildLanguageSitemap(lang: SitemapLanguage): Promise<strin
     body,
     "</urlset>",
     "",
-  ].join("\\n");
+  ].join("\n");
 }
 
 export function sitemapResponse(xml: string): Response {
@@ -143,8 +137,8 @@ export function buildSitemapIndex(): string {
       "  <sitemap>",
       `    <loc>${xmlEscape(loc)}</loc>`,
       "  </sitemap>",
-    ].join("\\n")),
+    ].join("\n")),
     "</sitemapindex>",
     "",
-  ].join("\\n");
+  ].join("\n");
 }
