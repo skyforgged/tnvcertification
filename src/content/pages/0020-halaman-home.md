@@ -6,8 +6,8 @@ metaDescription: "Mulai dari beranda resmi PT. Intiprima Sertifikasi untuk melih
 pubDate: "2026-11-02T00:00:00Z"
 draft: false
 featuredImage:
-  src: "/images/illustrations/home-audit-assurance.svg"
-  alt: "Beranda TNV Certification adalah ilustrasi auditor yang meninjau proses audit sistem manajemen di fasilitas industri."
+  src: "/images/home-assurance.webp"
+  alt: "Beranda Intiprima Sertifikasi adalah ilustrasi audit sistem manajemen di fasilitas industri."
 slug: "home"
 translationKey: "page-hal-home"
 lang: "id"
