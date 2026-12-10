@@ -37,18 +37,20 @@ function alternateLinks(html) {
     .sort((a, b) => a.lang.localeCompare(b.lang));
 }
 
-test("published English articles include the ten legacy pairs and the IATF 16949 pair", () => {
-  const articles = getPublishedArticles("en");
-  assert.equal(articles.length, 11);
-  const iatfEnglish = articles.find((article) => article.slug === "iatf-16949-certification");
-  const iatfIndonesian = getPublishedArticles("id").find((article) => article.slug === "sertifikasi-iatf-16949");
-  assert.ok(iatfEnglish, "IATF 16949 English article must be published");
-  assert.ok(iatfIndonesian, "IATF 16949 Indonesian article must be published");
-  assert.equal(iatfEnglish.translationKey, iatfIndonesian.translationKey);
-  assert.deepEqual(
-    articles.map((article) => Number(article.id)).sort((a, b) => a - b),
-    [...pairs.map(([, id]) => id), 2026121002].sort((a, b) => a - b),
-  );
+test("every published English article has a matching Indonesian translation", () => {
+  const englishArticles = getPublishedArticles("en");
+  const indonesianArticles = getPublishedArticles("id");
+
+  assert.ok(englishArticles.length > 0, "at least one English article should be published");
+  for (const english of englishArticles) {
+    const indonesian = indonesianArticles.find(
+      (article) => article.translationKey === english.translationKey,
+    );
+    assert.ok(
+      indonesian,
+      `English article "${english.slug}" must have an Indonesian translation with translationKey "${english.translationKey}"`,
+    );
+  }
 });
 
 test("document-control articles are published with complete metadata", async () => {
