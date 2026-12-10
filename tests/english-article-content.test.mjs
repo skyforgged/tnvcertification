@@ -37,12 +37,17 @@ function alternateLinks(html) {
     .sort((a, b) => a.lang.localeCompare(b.lang));
 }
 
-test("exactly ten published English articles pair with the Indonesian records", () => {
+test("published English articles include the ten legacy pairs and the IATF 16949 pair", () => {
   const articles = getPublishedArticles("en");
-  assert.equal(articles.length, 10);
+  assert.equal(articles.length, 11);
+  const iatfEnglish = articles.find((article) => article.slug === "iatf-16949-certification");
+  const iatfIndonesian = getPublishedArticles("id").find((article) => article.slug === "sertifikasi-iatf-16949");
+  assert.ok(iatfEnglish, "IATF 16949 English article must be published");
+  assert.ok(iatfIndonesian, "IATF 16949 Indonesian article must be published");
+  assert.equal(iatfEnglish.translationKey, iatfIndonesian.translationKey);
   assert.deepEqual(
     articles.map((article) => Number(article.id)).sort((a, b) => a - b),
-    pairs.map(([, id]) => id).sort((a, b) => a - b),
+    [...pairs.map(([, id]) => id), 2026121002].sort((a, b) => a - b),
   );
 });
 
