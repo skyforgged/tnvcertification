@@ -4,7 +4,12 @@ intro: "Sertifikasi IATF 16949 adalah penilaian kesesuaian sistem manajemen mutu
 metaDescription: "Pahami cakupan, kelayakan pemasok, persyaratan, core tools, tahapan audit, Rules edisi keenam, dan pembaruan masa berlaku sertifikat IATF 16949."
 pubDate: "2026-12-10T00:00:00Z"
 updatedDate: "2026-12-10T00:00:00Z"
-draft: true
+categoryIds:
+  - "quality-management"
+featuredImage:
+  src: "/images/illustrations/article-audit-process.webp"
+  alt: "Sertifikasi IATF 16949 adalah penilaian sistem manajemen mutu otomotif melalui audit proses dan bukti kesesuaian."
+draft: false
 id: 2026121001
 slug: "sertifikasi-iatf-16949"
 translationKey: "article-iatf-16949"
@@ -14,7 +19,7 @@ blocks:
   - type: "hero"
     id: "hero-sertifikasi-iatf-16949"
     title: "Sertifikasi IATF 16949"
-    description: "IATF 16949 merupakan standar sistem manajemen mutu untuk organisasi dalam rantai pasok otomotif. Standar ini dibangun di atas ISO 9001:2015 dan menambahkan persyaratan khusus industri otomotif untuk membantu menjaga konsistensi proses, mencegah cacat, mengurangi variasi dan pemborosan, serta memenuhi kebutuhan pelanggan."
+    description: "Sertifikasi IATF 16949 adalah penilaian kesesuaian sistem manajemen mutu organisasi manufaktur otomotif terhadap standar IATF 16949:2016, ISO 9001:2015, serta ketentuan skema dan persyaratan pelanggan yang relevan."
   - type: "content-section"
     id: "siapa-yang-membutuhkan"
     layout: "feature-list"
