@@ -46,7 +46,7 @@ const dateFormatter = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "id-ID",
         <Breadcrumbs items={breadcrumbs} lang={lang === "en" ? "en" : "id"} />
       </div>
     </div>
-    {hero && <PageHero block={hero} fallbackImage={fallbackImage} isArticles />}
+    {hero && <PageHero block={{ ...hero, image: fallbackImage.src, imageAlt: fallbackImage.alt }} fallbackImage={fallbackImage} isArticles />}
   </Fragment>
   <Container as="article" variant="reading" gutter={false}>
     <p class="text-sm text-ink-subtle"><time datetime={date.toISOString().slice(0, 10)}>{dateFormatter.format(date)}</time></p>
