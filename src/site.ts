@@ -126,8 +126,10 @@ export const siteSettings = {
     },
   },
   footer: {
-    serviceDescription: (title: string) =>
-      `${organization.name} menyediakan jasa sertifikasi ${title.replace(/^Sertifikasi\s+/i, "")}.`,
+    serviceDescription: (title: string, lang: "id" | "en" = "id") =>
+      lang === "en"
+        ? `${organization.name} provides certification services for ${title.replace(/^(?:Sertifikasi|Certification)\s+/i, "")}.`
+        : `${organization.name} menyediakan jasa sertifikasi ${title.replace(/^Sertifikasi\s+/i, "")}.`,
     trainingDescription: (title: string, lang: "id" | "en" = "id") =>
       lang === "en"
         ? `${organization.name} provides training on ${title.replace(/^(?:Pelatihan|Training)\s+/i, "")}.`

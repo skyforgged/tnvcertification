@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="496" height="287" viewBox="0 0 496 287"
+     role="img" aria-labelledby="title desc">
+  <title id="title">TNV System Cert</title>
+  <desc id="desc">Logo TNV System Cert dengan bidang merah dan biru serta tulisan hitam.</desc>
+
+  <!-- Blok warna -->
+  <rect x="6" y="6" width="109" height="161" fill="#e00000"/>
+  <rect x="6" y="168" width="164" height="110" fill="#0871c9"/>
+
+  <!-- Nama merek -->
+  <text x="121" y="160"
+        fill="#000000"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="202"
+        font-weight="900"
+        letter-spacing="-10">TNV</text>
+
+  <!-- Keterangan -->
+  <text x="173" y="245"
+        fill="#111111"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="61"
+        font-weight="300"
+        letter-spacing="-2.2">System Cert</text>
+</svg>

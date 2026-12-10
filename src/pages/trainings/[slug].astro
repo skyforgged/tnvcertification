@@ -27,7 +27,8 @@ const { hero, blocks } = getTrainingView({
   title: training.data.title,
   blocks: training.data.blocks,
 });
-const footerDescription = siteSettings.footer.trainingDescription(training.data.title);
+const lang = training.data.lang;
+const footerDescription = siteSettings.footer.trainingDescription(training.data.title, lang);
 const schedules = sortSchedulesByStartDate(
   await getCollection(
     "trainingSchedules",

@@ -19,6 +19,7 @@ interface Props {
   hero: HeroBlock;
   blocks: PageBlock[];
   structuredData?: unknown[];
+  footerDescription?: string;
 }
 const {
   title,
@@ -33,11 +34,12 @@ const {
   hero,
   blocks,
   structuredData = [],
+  footerDescription,
 } = Astro.props;
 const fallbackImage = { src: ogImage ?? "", alt: imageAlt };
 const dateFormatter = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 ---
-<Layout title={title} description={description} lang={lang} canonical={canonical} ogImage={ogImage} alternates={alternates} structuredData={structuredData}>
+<Layout title={title} description={description} lang={lang} canonical={canonical} ogImage={ogImage} alternates={alternates} structuredData={structuredData} footerDescription={footerDescription}>
   <Fragment slot="fullBleed">
     <div class="mx-auto w-full max-w-[var(--container-landing)] px-[var(--page-gutter)] pt-8 sm:pt-10 lg:pt-12">
       <div class="mx-auto w-full max-w-[var(--container-reading)]">

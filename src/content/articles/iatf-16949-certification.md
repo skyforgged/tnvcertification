@@ -7,7 +7,7 @@ updatedDate: "2026-12-10T00:00:00Z"
 categoryIds:
   - "quality-management"
 featuredImage:
-  src: "/images/illustrations/article-en-audit-process.webp"
+  src: "/images/articles/iatf-16949-certification.jpeg"
   alt: "IATF 16949 Certification is an assessment of automotive quality management systems through process audits and objective evidence."
 draft: false
 id: 2026121002

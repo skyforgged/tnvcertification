@@ -7,7 +7,7 @@ updatedDate: "2026-12-10T00:00:00Z"
 categoryIds:
   - "quality-management"
 featuredImage:
-  src: "/images/illustrations/article-audit-process.webp"
+  src: "/images/articles/sertifikasi-iatf-16949.jpeg"
   alt: "Sertifikasi IATF 16949 adalah penilaian sistem manajemen mutu otomotif melalui audit proses dan bukti kesesuaian."
 draft: false
 id: 2026121001

@@ -7,12 +7,20 @@ const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
 test("footer templates use the company name and avoid repeated subject prefixes", () => {
   assert.equal(
-    siteSettings.footer.serviceDescription("Sertifikasi Sistem Manajemen Mutu ISO 9001:2026"),
+    siteSettings.footer.serviceDescription("Sertifikasi Sistem Manajemen Mutu ISO 9001:2026", "id"),
     "PT. Intiprima Sertifikasi menyediakan jasa sertifikasi Sistem Manajemen Mutu ISO 9001:2026.",
   );
   assert.equal(
-    siteSettings.footer.trainingDescription("Pelatihan Auditor Internal ISO 45001"),
+    siteSettings.footer.serviceDescription("ISO 9001:2026 Quality Management System Certification", "en"),
+    "PT. Intiprima Sertifikasi provides certification services for ISO 9001:2026 Quality Management System Certification.",
+  );
+  assert.equal(
+    siteSettings.footer.trainingDescription("Pelatihan Auditor Internal ISO 45001", "id"),
     "PT. Intiprima Sertifikasi melayani pelatihan Auditor Internal ISO 45001.",
+  );
+  assert.equal(
+    siteSettings.footer.trainingDescription("ISO 45001 Internal Auditor Training", "en"),
+    "PT. Intiprima Sertifikasi provides training on ISO 45001 Internal Auditor Training.",
   );
 });
 
@@ -40,10 +48,10 @@ test("detail layouts accept and forward footerDescription", async () => {
 
 test("service and training detail pages set footerDescription from the site templates", async () => {
   const service = await read("../src/pages/services/[slug].astro");
-  assert.match(service, /siteSettings\.footer\.serviceDescription\(service\.data\.title\)/);
+  assert.match(service, /siteSettings\.footer\.serviceDescription\(service\.data\.title, lang\)/);
   assert.match(service, /footerDescription=\{footerDescription\}/);
 
   const training = await read("../src/pages/trainings/[slug].astro");
-  assert.match(training, /siteSettings\.footer\.trainingDescription\(training\.data\.title\)/);
+  assert.match(training, /siteSettings\.footer\.trainingDescription\(training\.data\.title, lang\)/);
   assert.match(training, /footerDescription=\{footerDescription\}/);
 });

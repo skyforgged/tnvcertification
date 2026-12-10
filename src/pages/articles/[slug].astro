@@ -7,6 +7,7 @@ import { getPublishedArticles, hreflangAlternates } from "../../data/articles";
 import { getPublishedServices, servicePath } from "../../data/services";
 import { articlePath } from "../../lib/article-routing";
 import { articlePageJsonLd } from "../../lib/structured-data";
+import { siteSettings } from "../../site";
 
 export async function getStaticPaths() {
   const published = getPublishedArticles("id");
@@ -46,6 +47,9 @@ if (entry.data.serviceId && !matchedService) {
 }
 const relatedServices = matchedService
   ? [{ name: matchedService.data.title, description: matchedService.data.intro, path: servicePath(matchedService.data) }]  : [];
+const footerDescription = matchedService
+  ? siteSettings.footer.serviceDescription(matchedService.data.title, lang)
+  : undefined;
 const publishedTrainings = await getCollection("training", ({ data }) => data.draft !== true && data.lang === lang);
 const relatedCourses = (entry.data.relatedTrainingSlugs ?? []).map((slug) => {
   const course = publishedTrainings.find((item) => item.data.slug === slug);
@@ -84,4 +88,5 @@ const structuredData = articlePageJsonLd({
   hero={hero}
   blocks={blocks}
   structuredData={structuredData}
-/>
+  footerDescription={footerDescription}
+ />

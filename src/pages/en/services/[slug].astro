@@ -6,6 +6,7 @@ import { getPublishedServices, serviceAlternates, servicePath } from "../../../d
 import type { HeroBlock } from "../../../data/pages";
 import { siteCrumb } from "../../../data/breadcrumbs";
 import { servicePageJsonLd } from "../../../lib/structured-data";
+import { siteSettings } from "../../../site";
 
 export async function getStaticPaths() {
   const services = await getPublishedServices("en");
@@ -28,6 +29,7 @@ const alternates = serviceAlternates(
 );
 const lang = service.data.lang;
 const serviceId = service.data.id;
+const footerDescription = siteSettings.footer.serviceDescription(service.data.title, lang);
 const relatedArticles = serviceId ? getRelatedArticles(getPublishedArticles("en"), serviceId) : [];
 const allBlocks = service.data.blocks ?? [];
 const hero = allBlocks.find((block): block is HeroBlock => block.type === "hero");
@@ -53,6 +55,7 @@ const structuredData = servicePageJsonLd({
   canonical={servicePath(service.data)}
   ogImage={service.data.featuredImage.src}
   imageAlt={service.data.featuredImage.alt}
+  footerDescription={footerDescription}
   alternates={alternates}
   breadcrumbs={[siteCrumb("/", lang), siteCrumb("/services/", lang), { label: service.data.title }]}
   hero={hero}

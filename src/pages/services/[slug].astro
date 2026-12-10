@@ -45,7 +45,7 @@ const structuredData = servicePageJsonLd({
   lang,
   blocks,
 });
-const footerDescription = siteSettings.footer.serviceDescription(service.data.title);
+const footerDescription = siteSettings.footer.serviceDescription(service.data.title, lang);
 ---
 
 <ServiceLayout
