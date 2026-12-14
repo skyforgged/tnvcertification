@@ -54,6 +54,7 @@ test("P16 YAML drafts are valid bilingual article documents", () => {
         assert.equal(new Set(keys).size, keys.length, "table column keys must be unique");
         for (const row of block.rows) {
           assert.deepEqual(Object.keys(row).sort(), keys, "table row keys must match table columns");
+          if ("revision" in row) assert.equal(typeof row.revision, "string", "document revision codes must remain strings");
         }
       }
     }
