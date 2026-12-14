@@ -324,6 +324,104 @@ function collection<T extends z.ZodTypeAny>(
   });
 }
 
+
+/**
+ * YAML editorial pilot drafts are loaded separately from publishable articles.
+ * This keeps unfinished content out of article routes, archives, and sitemaps.
+ */
+const draftInlineBlockSchema = z.discriminatedUnion("type", [
+  z.object({ type: z.literal("heading"), level: z.literal(3), text: z.string().min(1) }).strict(),
+  z.object({ type: z.literal("paragraph"), text: z.string().min(1) }).strict(),
+  z.object({ type: z.literal("definedTerm"), term: z.string().min(1), definition: z.string().min(1) }).strict(),
+  z.object({
+    type: z.literal("callout"),
+    tone: z.enum(["info", "warning", "success", "note"]),
+    title: z.string().min(1),
+    text: z.string().min(1),
+  }).strict(),
+  z.object({
+    type: z.literal("table"),
+    caption: z.string().min(1),
+    columns: z.array(z.object({ key: z.string().min(1), label: z.string().min(1) }).strict()).min(1),
+    rows: z.array(z.record(z.string(), z.string())).min(1),
+  }).strict().superRefine((table, ctx) => {
+    const keys = table.columns.map((column) => column.key);
+    if (new Set(keys).size !== keys.length) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "table column keys must be unique" });
+    }
+    table.rows.forEach((row, index) => {
+      const actual = Object.keys(row).sort();
+      const expected = [...keys].sort();
+      if (actual.length !== expected.length || actual.some((key, keyIndex) => key !== expected[keyIndex])) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "table row keys must match the declared columns",
+          path: ["rows", index],
+        });
+      }
+    });
+  }),
+  z.object({
+    type: z.literal("howto"),
+    name: z.string().min(1),
+    description: z.string().min(1),
+    steps: z.array(z.object({ title: z.string().min(1), description: z.string().min(1) }).strict()).min(1),
+  }).strict(),
+  z.object({
+    type: z.literal("list"),
+    style: z.enum(["ordered", "unordered"]),
+    items: z.array(z.string().min(1)).min(1),
+  }).strict(),
+]);
+
+const articleDraftSectionSchema = z.object({
+  type: z.literal("content-section"),
+  id: blockIdSchema,
+  title: z.string().min(1),
+  content: z.array(draftInlineBlockSchema).min(1),
+}).strict().superRefine((section, ctx) => {
+  const h3Count = section.content.filter((block) => block.type === "heading").length;
+  if (h3Count < 3) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: "each content section must contain at least three H3 headings",
+      path: ["content"],
+    });
+  }
+});
+
+const articleDraftSchema = z.object({
+  schemaVersion: z.literal(1),
+  contentType: z.literal("article"),
+  draftId: z.string().min(1),
+  status: z.literal("draft"),
+  slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  lang: z.enum(["id", "en"]),
+  translationKey: z.string().min(1),
+  title: z.string().min(1),
+  metaDescription: z.string().min(1).max(180),
+  intro: z.string().min(1),
+  featuredImage: imageObjectSchema,
+  blocks: z.array(articleDraftSectionSchema).min(10),
+}).strict().superRefine((article, ctx) => {
+  const ids = article.blocks.map((block) => block.id);
+  if (new Set(ids).size !== ids.length) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: "content-section IDs must be unique within an article",
+      path: ["blocks"],
+    });
+  }
+});
+
+const articleDrafts = defineCollection({
+  loader: glob({
+    base: "./docs/drafts",
+    pattern: "p16-document-control-iso9001-*.yaml",
+  }),
+  schema: articleDraftSchema,
+});
+
 export const collections = {
   articles: collection("articles", articleSchema, {
     generateId: ({ data }) => numericEntryId(data),
@@ -337,5 +435,6 @@ export const collections = {
   trainingSchedules: collection("trainingSchedules", trainingScheduleSchema),
   pages: collection("pages", pageSchema, {
     generateId: ({ data }) => pageEntryId(data),
-  }),
+  }),,
+  articleDrafts
 };
