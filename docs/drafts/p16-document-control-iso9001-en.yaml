@@ -287,7 +287,7 @@ blocks:
           Once retention has ended and no hold or other obligation applies, information may be disposed of using a method suitable for its medium and sensitivity. Digital disposal should consider copies, backups, and storage media. Where needed, retain evidence of disposal without keeping sensitive content that should have been removed.
   - type: content-section
     id: step-by-step-procedure
-    title: Document Control Procedure: Step by Step
+    title: "Document Control Procedure: Step by Step"
     content:
       - type: heading
         level: 3
