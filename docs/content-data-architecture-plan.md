@@ -61,7 +61,7 @@ Jangan menyimpulkan relasi dari judul, label, kategori, atau slug. Jangan mendup
 
 ## 3. Taksonomi editorial blocks
 
-Sepuluh block editorial yang diminta menjadi katalog awal. Semua block harus memiliki schema Zod, tipe turunan, renderer Astro, fixture valid/invalid, dan dokumentasi.
+Dua belas block editorial menjadi katalog awal: sepuluh block awal ditambah `howto` dan `definedTerm`. Semua block harus memiliki schema Zod, tipe turunan, renderer Astro, fixture valid/invalid, dan dokumentasi.
 
 | Type | Tujuan | Field inti | Aturan |
 |---|---|---|---|
@@ -73,8 +73,8 @@ Sepuluh block editorial yang diminta menjadi katalog awal. Semua block harus mem
 | quote | Kutipan | text, attribution, source opsional | Atribusi/sumber tidak boleh direkayasa. |
 | callout | Penekanan informasi | tone, title, text atau items | Tone enum terbatas; bukan pengganti paragraf biasa. |
 | faq | Tanya jawab | title opsional, items(question, answer) | Jawaban terlihat; disclosure semantik dan aksesibel. |
-| process | Tahapan | title opsional, steps(title, description) | Urutan eksplisit; tidak otomatis menjadi Schema.org HowTo. |
-| cta | Ajakan tindakan | variant, title, text, action(label, href) | Tujuan dan label diizinkan; patuh kebijakan site.ts. |
+| process | Tahapan/alur proses | title opsional, steps(title, description) | Menjelaskan alur atau tahapan proses; tidak otomatis menjadi Schema.org HowTo. |
+| cta | Ajakan tindakan | variant, title, text, action(label, href) | Tujuan dan label diizinkan; patuh kebijakan site.ts. |\n| howto | Instruksi untuk menyelesaikan satu tugas | name/title, description opsional, steps, totalTime opsional, tools/supplies opsional | Langkah harus berurutan, dapat ditindaklanjuti, dan terlihat; berbeda dari process yang menggambarkan alur. |\n| definedTerm | Definisi istilah khusus/domain | term, definition, termCode opsional, inDefinedTermSet opsional | Satu istilah dan definisi yang jelas; bukan tempat menaruh paragraf/glosarium bebas. |
 
 ### Contoh pola
 
@@ -156,7 +156,7 @@ Block tingkat halaman dibedakan dari elemen editorial. Registry yang sudah ada p
 | upcoming-schedules | Sesi mendatang dari selector jadwal |
 | contact | Panel kontak; detail kontak selalu dari site.ts |
 | faq | FAQ yang terlihat dan tervalidasi |
-| howto | Instruksi yang benar-benar prosedural |
+| howto | Instruksi prosedural yang dapat dirender dari editorial howto block |
 | cta | Ajakan tindakan sesuai kebijakan bisnis |
 
 Hero memiliki satu H1. Intro tepat satu paragraf dan langsung mengikuti H1 pada DOM. Featured image berasal dari field featuredImage. Jangan merender intro dua kali. Aturan intro ID yang dimulai dengan judul diikuti 'adalah' dan EN yang dimulai dengan judul diikuti 'is' tetap berlaku.
@@ -240,7 +240,7 @@ Audit implementasi menentukan apakah struktur ini mengadaptasi folder dan kompon
 
 ### Fase 1 — Schema dan renderer dasar
 - Implementasikan schema Zod dan typed registry.
-- Implementasikan sepuluh editorial blocks.
+- Implementasikan dua belas editorial blocks, termasuk howto dan definedTerm.
 - Buat fixture valid/invalid dan tes unknown block/field.
 - Kriteria selesai: halaman uji dirender dari YAML tanpa Markdown parser/body.
 
@@ -299,7 +299,7 @@ Audit implementasi menentukan apakah struktur ini mengadaptasi folder dan kompon
 | Intro | Field khusus hero atau paragraph pertama dengan validasi posisi |
 | Nested blocks | Hanya pada container yang diizinkan |
 | Inline link/emphasis | Model inline marks atau block khusus; bukan HTML/Markdown bebas |
-| FAQ/process | Block mandiri atau nested dalam section, ditetapkan konsisten |
+| FAQ/process/howto/definedTerm | Block mandiri atau nested dalam section, ditetapkan konsisten |
 | Envelope | Field bersama reusable, schema khusus per collection |
 | Versioning | schemaVersion |
 
