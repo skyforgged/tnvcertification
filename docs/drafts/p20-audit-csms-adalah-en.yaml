@@ -1,0 +1,482 @@
+{
+  "schemaVersion": 1,
+  "contentType": "article",
+  "draftId": "P20",
+  "status": "draft",
+  "slug": "what-is-a-csms-audit",
+  "lang": "en",
+  "translationKey": "article.what-is-a-csms-audit",
+  "title": "What Is a CSMS Audit? Definition, Process, and Assessment Criteria",
+  "metaDescription": "A CSMS audit assesses contractor safety management capability, risk controls, readiness, and OHS performance throughout the work lifecycle.",
+  "intro": "A CSMS audit is an assessment of a contractor’s safety management system to determine whether its policies, competence, and OHS risk controls meet client requirements and the risks of the work to be performed.",
+  "featuredImage": {
+    "src": "/images/articles/what-is-a-csms-audit.webp",
+    "alt": "A CSMS audit is an assessment of contractor occupational health and safety controls."
+  },
+  "blocks": [
+    {
+      "type": "content-section",
+      "id": "bagian-1-audit-csms",
+      "title": "Meaning of a CSMS Audit",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Defining CSMS in contractor relationships"
+        },
+        {
+          "type": "paragraph",
+          "text": "A Contractor Safety Management System (CSMS) is a system used by a client or asset owner to assess and control contractors’ occupational health and safety capability from procurement through work completion. Terminology and criteria vary by sector and company, so the applicable scope must be stated clearly."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Why contractor safety is assessed"
+        },
+        {
+          "type": "paragraph",
+          "text": "A CSMS audit helps a client obtain evidence of OHS governance, personnel competence, hazard identification, risk controls, and the contractor’s ability to perform work in line with project conditions. Results may support prequalification, selection, mobilization, monitoring, and performance evaluation."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Audit boundaries and expected outcomes"
+        },
+        {
+          "type": "paragraph",
+          "text": "An audit is not merely a document-completeness check or administrative score. Auditors should test the implementation of policies, procedures, resources, and records through verifiable evidence. Conclusions should explain conformity, gaps, risks, and follow-up."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-2-audit-csms",
+      "title": "CSMS, SMK3, SMKK, and ISO 45001",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "CSMS as a contractor-management mechanism"
+        },
+        {
+          "type": "paragraph",
+          "text": "CSMS is commonly a contractor-management mechanism established by a client, not a single universal ISO standard. Detailed requirements usually arise from company procedures, contracts, sector practices, and applicable law."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Statutory OHS management obligations"
+        },
+        {
+          "type": "paragraph",
+          "text": "Indonesia’s SMK3 framework is based on national regulation, including Government Regulation No. 50 of 2012 for organizations within its scope. A CSMS assessment may examine a contractor’s OHS obligations but does not replace statutory SMK3 duties."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Construction safety and ISO 45001"
+        },
+        {
+          "type": "paragraph",
+          "text": "For construction work, SMKK has a distinct framework, including Minister of Public Works and Housing Regulation No. 10 of 2021. ISO 45001:2018 is an international OHS management system standard. These frameworks may provide evidence, but they are not identical or automatically interchangeable."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-3-audit-csms",
+      "title": "When CSMS Audits Are Conducted",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Prequalification assessment"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the prequalification assessment stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Pre-mobilization verification"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the pre-mobilization verification stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Periodic contract monitoring"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the periodic contract monitoring stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-4-audit-csms",
+      "title": "Principles of an Objective Audit",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Risk-based approach"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the risk-based approach stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Transparent assessment criteria"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the transparent assessment criteria stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Objective evidence and auditor impartiality"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the objective evidence and auditor impartiality stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-5-audit-csms",
+      "title": "Preparing a CSMS Audit",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Defining objectives and scope"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the defining objectives and scope stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Reviewing contractor risk profiles"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the reviewing contractor risk profiles stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Audit planning and team competence"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the audit planning and team competence stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-6-audit-csms",
+      "title": "Documents and Records to Examine",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "OHS policy and governance"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the ohs policy and governance stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Hazard identification and risk controls"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the hazard identification and risk controls stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Competence, inspections, and incident records"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the competence, inspections, and incident records stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-7-audit-csms",
+      "title": "Interviews and Field Observations",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Opening meeting"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the opening meeting stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Interviewing leaders, supervisors, and workers"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the interviewing leaders, supervisors, and workers stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Observing work practices"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the observing work practices stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-8-audit-csms",
+      "title": "Testing Critical Risk Controls",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "High-risk work and permit-to-work"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the high-risk work and permit-to-work stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Energy isolation, confined spaces, and work at height"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the energy isolation, confined spaces, and work at height stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Emergency readiness and subcontractors"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the emergency readiness and subcontractors stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-9-audit-csms",
+      "title": "Scoring and Finding Classification",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Indicators and scoring weights"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the indicators and scoring weights stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Evidence-based findings"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the evidence-based findings stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Requirements that are not applicable"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the requirements that are not applicable stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-10-audit-csms",
+      "title": "Audit Reporting and Corrective Action",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Audit report content"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the audit report content stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Root cause analysis and action planning"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the root cause analysis and action planning stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Effectiveness verification"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the effectiveness verification stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-11-audit-csms",
+      "title": "Performance Indicators and Contract Monitoring",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Leading and lagging indicators"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the leading and lagging indicators stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Trend analysis and incident learning"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the trend analysis and incident learning stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Change management and simultaneous operations"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the change management and simultaneous operations stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-12-audit-csms",
+      "title": "Common CSMS Audit Mistakes",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Document checks without field verification"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the document checks without field verification stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Generic checklists without risk analysis"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the generic checklists without risk analysis stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "High scores that hide critical findings"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the high scores that hide critical findings stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-13-audit-csms",
+      "title": "Building a Sustainable CSMS Programme",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Integrating CSMS into procurement and contracts"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the integrating csms into procurement and contracts stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Auditor and client competence"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the auditor and client competence stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Continual evaluation and improvement"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the continual evaluation and improvement stage, the organization should define responsibilities, examine implementation evidence, and confirm that the process reflects work risks and applicable requirements. Assessment should consider both records and actual conditions, not assumptions."
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "id": "faq-audit-csms",
+      "items": [
+        {
+          "question": "Is a CSMS audit an ISO certification?",
+          "answer": "No. CSMS is generally a contractor assessment mechanism established by a client. A CSMS audit is not automatically an ISO certification and there is no single universal scheme."
+        },
+        {
+          "question": "Does ISO 45001 replace a CSMS audit?",
+          "answer": "Not necessarily. ISO 45001 may provide evidence of an OHS management system, but a client may still assess project risks, procedures, and contractual requirements."
+        },
+        {
+          "question": "What is examined during a CSMS audit?",
+          "answer": "OHS governance, hazard identification, risk assessment, competence, work procedures, permits, critical risk controls, emergency readiness, subcontractor management, and OHS performance."
+        },
+        {
+          "question": "When is a CSMS audit conducted?",
+          "answer": "Assessments may take place during prequalification, before mobilization, periodically during the contract, and during final review."
+        }
+      ]
+    }
+  ]
+}
