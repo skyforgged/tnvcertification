@@ -12,8 +12,12 @@ async function walk(dir) {
   for (const entry of entries) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) await walk(full);
-    else if (entry.isFile() && entry.name.endsWith(".html")) htmlFiles.push(full);
+    else if (entry.isFile() && entry.name.endsWith(".html") && !isGoogleSiteVerificationFile(full)) htmlFiles.push(full);
   }
+}
+/** Google Search Console ownership files are verification artifacts, not site pages. */
+export function isGoogleSiteVerificationFile(file) {
+  return /^google[0-9a-f]+\.html$/i.test(path.basename(file));
 }
 function routeFile(urlPath) {
   let decoded;

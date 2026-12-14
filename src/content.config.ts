@@ -60,7 +60,7 @@ const listBlock = z.object({
 const tableBlock = z.object({
   type: z.literal("table"),
   caption: z.string().min(1),
-  columns: z.array(z.object({ key: blockIdSchema, label: z.string().min(1) })).min(1),
+  columns: z.array(z.object({ key: z.string().min(1), label: z.string().min(1) })).min(1),
   rows: z.array(z.record(z.string(), z.string())).min(1),
 });
 

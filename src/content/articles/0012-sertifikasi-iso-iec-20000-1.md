@@ -13,7 +13,7 @@ draft: false
 categoryIds:
   - information-security-and-it
 featuredImage:
-  src: /images/illustrations/service-iso-20000-1.webp
+  src: /images/illustrations/article-iso-20000-1-certification.svg
   alt: Sertifikasi ISO/IEC 20000-1 adalah penilaian sistem manajemen layanan TI
     organisasi.
 slug: sertifikasi-iso-iec-20000-1

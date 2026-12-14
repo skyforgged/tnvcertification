@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Manajemen mutu industri otomotif</title>
+<desc id="desc">Ilustrasi lini produksi otomotif dengan pemeriksaan mutu dan pengendalian proses.</desc>
+<rect width="1600" height="900" fill="#fff5ed"/><path d="M0 0h570v900H0z" fill="#a84e2c"/>
+<path d="M90 610h400M90 540h300M90 470h360" stroke="#ffe7d2" stroke-width="30" stroke-linecap="round"/><circle cx="170" cy="250" r="70" fill="#f28c5b"/><path d="M170 210v85M128 252h85" stroke="#fff5ed" stroke-width="18" stroke-linecap="round"/>
+<g transform="translate(660 230)"><path d="M80 300h650l-100-150H250z" fill="#e15f36"/><path d="M250 150h230l90 150H140z" fill="#f28c5b"/><circle cx="220" cy="330" r="66" fill="#27394d"/><circle cx="220" cy="330" r="29" fill="#f7d5bd"/><circle cx="610" cy="330" r="66" fill="#27394d"/><circle cx="610" cy="330" r="29" fill="#f7d5bd"/><path d="M300 70h190" stroke="#a84e2c" stroke-width="26" stroke-linecap="round"/><path d="M40 430h770" stroke="#d9b29d" stroke-width="22" stroke-linecap="round"/><path d="M135 500h560" stroke="#ead0bd" stroke-width="22" stroke-linecap="round"/></g>
+</svg>

@@ -12,7 +12,7 @@ draft: false
 categoryIds:
   - information-security-and-it
 featuredImage:
-  src: /images/illustrations/service-en-iso-20000-1.webp
+  src: /images/illustrations/article-en-iso-20000-1-certification.svg
   alt: ISO/IEC 20000-1 certification is an assessment of an organization's IT
     service management system.
 slug: iso-iec-20000-1-certification

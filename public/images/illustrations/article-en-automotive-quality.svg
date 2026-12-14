@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Automotive quality management</title>
+<desc id="desc">Illustration of an automotive production line with quality inspection and process control.</desc>
+<rect width="1600" height="900" fill="#edf5ff"/><path d="M0 0h570v900H0z" fill="#14558a"/>
+<path d="M90 610h400M90 540h300M90 470h360" stroke="#d9efff" stroke-width="30" stroke-linecap="round"/><circle cx="170" cy="250" r="70" fill="#3c9bd3"/><path d="M170 210v85M128 252h85" stroke="#edf5ff" stroke-width="18" stroke-linecap="round"/>
+<g transform="translate(660 230)"><path d="M80 300h650l-100-150H250z" fill="#267fba"/><path d="M250 150h230l90 150H140z" fill="#3c9bd3"/><circle cx="220" cy="330" r="66" fill="#27394d"/><circle cx="220" cy="330" r="29" fill="#d4e8f5"/><circle cx="610" cy="330" r="66" fill="#27394d"/><circle cx="610" cy="330" r="29" fill="#d4e8f5"/><path d="M300 70h190" stroke="#14558a" stroke-width="26" stroke-linecap="round"/><path d="M40 430h770" stroke="#b3d2e8" stroke-width="22" stroke-linecap="round"/><path d="M135 500h560" stroke="#d2e4f2" stroke-width="22" stroke-linecap="round"/></g>
+</svg>

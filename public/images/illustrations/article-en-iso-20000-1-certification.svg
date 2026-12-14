@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Information technology service management system</title>
+<desc id="desc">Illustration of a technology service dashboard with controlled service improvement.</desc>
+<rect width="1600" height="900" fill="#f4f1fb"/><path d="M0 0h580v900H0z" fill="#403276"/>
+<path d="M100 160h360v500H100z" fill="#f3ecff" rx="24"/><path d="M150 230h260M150 290h190M150 390h240M150 450h180M150 510h220" stroke="#8b6bd1" stroke-width="24" stroke-linecap="round"/>
+<g transform="translate(680 155)"><rect width="760" height="530" rx="34" fill="#fff" stroke="#d8cbed" stroke-width="12"/><path d="M0 110h760" stroke="#d8cbed" stroke-width="12"/><circle cx="58" cy="55" r="16" fill="#f28c5b"/><circle cx="108" cy="55" r="16" fill="#8b6bd1"/><circle cx="158" cy="55" r="16" fill="#403276"/><path d="M70 390q90-210 190-95t150-105 150 45 120-130" fill="none" stroke="#f28c5b" stroke-width="24" stroke-linecap="round"/><path d="M70 440h590" stroke="#e4dcf2" stroke-width="18" stroke-linecap="round"/><path d="M70 480h410" stroke="#e4dcf2" stroke-width="18" stroke-linecap="round"/></g>
+<path d="M470 760h820" stroke="#30245e" stroke-width="28" stroke-linecap="round" opacity=".18"/>
+</svg>
