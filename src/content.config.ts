@@ -435,6 +435,6 @@ export const collections = {
   trainingSchedules: collection("trainingSchedules", trainingScheduleSchema),
   pages: collection("pages", pageSchema, {
     generateId: ({ data }) => pageEntryId(data),
-  }),,
-  articleDrafts
+  }),
+  articleDrafts,
 };
