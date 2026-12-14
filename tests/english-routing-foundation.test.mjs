@@ -48,6 +48,8 @@ test("published article selector filters by language and keeps ID order", async 
     [
       "sertifikasi-iso-iec-20000-1",
       "sistem-manajemen-mutu-otomotif",
+      "membangun-dan-mengembangkan-laboratorium-iso-15189",
+      "audit-csms-adalah",
       "sertifikasi-iatf-16949",
       "pengendalian-dokumen-iso-9001",
       "sertifikasi-iso-9001-2015",

@@ -436,6 +436,22 @@
     "service-csms-assessment-en.svg": {
       "source": "6beb728bea50fee18b5b4ec9340598004357dd0db91efe967c5b1efb35d3484e",
       "output": "a8678521d4b2c03fe888470a531cba14e5ce9481413e0008357ba66a343609d7"
+    },
+    "article-csms-audit.svg": {
+      "source": "0c2dc66a88234c632db40abb96033dd14df267f706b91ca5f33e35e9a39e902d",
+      "output": "2efe080c9e1595af48557c129ab3f228d2a48f9f78df52b53ea61700693dabf3"
+    },
+    "article-en-csms-audit.svg": {
+      "source": "cb0a48908d8b952c5fa4d3ecc6b06d38948cdaa69530262600ab1f9473ff0482",
+      "output": "3ffe45abe40e06c506183874317888f9b2251ce848e34e751604b24ca2d066f5"
+    },
+    "article-en-iso-15189-laboratory.svg": {
+      "source": "ca5290ee6db3e00fa9aebb5ca201cdf40cbc330a344ab017351c3b6ca03d8a84",
+      "output": "d281841e28744d178d68ee790d1c6eeb9e711df530821afbc94bd0c0fb952843"
+    },
+    "article-iso-15189-laboratory.svg": {
+      "source": "b86778997971cbafc7b700b4026d563c915db220790040906771ace21b6d2e8e",
+      "output": "2b5c82cb1adce2755316dfd55622cc6b83db098224532848add8bdca6f3a05c8"
     }
   }
 }
