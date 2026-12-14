@@ -58,7 +58,16 @@ interface ContentSectionBlock extends BlockBase {
   eyebrow?: string;
   description?: string;
   items?: Array<{ title: string; description: string }>;
+  content?: EditorialContent[];
 }
+type EditorialContent =
+  | { type: "paragraph"; text: string }
+  | { type: "heading"; level: number; text: string; id?: string }
+  | { type: "list"; style: "ordered" | "unordered"; items: string[] }
+  | { type: "table"; caption: string; columns: Array<{ key: string; label: string }>; rows: Array<Record<string, string>> }
+  | { type: "callout"; tone: "info" | "notice" | "warning"; title: string; text: string }
+  | { type: "definedTerm"; term: string; definition: string }
+  | { type: "howto"; name: string; description?: string; steps: Array<{ title: string; description: string }> };
 interface FaqBlock extends BlockBase {
   type: "faq";
   items: Array<{ question: string; answer: string }>;
@@ -111,6 +120,25 @@ const ctaClass = (variant?: CtaBlock["variant"], surface?: Surface) =>
         {block.eyebrow && <p class:list={["text-xs font-bold uppercase tracking-[0.16em]", style.body]}>{block.eyebrow}</p>}
         <h2 id={`${id}-heading`} class:list={[layout === "highlight" ? "mt-2 text-3xl font-semibold tracking-tight sm:text-5xl" : "mt-2 text-2xl font-semibold tracking-tight sm:text-3xl", style.heading]}>{block.title}</h2>
         {block.description && <p class:list={["mt-4 max-w-[var(--container-reading)] leading-relaxed", style.body]}>{block.description}</p>}
+        {block.content && (
+          <div class:list={["mt-7 max-w-[var(--container-reading)] space-y-5", style.body]}>
+            {block.content.map((item) => item.type === "paragraph" ? (
+              <p class="leading-relaxed">{item.text}</p>
+            ) : item.type === "heading" ? (
+              item.level === 4 ? <h4 id={item.id} class:list={["text-lg font-semibold", style.heading]}>{item.text}</h4> : <h3 id={item.id} class:list={["text-xl font-semibold tracking-tight", style.heading]}>{item.text}</h3>
+            ) : item.type === "list" ? (
+              item.style === "ordered" ? <ol class="list-decimal space-y-2 pl-6">{item.items.map((entry) => <li>{entry}</li>)}</ol> : <ul class="list-disc space-y-2 pl-6">{item.items.map((entry) => <li>{entry}</li>)}</ul>
+            ) : item.type === "table" ? (
+              <div class="overflow-x-auto"><table class="w-full border-collapse text-left text-sm"><caption class="mb-3 text-left font-semibold">{item.caption}</caption><thead><tr>{item.columns.map((column) => <th scope="col" class="border-b border-current/25 px-3 py-2 font-semibold">{column.label}</th>)}</tr></thead><tbody>{item.rows.map((row) => <tr>{item.columns.map((column) => <td class="border-b border-current/15 px-3 py-2 align-top">{row[column.key]}</td>)}</tr>)}</tbody></table></div>
+            ) : item.type === "callout" ? (
+              <aside class="border-l-4 border-current/40 pl-4"><h3 class:list={["font-semibold", style.heading]}>{item.title}</h3><p class="mt-1 leading-relaxed">{item.text}</p></aside>
+            ) : item.type === "definedTerm" ? (
+              <dl><dt class:list={["font-semibold", style.heading]}>{item.term}</dt><dd class="mt-1 leading-relaxed">{item.definition}</dd></dl>
+            ) : (
+              <div><h3 class:list={["text-xl font-semibold tracking-tight", style.heading]}>{item.name}</h3>{item.description && <p class="mt-2 leading-relaxed">{item.description}</p>}<ol class:list={["mt-4 divide-y", style.divider]}>{item.steps.map((step, stepIndex) => <li class="grid gap-3 py-4 sm:grid-cols-[2rem_minmax(0,1fr)]"><span class="font-mono text-sm opacity-65">{String(stepIndex + 1).padStart(2, "0")}</span><div><h4 class:list={["font-semibold", style.heading]}>{step.title}</h4><p class="mt-1 leading-relaxed">{step.description}</p></div></li>)}</ol></div>
+            ))}
+          </div>
+        )}
         {block.items && layout === "editorial" && (
           <ul class="mt-9 space-y-0">
             {block.items.map((item, itemIndex) => (

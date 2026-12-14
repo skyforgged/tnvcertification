@@ -39,6 +39,64 @@ const faqBlock = z.object({
     .min(1),
 });
 
+const paragraphBlock = z.object({
+  type: z.literal("paragraph"),
+  text: z.string().min(1),
+});
+
+const headingBlock = z.object({
+  type: z.literal("heading"),
+  level: z.number().int().min(3).max(4),
+  text: z.string().min(1),
+  id: blockIdSchema.optional(),
+});
+
+const listBlock = z.object({
+  type: z.literal("list"),
+  style: z.enum(["ordered", "unordered"]),
+  items: z.array(z.string().min(1)).min(1),
+});
+
+const tableBlock = z.object({
+  type: z.literal("table"),
+  caption: z.string().min(1),
+  columns: z.array(z.object({ key: blockIdSchema, label: z.string().min(1) })).min(1),
+  rows: z.array(z.record(z.string(), z.string())).min(1),
+});
+
+const calloutBlock = z.object({
+  type: z.literal("callout"),
+  tone: z.enum(["info", "notice", "warning"]),
+  title: z.string().min(1),
+  text: z.string().min(1),
+});
+
+const definedTermBlock = z.object({
+  type: z.literal("definedTerm"),
+  term: z.string().min(1),
+  definition: z.string().min(1),
+});
+
+const nestedHowToBlock = z.object({
+  type: z.literal("howto"),
+  name: z.string().min(1),
+  description: z.string().optional(),
+  steps: z.array(z.object({
+    title: z.string().min(1),
+    description: z.string().min(1),
+  })).min(1),
+});
+
+const editorialContentBlock = z.discriminatedUnion("type", [
+  paragraphBlock,
+  headingBlock,
+  listBlock,
+  tableBlock,
+  calloutBlock,
+  definedTermBlock,
+  nestedHowToBlock,
+]);
+
 const contentSectionBlock = z.object({
   type: z.literal("content-section"),
   id: blockIdSchema.optional(),
@@ -48,6 +106,7 @@ const contentSectionBlock = z.object({
   eyebrow: z.string().optional(),
   title: z.string().min(1),
   description: z.string().optional(),
+  content: z.array(editorialContentBlock).optional(),
   items: z.array(z.object({
     title: z.string().min(1),
     description: z.string().min(1),
@@ -414,7 +473,8 @@ const articleDraftSchema = z.object({
   }
 });
 
-// Keep the P16 pilot outside the canonical collection registry until the YAML renderer is approved.\nconst articleDrafts = defineCollection({
+// Keep the P16 pilot outside the canonical collection registry until the YAML renderer is approved.
+const articleDrafts = defineCollection({
   loader: glob({
     base: "./docs/drafts",
     pattern: "p16-document-control-iso9001-*.yaml",
