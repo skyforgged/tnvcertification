@@ -39,5 +39,5 @@ test("P18 Automotive Quality Management System drafts are valid bilingual YAML a
   assert.equal(id.translationKey, en.translationKey);
   assert.notEqual(id.slug, en.slug);
   assert.equal(id.blocks.length, en.blocks.length);
-  assert.equal(id.title, en.title);
+  assert.notEqual(id.title, en.title);
 });
