@@ -287,7 +287,7 @@ blocks:
           Setelah masa retensi berakhir dan tidak ada kewajiban penahanan, informasi dapat dimusnahkan melalui metode yang sesuai dengan medianya dan sensitivitasnya. Pemusnahan data digital harus memperhatikan salinan, backup, dan media penyimpanan. Jika diperlukan, simpan bukti pemusnahan tanpa mempertahankan isi sensitif yang seharusnya dihapus.
   - type: content-section
     id: prosedur-langkah
-    title: Prosedur Pengendalian Dokumen: Langkah demi Langkah
+    title: "Prosedur Pengendalian Dokumen: Langkah demi Langkah"
     content:
       - type: heading
         level: 3
