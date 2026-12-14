@@ -1,0 +1,482 @@
+{
+  "schemaVersion": 1,
+  "contentType": "article",
+  "draftId": "P20",
+  "status": "draft",
+  "slug": "audit-csms-adalah",
+  "lang": "id",
+  "translationKey": "article.what-is-a-csms-audit",
+  "title": "Audit CSMS Adalah: Pengertian, Tahapan, dan Kriteria Penilaian",
+  "metaDescription": "Audit CSMS adalah penilaian sistem keselamatan kontraktor untuk mengevaluasi kesiapan, pengendalian risiko K3, dan kinerja pekerjaan.",
+  "intro": "Audit CSMS adalah proses penilaian sistem manajemen keselamatan kontraktor untuk memastikan kebijakan, kompetensi, dan pengendalian risiko K3 sesuai dengan persyaratan pemilik pekerjaan serta risiko aktivitas yang akan dilaksanakan.",
+  "featuredImage": {
+    "src": "/images/articles/audit-csms-adalah.webp",
+    "alt": "Audit CSMS adalah penilaian pengendalian keselamatan dan kesehatan kerja kontraktor."
+  },
+  "blocks": [
+    {
+      "type": "content-section",
+      "id": "bagian-1-audit-csms",
+      "title": "Pengertian Audit CSMS",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Definisi CSMS dalam hubungan kontraktor"
+        },
+        {
+          "type": "paragraph",
+          "text": "CSMS (Contractor Safety Management System) adalah sistem yang digunakan pemilik pekerjaan atau operator untuk menilai dan mengendalikan kemampuan keselamatan dan kesehatan kerja kontraktor sepanjang proses pengadaan hingga penyelesaian pekerjaan. Istilah dan kriteria dapat berbeda antar sektor atau perusahaan, sehingga ruang lingkup penilaian harus dinyatakan dengan jelas."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Tujuan penilaian keselamatan kontraktor"
+        },
+        {
+          "type": "paragraph",
+          "text": "Audit CSMS membantu pemberi kerja memperoleh bukti mengenai tata kelola K3, kompetensi personel, identifikasi bahaya, pengendalian risiko, dan kemampuan kontraktor menjalankan pekerjaan sesuai kondisi proyek. Hasilnya dapat mendukung prakualifikasi, seleksi, mobilisasi, pemantauan, dan evaluasi kinerja."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Batasan audit dan hasil yang diharapkan"
+        },
+        {
+          "type": "paragraph",
+          "text": "Audit bukan sekadar pemeriksaan kelengkapan dokumen atau pemberian skor administratif. Auditor perlu menguji penerapan kebijakan, prosedur, sumber daya, dan rekaman melalui bukti yang dapat diverifikasi. Kesimpulan harus menjelaskan kesesuaian, kesenjangan, risiko, serta tindak lanjut."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-2-audit-csms",
+      "title": "CSMS, SMK3, SMKK, dan ISO 45001",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "CSMS sebagai mekanisme pengelolaan kontraktor"
+        },
+        {
+          "type": "paragraph",
+          "text": "CSMS umumnya merupakan mekanisme yang ditetapkan pemilik pekerjaan untuk mengelola risiko kontraktor, bukan satu standar ISO universal. Persyaratan rinci biasanya bersumber dari prosedur perusahaan, kontrak, sektor, dan ketentuan hukum yang relevan."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "SMK3 dan kewajiban K3 di Indonesia"
+        },
+        {
+          "type": "paragraph",
+          "text": "SMK3 merupakan kerangka sistem manajemen K3 berdasarkan peraturan nasional, termasuk PP Nomor 50 Tahun 2012 bagi organisasi yang termasuk dalam cakupannya. Audit CSMS dapat menilai pemenuhan kewajiban K3 kontraktor, tetapi tidak menggantikan kewajiban SMK3."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "SMKK konstruksi dan standar ISO 45001"
+        },
+        {
+          "type": "paragraph",
+          "text": "Untuk pekerjaan konstruksi, SMKK memiliki kerangka tersendiri, antara lain berdasarkan Permen PUPR Nomor 10 Tahun 2021. ISO 45001:2018 merupakan standar internasional sistem manajemen K3. Ketiganya dapat menjadi referensi bukti, tetapi tidak identik dan tidak otomatis saling menggantikan."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-3-audit-csms",
+      "title": "Waktu Pelaksanaan Audit CSMS",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Penilaian pada tahap prakualifikasi"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap penilaian pada tahap prakualifikasi, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Verifikasi sebelum mobilisasi"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap verifikasi sebelum mobilisasi, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Audit berkala selama kontrak"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap audit berkala selama kontrak, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-4-audit-csms",
+      "title": "Prinsip Audit yang Objektif",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Pendekatan berbasis risiko"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap pendekatan berbasis risiko, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Kriteria penilaian yang transparan"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap kriteria penilaian yang transparan, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Bukti objektif dan independensi auditor"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap bukti objektif dan independensi auditor, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-5-audit-csms",
+      "title": "Persiapan Audit CSMS",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Penetapan tujuan dan ruang lingkup"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap penetapan tujuan dan ruang lingkup, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Kajian profil risiko kontraktor"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap kajian profil risiko kontraktor, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Rencana audit dan kompetensi tim"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap rencana audit dan kompetensi tim, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-6-audit-csms",
+      "title": "Dokumen dan Rekaman yang Diperiksa",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Kebijakan dan tata kelola K3"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap kebijakan dan tata kelola k3, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Identifikasi bahaya dan pengendalian risiko"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap identifikasi bahaya dan pengendalian risiko, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Kompetensi, inspeksi, dan rekaman insiden"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap kompetensi, inspeksi, dan rekaman insiden, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-7-audit-csms",
+      "title": "Wawancara dan Observasi Lapangan",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Pertemuan pembukaan"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap pertemuan pembukaan, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Wawancara pimpinan, pengawas, dan pekerja"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap wawancara pimpinan, pengawas, dan pekerja, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Observasi praktik kerja"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap observasi praktik kerja, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-8-audit-csms",
+      "title": "Pengujian Pengendalian Risiko Kritis",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Pekerjaan berisiko tinggi dan izin kerja"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap pekerjaan berisiko tinggi dan izin kerja, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Isolasi energi, ruang terbatas, dan ketinggian"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap isolasi energi, ruang terbatas, dan ketinggian, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Kesiapsiagaan darurat dan subkontraktor"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap kesiapsiagaan darurat dan subkontraktor, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-9-audit-csms",
+      "title": "Skoring dan Klasifikasi Temuan",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Indikator dan bobot penilaian"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap indikator dan bobot penilaian, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Temuan berdasarkan bukti"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap temuan berdasarkan bukti, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Persyaratan yang tidak berlaku"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap persyaratan yang tidak berlaku, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-10-audit-csms",
+      "title": "Laporan dan Tindakan Perbaikan",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Isi laporan audit"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap isi laporan audit, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Analisis akar penyebab dan rencana tindakan"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap analisis akar penyebab dan rencana tindakan, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Verifikasi efektivitas tindakan"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap verifikasi efektivitas tindakan, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-11-audit-csms",
+      "title": "Indikator Kinerja dan Pemantauan Kontrak",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Indikator leading dan lagging"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap indikator leading dan lagging, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Analisis tren dan pembelajaran insiden"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap analisis tren dan pembelajaran insiden, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Pengendalian perubahan dan pekerjaan simultan"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap pengendalian perubahan dan pekerjaan simultan, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-12-audit-csms",
+      "title": "Kesalahan Umum dalam Audit CSMS",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Pemeriksaan dokumen tanpa verifikasi lapangan"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap pemeriksaan dokumen tanpa verifikasi lapangan, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Checklist generik tanpa analisis risiko"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap checklist generik tanpa analisis risiko, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Skor tinggi yang menutupi temuan kritis"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap skor tinggi yang menutupi temuan kritis, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-13-audit-csms",
+      "title": "Program CSMS yang Berkelanjutan",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Integrasi CSMS ke pengadaan dan kontrak"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap integrasi csms ke pengadaan dan kontrak, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Kompetensi auditor dan pemilik pekerjaan"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap kompetensi auditor dan pemilik pekerjaan, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Evaluasi dan peningkatan berkelanjutan"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pada tahap evaluasi dan peningkatan berkelanjutan, organisasi perlu menetapkan tanggung jawab, memeriksa bukti penerapan, dan memastikan proses sesuai dengan risiko serta persyaratan pekerjaan. Penilaian harus mencakup dokumen dan kondisi aktual, bukan asumsi."
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "id": "faq-audit-csms",
+      "items": [
+        {
+          "question": "Apakah audit CSMS merupakan sertifikasi ISO?",
+          "answer": "Tidak. CSMS umumnya merupakan mekanisme penilaian kontraktor yang ditetapkan pemilik pekerjaan. Audit CSMS bukan otomatis sertifikasi ISO dan tidak memiliki satu skema universal."
+        },
+        {
+          "question": "Apakah ISO 45001 menggantikan audit CSMS?",
+          "answer": "Tidak selalu. ISO 45001 dapat menjadi bukti sistem manajemen K3, tetapi pemilik pekerjaan tetap dapat menilai risiko proyek, prosedur, dan persyaratan kontrak secara khusus."
+        },
+        {
+          "question": "Apa saja yang diperiksa dalam audit CSMS?",
+          "answer": "Tata kelola K3, identifikasi bahaya, penilaian risiko, kompetensi, prosedur kerja, izin kerja, pengendalian risiko kritis, kesiapsiagaan darurat, pengelolaan subkontraktor, dan kinerja K3."
+        },
+        {
+          "question": "Kapan audit CSMS dilakukan?",
+          "answer": "Penilaian dapat dilakukan saat prakualifikasi, sebelum mobilisasi, secara berkala selama kontrak, dan pada evaluasi akhir."
+        }
+      ]
+    }
+  ]
+}
