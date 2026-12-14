@@ -22,8 +22,8 @@ test("P18 Automotive Quality Management System drafts are valid bilingual YAML a
     assert.equal(article.lang, lang);
     assert.ok(article.title && article.slug && article.metaDescription && article.intro);
     assert.ok(article.featuredImage?.src && article.featuredImage?.alt);
-    assert.equal(article.blocks.length, 12);
-    assert.equal(new Set(article.blocks.map((section) => section.id)).size, 12);
+    assert.equal(article.blocks.length, 13);
+    assert.equal(new Set(article.blocks.map((section) => section.id)).size, 13);
     for (const section of article.blocks) {
       assert.equal(section.type, "content-section");
       assert.ok(section.content.filter((block) => block.type === "heading" && block.level === 3).length >= 3);
