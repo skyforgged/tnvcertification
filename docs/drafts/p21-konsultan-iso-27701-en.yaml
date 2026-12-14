@@ -1,0 +1,554 @@
+{
+  "schemaVersion": 1,
+  "contentType": "article",
+  "draftId": "P21",
+  "status": "draft",
+  "slug": "iso-27701-consultant",
+  "lang": "en",
+  "translationKey": "article.iso-27701-consultant",
+  "title": "ISO 27701 Consultant: Roles, Implementation, and How to Choose",
+  "metaDescription": "Learn what an ISO 27701 consultant does, the 2025 PIMS standard, implementation stages, selection criteria, and certification impartiality.",
+  "intro": "An ISO 27701 consultant is a professional service provider that helps an organization establish a Privacy Information Management System (PIMS), manage personal data processing risks, and prepare for conformity assessment against the applicable standard requirements.",
+  "featuredImage": {
+    "src": "/images/articles/iso-27701-consultant.webp",
+    "alt": "An ISO 27701 consultant helps organizations understand and build a privacy information management system."
+  },
+  "blocks": [
+    {
+      "type": "content-section",
+      "id": "bagian-1-konsultan-iso-27701",
+      "title": "Understanding the Need for an ISO 27701 Consultant",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "What an ISO 27701 consultant does"
+        },
+        {
+          "type": "paragraph",
+          "text": "An ISO 27701 consultant is a professional service provider who helps an organization understand Privacy Information Management System (PIMS) requirements, assess gaps, plan implementation, and develop internal capability to manage personal data processing. Services may range from awareness training and initial assessment to implementation support."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "When an organization needs external support"
+        },
+        {
+          "type": "paragraph",
+          "text": "External support may be useful when an organization lacks privacy expertise, processes personal data in complex or high-risk contexts, faces customer requirements, or needs a management system that can be audited. The decision should reflect processing complexity and internal capability—not merely a promise of obtaining a certificate."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Consulting, internal auditing, and certification compared"
+        },
+        {
+          "type": "paragraph",
+          "text": "A consultant helps an organization design and improve its system. An internal audit evaluates that system, while certification is performed by a competent certification body free from relevant conflicts of interest. These functions have different purposes and should not be combined in ways that undermine impartial assessment."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-2-konsultan-iso-27701",
+      "title": "ISO/IEC 27701:2025 and the Standard's Evolution",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "The focus of a Privacy Information Management System"
+        },
+        {
+          "type": "paragraph",
+          "text": "ISO/IEC 27701 specifies requirements and guidance for establishing, implementing, maintaining, and continually improving a Privacy Information Management System (PIMS). It helps organizations manage accountability for personally identifiable information (PII), whether they act as PII controllers or processors."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Differences between the 2019 and 2025 editions"
+        },
+        {
+          "type": "paragraph",
+          "text": "The 2019 edition was published as an extension to ISO/IEC 27001 and ISO/IEC 27002. The second edition, ISO/IEC 27701:2025, was published in October 2025 and replaces the 2019 edition. A consultant should ensure that gap assessments, documents, and audit plans use the correct edition rather than unadjusted legacy material."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "ISO 27701 as a standalone standard"
+        },
+        {
+          "type": "paragraph",
+          "text": "ISO/IEC 27701:2025 is designed as a standalone management system standard. Organizations may still integrate it with ISO/IEC 27001, but an ISO/IEC 27001 certificate is no longer a universal prerequisite for implementing the 2025 edition. Integration should reflect the organization's context and objectives."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-3-konsultan-iso-27701",
+      "title": "Benefits of ISO 27701 Consulting Support",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Clarifying privacy governance and accountability"
+        },
+        {
+          "type": "paragraph",
+          "text": "Consulting support can help define privacy roles, responsibilities, authorities, policies, and decision-making processes. Clear governance matters when business units, group entities, vendors, and partners all participate in personal data processing."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Managing personal data processing risks"
+        },
+        {
+          "type": "paragraph",
+          "text": "A PIMS approach encourages an organization to identify processing contexts, affected parties, threats to privacy rights, and appropriate controls. The objective is not to eliminate every risk, but to identify, assess, treat, monitor, and review risks systematically."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Strengthening customer and partner confidence"
+        },
+        {
+          "type": "paragraph",
+          "text": "Documented privacy management evidence can help an organization respond to customer assessments, procurement processes, partner due diligence, and governance expectations. Certification, however, does not automatically guarantee compliance with every law or eliminate the risk of a data incident."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-4-konsultan-iso-27701",
+      "title": "Defining the PIMS Scope",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Mapping processing activities and personal data"
+        },
+        {
+          "type": "paragraph",
+          "text": "An inventory should cover personal data categories, data subjects, purposes, lawful basis, sources, recipients, storage media, retention periods, and disclosure or transfer flows. Mapping should go beyond IT applications: manual processes, physical records, customer service, HR, and marketing may also process personal data."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Determining controller and processor roles"
+        },
+        {
+          "type": "paragraph",
+          "text": "An organization may act as a controller for one activity and a processor for another. Roles should be determined from actual functions and processing decisions, not merely contractual labels. A consultant should help document these roles so obligations and relationships can be assessed correctly."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Defining organizational, location, and service boundaries"
+        },
+        {
+          "type": "paragraph",
+          "text": "The PIMS scope should identify the entities, units, locations, services, systems, and processing activities included. A scope that is too narrow may omit important processes; one that is too broad without adequate resources may make implementation and effectiveness evidence difficult."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-5-konsultan-iso-27701",
+      "title": "Gap Assessment and Implementation Planning",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Comparing current practices with standard requirements"
+        },
+        {
+          "type": "paragraph",
+          "text": "A gap assessment compares the organization's current governance, processes, controls, records, and practices with ISO/IEC 27701:2025 requirements. Results should identify existing evidence, unmet requirements, process owners, and the rationale for control relevance or non-applicability."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Assessing legal and contractual gaps"
+        },
+        {
+          "type": "paragraph",
+          "text": "A management system standard does not replace legal analysis. Organizations should identify privacy laws in their operating jurisdictions, contractual obligations, customer requirements, and sector-specific rules. In Indonesia, Law No. 27 of 2022 on Personal Data Protection is a key reference, but interpretation and application require consideration of the current legal context."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Prioritizing actions, phases, and resources"
+        },
+        {
+          "type": "paragraph",
+          "text": "An implementation plan converts gaps into actions with priorities, owners, deadlines, dependencies, and resource needs. Prioritization should consider risks to data subjects, legal duties, processing volume, and organizational capability—not simply follow clause order."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-6-konsultan-iso-27701",
+      "title": "Governance, Policies, and Accountability",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Leadership commitment and privacy policy"
+        },
+        {
+          "type": "paragraph",
+          "text": "Top management should establish the direction, policy, objectives, and resources for the PIMS. The privacy policy should fit the organization's purpose, be communicated to relevant parties, and translate into workable processes rather than remain a formal statement."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Assigning roles and authorities"
+        },
+        {
+          "type": "paragraph",
+          "text": "Privacy responsibilities should be assigned across functions such as legal, information security, IT, HR, marketing, customer service, procurement, and process ownership. This does not always require creating a new job title; authority, competence, escalation paths, and accountability must be clear."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Engaging business and support functions"
+        },
+        {
+          "type": "paragraph",
+          "text": "Privacy cannot be managed by one department alone. Business units need to understand their processing, IT protects systems, procurement assesses vendors, and legal interprets obligations. An effective consultant facilitates collaboration without taking management responsibility away from the organization."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-7-konsultan-iso-27701",
+      "title": "Controls for Personal Data Processing",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Processing purposes, lawful basis, and transparency"
+        },
+        {
+          "type": "paragraph",
+          "text": "An organization should document processing purposes and ensure that each activity has an appropriate lawful basis under applicable law. Information provided to data subjects should be accurate, understandable, and consistent with actual practices. New uses or changes of purpose should be assessed before implementation."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Data subject rights and access requests"
+        },
+        {
+          "type": "paragraph",
+          "text": "Processes for receiving, verifying, recording, and responding to data subject requests should define time limits, owners, and escalation paths. Identity verification should be proportionate so that fulfilling a request does not expose personal data to an unauthorized party."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Retention, deletion, and data minimization"
+        },
+        {
+          "type": "paragraph",
+          "text": "Retention should reflect processing purposes, legal obligations, and legitimate business needs. Data that is no longer needed should be securely deleted, destroyed, or anonymized as appropriate. Data minimization means avoiding the collection and storage of information that is unnecessary."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-8-konsultan-iso-27701",
+      "title": "Privacy Risk Management and Impact Assessment",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Identifying risks to individuals"
+        },
+        {
+          "type": "paragraph",
+          "text": "Privacy risk should be considered in terms of its effects on individuals, not only the organization's financial or reputational loss. Impacts may include loss of control over data, discrimination, identity theft, inappropriate disclosure, or interference with individual rights and freedoms."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Evaluating impact and likelihood"
+        },
+        {
+          "type": "paragraph",
+          "text": "Assessment considers data sensitivity, processing scale and frequency, number of data subjects, technology, context, recipients, and potential consequences. Methods and criteria should be consistent, documented, and understood by risk owners so results inform decisions."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Selecting and monitoring risk treatments"
+        },
+        {
+          "type": "paragraph",
+          "text": "Risk treatment may include data reduction, access restrictions, encryption, environment separation, process changes, vendor oversight, or stopping an unacceptable activity. Residual risk should be accepted by authorized personnel and monitored when systems, purposes, or threats change."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-9-konsultan-iso-27701",
+      "title": "Information Security and Third-Party Management",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "The relationship between PIMS and information security controls"
+        },
+        {
+          "type": "paragraph",
+          "text": "Privacy and information security are related but not identical. Security protects confidentiality, integrity, and availability; a PIMS also addresses processing purposes, individual rights, transparency, and accountability. Security controls should be tailored to privacy risks and processing context."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Due diligence for processors and vendors"
+        },
+        {
+          "type": "paragraph",
+          "text": "Organizations should assess vendors processing personal data based on data types, purposes, access, locations, security controls, subprocessors, track record, and incident capabilities. Assessment should not occur only at onboarding; service changes and vendor performance need ongoing review."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Contracts, transfers, and subprocessors"
+        },
+        {
+          "type": "paragraph",
+          "text": "Agreements with processors and third parties should address processing instructions, confidentiality, security controls, assistance with data subject rights, incident notification, data deletion or return, audit rights, and subprocessor use. Cross-border transfers require review against applicable legal requirements and transfer conditions."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-10-konsultan-iso-27701",
+      "title": "Incidents, Personal Data Breaches, and Response",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Detecting and classifying incidents"
+        },
+        {
+          "type": "paragraph",
+          "text": "Organizations need mechanisms to detect, receive reports of, record, and classify incidents that may affect personal data. Classification should distinguish general security events, unauthorized access, data loss, misdirected disclosures, and other events that may affect data subjects."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Coordinating response and notifications"
+        },
+        {
+          "type": "paragraph",
+          "text": "An incident response plan should define teams, authority, escalation paths, internal communication, vendor coordination, and the process for determining notification duties. Deadlines and recipients must be determined from applicable law and incident circumstances rather than assumed to be identical across jurisdictions."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Investigation, recovery, and lessons learned"
+        },
+        {
+          "type": "paragraph",
+          "text": "Investigation should preserve evidence, establish scope, identify causes, assess impact, and restore services in a controlled manner. After response, the organization should evaluate effectiveness, improve controls, and use lessons learned to prevent recurrence."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-11-konsultan-iso-27701",
+      "title": "Documentation, Competence, and Awareness",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Controlling PIMS documents and records"
+        },
+        {
+          "type": "paragraph",
+          "text": "PIMS documentation should be sufficient to show how processes are planned, operated, monitored, and improved. Depending on the organization, records may include policies, scope, risk methodology, processing inventories, procedures, lawful-basis records, vendor reviews, incidents, audits, and management reviews."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Building role-based competence"
+        },
+        {
+          "type": "paragraph",
+          "text": "Training should be role-based. General employees need practical awareness of data handling, while process owners, privacy, security, legal, procurement, and system development teams need deeper competence aligned with their responsibilities. Training effectiveness can be assessed through evaluation and workplace practice."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Developing a privacy-aware culture"
+        },
+        {
+          "type": "paragraph",
+          "text": "Privacy awareness grows through repeated communication, practical examples, internal advice channels, and leadership support. Organizations should encourage reporting of mistakes and potential incidents without a blame culture so issues can be identified early."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-12-konsultan-iso-27701",
+      "title": "Internal Audit and Certification Readiness",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Establishing a PIMS internal audit programme"
+        },
+        {
+          "type": "paragraph",
+          "text": "An internal audit programme should cover relevant PIMS requirements, risk-based processes, locations, functions, and audit periods. Internal auditors should be competent and objective in relation to the activities reviewed. A consultant may help design methods or train auditors, but the organization remains responsible for its internal audit and results."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Addressing nonconformities and corrective actions"
+        },
+        {
+          "type": "paragraph",
+          "text": "Nonconformities should be recorded against criteria and evidence, analysed for root causes, and addressed through proportionate corrective action. Effectiveness verification is important so findings are not closed administratively while their causes remain unresolved."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Preparing for independent certification assessment"
+        },
+        {
+          "type": "paragraph",
+          "text": "Before certification, the organization should confirm that scope, documentation, implementation, internal audit, and management review are operating. An independent certification body determines its assessment methods, evidence needs, and certification decision based on audit results; a consultant cannot guarantee that decision."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-13-konsultan-iso-27701",
+      "title": "Choosing the Right ISO 27701 Consultant",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Checking team experience and competence"
+        },
+        {
+          "type": "paragraph",
+          "text": "Review the consultant's experience in PIMS, privacy governance, information security, data protection regulation, and the organization's sector. Ask about the competence of the actual delivery team, relevant project scope, and how complex issues are handled without disclosing other clients' confidential information."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Evaluating methodology and deliverables"
+        },
+        {
+          "type": "paragraph",
+          "text": "A sound proposal explains scope, phases, methods, deliverables, schedule, assumptions, organizational responsibilities, fees, and service boundaries. Be cautious of guaranteed-certificate promises, generic documents without analysis, or claims of complete legal compliance without examining actual processing activities."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Ensuring independence from the certification body"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ensure the consultant has no relationship that creates a conflict of interest with the certification body assessing the system. ISO/IEC 27706:2025 sets requirements for bodies auditing and certifying PIMS, including a prohibition on certification bodies providing consulting on privacy management systems, data protection, or privacy risk management."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-14-konsultan-iso-27701",
+      "title": "Cost, Duration, and Success Factors",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Factors affecting consulting fees"
+        },
+        {
+          "type": "paragraph",
+          "text": "Fees depend on the number of entities and locations, processing volume and complexity, control maturity, vendor population, integration with other management systems, training needs, and support scope. Compare proposals by deliverables and team capability, not total price alone."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Setting a realistic project timeline"
+        },
+        {
+          "type": "paragraph",
+          "text": "Project duration depends on data readiness, process-owner availability, technology complexity, contract changes, and decision-making speed. An unrealistically short schedule may produce paperwork without implementation, while a plan without milestones can lose momentum."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Measuring success beyond certification"
+        },
+        {
+          "type": "paragraph",
+          "text": "Success should be measured through processing inventory quality, clear accountability, effective data subject request handling, vendor controls, incident response, corrective action closure, and improved awareness. A certificate is one possible outcome, not the only measure of PIMS effectiveness."
+        }
+      ]
+    },
+    {
+      "type": "content-section",
+      "id": "bagian-15-konsultan-iso-27701",
+      "title": "The Roles of Consultants, Certification Bodies, and TNV Certification",
+      "content": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "The boundaries of implementation consulting"
+        },
+        {
+          "type": "paragraph",
+          "text": "An implementation consultant may advise, help develop methods, facilitate gap analysis, and support an organization in building its system. Decisions, process ownership, risk acceptance, and control implementation remain with the organization responsible for the personal data."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "The role of an independent certification body"
+        },
+        {
+          "type": "paragraph",
+          "text": "A certification body independently evaluates conformity against applicable certification criteria. It should not design or operate a client's system and then assess that same system. Separation of roles protects confidence in audit results and certification decisions."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Protecting the objectivity of assessment"
+        },
+        {
+          "type": "paragraph",
+          "text": "TNV Certification is a certification body, not an ISO 27701 implementation consultancy. This article addresses the search term “ISO 27701 consultant” for educational purposes and explains how to select a consultant; TNV does not provide consulting to prepare a client's system for certification. This boundary protects independence and impartiality."
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "id": "faq-konsultan-iso-27701",
+      "items": [
+        {
+          "question": "What does an ISO 27701 consultant do?",
+          "answer": "A consultant helps an organization understand PIMS requirements, conduct gap assessments, plan implementation, develop competence, and improve its system. Implementation responsibility remains with the organization."
+        },
+        {
+          "question": "Can ISO/IEC 27701:2025 be implemented without ISO 27001?",
+          "answer": "Yes. The 2025 edition is a standalone management system standard. Organizations may still integrate it with ISO/IEC 27001 where appropriate."
+        },
+        {
+          "question": "What is the difference between a consultant and an ISO 27701 certification body?",
+          "answer": "A consultant helps an organization build its system, while a certification body independently assesses conformity and makes the certification decision."
+        },
+        {
+          "question": "Can a consultant guarantee an ISO 27701 certificate?",
+          "answer": "No. The certification body makes its decision based on an independent assessment. A guaranteed-certificate promise is a warning sign."
+        },
+        {
+          "question": "Does ISO 27701 certification automatically prove compliance with the Indonesian PDP Law?",
+          "answer": "No. Certification may support governance and control evidence, but the organization remains responsible for assessing and meeting all applicable legal obligations."
+        }
+      ]
+    }
+  ]
+}
