@@ -1,6 +1,6 @@
 # Rencana Arsitektur Data Konten YAML dan Typed Content Blocks
 
-**Status:** proposal untuk diskusi; belum menjadi keputusan implementasi.
+**Status:** proposal arsitektur dengan pilot validasi YAML P16 yang terisolasi; migrasi produksi belum disetujui.
 **Cakupan:** pages, services, articles, trainings, schedules, dan komposisi halaman.
 
 ## 1. Tujuan
@@ -323,3 +323,16 @@ Dokumen ini tidak mengizinkan migrasi massal, perubahan route/URL, redesign, per
 - docs/agent-operational-memory.md — prosedur Git dan validasi operasional.
 
 Dokumen ini adalah proposal arsitektur data; bukan pengganti standar editorial atau standar komponen.
+
+## 14. Implementasi pilot YAML P16
+
+Pilot terbatas telah ditambahkan untuk memverifikasi bahwa Astro Content Layer dapat memuat dan memvalidasi dokumen YAML utuh tanpa frontmatter atau Markdown body.
+
+- Loader menggunakan `glob()` dari `astro/loaders` pada direktori `docs/drafts`.
+- Collection bernama `articleDrafts` terpisah dari collection publik `articles`.
+- Pola file dibatasi ke pasangan P16 `p16-document-control-iso9001-*.yaml`.
+- Zod memvalidasi envelope, metadata, 16 atau lebih content section, typed nested blocks, minimal tiga H3 per section, ID section unik, dan konsistensi kolom/baris tabel.
+- Draft collection tidak dikonsumsi oleh route artikel, daftar artikel, related content, maupun sitemap.
+- File di `docs/drafts` tidak menjadi URL publik dan tidak memengaruhi jumlah artikel publik.
+
+Pilot ini membuktikan jalur pemuatan dan validasi data, bukan penyelesaian renderer YAML produksi. Renderer untuk seluruh typed blocks, preview editorial yang aman, migrasi collection publik, dan tes parity visual/SEO masih menjadi pekerjaan terpisah. Jangan mengubah status P16 menjadi published atau memindahkannya ke collection publik sebelum duplikasi topik terhadap artikel `0010` dan `0011` ditinjau serta gambar final tersedia.
