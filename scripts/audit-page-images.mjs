@@ -47,6 +47,11 @@ function attr(tag, name) {
   return match ? match[1] : "";
 }
 
+/** Google Search Console ownership files are verification artifacts, not site pages. */
+export function isGoogleSiteVerificationFile(file) {
+  return /^google[0-9a-f]+\.html$/i.test(path.basename(file));
+}
+
 function runAudit() {
   const dist = path.resolve(process.argv[2] ?? path.join(root, "dist"));
   if (!existsSync(dist)) {
@@ -57,6 +62,8 @@ function runAudit() {
   const records = [];
   const errors = [];
   for (const file of walk(dist)) {
+    // Google verification files intentionally have no canonical URL or page-image hero.
+    if (isGoogleSiteVerificationFile(file)) continue;
     const html = readFileSync(file, "utf8");
     // Legacy route redirects are transport documents, not independently addressable content URLs.
     if (/<meta\b[^>]*http-equiv=["']refresh["']/i.test(html)) continue;
