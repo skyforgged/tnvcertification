@@ -414,7 +414,7 @@ const articleDraftSchema = z.object({
   }
 });
 
-const articleDrafts = defineCollection({
+// Keep the P16 pilot outside the canonical collection registry until the YAML renderer is approved.\nconst articleDrafts = defineCollection({
   loader: glob({
     base: "./docs/drafts",
     pattern: "p16-document-control-iso9001-*.yaml",
