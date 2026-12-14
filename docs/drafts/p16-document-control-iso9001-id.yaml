@@ -349,17 +349,17 @@ blocks:
         rows:
           - code: SOP-QA-001
             title: Pengendalian Informasi Terdokumentasi
-            revision: 02
+            revision: "02"
             owner: Manajer Mutu
             status: Berlaku
           - code: WI-PRD-004
             title: Instruksi Pemeriksaan Produk
-            revision: 01
+            revision: "01"
             owner: Kepala Produksi
             status: Berlaku
           - code: FR-QA-012
             title: Formulir Hasil Inspeksi
-            revision: 03
+            revision: "03"
             owner: Supervisor Mutu
             status: Berlaku
       - type: heading
