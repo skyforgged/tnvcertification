@@ -349,17 +349,17 @@ blocks:
         rows:
           - code: SOP-QA-001
             title: Documented Information Control
-            revision: 02
+            revision: "02"
             owner: Quality Manager
             status: Current
           - code: WI-PRD-004
             title: Product Inspection Instruction
-            revision: 01
+            revision: "01"
             owner: Production Manager
             status: Current
           - code: FR-QA-012
             title: Inspection Results Form
-            revision: 03
+            revision: "03"
             owner: Quality Supervisor
             status: Current
       - type: heading
