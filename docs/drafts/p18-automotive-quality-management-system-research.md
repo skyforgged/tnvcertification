@@ -45,8 +45,8 @@
 - This is educational content, not a substitute for the licensed standard, customer documents, regulatory requirements, or formal scheme publications.
 
 ## Draft structure
-- 12 H2-equivalent content sections in each language.
-- At least three H3 headings per section (36 H3 per language).
+- 13 H2-equivalent content sections in each language.
+- At least three H3 headings per section (39 H3 per language).
 - Typed blocks include paragraph, heading, table, list, callout, howto, and definedTerm.
 - Paired language uses one translationKey and distinct language-specific section IDs.
 - Featured image paths are placeholders; the actual WebP files have not been created or checked in this task.
