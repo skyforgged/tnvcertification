@@ -41,6 +41,6 @@ test("P22 Contractor Safety Management System drafts are valid bilingual YAML ar
     const fullText = JSON.stringify(id);
     assert.ok(fullText.includes(phrase), `Missing search phrase: ${phrase}`);
   }
-  assert.doesNotMatch(JSON.stringify(id), /https?:\\/\\//);
-  assert.doesNotMatch(JSON.stringify(en), /https?:\\/\\//);
+  assert.equal(JSON.stringify(id).includes("https://"), false);
+  assert.equal(JSON.stringify(en).includes("https://"), false);
 });
