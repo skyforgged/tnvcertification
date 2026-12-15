@@ -11,7 +11,7 @@ const detailRoute = await read("../src/pages/csms/[slug].astro");
 test("csms hero uses the elevated navy surface", () => {
   assert.match(hero, /const isCsms = variant === "csms";/);
   assert.match(hero, /const isElevated = isHome \|\| isServices \|\| isCsms \|\| isTrainings \|\| isSchedules \|\| isArticles \|\| isAbout;/);
-  assert.match(hero, /isHome \? "max-w-\[14ch\][\s\S]*?isServices \|\| isCsms/);
+  assert.match(hero, /isHome \? "max-w-\[32ch\][\s\S]*?isServices \|\| isCsms/);
 });
 
 test("page hero forwards the csms variant without services CTA", () => {

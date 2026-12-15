@@ -13,6 +13,7 @@ import {
   type ListingBlock,
 } from "../../data/pages";
 import { pageAlternates } from "../../lib/page-alternates";
+import { tnvCertificationDefinedTerm } from "../../lib/structured-data";
 
 const entry = await getPageEntry("home", "en");
 const hero = getPageHero(entry);
@@ -21,6 +22,7 @@ const fallbackImage = { src: entry.data.featuredImage.src, alt: entry.data.featu
 const articles = getHomepageArticles(getPublishedArticles("en"));
 const linkGrids = blocks.filter((block): block is LinkGridBlock => block.type === "link-grid");
 const listings = blocks.filter((block): block is ListingBlock => block.type === "listing");
+const structuredData = [tnvCertificationDefinedTerm(entry.data.intro)];
 ---
 
 <Layout
@@ -30,8 +32,9 @@ const listings = blocks.filter((block): block is ListingBlock => block.type === 
   canonical="/en/"
   alternates={pageAlternates("home")}
   ogImage={fallbackImage.src}
+  structuredData={structuredData}
 >
-  {hero && <PageHero slot="fullBleed" block={hero} fallbackImage={fallbackImage} lang={entry.data.lang} isHomepage />}
+  {hero && <PageHero slot="fullBleed" block={hero} fallbackImage={fallbackImage} lang={entry.data.lang} brandTitle={entry.data.title} brandDescription={entry.data.intro} isHomepage />}
   <div class="w-full">
     {linkGrids.map((block) => <HomeLinkGrid block={block} />)}
     {listings.map((block) => (

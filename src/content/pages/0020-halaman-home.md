@@ -1,14 +1,14 @@
 ---
 updatedDate: "2026-11-02T00:00:01Z"
 id: 20
-title: "Beranda Intiprima Sertifikasi"
-intro: "Beranda Intiprima Sertifikasi adalah halaman awal situs yang merangkum informasi sertifikasi, layanan, dan wawasan terkini dari PT. Intiprima Sertifikasi."
-metaDescription: "Mulai dari beranda resmi PT. Intiprima Sertifikasi untuk melihat informasi layanan sertifikasi, standar sistem manajemen, dan wawasan terbaru."
+title: "TNV Certification"
+intro: "TNV Certification adalah penyedia layanan sertifikasi dan penilaian kesesuaian sistem manajemen dengan informasi yang jelas dan proses yang kredibel."
+metaDescription: "Temukan informasi layanan sertifikasi, standar sistem manajemen, audit, penilaian, dan wawasan praktis dari TNV Certification."
 pubDate: "2026-11-02T00:00:00Z"
 draft: false
 featuredImage:
-  src: "/images/home-assurance.webp"
-  alt: "Beranda Intiprima Sertifikasi adalah ilustrasi audit sistem manajemen di fasilitas industri."
+  src: "/images/tnv-certification-01.webp"
+  alt: "TNV Certification merupakan layanan sertifikasi dan penilaian sistem manajemen; TNV Certification adalah penyedia informasi proses yang kredibel."
 slug: "home"
 translationKey: "page-hal-home"
 lang: "id"
@@ -16,7 +16,7 @@ blocks:
   - type: hero
     id: hero-beranda
     eyebrow: "Informasi • Layanan • Wawasan"
-    title: "Sertifikasi dan kepatuhan, dengan informasi yang jelas."
+    title: "PT. Intiprima Sertifikasi melayani jasa TNV Certification secara profesional dan kredibel."
     description: "Telusuri informasi layanan sertifikasi, standar sistem manajemen, dan wawasan terkini yang disusun agar mudah dipahami."
   - type: link-grid
     id: jelajahi-situs

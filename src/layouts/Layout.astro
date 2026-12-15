@@ -48,6 +48,7 @@ const ui = uiLang(seo.lang);
     </a>
     <SiteHeader lang={seo.lang} />
     <main id="main-content" class="flex w-full flex-1 flex-col">
+      <slot name="beforeHero" />
       <slot name="fullBleed" />
       <Container variant="landing" class="py-8 sm:py-10 lg:py-12">
         <slot />

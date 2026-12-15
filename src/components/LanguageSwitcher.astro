@@ -32,10 +32,10 @@ const unavailableText = siteSettings.languageSwitcher.unavailable[uiLang];
               aria-current={option.active ? "page" : undefined}
               class:list={[
                 "inline-flex min-h-11 items-center border-b-2 px-2.5 py-2 transition-colors",
-                "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue",
+                "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-yellow",
                 option.active
-                  ? "border-brand-deepblue text-brand-deepblue"
-                  : "border-transparent text-ink-muted hover:border-border-strong hover:text-ink",
+                  ? "border-brand-orange text-white"
+                  : "border-transparent text-blue-100 hover:border-white/60 hover:text-white",
               ]}
             >
               <LanguageFlag lang={option.lang} />
@@ -43,7 +43,7 @@ const unavailableText = siteSettings.languageSwitcher.unavailable[uiLang];
           ) : (
             <span
               aria-disabled="true"
-              class="inline-flex min-h-11 items-center border-b-2 border-transparent px-2.5 py-2 text-ink-subtle"
+              class="inline-flex min-h-11 items-center border-b-2 border-transparent px-2.5 py-2 text-blue-100/60"
             >
               <LanguageFlag lang={option.lang} />
               <span class="sr-only">{option.label} — {unavailableText}</span>

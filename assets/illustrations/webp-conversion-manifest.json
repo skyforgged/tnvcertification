@@ -97,10 +97,6 @@
       "source": "4860c58ae10a568552583c0b2bdb250551761b4af9adb3bae294fb9d624c2e6d",
       "output": "f228fa6fbf0929cd7deb7314c6c4f8f7d5119e20aa604c047d495b9292ebd7a2"
     },
-    "home-assurance.svg": {
-      "source": "da1f731f7685840ac31aad927ade9e70d2ea4789d1cfb2b023acd3941af317a2",
-      "output": "d79a0301ae47182e6929904d2f72d679b35477dead8e23c2621ec0089bb348e4"
-    },
     "schedules-calendar.svg": {
       "source": "ea63412e1d53307f64aedaf1713e0723fb35cf849bd5d1c7aca4f93426ece1bd",
       "output": "99c773ac0a5c0b5b6bfa277886ebb9a615672bd1ca224fda6c3e9c35f403c4ab"
@@ -200,10 +196,6 @@
     "csms-safety-en.svg": {
       "source": "1be9787c3e3d38bccf6e07e09c42c7a43afc525da576f3874d6a922c98f36582",
       "output": "13381797c144615de4706df757fc746a757b7a36b0684a0525d1450c917a81ee"
-    },
-    "home-assurance-en.svg": {
-      "source": "28081eb8802083e0d409bf390fa4685fa2d0c77449125f94032d45ac0f34c2a4",
-      "output": "83f8ec3ed36f12521e60038abdcd67dfd72fe30dd2363ca1bbe2d8971ef43ab5"
     },
     "training-en-cgmp.svg": {
       "source": "b9a46bde934e264d6d4e41413a70734316233ac73cab94d5c43ffc4da3f085cb",

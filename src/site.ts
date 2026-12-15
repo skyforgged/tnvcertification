@@ -85,9 +85,10 @@ export const trainingScheduleDefaults = {
 
 export const siteSettings = {
   url: SITE_URL,
-  title: "PT. Intiprima Sertifikasi",
+  brandName: "TNV Certification",
+  title: "TNV Certification",
   description:
-    "PT. Intiprima Sertifikasi — bagian dari TNV Group. Informasi layanan sertifikasi dan standar sistem manajemen.",
+    "TNV Certification adalah penyedia layanan sertifikasi dan penilaian kesesuaian sistem manajemen dengan informasi yang jelas dan proses yang kredibel.",
   tagline: "Bagian dari TNV Group",
   defaultLanguage: "id",
   verification: {
@@ -113,8 +114,8 @@ export const siteSettings = {
     logoHome: { id: "beranda", en: "home" },
     backToTop: { id: "Kembali ke atas ↑", en: "Back to top ↑" },
     footerDescription: {
-      id: "PT. Intiprima Sertifikasi — bagian dari TNV Group. Informasi layanan sertifikasi dan standar sistem manajemen.",
-      en: "Certification information and management system standards.",
+      id: "TNV Certification adalah penyedia layanan sertifikasi dan penilaian kesesuaian sistem manajemen dengan informasi yang jelas dan proses yang kredibel.",
+      en: "TNV Certification is a certification and management-system conformity assessment provider offering clear information and credible processes.",
     },
     heroActions: {
       whatsapp: {
@@ -123,6 +124,10 @@ export const siteSettings = {
       },
       exploreServices: { id: "Jelajahi layanan", en: "Explore services" },
       viewServiceList: { id: "Lihat daftar layanan", en: "View service list" },
+    },
+    heroStrip: {
+      id: ["Sertifikasi", "Audit", "Penilaian Kesesuaian", "Informasi Standar"],
+      en: ["Certification", "Auditing", "Conformity Assessment", "Standards Information"],
     },
   },
   footer: {

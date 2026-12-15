@@ -10,6 +10,16 @@ import { blockAnchorId } from "../lib/block-ids.ts";
 
 export const ORGANIZATION_ID = `${siteSettings.url}/#organization`;
 
+export function tnvCertificationDefinedTerm(description: string) {
+  return {
+    "@type": "DefinedTerm",
+    "@id": `${siteSettings.url}/#tnv-certification`,
+    name: siteSettings.brandName,
+    description,
+    url: siteSettings.url,
+  };
+}
+
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
