@@ -23,8 +23,8 @@ test("P22 Contractor Safety Management System drafts are valid bilingual YAML ar
     assert.ok(article.title && article.slug && article.metaDescription && article.intro);
     assert.ok(article.featuredImage?.src && article.featuredImage?.alt);
     const sections = article.blocks.filter((block) => block.type === "content-section");
-    assert.equal(sections.length, 13);
-    assert.equal(new Set(sections.map((section) => section.id)).size, 13);
+    assert.equal(sections.length, 14);
+    assert.equal(new Set(sections.map((section) => section.id)).size, 14);
     for (const section of sections) {
       assert.equal(section.content.filter((block) => block.type === "heading" && block.level === 3).length, 3);
     }

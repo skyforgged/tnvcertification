@@ -452,6 +452,14 @@
     "article-iso-15189-laboratory.svg": {
       "source": "b86778997971cbafc7b700b4026d563c915db220790040906771ace21b6d2e8e",
       "output": "2b5c82cb1adce2755316dfd55622cc6b83db098224532848add8bdca6f3a05c8"
+    },
+    "article-contractor-safety-management-system.svg": {
+      "source": "aa257827062f36de164cc5f5c37cc600b08ade7995597b0a3b0921651bca965f",
+      "output": "f3c73f51ff2ef3f96ed54e70ecd39081912490a85618793243aa6da6d181a374"
+    },
+    "article-en-contractor-safety-management-system.svg": {
+      "source": "5ba0d71137ef922799b9182ea54151eb23c723de3c3fbcf25028bf8c974c470a",
+      "output": "50eb96002866f6641aafbe253bc55eaa9dc272082d7ca4689c94dc5dd5945f4f"
     }
   }
 }
