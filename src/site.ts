@@ -114,8 +114,8 @@ export const siteSettings = {
     logoHome: { id: "beranda", en: "home" },
     backToTop: { id: "Kembali ke atas ↑", en: "Back to top ↑" },
     footerDescription: {
-      id: "TNV Certification adalah penyedia layanan sertifikasi dan penilaian kesesuaian sistem manajemen dengan informasi yang jelas dan proses yang kredibel.",
-      en: "TNV Certification is a certification and management-system conformity assessment provider offering clear information and credible processes.",
+      id: "PT. Intiprima Sertifikasi melayani jasa sertifikasi ISO dan penilaian kesesuaian sistem manajemen.",
+      en: "PT. Intiprima Sertifikasi provides ISO certification and management-system conformity assessment services.",
     },
     heroActions: {
       whatsapp: {

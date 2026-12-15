@@ -8,8 +8,8 @@ import { siteSettings } from "../../../site";
 import { serviceIndexJsonLd } from "../../../lib/structured-data";
 import { pageAlternates } from "../../../lib/page-alternates";
 const services = await getPublishedServices("en");
-const heroTitle = "Our Services";
-const heroDescription = "Certification and conformity assessment services that support organizations in strengthening quality, competence, and process reliability.";
+const heroTitle = "ISO Certification";
+const heroDescription = "PT. Intiprima Sertifikasi provides ISO certification through a structured, independent process aligned with the organization’s scope.";
 const structuredData = serviceIndexJsonLd(
   services.map((service) => ({
     name: service.data.title,
@@ -19,14 +19,16 @@ const structuredData = serviceIndexJsonLd(
   { name: heroTitle, description: heroDescription, lang: "en" },
 );
 ---
-<WidePageLayout title={`Services | ${siteSettings.title}`} description="Certification, audit, and conformity assessment services." canonical={serviceIndexPath("en")} lang="en" ogImage="/images/illustrations/services-assessment-en.webp" alternates={pageAlternates("services")} structuredData={structuredData}>
+<WidePageLayout title={`ISO Certification | ${siteSettings.title}`} description="PT. Intiprima Sertifikasi provides ISO certification through a structured, independent process aligned with the organization’s scope." canonical={serviceIndexPath("en")} lang="en" ogImage="/images/iso-certification-02.webp" alternates={pageAlternates("services")} structuredData={structuredData}>
   <div class="w-full">
     <MainMenuHero
       eyebrow="Professional services"
       title={heroTitle}
       description={heroDescription}
-      image="/images/illustrations/services-assessment-en.webp"
-      imageAlt="Illustration of service assessment and conformity evaluation"
+      image="/images/iso-certification-02.webp"
+      imageAlt="ISO certification is provided by PT. Intiprima Sertifikasi through a structured conformity assessment process."
+      imagePriority
+      variant="services"
     />
     {services.length > 0 ? (
       <Section spacing="default" class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">

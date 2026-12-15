@@ -29,7 +29,10 @@ test("SiteFooter accepts a description prop and falls back to the localized site
   assert.match(source, /description\?: string/);
   assert.match(source, /description \?\? siteSettings\.ui\.footerDescription\[ui\]/);
   assert.match(source, /\{footerDescription\}/);
-  assert.equal(siteSettings.ui.footerDescription.id, siteSettings.description);
+  assert.equal(
+    siteSettings.ui.footerDescription.id,
+    "PT. Intiprima Sertifikasi melayani jasa sertifikasi ISO dan penilaian kesesuaian sistem manajemen.",
+  );
 });
 
 test("Layout forwards footerDescription to SiteFooter", async () => {

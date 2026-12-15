@@ -17,21 +17,22 @@ const isSchedules = variant === "schedules";
 const isArticles = variant === "articles";
 const isAbout = variant === "about";
 const isElevated = isHome || isServices || isCsms || isTrainings || isSchedules || isArticles || isAbout;
+const isBackgroundHero = isHome || isServices;
 ---
 <section data-main-menu-hero class:list={[
   "grid w-full items-center border-b",
   isElevated
-    ? "relative isolate overflow-hidden border-brand-deepblue bg-[#102b55] py-9 shadow-[0_24px_60px_-42px_rgba(16,43,85,0.7)] sm:py-12 lg:min-h-[34rem] lg:py-14"
+    ? "relative isolate overflow-hidden border-brand-deepblue bg-[#102b55] py-9 shadow-[0_24px_60px_-42px_rgba(16,43,85,0.7)] sm:py-12 lg:h-[47.5rem] lg:min-h-[47.5rem] lg:py-14"
     : "border-border py-8 sm:py-12 lg:py-16"
 ]} aria-labelledby="main-menu-hero-title">
-  {isHome && <img data-page-image src={image} alt={imageAlt} width="1672" height="941" loading={imagePriority ? "eager" : "lazy"} decoding="async" fetchpriority={imagePriority ? "high" : "auto"} class="absolute inset-0 h-full w-full object-cover object-center" />}
-  {isHome && <div aria-hidden="true" class="absolute inset-0 bg-brand-deepblue/15"></div>}
+  {isBackgroundHero && <img data-page-image src={image} alt={imageAlt} width="1672" height="941" loading={imagePriority ? "eager" : "lazy"} decoding="async" fetchpriority={imagePriority ? "high" : "auto"} class="absolute inset-0 h-full w-full object-cover object-center" />}
+  {isBackgroundHero && <div aria-hidden="true" class="absolute inset-0 bg-brand-deepblue/15"></div>}
   {isElevated && <div aria-hidden="true" class="pointer-events-none absolute -left-28 -top-20 -z-10 h-96 w-96 rounded-full bg-brand-blue/25 blur-3xl"></div>}
   {isElevated && <div aria-hidden="true" class="pointer-events-none absolute -bottom-40 right-[28%] -z-10 h-80 w-80 rounded-full bg-brand-orange/10 blur-3xl"></div>}
   <div class:list={[
     "relative z-10 grid w-full items-center",
     isElevated
-      ? isHome
+      ? isBackgroundHero
         ? "mx-auto max-w-[var(--content-wide)] gap-9 px-[var(--page-gutter)] sm:gap-12"
         : "mx-auto max-w-[var(--content-wide)] gap-9 px-[var(--page-gutter)] sm:gap-12 lg:grid-cols-[minmax(0,1.02fr)_minmax(360px,0.98fr)] lg:gap-14"
       : "gap-8 sm:gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(320px,0.95fr)] lg:gap-14"
@@ -49,7 +50,7 @@ const isElevated = isHome || isServices || isCsms || isTrainings || isSchedules 
       {isElevated && <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"><slot name="actions" /></div>}
       {isHome && <p class="mt-7 flex items-center gap-3 text-xs font-medium tracking-wide text-blue-100/75"><span aria-hidden="true" class="h-px w-8 bg-brand-orange"></span>{organization.name} · {siteSettings.tagline}</p>}
     </div>
-    {!isHome && <div class:list={["relative mx-auto w-full", isElevated ? "max-w-[38rem] lg:ml-auto" : ""]}>
+    {!isBackgroundHero && <div class:list={["relative mx-auto w-full", isElevated ? "max-w-[38rem] lg:ml-auto" : ""]}>
       {isElevated && <div aria-hidden="true" class="absolute -right-4 -top-4 h-24 w-24 border-r-2 border-t-2 border-brand-orange sm:-right-5 sm:-top-5 sm:h-32 sm:w-32"></div>}
       <div class:list={["relative z-10", isElevated ? "overflow-hidden rounded-[1.15rem] border border-white/20 bg-white/10 p-2 shadow-[0_24px_70px_-34px_rgba(0,0,0,0.6)] backdrop-blur-sm sm:rounded-[1.5rem] sm:p-3" : ""]}>
         <FeaturedImage src={image} alt={imageAlt} width={1200} height={900} aspect="fourThree" priority={imagePriority} class={isElevated ? "rounded-[0.85rem] border-0 sm:rounded-[1.1rem]" : "relative w-full"} />
@@ -58,7 +59,7 @@ const isElevated = isHome || isServices || isCsms || isTrainings || isSchedules 
     </div>}
   </div>
 </section>
-{isHome && <div class="border-y border-brand-deepblue/80 bg-brand-deepblue text-white">
+{isElevated && <div class="border-y border-brand-deepblue/80 bg-brand-deepblue text-white">
   <div class="mx-auto grid max-w-[var(--content-wide)] grid-cols-2 px-[var(--page-gutter)] sm:grid-cols-4">
     {siteSettings.ui.heroStrip[lang].map((item, index) => <div class:list={["flex min-h-14 items-center justify-center px-3 py-3 text-center text-xs font-semibold uppercase tracking-[0.12em] sm:min-h-16 sm:text-sm", index > 0 && "border-l border-white/20"]}>{item}</div>)}
   </div>

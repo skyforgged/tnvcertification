@@ -1,23 +1,23 @@
 ---
-updatedDate: "2026-11-03T00:00:01Z"
+updatedDate: "2026-12-15T05:56:55Z"
 id: 21
-title: "Layanan Intiprima Sertifikasi"
-intro: "Layanan Intiprima Sertifikasi adalah kumpulan informasi mengenai layanan sertifikasi, pelatihan, dan penilaian kepatuhan yang disediakan untuk organisasi."
-metaDescription: "Lihat katalog layanan sertifikasi, pelatihan, dan penilaian kepatuhan dari PT. Intiprima Sertifikasi beserta informasi setiap layanannya."
+title: "Sertifikasi ISO"
+intro: "Sertifikasi ISO adalah layanan utama PT. Intiprima Sertifikasi yang didedikasikan bagi organisasi yang membutuhkan penilaian sistem manajemen secara kredibel dan independen."
+metaDescription: "Temukan layanan Sertifikasi ISO dari PT. Intiprima Sertifikasi, termasuk ruang lingkup, tahapan audit, dan informasi proses penilaian."
 pubDate: "2026-11-03T00:00:00Z"
 draft: false
 featuredImage:
-  src: "/images/illustrations/services-assessment.webp"
-  alt: "Layanan Intiprima Sertifikasi adalah ilustrasi proses asesmen dan evaluasi kepatuhan."
+  src: "/images/sertifikasi-iso-01.webp"
+  alt: "Sertifikasi ISO adalah layanan PT. Intiprima Sertifikasi untuk penilaian sistem manajemen organisasi."
 slug: "services"
 translationKey: "page-hal-services"
 lang: "id"
 blocks:
   - type: hero
     id: hero-layanan
-    eyebrow: "Layanan profesional"
-    title: "Layanan Kami"
-    description: "Layanan sertifikasi, pelatihan, dan penilaian kepatuhan untuk mendukung organisasi dalam meningkatkan mutu, kompetensi, dan keandalan proses."
+    eyebrow: "Sertifikasi ISO"
+    title: "Sertifikasi ISO"
+    description: "PT. Intiprima Sertifikasi melayani jasa sertifikasi ISO melalui proses yang terstruktur, independen, dan sesuai ruang lingkup organisasi."
   - type: listing
     id: daftar-layanan
     source: "services"
