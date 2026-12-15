@@ -8,7 +8,7 @@ updatedDate: "2026-11-30T00:00:10Z"
 draft: false
 featuredImage:
   src: "/images/illustrations/csms-pencapaian-kinerja-en.webp"
-  alt: "CSMS OHS Performance Achievement is illustrated through workplace safety data and trends."
+  alt: "An overview of CSMS OHS Performance Achievement is illustrated through workplace safety data and trends."
 slug: "csms/pencapaian-kinerja"
 translationKey: "page-csms-pencapaian-kinerja"
 lang: "en"

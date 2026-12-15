@@ -93,14 +93,6 @@
       "source": "33af4ab6f142679ca19a9e7d92f6772d319e753754bce23b98a67e6c1652231a",
       "output": "2e8fafe6bdb7eacc39eceb4109c5546b676ac9c80e62aa797da5e1f3955fec09"
     },
-    "csms-safety.svg": {
-      "source": "4860c58ae10a568552583c0b2bdb250551761b4af9adb3bae294fb9d624c2e6d",
-      "output": "f228fa6fbf0929cd7deb7314c6c4f8f7d5119e20aa604c047d495b9292ebd7a2"
-    },
-    "schedules-calendar.svg": {
-      "source": "ea63412e1d53307f64aedaf1713e0723fb35cf849bd5d1c7aca4f93426ece1bd",
-      "output": "99c773ac0a5c0b5b6bfa277886ebb9a615672bd1ca224fda6c3e9c35f403c4ab"
-    },
     "service-fssc-22000.svg": {
       "source": "58487eddb0d6ee91336faeed066547a6514236b57b9ff550c556f34a3c518113",
       "output": "7890acc63dfade15ebdc2faabda73108970cb52e51d0c216cebf6f2d3c373cb7"
@@ -169,10 +161,6 @@
       "source": "a1d58360e18e8d80f03dc8c2ced3bac06f92a41b8ba4645dab433a4a12c22c6d",
       "output": "356c0814bcdef9b3ce1ce9c93969dcd38dbba68e4b3a7c48efcb819cc60d18d5"
     },
-    "training-competency.svg": {
-      "source": "848f818f7ad63a6d68949f7f61a9f4af3e5cd9c51b4351e35416d089dcd08da2",
-      "output": "ff23dd358705d02af490b11c030a3f70d49ea4f78ba77f1a141bb2050764c27b"
-    },
     "training-fssc-22000.svg": {
       "source": "00c107d79939694fa7035a29a2c82192910696101e543ebae6b6d6a4077a861e",
       "output": "304555374a7d49759dcfde83a47d9ba55d90d542ca2d9a0dd3258673e023838b"
@@ -192,10 +180,6 @@
     "about-organization-en.svg": {
       "source": "3926257ca266162997f9caa83ad5aeb5719f729b715a1c76251755e6fc5b322e",
       "output": "8a24cac225e374b5b923c35871d5473c71bccb181d7472f5d26799c1c2840875"
-    },
-    "csms-safety-en.svg": {
-      "source": "1be9787c3e3d38bccf6e07e09c42c7a43afc525da576f3874d6a922c98f36582",
-      "output": "13381797c144615de4706df757fc746a757b7a36b0684a0525d1450c917a81ee"
     },
     "training-en-cgmp.svg": {
       "source": "b9a46bde934e264d6d4e41413a70734316233ac73cab94d5c43ffc4da3f085cb",
@@ -252,14 +236,6 @@
     "training-en-iso-9001.svg": {
       "source": "5b002a5a115564bc23fc6512c75a81a2d582d114875b82514f2e0e6cccb38756",
       "output": "8661fae348d5e25b075f72d8081637882e775b4b620865040bbe65818ddb53e0"
-    },
-    "trainings-index-en.svg": {
-      "source": "97c58c06d64c3ba21b355c8c62bbf9b8526fcd1e36db5c3370145677eb47619d",
-      "output": "865265859fcccbbc38808168deb63e07596e3c52dc3a1b678ff854e0ec4fd0b0"
-    },
-    "schedules-calendar-en.svg": {
-      "source": "b037d31a562197d1cc9c0dd15b12f5fd9b3fcff548ed013293452fd2c3dec7ea",
-      "output": "8468f3ced15a8e98dfe4a0496289b55948efd2e61a495c5257821228c2752b47"
     },
     "article-en-audit-process.svg": {
       "source": "032dc41ade3e7fb9653dc10c01ab83a2e1bd987e4cbea879d12e8c2fbc5cd7a5",

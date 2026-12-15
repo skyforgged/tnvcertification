@@ -1,14 +1,14 @@
 ---
-updatedDate: "2026-11-24T00:00:11Z"
+updatedDate: "2026-12-15T06:11:49Z"
 id: 36
-title: "Contractor Safety Management System (CSMS)"
-intro: "Contractor Safety Management System (CSMS) is a structured approach used by employers and project owners to assess contractor safety readiness before work starts and throughout project delivery."
-metaDescription: "Understand the nine CSMS elements, assessment scope, evidence expectations, and how contractor safety review differs from ISO 45001 certification."
+title: "CSMS Preparation Services"
+intro: "CSMS Preparation Services is a structured service for organizing contractor safety documents and readiness evidence against the requirements of an employer or project owner."
+metaDescription: "CSMS preparation services organize contractor safety documents, evidence, and assessment readiness around the project scope and employer requirements."
 pubDate: "2026-11-24T00:00:10Z"
 draft: false
 featuredImage:
-  src: "/images/illustrations/csms-safety-en.webp"
-  alt: "An illustration of Contractor Safety Management System (CSMS) is shown with contractor safety planning and site risk review."
+  src: "/images/jasa-pembuatan-csms-en.webp"
+  alt: "An overview of CSMS Preparation Services is shown through contractor safety document preparation by PT. Intiprima Sertifikasi."
 slug: "csms"
 translationKey: "page-hal-csms"
 lang: "en"
@@ -16,14 +16,14 @@ blocks:
   - type: hero
     id: hero-csms-en
     eyebrow: "Contractor safety"
-    title: "CSMS: contractor safety management"
-    description: "Review how project owners assess contractor readiness, from policy and risk controls to field performance and follow-up."
+    title: "CSMS Preparation Services"
+    description: "CSMS preparation services organize safety manuals, procedures, hazard identification, risk assessment, and evidence for review within the project context."
   - type: content-section
     id: what-is-csms-en
     surface: "white"
     eyebrow: "Definition"
     title: "What CSMS covers"
-    description: "CSMS treats contractor safety as part of overall project control. The review looks beyond written rules and examines how safety controls are applied to actual work. Criteria can differ between employers, project owners, and applicable schemes, so the required evidence should be confirmed for each context."
+    description: "CSMS preparation services treat contractor safety as part of overall project control. The work connects written rules with actual safety controls and traceable evidence. Criteria can differ between employers, project owners, and applicable schemes, so the required evidence should be confirmed for each context."
   - type: link-grid
     id: nine-elements-en
     surface: "blue"

@@ -125,18 +125,12 @@ test("English trainings index entry uses its own image and copy", async () => {
   assertEnglishEntry(entry);
   assert.equal(entry.data.id, 38);
   assert.equal(entry.data.slug, "trainings");
-  assert.equal(entry.data.featuredImage.src, "/images/illustrations/trainings-index-en.webp");
+  assert.equal(entry.data.featuredImage.src, "/images/management-system-training-02.webp");
   assert.ok(entry.data.blocks.some((block) => block.type === "listing" && block.source === "trainings"));
 
   assert.ok(entry.data.pubDate);
   assert.ok(entry.data.updatedDate);
-  assert.ok(existsSync(new URL("trainings-index-en.svg", sourceDir)));
-  assert.ok(existsSync(new URL("trainings-index-en.webp", imageDir)));
-  const register = readFileSync(registerPath, "utf8");
-  const row = register.split("\n").find((line) => line.startsWith("| ILL-052 |"));
-  assert.ok(row);
-  assert.ok(row.includes("assets/illustrations/source/trainings-index-en.svg"));
-  assert.ok(row.includes("/images/illustrations/trainings-index-en.webp"));
+  assert.ok(existsSync(new URL("../public/images/management-system-training-02.webp", import.meta.url)));
 });
 
 test("English training routes consume the shared routing and label modules", async () => {

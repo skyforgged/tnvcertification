@@ -8,7 +8,7 @@ updatedDate: "2026-11-30T00:00:06Z"
 draft: false
 featuredImage:
   src: "/images/illustrations/csms-manajemen-risiko-en.webp"
-  alt: "CSMS Risk Management is illustrated through hazard identification and workplace risk controls."
+  alt: "An overview of CSMS Risk Management is illustrated through hazard identification and workplace risk controls."
 slug: "csms/manajemen-risiko"
 translationKey: "page-csms-manajemen-risiko"
 lang: "en"

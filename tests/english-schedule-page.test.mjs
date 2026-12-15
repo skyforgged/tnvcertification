@@ -8,9 +8,6 @@ import { parseFrontmatterContent } from "../src/lib/content-validation.ts";
 const pageFile = "0039-halaman-schedules-en.md";
 const pageDir = new URL("../src/content/pages/", import.meta.url);
 const routeFile = new URL("../src/pages/en/schedules/index.astro", import.meta.url);
-const sourceDir = new URL("../assets/illustrations/source/", import.meta.url);
-const imageDir = new URL("../public/images/illustrations/", import.meta.url);
-const registerPath = new URL("../docs/illustration-library/asset-register.md", import.meta.url);
 
 async function readEntry(directory, file) {
   const raw = await readFile(new URL(file, directory), "utf8");
@@ -57,14 +54,8 @@ test("English schedules entry satisfies editorial and pairing rules", async () =
     assert.ok(headings[index].level <= headings[index - 1].level + 1);
   }
 
-  assert.equal(data.featuredImage.src, "/images/illustrations/schedules-calendar-en.webp");
-  assert.ok(existsSync(new URL("schedules-calendar-en.svg", sourceDir)));
-  assert.ok(existsSync(new URL("schedules-calendar-en.webp", imageDir)));
-  const register = readFileSync(registerPath, "utf8");
-  const row = register.split("\n").find((line) => line.startsWith("| ILL-067 |"));
-  assert.ok(row);
-  assert.ok(row.includes("assets/illustrations/source/schedules-calendar-en.svg"));
-  assert.ok(row.includes("/images/illustrations/schedules-calendar-en.webp"));
+  assert.equal(data.featuredImage.src, "/images/iso-training-schedule.webp");
+  assert.ok(existsSync(new URL("../public/images/iso-training-schedule.webp", import.meta.url)));
 });
 
 test("English schedules route delegates localized rendering to shared components", async () => {

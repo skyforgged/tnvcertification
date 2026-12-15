@@ -17,7 +17,7 @@ const isSchedules = variant === "schedules";
 const isArticles = variant === "articles";
 const isAbout = variant === "about";
 const isElevated = isHome || isServices || isCsms || isTrainings || isSchedules || isArticles || isAbout;
-const isBackgroundHero = isHome || isServices;
+const isBackgroundHero = isHome || isServices || isCsms || isTrainings || isSchedules;
 ---
 <section data-main-menu-hero class:list={[
   "grid w-full items-center border-b",

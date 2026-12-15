@@ -8,7 +8,7 @@ updatedDate: "2026-11-30T00:00:05Z"
 draft: false
 featuredImage:
   src: "/images/illustrations/csms-organisasi-tanggungjawab-en.webp"
-  alt: "CSMS Organization and Responsibilities is illustrated through defined roles and safety communication."
+  alt: "An overview of CSMS Organization and Responsibilities is illustrated through defined roles and safety communication."
 slug: "csms/organisasi-tanggungjawab"
 translationKey: "page-csms-organisasi-tanggungjawab"
 lang: "en"

@@ -8,7 +8,7 @@ updatedDate: "2026-11-30T00:00:04Z"
 draft: false
 featuredImage:
   src: "/images/illustrations/csms-kebijakan-sasaran-en.webp"
-  alt: "CSMS Policy and Strategic Objectives is illustrated through a written safety commitment and measurable indicators."
+  alt: "An overview of CSMS Policy and Strategic Objectives is illustrated through a written safety commitment and measurable indicators."
 slug: "csms/kebijakan-sasaran"
 translationKey: "page-csms-kebijakan-sasaran"
 lang: "en"

@@ -8,7 +8,7 @@ updatedDate: "2026-11-30T00:00:07Z"
 draft: false
 featuredImage:
   src: "/images/illustrations/csms-perencanaan-prosedur-en.webp"
-  alt: "CSMS Planning and Procedures is illustrated through a structured safe-work sequence."
+  alt: "An overview of CSMS Planning and Procedures is illustrated through a structured safe-work sequence."
 slug: "csms/perencanaan-prosedur"
 translationKey: "page-csms-perencanaan-prosedur"
 lang: "en"

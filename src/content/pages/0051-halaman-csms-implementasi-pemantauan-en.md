@@ -8,7 +8,7 @@ updatedDate: "2026-11-30T00:00:08Z"
 draft: false
 featuredImage:
   src: "/images/illustrations/csms-implementasi-pemantauan-en.webp"
-  alt: "CSMS Implementation and Monitoring is illustrated through worksite supervision and follow-up."
+  alt: "An overview of CSMS Implementation and Monitoring is illustrated through worksite supervision and follow-up."
 slug: "csms/implementasi-pemantauan"
 translationKey: "page-csms-implementasi-pemantauan"
 lang: "en"

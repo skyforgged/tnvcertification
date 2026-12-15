@@ -1,23 +1,23 @@
 ---
-updatedDate: "2026-11-06T00:00:01Z"
+updatedDate: "2026-12-15T08:49:38Z"
 id: 24
-title: "Jadwal Pelatihan Intiprima Sertifikasi"
-intro: "Jadwal Pelatihan Intiprima Sertifikasi adalah halaman yang memuat agenda kelas, tanggal pelaksanaan, metode, lokasi, dan status pendaftaran program pelatihan."
-metaDescription: "Telusuri jadwal pelatihan berdasarkan tanggal, program terkait, metode, lokasi, kuota, dan status pendaftarannya."
+title: "Jadwal Pelatihan ISO"
+intro: "Jadwal Pelatihan ISO adalah halaman yang memuat agenda kelas, tanggal pelaksanaan, metode, lokasi, dan status pendaftaran program pelatihan."
+metaDescription: "Telusuri Jadwal Pelatihan ISO berdasarkan tanggal, program terkait, metode, lokasi, dan status pendaftarannya."
 pubDate: "2026-11-06T00:00:00Z"
 draft: false
 featuredImage:
-  src: "/images/illustrations/schedules-calendar.webp"
-  alt: "Jadwal Pelatihan Intiprima Sertifikasi adalah ilustrasi kalender agenda pelaksanaan pelatihan."
+  src: "/images/jadwal-pelatihan-iso.webp"
+  alt: "Jadwal Pelatihan ISO adalah agenda kalender pelaksanaan program pelatihan."
 slug: "schedules"
 translationKey: "page-hal-schedules"
 lang: "id"
 blocks:
   - type: hero
     id: hero-jadwal
-    eyebrow: "Kalender pelatihan"
-    title: "Jadwal Pelatihan"
-    description: "Temukan agenda kelas dan pelaksanaan program pelatihan, termasuk tanggal, metode, lokasi, biaya, kuota, serta status pendaftaran. Jadwal dikelola terpisah dari informasi program agar perubahan pelaksanaan dapat diperbarui tanpa mengubah halaman program."
+    eyebrow: "Jadwal Pelatihan ISO"
+    title: "Jadwal Pelatihan ISO"
+    description: "Jadwal Pelatihan ISO memuat agenda kelas dan pelaksanaan program, termasuk tanggal, metode, lokasi, serta status pendaftaran. Jadwal dikelola terpisah dari informasi program agar perubahan pelaksanaan dapat diperbarui tanpa mengubah halaman program."
   - type: listing
     id: agenda-jadwal
     source: "schedules"

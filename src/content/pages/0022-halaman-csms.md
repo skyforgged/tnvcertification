@@ -1,14 +1,14 @@
 ---
 id: 22
-title: "Contractor Safety Management System (CSMS)"
-intro: "Contractor Safety Management System (CSMS) adalah pendekatan pengelolaan keselamatan dan kesehatan kerja yang digunakan pemberi kerja atau pemilik proyek untuk menilai kesiapan kontraktor sebelum dan selama pekerjaan berlangsung."
-metaDescription: "Kenali Contractor Safety Management System (CSMS), sembilan elemen utamanya, ruang lingkup penilaian, serta kaitannya dengan sertifikasi sistem manajemen K3."
+title: "Jasa Pembuatan CSMS"
+intro: "Jasa Pembuatan CSMS adalah layanan penyiapan materi dan bukti keselamatan kontraktor serta penilaian kesiapan yang disesuaikan dengan persyaratan pemberi kerja atau pemilik proyek."
+metaDescription: "Jasa Pembuatan CSMS untuk menyiapkan dokumen, bukti, dan kesiapan penilaian keselamatan kontraktor sesuai ruang lingkup pekerjaan dan persyaratan pemberi kerja."
 pubDate: "2026-11-04T00:00:00Z"
-updatedDate: "2026-11-24T00:00:00Z"
+updatedDate: "2026-12-15T06:11:48Z"
 draft: false
 featuredImage:
-  src: "/images/illustrations/csms-safety.webp"
-  alt: "Contractor Safety Management System (CSMS) adalah ilustrasi keselamatan kerja dan pengelolaan risiko kontraktor."
+  src: "/images/jasa-pembuatan-csms.webp"
+  alt: "Jasa Pembuatan CSMS adalah layanan penyiapan materi keselamatan kontraktor oleh PT. Intiprima Sertifikasi."
 slug: "csms"
 translationKey: "page-hal-csms"
 lang: "id"
@@ -16,14 +16,14 @@ blocks:
   - type: hero
     id: hero-csms
     eyebrow: "Contractor Safety Management System"
-    title: "CSMS: pengelolaan keselamatan kontraktor"
-    description: "Contractor Safety Management System (CSMS) adalah pendekatan pengelolaan keselamatan dan kesehatan kerja yang digunakan pemberi kerja atau pemilik proyek untuk menilai kesiapan kontraktor sebelum dan selama pekerjaan berlangsung."
+    title: "Jasa Pembuatan CSMS"
+    description: "Jasa Pembuatan CSMS membantu kontraktor menata manual K3L, prosedur, identifikasi bahaya, penilaian risiko, dan bukti penerapan agar siap ditinjau sesuai konteks proyek."
   - type: content-section
     id: pengertian-csms
     surface: "white"
     eyebrow: "Pengertian"
     title: "Apa itu CSMS"
-    description: "CSMS memandang keselamatan kontraktor sebagai bagian dari pengelolaan proyek secara keseluruhan. Penilaiannya tidak hanya melihat keberadaan aturan tertulis, tetapi juga bagaimana pengendalian keselamatan diterapkan pada pekerjaan nyata. Kriteria yang digunakan dapat berbeda antara pemberi kerja, pemilik proyek, atau skema tertentu, sehingga konteksnya perlu diperiksa terlebih dahulu."
+    description: "Jasa Pembuatan CSMS menata keselamatan kontraktor sebagai bagian dari pengelolaan proyek secara keseluruhan. Penyusunan tidak berhenti pada aturan tertulis, tetapi menghubungkan pengendalian keselamatan dengan pekerjaan nyata dan bukti yang dapat ditelusuri. Kriteria dapat berbeda antara pemberi kerja, pemilik proyek, atau skema tertentu, sehingga konteksnya perlu diperiksa terlebih dahulu."
   - type: link-grid
     id: sembilan-elemen
     surface: "blue"
@@ -81,7 +81,7 @@ blocks:
     surface: "mint"
     eyebrow: "Ruang lingkup"
     title: "Yang menjadi perhatian dalam penilaian"
-    description: "Penilaian CSMS umumnya melihat keselarasan antara perencanaan, penerapan, dan hasil yang dapat ditelusuri di lapangan."
+    description: "Dalam Jasa Pembuatan CSMS, kesiapan penilaian umumnya dilihat dari keselarasan antara perencanaan, penerapan, dan hasil yang dapat ditelusuri di lapangan."
     items:
       - title: "Kebijakan dan tata kelola"
         description: "Arah keselamatan, penetapan sasaran, serta kejelasan peran dan tanggung jawab."

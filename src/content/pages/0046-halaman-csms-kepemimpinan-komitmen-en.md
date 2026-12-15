@@ -8,7 +8,7 @@ updatedDate: "2026-11-30T00:00:03Z"
 draft: false
 featuredImage:
   src: "/images/illustrations/csms-kepemimpinan-komitmen-en.webp"
-  alt: "CSMS Leadership and Commitment is illustrated through visible management leadership."
+  alt: "An overview of CSMS Leadership and Commitment is illustrated through visible management leadership."
 slug: "csms/kepemimpinan-komitmen"
 translationKey: "page-csms-kepemimpinan-komitmen"
 lang: "en"

@@ -8,7 +8,7 @@ updatedDate: "2026-11-30T00:00:09Z"
 draft: false
 featuredImage:
   src: "/images/illustrations/csms-audit-tinjauan-en.webp"
-  alt: "CSMS Audit and Review is illustrated through an evaluation of occupational safety controls."
+  alt: "An overview of CSMS Audit and Review is illustrated through an evaluation of occupational safety controls."
 slug: "csms/audit-tinjauan"
 translationKey: "page-csms-audit-tinjauan"
 lang: "en"

@@ -1,14 +1,14 @@
 ---
-updatedDate: "2026-11-05T00:00:02Z"
+updatedDate: "2026-12-15T08:09:04Z"
 id: 38
-title: "Intiprima Sertifikasi Training Programs"
-intro: "Intiprima Sertifikasi Training Programs is a catalogue of information about competency development for management systems, auditing, and organisational compliance."
-metaDescription: "Browse training programme information for management systems, internal auditing, and the requirements that shape organisational compliance."
+title: "ISO Training"
+intro: "ISO Training is a learning programme for understanding, implementing, and auditing international management-system standards."
+metaDescription: "Explore ISO Training for ISO 9001 quality, ISO 14001 environment, ISO 45001 occupational health and safety, ISO 27001 information security, and other management-system standards."
 pubDate: "2026-11-05T00:00:01Z"
 draft: false
 featuredImage:
-  src: "/images/illustrations/trainings-index-en.webp"
-  alt: "Illustration of Intiprima Sertifikasi Training Programs is shown with professional learning themes."
+  src: "/images/management-system-training-02.webp"
+  alt: "An ISO Training image is used for management-system and auditing education."
 slug: "trainings"
 translationKey: "page-hal-trainings"
 lang: "en"
@@ -16,8 +16,8 @@ blocks:
   - type: hero
     id: hero-trainings-en
     eyebrow: "Training and competency"
-    title: "Intiprima Sertifikasi Training Programs"
-    description: "Intiprima Sertifikasi Training Programs is a catalogue of information about competency development for management systems, auditing, and organisational compliance."
+    title: "ISO Training"
+    description: "ISO Training is a learning programme for understanding, implementing, and auditing international management-system standards."
   - type: listing
     id: catalogue-trainings-en
     source: "trainings"

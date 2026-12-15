@@ -8,7 +8,7 @@ updatedDate: "2026-11-30T00:00:11Z"
 draft: false
 featuredImage:
   src: "/images/illustrations/csms-pencapaian-lainnya-en.webp"
-  alt: "Additional CSMS Achievement is illustrated through a safety recognition initiative."
+  alt: "An overview of Additional CSMS Achievement is illustrated through a safety recognition initiative."
 slug: "csms/pencapaian-lainnya"
 translationKey: "page-csms-pencapaian-lainnya"
 lang: "en"
