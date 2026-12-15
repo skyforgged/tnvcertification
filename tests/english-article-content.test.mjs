@@ -125,15 +125,9 @@ test("English article illustrations are unique and registered", () => {
     assert.ok(row.includes(`assets/illustrations/source/${assetStem}.svg`));
     assert.ok(row.includes(`/images/illustrations/${assetStem}.webp`));
   }
-  const indexRow = register.split("\n").find((line) => line.startsWith("| ILL-068 |"));
-  assert.ok(indexRow);
-  assert.ok(indexRow.includes("assets/illustrations/source/articles-index-en.svg"));
-  assert.ok(indexRow.includes("/images/illustrations/articles-index-en.webp"));
-  assert.ok(existsSync(new URL("articles-index-en.svg", sourceDir)));
-  assert.ok(existsSync(new URL("articles-index-en.webp", imageDir)));
 });
 
-test("English archive page entry uses its own id and illustration", async () => {
+test("English archive page entry uses its own id and hero image", async () => {
   const entry = await readEntry(pageDir, "0040-halaman-articles-en.md");
   const pair = await readEntry(pageDir, "0025-halaman-articles.md");
   const { data, body } = entry;
@@ -147,7 +141,9 @@ test("English archive page entry uses its own id and illustration", async () => 
   assert.notEqual(data.draft, true);
   assert.equal(body.trim(), "");
   assert.ok(data.intro.startsWith(`${data.title} is `));
-  assert.equal(data.featuredImage.src, "/images/illustrations/articles-index-en.webp");
+  assert.ok(data.featuredImage.alt.toLowerCase().includes(` ${data.title.toLowerCase()} `));
+  assert.ok(data.featuredImage.alt.includes(" is "));
+  assert.equal(data.featuredImage.src, "/images/iso-certification-articles-02.webp");
   assert.ok(data.blocks.some((block) => block.type === "hero"));
   assert.ok(data.blocks.some((block) => block.type === "listing" && block.source === "articles"));
 });

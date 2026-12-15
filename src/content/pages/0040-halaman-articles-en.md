@@ -1,14 +1,14 @@
 ---
-updatedDate: "2026-11-07T00:00:02Z"
+updatedDate: "2026-12-15T10:40:58Z"
 id: 40
-title: "Intiprima Sertifikasi Articles"
-intro: "Intiprima Sertifikasi Articles is an archive of insights, guides, and discussions about certification, management systems, quality, and organisational compliance."
-metaDescription: "Read articles and guides on certification, management systems, quality improvement, and organisational compliance from Intiprima Sertifikasi."
+title: "ISO Certification Articles"
+intro: "ISO Certification Articles is an archive of insights, guides, and discussions about management-system standards, auditing, quality, and organisational compliance."
+metaDescription: "Read ISO Certification Articles about management-system standards, auditing, quality improvement, and organisational compliance from PT. Intiprima Sertifikasi."
 pubDate: "2026-11-07T00:00:01Z"
 draft: false
 featuredImage:
-  src: "/images/illustrations/articles-index-en.webp"
-  alt: "Illustration of Intiprima Sertifikasi Articles is shown as a professional editorial publication."
+  src: "/images/iso-certification-articles-02.webp"
+  alt: "An ISO Certification Articles image is used for professional editorial research and guidance."
 slug: "articles"
 translationKey: "page-hal-articles"
 lang: "en"
@@ -16,8 +16,8 @@ blocks:
   - type: hero
     id: hero-articles-en
     eyebrow: "Insights and publications"
-    title: "Intiprima Sertifikasi Articles"
-    description: "Intiprima Sertifikasi Articles is an archive of insights, guides, and discussions about certification, management systems, quality, and organisational compliance."
+    title: "ISO Certification Articles"
+    description: "ISO Certification Articles is an archive of insights, guides, and discussions about management-system standards, auditing, quality, and organisational compliance."
   - type: listing
     id: article-archive-en
     source: "articles"

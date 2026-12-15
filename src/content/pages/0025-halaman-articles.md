@@ -1,14 +1,14 @@
 ---
-updatedDate: "2026-11-07T00:00:01Z"
+updatedDate: "2026-12-15T10:40:57Z"
 id: 25
-title: "Artikel Intiprima Sertifikasi"
-intro: "Artikel Intiprima Sertifikasi adalah arsip wawasan, panduan, dan pembahasan seputar sertifikasi, sistem manajemen, mutu, serta kepatuhan organisasi."
-metaDescription: "Baca artikel dan panduan tentang sertifikasi, sistem manajemen, peningkatan mutu, serta kepatuhan dari Intiprima Sertifikasi."
+title: "Artikel Sertifikasi ISO"
+intro: "Artikel Sertifikasi ISO adalah arsip wawasan, panduan, dan pembahasan seputar standar sistem manajemen, audit, mutu, serta kepatuhan organisasi."
+metaDescription: "Baca Artikel Sertifikasi ISO tentang standar sistem manajemen, audit, peningkatan mutu, dan kepatuhan organisasi dari PT. Intiprima Sertifikasi."
 pubDate: "2026-11-07T00:00:00Z"
 draft: false
 featuredImage:
-  src: "/images/illustrations/articles-editorial.webp"
-  alt: "Artikel Intiprima Sertifikasi adalah ilustrasi publikasi editorial dan bahan bacaan profesional."
+  src: "/images/artikel-sertifikasi-iso-01.webp"
+  alt: "Artikel Sertifikasi ISO adalah arsip wawasan dan panduan sistem manajemen profesional."
 slug: "articles"
 translationKey: "page-hal-articles"
 lang: "id"
@@ -16,8 +16,8 @@ blocks:
   - type: hero
     id: hero-artikel
     eyebrow: "Wawasan dan publikasi"
-    title: "Artikel"
-    description: "Wawasan, panduan, dan pembahasan seputar sertifikasi, sistem manajemen, peningkatan mutu, serta kepatuhan organisasi."
+    title: "Artikel Sertifikasi ISO"
+    description: "Artikel Sertifikasi ISO adalah arsip wawasan, panduan, dan pembahasan seputar standar sistem manajemen, audit, mutu, serta kepatuhan organisasi."
   - type: listing
     id: arsip-artikel
     source: "articles"
