@@ -1,4 +1,5 @@
 ---
+updatedDate: "2026-11-30T00:00:02Z"
 id: 11
 title: Document Control Procedure ISO 9001
 intro: Document Control Procedure ISO 9001 is a systematic approach to ensuring
@@ -9,7 +10,7 @@ intro: Document Control Procedure ISO 9001 is a systematic approach to ensuring
 metaDescription: Learn how to control ISO 9001 documented information through
   identification, approval, distribution, revision, access, storage, retention,
   and disposal.
-pubDate: 2026-11-30T00:00:00Z
+pubDate: "2026-11-30T00:00:01Z"
 draft: false
 categoryIds:
   - quality-management

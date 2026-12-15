@@ -2,8 +2,8 @@
 title: "Layanan Fasilitasi Akreditasi Laboratorium Medis SNI ISO 15189:2022"
 intro: "Layanan Fasilitasi Akreditasi Laboratorium Medis SNI ISO 15189:2022 adalah layanan informasi dan koordinasi administratif bagi laboratorium medis yang mempersiapkan pengajuan akreditasi kompetensi dan mutu layanan laboratorium. Proses penilaian serta keputusan akreditasi dilakukan secara independen oleh Komite Akreditasi Nasional (KAN) atau badan akreditasi lain yang berwenang sesuai ruang lingkupnya."
 metaDescription: "Pahami akreditasi laboratorium medis SNI ISO 15189:2022, ruang lingkup pemeriksaan, keselamatan pasien, mutu hasil, POCT, dan alur pengajuan melalui KAN."
-pubDate: "2026-11-30T00:00:00Z"
-updatedDate: "2026-11-30T00:00:00Z"
+pubDate: "2026-11-30T00:00:22Z"
+updatedDate: "2026-11-30T00:00:26Z"
 draft: false
 id: 38
 featuredImage:

@@ -1,4 +1,5 @@
 ---
+updatedDate: "2026-11-07T00:00:01Z"
 id: 25
 title: "Artikel Intiprima Sertifikasi"
 intro: "Artikel Intiprima Sertifikasi adalah arsip wawasan, panduan, dan pembahasan seputar sertifikasi, sistem manajemen, mutu, serta kepatuhan organisasi."

@@ -1,4 +1,5 @@
 ---
+updatedDate: "2026-11-05T00:00:01Z"
 id: 23
 title: "Program Pelatihan Intiprima Sertifikasi"
 intro: "Program Pelatihan Intiprima Sertifikasi adalah katalog informasi program pengembangan kompetensi untuk sistem manajemen, audit, dan kepatuhan."

@@ -1,4 +1,5 @@
 ---
+updatedDate: "2026-12-15T00:00:08Z"
 slug: what-is-a-csms-audit
 lang: en
 translationKey: article.what-is-a-csms-audit
@@ -365,7 +366,7 @@ blocks:
         answer: Assessments may take place during prequalification, before mobilization, periodically during
           the contract, and during final review.
 id: 19
-pubDate: 2026-12-15T00:00:00Z
+pubDate: "2026-12-15T00:00:07Z"
 draft: false
 categoryIds:
   - occupational-health-safety

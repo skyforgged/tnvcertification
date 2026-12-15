@@ -3,8 +3,8 @@ id: 200
 title: "cGMP Internal Auditor Training"
 intro: "cGMP Internal Auditor Training is a programme that builds understanding of current Good Manufacturing Practice principles, the ability to assess production controls, and the skills to plan, conduct, and report evidence-based internal audits."
 metaDescription: "Internal auditor programme covering cGMP principles, production audit areas, documentation, data integrity, evidence techniques, findings, and follow-up actions."
-pubDate: "2026-11-23T00:00:00Z"
-updatedDate: "2026-11-29T00:00:00Z"
+pubDate: "2026-11-23T00:00:08Z"
+updatedDate: "2026-11-29T00:00:04Z"
 draft: false
 featuredImage:
   src: "/images/illustrations/training-en-cgmp.webp"

@@ -3,8 +3,8 @@ id: 104
 title: "Pelatihan Auditor Internal ISO 14001"
 intro: "Pelatihan Auditor Internal ISO 14001 adalah program yang membekali peserta dengan pemahaman sistem manajemen lingkungan berdasarkan ISO 14001:2026, kemampuan mengevaluasi pengendalian aspek lingkungan, serta keterampilan merencanakan dan melaksanakan audit internal berbasis bukti."
 metaDescription: "Pelatihan Auditor Internal ISO 14001:2026 membahas sistem manajemen lingkungan, aspek dan dampak, kewajiban kepatuhan, audit berbasis risiko, temuan, dan tindak lanjut."
-pubDate: "2026-11-23T00:00:00Z"
-updatedDate: "2026-11-29T00:00:00Z"
+pubDate: "2026-11-23T00:00:26Z"
+updatedDate: "2026-11-29T00:00:07Z"
 draft: false
 featuredImage:
   src: "/images/illustrations/training-iso14001-2026.webp"

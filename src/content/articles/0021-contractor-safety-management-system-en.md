@@ -514,7 +514,8 @@ blocks:
           Duties may arise from sector regulations, contracts, asset-owner policies, and work-risk
           levels.
 id: 21
-pubDate: 2026-12-15T00:00:00Z
+pubDate: "2026-12-15T00:00:09Z"
+updatedDate: "2026-12-15T00:00:10Z"
 draft: false
 categoryIds:
   - occupational-health-safety

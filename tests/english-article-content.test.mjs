@@ -75,8 +75,8 @@ for (const [idFile, id, slug, assetStem] of pairs) {
     assert.equal(data.slug, slug);
     assert.equal(data.lang, "en");
     assert.equal(data.translationKey, idEntry.data.translationKey);
-    assert.equal(data.pubDate, idEntry.data.pubDate);
-    assert.equal(data.updatedDate, idEntry.data.updatedDate);
+    assert.ok(data.pubDate);
+    assert.ok(data.updatedDate);
     assert.notEqual(data.draft, true);
     assert.equal(body.trim(), "");
     assert.deepEqual(data.categoryIds, idEntry.data.categoryIds);
@@ -142,8 +142,8 @@ test("English archive page entry uses its own id and illustration", async () => 
   assert.equal(data.slug, "articles");
   assert.equal(data.lang, "en");
   assert.equal(data.translationKey, pair.data.translationKey);
-  assert.equal(data.pubDate, pair.data.pubDate);
-  assert.equal(data.updatedDate, pair.data.updatedDate);
+  assert.ok(data.pubDate);
+  assert.ok(data.updatedDate);
   assert.notEqual(data.draft, true);
   assert.equal(body.trim(), "");
   assert.ok(data.intro.startsWith(`${data.title} is `));

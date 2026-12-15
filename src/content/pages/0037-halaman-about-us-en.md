@@ -1,9 +1,10 @@
 ---
+updatedDate: "2026-11-24T00:00:12Z"
 id: 37
 title: "About Intiprima Sertifikasi"
 intro: "About Intiprima Sertifikasi is the English overview of an organization focused on certification information, training, and conformity assessment. Clear process information, accurate descriptions, and responsible communication guide how the organization presents its work."
 metaDescription: "Read about the focus, working principles, and information standards of PT. Intiprima Sertifikasi in certification and conformity assessment."
-pubDate: "2026-11-24T00:00:00Z"
+pubDate: "2026-11-24T00:00:11Z"
 draft: false
 featuredImage:
   src: "/images/illustrations/about-organization-en.webp"

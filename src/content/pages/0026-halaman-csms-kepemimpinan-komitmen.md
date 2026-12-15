@@ -1,4 +1,5 @@
 ---
+updatedDate: "2026-11-24T00:00:01Z"
 id: 26
 title: "Kepemimpinan dan Komitmen CSMS"
 intro: "Kepemimpinan dan Komitmen CSMS adalah peran manajemen dalam menetapkan arah, memberi teladan, dan mengalokasikan sumber daya untuk pengelolaan keselamatan dan kesehatan kerja kontraktor."

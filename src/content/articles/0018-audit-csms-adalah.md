@@ -1,4 +1,5 @@
 ---
+updatedDate: "2026-12-15T00:00:07Z"
 slug: audit-csms-adalah
 lang: id
 translationKey: article.what-is-a-csms-audit
@@ -377,7 +378,7 @@ blocks:
         answer: Penilaian dapat dilakukan saat prakualifikasi, sebelum mobilisasi, secara berkala selama
           kontrak, dan pada evaluasi akhir.
 id: 18
-pubDate: 2026-12-15T00:00:00Z
+pubDate: "2026-12-15T00:00:06Z"
 draft: false
 categoryIds:
   - occupational-health-safety

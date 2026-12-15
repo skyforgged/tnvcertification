@@ -2,8 +2,8 @@
 title: "ISO 22301:2019 Business Continuity Management System Certification"
 intro: "ISO 22301:2019 Business Continuity Management System Certification is an assessment of an organization's system for preparing for, responding to, and recovering priority activities after disruption."
 metaDescription: "ISO 22301:2019 and Amd 1:2024 guide covering business impact analysis, risk assessment, continuity strategies, BCPs, exercises, recovery, audits, and certification."
-pubDate: "2026-11-30T00:00:00Z"
-updatedDate: "2026-11-30T00:00:00Z"
+pubDate: "2026-11-30T00:00:17Z"
+updatedDate: "2026-11-30T00:00:18Z"
 draft: false
 id: 21
 featuredImage:

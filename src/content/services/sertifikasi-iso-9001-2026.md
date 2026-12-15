@@ -2,8 +2,8 @@
 title: "Sertifikasi Sistem Manajemen Mutu ISO 9001:2026"
 intro: "Sertifikasi Sistem Manajemen Mutu ISO 9001:2026 adalah penilaian kesesuaian independen terhadap sistem manajemen mutu organisasi untuk mengetahui apakah proses dan pengendaliannya memenuhi persyaratan standar edisi terbaru."
 metaDescription: "Pelajari sertifikasi ISO 9001:2026, ruang lingkup sistem manajemen mutu, perubahan edisi, persiapan audit, tahapan sertifikasi, dan jadwal transisi."
-pubDate: "2026-11-21T00:00:00Z"
-updatedDate: "2026-11-29T00:00:00Z"
+pubDate: "2026-11-21T00:00:03Z"
+updatedDate: "2026-11-29T00:00:03Z"
 draft: false
 id: 2
 featuredImage:

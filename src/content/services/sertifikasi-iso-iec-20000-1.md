@@ -2,8 +2,8 @@
 title: "Sertifikasi Sistem Manajemen Layanan TI ISO/IEC 20000-1"
 intro: "Sertifikasi Sistem Manajemen Layanan TI ISO/IEC 20000-1 adalah penilaian sistem manajemen layanan (Service Management System/SMS) organisasi terhadap persyaratan ISO/IEC 20000-1:2018 beserta Amendment 1:2024. Penilaian mencakup pengelolaan layanan TI dari perencanaan dan perancangan hingga transisi, penyampaian, evaluasi, dan peningkatan dalam ruang lingkup yang ditetapkan."
 metaDescription: "Panduan sertifikasi ISO/IEC 20000-1:2018 dan Amendment 1:2024 untuk layanan TI: ruang lingkup SMS, katalog layanan, SLA, insiden, perubahan, pemasok, audit, dan peningkatan."
-pubDate: "2026-11-30T00:00:00Z"
-updatedDate: "2026-11-30T00:00:00Z"
+pubDate: "2026-11-30T00:00:33Z"
+updatedDate: "2026-11-30T00:00:40Z"
 draft: false
 id: 24
 featuredImage:

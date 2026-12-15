@@ -1,4 +1,5 @@
 ---
+updatedDate: "2026-11-03T00:00:01Z"
 id: 21
 title: "Layanan Intiprima Sertifikasi"
 intro: "Layanan Intiprima Sertifikasi adalah kumpulan informasi mengenai layanan sertifikasi, pelatihan, dan penilaian kepatuhan yang disediakan untuk organisasi."

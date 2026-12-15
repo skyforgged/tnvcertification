@@ -1,9 +1,10 @@
 ---
+updatedDate: "2026-11-10T00:00:12Z"
 id: 302
 title: "Controlling Quality Risk in a Factory"
 intro: "Controlling Quality Risk in a Factory is the systematic work of identifying, assessing, and controlling quality threats on the production floor."
 metaDescription: "Methods for identifying, assessing, and preventing quality risks in factory production environments."
-pubDate: "2026-11-10T00:00:00Z"
+pubDate: "2026-11-10T00:00:11Z"
 draft: false
 categoryIds:
   - "quality-management"

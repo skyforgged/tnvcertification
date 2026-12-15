@@ -2,8 +2,8 @@
 title: "ISO 37001:2025 Anti-Bribery Management System Certification"
 intro: "ISO 37001:2025 Anti-Bribery Management System Certification is an assessment of an organization's system for preventing, detecting, and responding to bribery risks against the requirements of the applicable standard."
 metaDescription: "ISO 37001:2025 guide covering anti-bribery policy, risk assessment, due diligence, financial and non-financial controls, conflicts of interest, reporting, audits, and certification."
-pubDate: "2026-11-30T00:00:00Z"
-updatedDate: "2026-11-30T00:00:00Z"
+pubDate: "2026-11-30T00:00:18Z"
+updatedDate: "2026-11-30T00:00:19Z"
 draft: false
 id: 19
 featuredImage:

@@ -2,8 +2,8 @@
 title: "ISO 45001 Occupational Health and Safety Management System Certification"
 intro: "ISO 45001 Occupational Health and Safety Management System Certification is an assessment of an organization's OH&S management system against ISO 45001:2018 and applicable amendments."
 metaDescription: "Guide to ISO 45001:2018 and Amd 1:2024, OH&S management system scope, hazard identification, risk controls, worker participation, audits, and certification."
-pubDate: "2026-11-23T00:00:00Z"
-updatedDate: "2026-11-30T00:00:00Z"
+pubDate: "2026-11-23T00:00:01Z"
+updatedDate: "2026-11-30T00:00:20Z"
 draft: false
 id: 10
 featuredImage:

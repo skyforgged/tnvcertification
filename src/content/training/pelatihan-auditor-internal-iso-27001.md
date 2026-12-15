@@ -3,8 +3,8 @@ id: 109
 title: "Pelatihan Auditor Internal ISO 27001"
 intro: "Pelatihan Auditor Internal ISO 27001 adalah program auditor internal yang membahas ruang lingkup audit, tahapan pemeriksaan, dan administrasi sertifikasi untuk sistem manajemen keamanan informasi ISO 27001."
 metaDescription: "Auditor internal sistem manajemen keamanan informasi ISO 27001: ruang lingkup audit, tahapan pemeriksaan, dan administrasi sertifikasi organisasi."
-pubDate: "2026-11-23T00:00:00Z"
-updatedDate: "2026-11-23T00:00:00Z"
+pubDate: "2026-11-23T00:00:31Z"
+updatedDate: "2026-11-23T00:00:32Z"
 draft: false
 featuredImage:
   src: "/images/illustrations/training-auditor-internal-iso-27001.webp"

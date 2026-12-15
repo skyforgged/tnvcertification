@@ -1,9 +1,10 @@
 ---
+updatedDate: "2026-11-10T00:00:10Z"
 id: 300
 title: "Quality as a Competitive Talent"
 intro: "Quality as a Competitive Talent is a strategic role in building trust and competitiveness through consistent quality practice."
 metaDescription: "Explore how quality professionals build competitiveness, customer trust, and continual process improvement in modern organisations."
-pubDate: "2026-11-10T00:00:00Z"
+pubDate: "2026-11-10T00:00:09Z"
 draft: false
 categoryIds:
   - "quality-management"

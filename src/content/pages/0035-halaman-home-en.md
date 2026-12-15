@@ -1,9 +1,10 @@
 ---
+updatedDate: "2026-11-24T00:00:10Z"
 id: 35
 title: "Intiprima Sertifikasi Home"
 intro: "Intiprima Sertifikasi Home is the English starting point for information about certification, conformity assessment services, management system standards, and published insights from PT. Intiprima Sertifikasi."
 metaDescription: "Explore certification information, audit-related services, management system standards, and practical articles from PT. Intiprima Sertifikasi."
-pubDate: "2026-11-24T00:00:00Z"
+pubDate: "2026-11-24T00:00:09Z"
 draft: false
 featuredImage:
   src: "/images/illustrations/home-assurance-en.webp"

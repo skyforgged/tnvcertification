@@ -1,4 +1,5 @@
 ---
+updatedDate: "2026-11-02T00:00:01Z"
 id: 20
 title: "Beranda Intiprima Sertifikasi"
 intro: "Beranda Intiprima Sertifikasi adalah halaman awal situs yang merangkum informasi sertifikasi, layanan, dan wawasan terkini dari PT. Intiprima Sertifikasi."

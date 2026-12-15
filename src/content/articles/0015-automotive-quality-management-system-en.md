@@ -1,4 +1,5 @@
 ---
+updatedDate: "2026-12-15T00:00:04Z"
 id: 15
 title: Automotive Quality Management System
 intro: Automotive Quality Management System is a quality management framework
@@ -7,7 +8,7 @@ intro: Automotive Quality Management System is a quality management framework
 metaDescription: Explore the Automotive Quality Management System (AQMS),
   automotive quality framework, IATF 16949, core tools, production controls,
   suppliers, and audits.
-pubDate: 2026-12-15T00:00:00Z
+pubDate: "2026-12-15T00:00:03Z"
 draft: false
 categoryIds:
   - quality-management

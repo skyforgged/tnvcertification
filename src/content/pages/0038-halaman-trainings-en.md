@@ -1,9 +1,10 @@
 ---
+updatedDate: "2026-11-05T00:00:02Z"
 id: 38
 title: "Intiprima Sertifikasi Training Programs"
 intro: "Intiprima Sertifikasi Training Programs is a catalogue of information about competency development for management systems, auditing, and organisational compliance."
 metaDescription: "Browse training programme information for management systems, internal auditing, and the requirements that shape organisational compliance."
-pubDate: "2026-11-05T00:00:00Z"
+pubDate: "2026-11-05T00:00:01Z"
 draft: false
 featuredImage:
   src: "/images/illustrations/trainings-index-en.webp"

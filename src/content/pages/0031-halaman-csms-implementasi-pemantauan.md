@@ -1,9 +1,10 @@
 ---
+updatedDate: "2026-11-24T00:00:06Z"
 id: 31
 title: "Implementasi dan Pemantauan CSMS"
 intro: "Implementasi dan Pemantauan CSMS adalah pelaksanaan pengendalian keselamatan di lapangan yang disertai pengawasan, inspeksi, dan tindak lanjut atas setiap temuan."
 metaDescription: "Memahami bagaimana pengendalian K3LL dijalankan, diawasi, dan ditindaklanjuti attravers inspeksi, observasi, dan perbaikan."
-pubDate: "2026-11-24T00:00:00Z"
+pubDate: "2026-11-24T00:00:05Z"
 draft: false
 featuredImage:
   src: "/images/illustrations/csms-implementasi-pemantauan.webp"

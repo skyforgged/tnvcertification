@@ -1,4 +1,5 @@
 ---
+updatedDate: "2026-12-15T00:00:05Z"
 slug: membangun-dan-mengembangkan-laboratorium-iso-15189
 lang: id
 translationKey: article.building-and-scaling-iso-15189-laboratories
@@ -483,7 +484,7 @@ blocks:
           laboratorium tetap harus mengendalikan risiko dan meningkatkan kinerja secara
           berkelanjutan.
 id: 16
-pubDate: 2026-12-15T00:00:00Z
+pubDate: "2026-12-15T00:00:04Z"
 draft: false
 categoryIds:
   - medical-device-quality

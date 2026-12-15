@@ -233,7 +233,7 @@ const baseEntrySchema = z.object({
   slug: z.string().min(1),
   metaDescription: z.string().min(1, "meta description is required"),
   pubDate: z.coerce.date(),
-  updatedDate: z.coerce.date().optional(),
+  updatedDate: z.coerce.date(),
   featuredImage: imageObjectSchema,
   images: z.array(imageObjectSchema).optional(),
   lang: z.enum(["id", "en"]),
@@ -243,8 +243,6 @@ const baseEntrySchema = z.object({
 // --- Articles ---
 const articleSchema = baseEntrySchema.extend({
   id: z.number().int().positive(),
-  // Drafts may omit unapproved publication metadata and imagery.
-  pubDate: z.coerce.date().optional(),
   featuredImage: imageObjectSchema.optional(),
   draft: z.boolean().optional(),
   categoryIds: z.array(z.string()).optional(),
@@ -307,6 +305,8 @@ const categorySchema = z.object({
   description: z.string().optional(),
   lang: z.enum(["id", "en"]),
   translationKey: z.string().min(1, "translationKey is required"),
+  pubDate: z.coerce.date(),
+  updatedDate: z.coerce.date(),
   // Candidate categories remain non-public until their scope is approved.
   status: z.enum(["planned", "active"]).default("planned"),
 });
@@ -342,6 +342,8 @@ const trainingScheduleSchema = z.object({
   registrationUrl: z.string().url().optional(),
   notes: z.string().optional(),
   slug: z.string().min(1),
+  pubDate: z.coerce.date(),
+  updatedDate: z.coerce.date(),
 }).superRefine((data, ctx) => {
   if (Boolean(data.startDate) !== Boolean(data.endDate)) {
     ctx.addIssue({
@@ -454,6 +456,8 @@ const articleDraftSchema = z.object({
   contentType: z.literal("article"),
   draftId: z.string().min(1),
   status: z.literal("draft"),
+  pubDate: z.coerce.date(),
+  updatedDate: z.coerce.date(),
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   lang: z.enum(["id", "en"]),
   translationKey: z.string().min(1),

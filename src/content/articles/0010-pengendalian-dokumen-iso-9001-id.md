@@ -1,4 +1,5 @@
 ---
+updatedDate: "2026-11-30T00:00:01Z"
 id: 10
 title: Prosedur Pengendalian Dokumen ISO 9001
 intro: Prosedur Pengendalian Dokumen ISO 9001 adalah pendekatan sistematis untuk
@@ -10,7 +11,7 @@ intro: Prosedur Pengendalian Dokumen ISO 9001 adalah pendekatan sistematis untuk
 metaDescription: Pelajari prosedur pengendalian dokumen ISO 9001, mulai dari
   identifikasi, persetujuan, distribusi, revisi, akses, penyimpanan, hingga
   retensi informasi terdokumentasi.
-pubDate: 2026-11-30T00:00:00Z
+pubDate: "2026-11-30T00:00:00Z"
 draft: false
 categoryIds:
   - quality-management

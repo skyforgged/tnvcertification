@@ -3,8 +3,8 @@ id: 48
 title: "CSMS Organization and Responsibilities"
 intro: "CSMS Organization and Responsibilities is the allocation of roles, authority, and communication channels that supports consistent safety management throughout a contractor organization."
 metaDescription: "Review CSMS organizational structures, appointed OHS personnel, role descriptions, authority, and communication between management and workers."
-pubDate: "2026-11-30T00:00:00Z"
-updatedDate: "2026-11-30T00:00:00Z"
+pubDate: "2026-11-30T00:00:04Z"
+updatedDate: "2026-11-30T00:00:05Z"
 draft: false
 featuredImage:
   src: "/images/illustrations/csms-organisasi-tanggungjawab-en.webp"

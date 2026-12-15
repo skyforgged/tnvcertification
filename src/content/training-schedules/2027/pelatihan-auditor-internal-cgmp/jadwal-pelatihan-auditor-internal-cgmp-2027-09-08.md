@@ -1,4 +1,6 @@
 ---
+pubDate: "2026-12-15T00:30:50Z"
+updatedDate: "2026-12-15T00:30:51Z"
 trainingSlug: "pelatihan-auditor-internal-cgmp"
 slug: "jadwal-pelatihan-auditor-internal-cgmp-2027-09-08"
 startDate: "2027-09-08"

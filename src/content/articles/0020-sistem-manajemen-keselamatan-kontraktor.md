@@ -527,7 +527,8 @@ blocks:
           dapat timbul dari peraturan sektoral, kontrak, kebijakan pemilik aset, dan tingkat risiko
           pekerjaan.
 id: 20
-pubDate: 2026-12-15T00:00:00Z
+pubDate: "2026-12-15T00:00:08Z"
+updatedDate: "2026-12-15T00:00:09Z"
 draft: false
 categoryIds:
   - occupational-health-safety

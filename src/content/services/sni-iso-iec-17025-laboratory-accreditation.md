@@ -2,8 +2,8 @@
 title: "SNI ISO/IEC 17025:2017 Testing and Calibration Laboratory Accreditation Facilitation"
 intro: "SNI ISO/IEC 17025:2017 Testing and Calibration Laboratory Accreditation Facilitation is an information and administrative coordination service for laboratories preparing an application to demonstrate testing or calibration competence. Technical assessment and accreditation decisions are made independently by Komite Akreditasi Nasional (KAN) or another competent accreditation body."
 metaDescription: "Understand SNI ISO/IEC 17025:2017 laboratory accreditation, scope, technical competence, metrological traceability, and the general KAN application pathway."
-pubDate: "2026-11-30T00:00:00Z"
-updatedDate: "2026-11-30T00:00:00Z"
+pubDate: "2026-11-30T00:00:37Z"
+updatedDate: "2026-11-30T00:00:45Z"
 draft: false
 id: 41
 featuredImage:

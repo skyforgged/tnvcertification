@@ -3,8 +3,8 @@ id: 54
 title: "Additional CSMS Achievement"
 intro: "Additional CSMS Achievement is a relevant recognition or initiative beyond the eight preceding elements that helps complete the picture of contractor safety performance."
 metaDescription: "Explore how safety awards, supporting management-system certifications, and additional initiatives contribute to an overall view of CSMS performance."
-pubDate: "2026-11-30T00:00:00Z"
-updatedDate: "2026-11-30T00:00:00Z"
+pubDate: "2026-11-30T00:00:10Z"
+updatedDate: "2026-11-30T00:00:11Z"
 draft: false
 featuredImage:
   src: "/images/illustrations/csms-pencapaian-lainnya-en.webp"

@@ -2,8 +2,8 @@
 title: "Layanan Sertifikasi Sistem Manajemen Mutu Dirgantara AS9100 / EN9100"
 intro: "Layanan Sertifikasi Sistem Manajemen Mutu Dirgantara AS9100 / EN9100 adalah layanan informasi dan fasilitasi bagi organisasi penerbangan, antariksa, dan pertahanan yang ingin menilai kesiapan serta mengajukan sertifikasi melalui lembaga sertifikasi yang diakui dalam skema IAQG."
 metaDescription: "Pelajari AS9100 Rev D dan EN9100:2018, persyaratan mutu dirgantara, kelayakan organisasi, proses audit ICOP, OASIS, serta fasilitasi sertifikasi oleh PT. Intiprima Sertifikasi."
-pubDate: "2026-11-30T00:00:00Z"
-updatedDate: "2026-11-30T00:00:00Z"
+pubDate: "2026-11-30T00:00:24Z"
+updatedDate: "2026-11-30T00:00:28Z"
 draft: false
 id: 34
 featuredImage:

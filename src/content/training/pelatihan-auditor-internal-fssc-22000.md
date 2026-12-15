@@ -3,8 +3,8 @@ id: 101
 title: "Pelatihan Auditor Internal FSSC 22000"
 intro: "Pelatihan Auditor Internal FSSC 22000 adalah program pembelajaran untuk memahami persyaratan sistem manajemen keamanan pangan dan mengembangkan kemampuan merencanakan, melaksanakan, serta melaporkan audit internal secara objektif berdasarkan bukti."
 metaDescription: "Pelajari persyaratan FSSC 22000, perencanaan audit, teknik pemeriksaan, penulisan temuan, pelaporan, dan tindak lanjut melalui pelatihan auditor internal."
-pubDate: "2026-11-23T00:00:00Z"
-updatedDate: "2026-11-24T00:00:00Z"
+pubDate: "2026-11-23T00:00:23Z"
+updatedDate: "2026-11-24T00:00:14Z"
 draft: false
 featuredImage:
   src: "/images/illustrations/training-fssc-22000.webp"

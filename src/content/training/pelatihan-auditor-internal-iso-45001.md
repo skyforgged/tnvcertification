@@ -3,8 +3,8 @@ id: 110
 title: "Pelatihan Auditor Internal ISO 45001"
 intro: "Pelatihan Auditor Internal ISO 45001 adalah program auditor internal yang membahas ruang lingkup audit, tahapan pemeriksaan, dan administrasi sertifikasi untuk sistem manajemen kesehatan dan keselamatan kerja ISO 45001."
 metaDescription: "Auditor internal sistem manajemen kesehatan dan keselamatan kerja ISO 45001: ruang lingkup audit, tahapan pemeriksaan, dan administrasi sertifikasi organisasi."
-pubDate: "2026-11-23T00:00:00Z"
-updatedDate: "2026-11-23T00:00:00Z"
+pubDate: "2026-11-23T00:00:32Z"
+updatedDate: "2026-11-23T00:00:33Z"
 draft: false
 featuredImage:
   src: "/images/illustrations/training-auditor-internal-iso-45001.webp"

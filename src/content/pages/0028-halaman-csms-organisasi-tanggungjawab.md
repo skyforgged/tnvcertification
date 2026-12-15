@@ -1,9 +1,10 @@
 ---
+updatedDate: "2026-11-24T00:00:03Z"
 id: 28
 title: "Organisasi dan Tanggung Jawab CSMS"
 intro: "Organisasi dan Tanggung Jawab CSMS adalah pembagian peran, wewenang, dan jalur komunikasi yang memastikan pengelolaan keselamatan kerja berjalan di seluruh tingkat organisasi kontraktor."
 metaDescription: "Mengkaji struktur organisasi CSMS, penunjukan penanggung jawab K3LL, uraian tugas, serta jalur komunikasi antara manajemen dan pekerja."
-pubDate: "2026-11-24T00:00:00Z"
+pubDate: "2026-11-24T00:00:02Z"
 draft: false
 featuredImage:
   src: "/images/illustrations/csms-organisasi-tanggungjawab.webp"

@@ -1,9 +1,10 @@
 ---
+updatedDate: "2026-11-24T00:00:11Z"
 id: 36
 title: "Contractor Safety Management System (CSMS)"
 intro: "Contractor Safety Management System (CSMS) is a structured approach used by employers and project owners to assess contractor safety readiness before work starts and throughout project delivery."
 metaDescription: "Understand the nine CSMS elements, assessment scope, evidence expectations, and how contractor safety review differs from ISO 45001 certification."
-pubDate: "2026-11-24T00:00:00Z"
+pubDate: "2026-11-24T00:00:10Z"
 draft: false
 featuredImage:
   src: "/images/illustrations/csms-safety-en.webp"

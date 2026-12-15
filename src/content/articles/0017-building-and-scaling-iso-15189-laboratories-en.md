@@ -1,4 +1,5 @@
 ---
+updatedDate: "2026-12-15T00:00:06Z"
 slug: building-and-scaling-iso-15189-laboratories
 lang: en
 translationKey: article.building-and-scaling-iso-15189-laboratories
@@ -475,7 +476,7 @@ blocks:
         answer: No. Accreditation recognizes competence within a defined scope; the laboratory must still
           control risks and continually improve performance.
 id: 17
-pubDate: 2026-12-15T00:00:00Z
+pubDate: "2026-12-15T00:00:05Z"
 draft: false
 categoryIds:
   - medical-device-quality

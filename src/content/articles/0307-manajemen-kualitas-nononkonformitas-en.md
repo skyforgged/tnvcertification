@@ -1,9 +1,10 @@
 ---
+updatedDate: "2026-11-10T00:00:17Z"
 id: 307
 title: "Nonconformity Quality Management"
 intro: "Nonconformity Quality Management is the process of controlling quality deviations, addressing root causes, and preventing recurrence."
 metaDescription: "Handling nonconformity in a quality system: identifying deviations, corrective action, and preventing recurrence."
-pubDate: "2026-11-10T00:00:00Z"
+pubDate: "2026-11-10T00:00:16Z"
 draft: false
 categoryIds:
   - "quality-management"

@@ -9,6 +9,7 @@ const trainingInput = {
   slug: "pelatihan-auditor-internal-iso-9001",
   metaDescription: "Program pemahaman ruang lingkup, audit, dan administrasi sertifikasi ISO 9001:2026.",
   pubDate: "2026-11-23T00:00:00Z",
+  updatedDate: "2026-11-23T00:00:01Z",
   featuredImage: {
     src: "/images/illustrations/training-iso9001-2026.webp",
     alt: "Pelatihan Auditor Internal ISO 9001 adalah program pemahaman sertifikasi mutu.",
@@ -30,6 +31,8 @@ const scheduleInput = {
   trainingSlug: "pelatihan-auditor-internal-iso-9001",
   slug: "jadwal-pelatihan-iso-9001-2026",
   notes: "Jadwal angkatan akan diumumkan.",
+  pubDate: "2026-11-23T00:00:02Z",
+  updatedDate: "2026-11-23T00:00:03Z",
 };
 
 test("training schema accepts a hero block", () => {

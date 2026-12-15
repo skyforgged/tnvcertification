@@ -1,4 +1,5 @@
 ---
+updatedDate: "2026-11-06T00:00:01Z"
 id: 24
 title: "Jadwal Pelatihan Intiprima Sertifikasi"
 intro: "Jadwal Pelatihan Intiprima Sertifikasi adalah halaman yang memuat agenda kelas, tanggal pelaksanaan, metode, lokasi, dan status pendaftaran program pelatihan."

@@ -2,8 +2,8 @@
 title: "ISO/IEC 42001 Artificial Intelligence Management System Certification"
 intro: "ISO/IEC 42001 Artificial Intelligence Management System Certification is an independent assessment of an organization's Artificial Intelligence Management System (AIMS) against the requirements of ISO/IEC 42001:2023."
 metaDescription: "Explore ISO/IEC 42001:2023 certification for AI governance, risk and impact assessment, lifecycle controls, AIMS audits, and continual improvement."
-pubDate: "2026-11-30T00:00:00Z"
-updatedDate: "2026-11-30T00:00:00Z"
+pubDate: "2026-11-30T00:00:21Z"
+updatedDate: "2026-11-30T00:00:25Z"
 draft: false
 id: 29
 featuredImage:

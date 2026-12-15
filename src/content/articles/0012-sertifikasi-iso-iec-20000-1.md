@@ -1,4 +1,5 @@
 ---
+updatedDate: "2026-12-15T00:00:01Z"
 id: 12
 title: Sertifikasi ISO/IEC 20000-1
 intro: Sertifikasi ISO/IEC 20000-1 adalah penilaian kesesuaian independen
@@ -8,7 +9,7 @@ intro: Sertifikasi ISO/IEC 20000-1 adalah penilaian kesesuaian independen
 metaDescription: Pelajari sertifikasi ISO/IEC 20000-1, persyaratan sistem
   manajemen layanan TI, ruang lingkup, proses audit, manfaat, dan persiapan
   organisasi.
-pubDate: 2026-12-15T00:00:00Z
+pubDate: "2026-12-15T00:00:00Z"
 draft: false
 categoryIds:
   - information-security-and-it

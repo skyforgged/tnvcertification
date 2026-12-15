@@ -2,8 +2,8 @@
 title: "Sertifikasi IATF 16949"
 intro: "Sertifikasi IATF 16949 adalah penilaian kesesuaian sistem manajemen mutu organisasi manufaktur otomotif terhadap standar IATF 16949:2016, ISO 9001:2015, serta ketentuan skema dan persyaratan pelanggan yang relevan."
 metaDescription: "Pahami cakupan, kelayakan pemasok, persyaratan, core tools, tahapan audit, Rules edisi keenam, dan pembaruan masa berlaku sertifikat IATF 16949."
-pubDate: "2026-12-10T00:00:00Z"
-updatedDate: "2026-12-10T00:00:00Z"
+pubDate: "2026-12-10T00:00:01Z"
+updatedDate: "2026-12-10T00:00:02Z"
 categoryIds:
   - "quality-management"
 featuredImage:

@@ -3,8 +3,8 @@ id: 112
 title: "Pelatihan Auditor Internal ISO 9001"
 intro: "Pelatihan Auditor Internal ISO 9001 adalah program auditor internal yang membahas ruang lingkup audit, tahapan pemeriksaan, dan administrasi sertifikasi untuk sistem manajemen mutu ISO 9001."
 metaDescription: "Auditor internal sistem manajemen mutu ISO 9001: ruang lingkup audit, tahapan pemeriksaan, dan administrasi sertifikasi organisasi."
-pubDate: "2026-11-23T00:00:00Z"
-updatedDate: "2026-11-23T00:00:00Z"
+pubDate: "2026-11-23T00:00:34Z"
+updatedDate: "2026-11-23T00:00:35Z"
 draft: false
 featuredImage:
   src: "/images/illustrations/training-iso9001-2026.webp"
