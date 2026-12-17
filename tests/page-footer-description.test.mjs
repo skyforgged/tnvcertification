@@ -31,7 +31,11 @@ test("SiteFooter accepts a description prop and falls back to the localized site
   assert.match(source, /\{footerDescription\}/);
   assert.equal(
     siteSettings.ui.footerDescription.id,
-    "PT. Inti Prima Sertifikasi melayani jasa sertifikasi ISO dan penilaian kesesuaian sistem manajemen.",
+    "PT. Inti Prima Sertifikasi melayani jasa TNV Certification secara profesional dan kredibel.",
+  );
+  assert.equal(
+    siteSettings.ui.footerDescription.en,
+    "PT. Inti Prima Sertifikasi provides professional and credible TNV Certification services.",
   );
 });
 

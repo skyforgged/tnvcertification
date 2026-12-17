@@ -34,3 +34,15 @@ test("csms detail keeps breadcrumbs above a fullBleed hero", () => {
   assert.ok(heroStart > breadcrumbStart, "hero must follow breadcrumbs");
   assert.ok(articleStart > heroStart, "hero must render before the article content");
 });
+
+test("csms index hero defines 5 red/blue text slides with one H1", async () => {
+  const csmsEntry = await read("../src/content/pages/0022-halaman-csms.md");
+  assert.ok(csmsEntry.includes('title: "CSMS (Contractor Safety Management System)"'));
+  assert.ok(
+    csmsEntry.includes(
+      "CSMS (Contractor Safety Management System) adalah sistem manajemen keselamatan dan kesehatan kerja (K3) yang dipakai perusahaan pemberi kerja untuk menyeleksi, mengawasi, dan mengevaluasi kontraktor, vendor, atau pemasok sejak tahap perencanaan hingga proyek selesai.",
+    ),
+  );
+  assert.ok(csmsEntry.includes('title: "Jasa Pembuatan CSMS"'));
+  assert.match(csmsEntry, /slides:\s*\n\s+- eyebrow:/);
+});

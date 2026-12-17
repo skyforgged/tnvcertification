@@ -11,6 +11,7 @@ type PageBlockUnion = NonNullable<PageEntry["data"]["blocks"]>[number];
 export type PageBlock = PageBlockUnion;
 export type HeroBlock = Extract<PageBlockUnion, { type: "hero" }>;
 export type LinkGridBlock = Extract<PageBlockUnion, { type: "link-grid" }>;
+export type ContentSectionBlock = Extract<PageBlockUnion, { type: "content-section" }>;
 export type ListingBlock = Extract<PageBlockUnion, { type: "listing" }>;
 export type UpcomingSchedulesBlock = Extract<PageBlockUnion, { type: "upcoming-schedules" }>;
 export type ContactBlock = Extract<PageBlockUnion, { type: "contact" }>;

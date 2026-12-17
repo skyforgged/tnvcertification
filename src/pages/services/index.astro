@@ -3,7 +3,7 @@ import WidePageLayout from "../../layouts/WidePageLayout.astro";
 import PageHero from "../../components/page/PageHero.astro";
 import ListingSection from "../../components/page/ListingSection.astro";
 import ArticleCard from "../../components/ArticleCard.astro";
-import ServiceCard from "../../components/ServiceCard.astro";
+import ServiceBentoCatalog from "../../components/ServiceBentoCatalog.astro";
 import { getPublishedArticles, getServiceIndexArticles } from "../../data/articles";
 import { getPublishedServices, servicePath } from "../../data/services";
 import { getPageBlocks, getPageEntry, getPageHero, type ListingBlock } from "../../data/pages";
@@ -40,15 +40,17 @@ const structuredData = serviceIndexJsonLd(
   <div class="w-full">
     {listings.map((block) => block.source === "services" ? (
       <ListingSection block={block} hasItems={services.length > 0}>
-        <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((service) => (
-            <ServiceCard
-              title={service.data.title}
-              description={service.data.intro}
-              href={servicePath(service.data)}
-            />
-          ))}
-        </div>
+        <ServiceBentoCatalog
+          lang="id"
+          items={services.map((service) => ({
+            id: service.data.id,
+            translationKey: service.data.translationKey,
+            title: service.data.title,
+            description: service.data.intro,
+            href: servicePath(service.data),
+            category: service.data.category,
+          }))}
+        />
       </ListingSection>
     ) : block.source === "articles" ? (
       <ListingSection block={block} hasItems={articles.length > 0}>

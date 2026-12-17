@@ -20,5 +20,5 @@ test("shared chrome localizes site description and home links", () => {
   assert.match(footer, /siteSettings\.ui\.footerDescription\[ui\]/);
   assert.match(footer, /navigationHref\(primaryNavigation\[0\], lang\)/);
   assert.match(header, /navigationHref\(primaryNavigation\[0\], lang\)/);
-  assert.ok(site.includes("PT. Inti Prima Sertifikasi provides ISO certification and management-system conformity assessment services."));
+  assert.ok(site.includes("PT. Inti Prima Sertifikasi provides professional and credible TNV Certification services."));
 });

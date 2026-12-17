@@ -1,13 +1,20 @@
 ---
 import FeaturedImage from "./FeaturedImage.astro";
 import { organization, siteSettings } from "../site";
+interface HeroSlide {
+  eyebrow?: string;
+  title: string;
+  description: string;
+}
 interface Props {
   eyebrow?: string; title: string; description: string; image: string; imageAlt: string;
+  slides?: HeroSlide[];
   brandTitle?: string; brandDescription?: string;
   lang?: "id" | "en";
   imagePriority?: boolean; headingLevel?: 1 | 2; variant?: "default" | "home" | "services" | "csms" | "trainings" | "schedules" | "articles" | "about";
+  hasBreadcrumbOverlay?: boolean;
 }
-const { eyebrow, title, description, image, imageAlt, brandTitle, brandDescription, lang = "id", imagePriority = false, headingLevel = 1, variant = "default" } = Astro.props;
+const { eyebrow, title, description, slides, image, imageAlt, brandTitle, brandDescription, lang = "id", imagePriority = false, headingLevel = 1, variant = "default", hasBreadcrumbOverlay = false } = Astro.props;
 const HeadingTag = headingLevel === 2 ? "h2" : "h1";
 const isHome = variant === "home";
 const isServices = variant === "services";
@@ -18,17 +25,40 @@ const isArticles = variant === "articles";
 const isAbout = variant === "about";
 const isElevated = isHome || isServices || isCsms || isTrainings || isSchedules || isArticles || isAbout;
 const isBackgroundHero = isHome || isServices || isCsms || isTrainings || isSchedules || isArticles || isAbout;
+const hasSlides = Boolean(slides && slides.length > 0);
+const allSlides = hasSlides
+  ? [{ eyebrow, title, description, isPrimary: true }, ...(slides ?? []).map((slide) => ({ ...slide, isPrimary: false }))]
+  : [];
+const heroHeadingClass = `font-semibold ${
+  isHome ? "max-w-[32ch] text-brand-deepblue text-[1.6rem] leading-[1.22] tracking-[-0.03em] sm:text-[2.05rem] lg:text-[2.45rem]"
+  : isServices || isCsms || isTrainings || isSchedules || isArticles || isAbout ? "max-w-[16ch] text-white text-[2.65rem] leading-[1.06] tracking-[-0.045em] sm:text-5xl lg:text-[3.8rem]"
+  : "max-w-3xl text-ink text-3xl leading-[1.12] tracking-tight sm:text-4xl lg:text-5xl"
+}`;
+const heroDescriptionClass = isHome
+  ? "mt-3.5 max-w-[38rem] text-ink-muted text-sm leading-[1.75] sm:text-base"
+  : isElevated
+    ? "mt-6 max-w-[42rem] text-blue-100/90 text-base leading-[1.8] sm:text-lg"
+    : "mt-5 max-w-2xl text-ink-muted text-base leading-relaxed sm:text-lg";
+const heroSlideHeadingClass = isHome
+  ? "font-bold max-w-[20ch] text-brand-red text-[2.5rem] leading-[1.06] tracking-[-0.04em] sm:text-5xl lg:text-[3.75rem]"
+  : "font-semibold max-w-[22ch] text-brand-red text-[2.4rem] leading-[1.08] tracking-[-0.04em] sm:text-5xl lg:text-[3.5rem]";
+const heroSlideDescriptionClass = "mt-5 max-w-[40rem] font-medium text-brand-deepblue text-base leading-[1.78] sm:text-lg";
+const heroSlideEyebrowClass = "mb-5 inline-flex items-center gap-2 text-[0.7rem] tracking-[0.18em] text-brand-deepblue sm:text-xs";
+const sliderLabels = lang === "en"
+  ? { region: "Highlighted certification topics", prev: "Previous slide", next: "Next slide", goTo: "Slide" }
+  : { region: "Sorotan topik sertifikasi", prev: "Slide sebelumnya", next: "Slide berikutnya", goTo: "Slide" };
 ---
 <section data-main-menu-hero class:list={[
   "grid w-full items-center border-b",
   isElevated
-    ? "relative isolate overflow-hidden border-brand-deepblue bg-[#102b55] py-9 shadow-[0_24px_60px_-42px_rgba(16,43,85,0.7)] sm:py-12 lg:h-[47.5rem] lg:min-h-[47.5rem] lg:py-14"
-    : "border-border py-8 sm:py-12 lg:py-16"
+    ? "relative isolate overflow-hidden border-brand-deepblue bg-brand-navy py-9 shadow-[0_24px_60px_-42px_rgba(4,50,89,0.7)] sm:py-12 lg:h-[47.5rem] lg:min-h-[47.5rem] lg:py-14"
+    : "border-border py-8 sm:py-12 lg:py-16",
+  hasBreadcrumbOverlay && "pt-24 sm:pt-24 lg:pt-14",
 ]} aria-labelledby="main-menu-hero-title">
-  {isBackgroundHero && <img data-page-image src={image} alt={imageAlt} width="1672" height="941" loading={imagePriority ? "eager" : "lazy"} decoding="async" fetchpriority={imagePriority ? "high" : "auto"} class="absolute inset-0 h-full w-full object-cover object-center" />}
-  {isBackgroundHero && <div aria-hidden="true" class="absolute inset-0 bg-brand-deepblue/15"></div>}
-  {isElevated && <div aria-hidden="true" class="pointer-events-none absolute -left-28 -top-20 -z-10 h-96 w-96 rounded-full bg-brand-blue/25 blur-3xl"></div>}
-  {isElevated && <div aria-hidden="true" class="pointer-events-none absolute -bottom-40 right-[28%] -z-10 h-80 w-80 rounded-full bg-brand-orange/10 blur-3xl"></div>}
+  {isBackgroundHero && <img data-page-image data-parallax={isHome ? "0.16" : undefined} src={image} alt={imageAlt} width="1672" height="941" loading={imagePriority ? "eager" : "lazy"} decoding="async" fetchpriority={imagePriority ? "high" : "auto"} class="absolute inset-0 h-full w-full object-cover object-center" />}
+  {isBackgroundHero && <div aria-hidden="true" class:list={["absolute inset-0", isHome ? "bg-gradient-to-r from-white/95 via-white/84 to-white/10 sm:via-white/78 sm:to-transparent" : hasSlides ? "bg-gradient-to-r from-white/75 via-white/45 to-transparent" : "bg-brand-deepblue/15"]}></div>}
+  {isElevated && !isHome && <div aria-hidden="true" class="pointer-events-none absolute -left-28 -top-20 -z-10 h-96 w-96 rounded-full bg-brand-blue/25 blur-3xl"></div>}
+  {isElevated && !isHome && <div aria-hidden="true" class="pointer-events-none absolute -bottom-40 right-[28%] -z-10 h-80 w-80 rounded-full bg-brand-red/10 blur-3xl"></div>}
   <div class:list={[
     "relative z-10 grid w-full items-center",
     isElevated
@@ -37,21 +67,108 @@ const isBackgroundHero = isHome || isServices || isCsms || isTrainings || isSche
         : "mx-auto max-w-[var(--content-wide)] gap-9 px-[var(--page-gutter)] sm:gap-12 lg:grid-cols-[minmax(0,1.02fr)_minmax(360px,0.98fr)] lg:gap-14"
       : "gap-8 sm:gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(320px,0.95fr)] lg:gap-14"
   ]}>
-    <div class="relative z-10 max-w-3xl">
-      {isHome && brandTitle && <div class="mb-8 grid w-full gap-5 border-b border-white/25 bg-white/65 px-5 py-5 shadow-sm backdrop-blur-sm sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:items-end sm:gap-10 sm:px-7 sm:py-6">
-        <h1 id="home-brand-title" class="text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">{brandTitle}</h1>
-        {brandDescription && <p class="description font-medium text-sm leading-relaxed text-ink-muted sm:text-base">{brandDescription}</p>}
-      </div>}
-      {eyebrow && <p class:list={["font-semibold uppercase", isElevated ? "mb-5 inline-flex items-center gap-2 text-[0.7rem] tracking-[0.18em] text-blue-100 sm:text-xs" : "mb-4 text-xs tracking-[0.14em] text-brand-deepblue sm:text-sm"]}>
-        {isElevated && <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-brand-orange"></span>}{eyebrow}
-      </p>}
-      <HeadingTag id="main-menu-hero-title" class:list={["font-semibold", isHome ? "max-w-[32ch] text-white text-[2.45rem] leading-[1.08] tracking-[-0.045em] sm:text-5xl lg:text-[3.65rem]" : isServices || isCsms || isTrainings || isSchedules || isArticles || isAbout ? "max-w-[13ch] text-white text-[2.65rem] leading-[1.06] tracking-[-0.045em] sm:text-5xl lg:text-[3.8rem]" : "max-w-3xl text-ink text-3xl leading-[1.12] tracking-tight sm:text-4xl lg:text-5xl"]}>{title}</HeadingTag>
-      <p class:list={[isElevated ? "mt-6 max-w-[42rem] text-blue-100/90 text-base leading-[1.8] sm:text-lg" : "mt-5 max-w-2xl text-ink-muted text-base leading-relaxed sm:text-lg"]}>{description}</p>
-      {isElevated && <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"><slot name="actions" /></div>}
-      {isHome && <p class="mt-7 flex items-center gap-3 text-xs font-medium tracking-wide text-blue-100/75"><span aria-hidden="true" class="h-px w-8 bg-brand-orange"></span>{organization.name} · {siteSettings.tagline}</p>}
+    <div class:list={["relative z-10", isHome ? "max-w-[40rem]" : "max-w-3xl"]}>
+      {isHome && brandTitle && !hasSlides && (
+        <div class="hero-enter mb-6 border-b border-brand-deepblue/20 pb-6" style="--enter-delay: 0ms;">
+          {eyebrow && (
+            <p class="mb-3 inline-flex items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-brand-deepblue sm:text-xs">
+              <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-brand-red"></span>
+              {eyebrow}
+            </p>
+          )}
+          <h1 id="home-brand-title" class="text-4xl font-bold leading-[1.05] tracking-[-0.04em] text-brand-red sm:text-5xl lg:text-[3.65rem]">{brandTitle}</h1>
+          {brandDescription && <p class="mt-3.5 max-w-[38rem] text-base font-medium leading-[1.7] text-ink sm:text-lg">{brandDescription}</p>}
+        </div>
+      )}
+      {hasSlides ? (
+        <div data-hero-text-slider role="region" aria-roledescription="carousel" aria-label={sliderLabels.region} class="hero-enter" style="--enter-delay: 40ms;">
+          <div class="grid">
+            {allSlides.map((slide, index) => (
+              <div
+                data-hero-slide
+                data-active={index === 0 ? "true" : "false"}
+                aria-hidden={index === 0 ? undefined : "true"}
+                class="hero-slide col-start-1 row-start-1"
+              >
+                {slide.eyebrow && (
+                  <p class:list={["font-semibold uppercase", heroSlideEyebrowClass]}>
+                    <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-brand-red"></span>
+                    {slide.eyebrow}
+                  </p>
+                )}
+                {slide.isPrimary
+                  ? <HeadingTag id="main-menu-hero-title" class={heroSlideHeadingClass}>{slide.title}</HeadingTag>
+                  : <h2 class={heroSlideHeadingClass}>{slide.title}</h2>
+                }
+                <p class={heroSlideDescriptionClass}>{slide.description}</p>
+              </div>
+            ))}
+          </div>
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <div class="flex items-center gap-1.5">
+              <button
+                type="button"
+                data-hero-slide-prev
+                aria-label={sliderLabels.prev}
+                class="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-control)] border border-brand-deepblue/35 bg-white text-sm font-semibold text-brand-deepblue transition-colors hover:border-brand-deepblue hover:bg-brand-deepblue hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+              >
+                <span aria-hidden="true">←</span>
+              </button>
+              <button
+                type="button"
+                data-hero-slide-next
+                aria-label={sliderLabels.next}
+                class="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-control)] border border-brand-deepblue/35 bg-white text-sm font-semibold text-brand-deepblue transition-colors hover:border-brand-deepblue hover:bg-brand-deepblue hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+              >
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div class="flex items-center gap-2" role="group" aria-label={sliderLabels.region}>
+              {allSlides.map((slide, index) => (
+                <button
+                  type="button"
+                  data-hero-slide-dot={index}
+                  aria-pressed={index === 0 ? "true" : "false"}
+                  aria-label={`${sliderLabels.goTo} ${index + 1}: ${slide.title}`}
+                  class="hero-slide-dot inline-flex h-10 items-center px-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+                >
+                  <span aria-hidden="true" class="hero-slide-dot-bar block h-1.5 rounded-full transition-all duration-300"></span>
+                </button>
+              ))}
+            </div>
+            <span data-hero-slide-counter class="ml-1 font-mono text-xs font-semibold tracking-wider text-brand-deepblue">
+              01 / {String(allSlides.length).padStart(2, "0")}
+            </span>
+          </div>
+        </div>
+      ) : (
+        <>
+          {!isHome && eyebrow && <p class:list={["hero-enter font-semibold uppercase", isElevated ? "mb-5 inline-flex items-center gap-2 text-[0.7rem] tracking-[0.18em] text-blue-100 sm:text-xs" : "mb-4 text-xs tracking-[0.14em] text-brand-deepblue sm:text-sm"]} style="--enter-delay: 40ms;">
+            {isElevated && <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-brand-red"></span>}{eyebrow}
+          </p>}
+          <HeadingTag id="main-menu-hero-title" class:list={["hero-enter", heroHeadingClass]} style="--enter-delay: 90ms;">{title}</HeadingTag>
+          <p class:list={["hero-enter", heroDescriptionClass]} style="--enter-delay: 150ms;">{description}</p>
+        </>
+      )}
+      {isElevated && <div class="hero-enter mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center" style="--enter-delay: 210ms;"><slot name="actions" /></div>}
+      {isHome && (
+        <div class="hero-enter mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium tracking-wide text-ink-muted sm:text-sm" style="--enter-delay: 260ms;">
+          <span aria-hidden="true" class="h-0.5 w-7 bg-brand-red"></span>
+          <span class="font-semibold text-ink">{organization.name}</span>
+          <span aria-hidden="true" class="text-border-strong">·</span>
+          <span class="sr-only">{siteSettings.ui.heroRotator[lang].join(" — ")}</span>
+          <span aria-hidden="true" class="text-rotator font-semibold text-brand-deepblue">
+            <span class="text-rotator-track">
+              {[...siteSettings.ui.heroRotator[lang], siteSettings.ui.heroRotator[lang][0]].map((line) => (
+                <span class="text-rotator-item">{line}</span>
+              ))}
+            </span>
+          </span>
+        </div>
+      )}
     </div>
     {!isBackgroundHero && <div class:list={["relative mx-auto w-full", isElevated ? "max-w-[38rem] lg:ml-auto" : ""]}>
-      {isElevated && <div aria-hidden="true" class="absolute -right-4 -top-4 h-24 w-24 border-r-2 border-t-2 border-brand-orange sm:-right-5 sm:-top-5 sm:h-32 sm:w-32"></div>}
+      {isElevated && <div aria-hidden="true" class="absolute -right-4 -top-4 h-24 w-24 border-r-2 border-t-2 border-brand-red sm:-right-5 sm:-top-5 sm:h-32 sm:w-32"></div>}
       <div class:list={["relative z-10", isElevated ? "overflow-hidden rounded-[1.15rem] border border-white/20 bg-white/10 p-2 shadow-[0_24px_70px_-34px_rgba(0,0,0,0.6)] backdrop-blur-sm sm:rounded-[1.5rem] sm:p-3" : ""]}>
         <FeaturedImage src={image} alt={imageAlt} width={1200} height={900} aspect="fourThree" priority={imagePriority} class={isElevated ? "rounded-[0.85rem] border-0 sm:rounded-[1.1rem]" : "relative w-full"} />
       </div>
@@ -60,7 +177,96 @@ const isBackgroundHero = isHome || isServices || isCsms || isTrainings || isSche
   </div>
 </section>
 {isElevated && <div class="border-y border-brand-deepblue/80 bg-brand-deepblue text-white">
-  <div class="mx-auto grid max-w-[var(--content-wide)] grid-cols-2 px-[var(--page-gutter)] sm:grid-cols-4">
-    {siteSettings.ui.heroStrip[lang].map((item, index) => <div class:list={["flex min-h-14 items-center justify-center px-3 py-3 text-center text-xs font-semibold uppercase tracking-[0.12em] sm:min-h-16 sm:text-sm", index > 0 && "border-l border-white/20"]}>{item}</div>)}
+  <div class="hero-marquee mx-auto max-w-[var(--content-wide)] px-[var(--page-gutter)] py-3.5 sm:py-4">
+    <div class="hero-marquee-inner">
+      <ul class="hero-marquee-track text-xs font-semibold uppercase tracking-[0.12em] sm:text-sm">
+        {siteSettings.ui.heroStrip[lang].map((item) => (
+          <li class="flex shrink-0 items-center gap-4 whitespace-nowrap">
+            <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-brand-red"></span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+      <ul aria-hidden="true" class="hero-marquee-track text-xs font-semibold uppercase tracking-[0.12em] sm:text-sm">
+        {siteSettings.ui.heroStrip[lang].map((item) => (
+          <li class="flex shrink-0 items-center gap-4 whitespace-nowrap">
+            <span class="h-1.5 w-1.5 rounded-full bg-brand-red"></span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   </div>
 </div>}
+{hasSlides && (
+  <script is:inline>
+    (() => {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      for (const root of document.querySelectorAll("[data-hero-text-slider]")) {
+        const slides = Array.from(root.querySelectorAll("[data-hero-slide]"));
+        const dots = Array.from(root.querySelectorAll("[data-hero-slide-dot]"));
+        const counter = root.querySelector("[data-hero-slide-counter]");
+        const prevBtn = root.querySelector("[data-hero-slide-prev]");
+        const nextBtn = root.querySelector("[data-hero-slide-next]");
+        if (slides.length < 2) continue;
+
+        let active = 0;
+        let timer = null;
+        const pad = (n) => String(n).padStart(2, "0");
+
+        const render = (nextIndex) => {
+          active = (nextIndex + slides.length) % slides.length;
+          slides.forEach((slide, i) => {
+            const isCurrent = i === active;
+            slide.setAttribute("data-active", isCurrent ? "true" : "false");
+            if (isCurrent) slide.removeAttribute("aria-hidden");
+            else slide.setAttribute("aria-hidden", "true");
+          });
+          dots.forEach((dot, i) => {
+            dot.setAttribute("aria-pressed", i === active ? "true" : "false");
+          });
+          if (counter) counter.textContent = `${pad(active + 1)} / ${pad(slides.length)}`;
+        };
+
+        const stop = () => {
+          if (timer !== null) {
+            window.clearInterval(timer);
+            timer = null;
+          }
+        };
+
+        const start = () => {
+          if (reducedMotion || timer !== null) return;
+          timer = window.setInterval(() => render(active + 1), 6000);
+        };
+
+        prevBtn?.addEventListener("click", () => {
+          stop();
+          render(active - 1);
+          start();
+        });
+        nextBtn?.addEventListener("click", () => {
+          stop();
+          render(active + 1);
+          start();
+        });
+        dots.forEach((dot, i) => {
+          dot.addEventListener("click", () => {
+            stop();
+            render(i);
+            start();
+          });
+        });
+
+        root.addEventListener("mouseenter", stop);
+        root.addEventListener("mouseleave", start);
+        root.addEventListener("focusin", stop);
+        root.addEventListener("focusout", (event) => {
+          if (!root.contains(event.relatedTarget)) start();
+        });
+
+        start();
+      }
+    })();
+  </script>
+)}

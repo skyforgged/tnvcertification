@@ -34,3 +34,21 @@ test("training detail keeps breadcrumbs above a fullBleed hero", () => {
   assert.ok(heroStart > breadcrumbStart, "hero must follow breadcrumbs");
   assert.ok(articleStart > heroStart, "hero must render before the article content");
 });
+
+test("trainings index hero defines 6 text slides with one H1", async () => {
+  const trainingsEntry = await read("../src/content/pages/0023-halaman-trainings.md");
+  assert.ok(
+    trainingsEntry.includes(
+      "Pelatihan ISO adalah program edukasi atau pembekalan yang mengajarkan konsep, persyaratan, cara penerapan, dan evaluasi standar dari Organisasi Internasional untuk Standardisasi (ISO) kepada individu maupun tim perusahaan.",
+    ),
+  );
+  for (const title of [
+    "Awareness / Foundation",
+    "Implementation",
+    "Internal Auditor",
+    "Lead Auditor",
+    "Integrated Management System (IMS)",
+  ]) {
+    assert.ok(trainingsEntry.includes(`title: "${title}"`), `missing slide ${title}`);
+  }
+});

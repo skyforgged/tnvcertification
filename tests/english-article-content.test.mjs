@@ -178,8 +178,8 @@ test("built article pages are real, localized, and reciprocally linked", () => {
     assert.doesNotMatch(enHtml, /http-equiv=["']refresh["']/i);
 
     const expected = [
-      { lang: "en", href: `https://tnv-certification.com/en/articles/${slug}/` },
-      { lang: "id", href: `https://tnv-certification.com/articles/${slug}/` },
+      { lang: "en", href: `https://www.tnv-certification.com/en/articles/${slug}/` },
+      { lang: "id", href: `https://www.tnv-certification.com/articles/${slug}/` },
     ];
     assert.deepEqual(alternateLinks(enHtml), expected);
     assert.deepEqual(alternateLinks(idHtml), expected);

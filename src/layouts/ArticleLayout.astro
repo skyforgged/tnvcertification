@@ -41,12 +41,14 @@ const dateFormatter = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "id-ID",
 ---
 <Layout title={title} description={description} lang={lang} canonical={canonical} ogImage={ogImage} alternates={alternates} structuredData={structuredData} footerDescription={footerDescription}>
   <Fragment slot="fullBleed">
-    <div class="mx-auto w-full max-w-[var(--container-landing)] px-[var(--page-gutter)] pt-8 sm:pt-10 lg:pt-12">
-      <div class="mx-auto w-full max-w-[var(--container-reading)]">
-        <Breadcrumbs items={breadcrumbs} lang={lang === "en" ? "en" : "id"} />
+    <div class="relative">
+      <div class="pointer-events-none absolute inset-x-0 top-0 z-20 mx-auto w-full max-w-[var(--content-wide)] px-[var(--page-gutter)] pt-4 sm:pt-6 lg:pt-8">
+        <div class="pointer-events-auto">
+          <Breadcrumbs items={breadcrumbs} lang={lang === "en" ? "en" : "id"} variant="overlay" />
+        </div>
       </div>
+      {hero && <PageHero block={{ ...hero, image: fallbackImage.src, imageAlt: fallbackImage.alt }} fallbackImage={fallbackImage} hasBreadcrumbOverlay isArticles />}
     </div>
-    {hero && <PageHero block={{ ...hero, image: fallbackImage.src, imageAlt: fallbackImage.alt }} fallbackImage={fallbackImage} isArticles />}
   </Fragment>
   <Container as="article" variant="reading" gutter={false}>
     <p class="text-sm text-ink-subtle"><time datetime={date.toISOString().slice(0, 10)}>{dateFormatter.format(date)}</time></p>

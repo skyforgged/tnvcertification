@@ -1,0 +1,204 @@
+---
+import {
+  groupServicesForBento,
+  type BentoSurface,
+  type GroupedServiceItem,
+} from "../lib/service-groups";
+import type { ServiceLang } from "../lib/service-routing";
+
+interface Props {
+  items: GroupedServiceItem[];
+  lang: ServiceLang;
+}
+
+const { items, lang } = Astro.props;
+const groups = groupServicesForBento(items, lang);
+const ui =
+  lang === "en"
+    ? {
+        navLabel: "Service groups",
+        unit: "services",
+        cta: "Explore service",
+        fallbackCategory: "Certification",
+      }
+    : {
+        navLabel: "Kelompok layanan",
+        unit: "layanan",
+        cta: "Pelajari layanan",
+        fallbackCategory: "Layanan",
+      };
+
+const featuredCardTheme: Record<
+  BentoSurface,
+  { card: string; badge: string; heading: string; body: string; cta: string; focus: string }
+> = {
+  navy: {
+    card: "border-brand-deepblue bg-brand-deepblue text-white hover:border-brand-red hover:shadow-lg",
+    badge: "text-blue-100",
+    heading: "text-white group-hover:text-blue-100",
+    body: "text-blue-100/90",
+    cta: "text-white",
+    focus: "focus-visible:outline-white",
+  },
+  mint: {
+    card: "border-block-mint-line bg-block-mint hover:border-brand-deepblue hover:shadow-md",
+    badge: "text-block-mint-heading",
+    heading: "text-block-mint-heading group-hover:text-brand-deepblue",
+    body: "text-block-mint-body",
+    cta: "text-block-mint-heading",
+    focus: "focus-visible:outline-brand-blue",
+  },
+  blue: {
+    card: "border-brand-navy bg-brand-navy text-white hover:border-brand-red hover:shadow-lg",
+    badge: "text-blue-100",
+    heading: "text-white group-hover:text-blue-100",
+    body: "text-blue-100/90",
+    cta: "text-white",
+    focus: "focus-visible:outline-white",
+  },
+  cream: {
+    card: "border-block-cream-line bg-block-cream hover:border-brand-deepblue hover:shadow-md",
+    badge: "text-block-cream-heading",
+    heading: "text-block-cream-heading group-hover:text-brand-deepblue",
+    body: "text-block-cream-body",
+    cta: "text-block-cream-heading",
+    focus: "focus-visible:outline-brand-blue",
+  },
+  coral: {
+    card: "border-block-coral-line bg-block-coral hover:border-brand-red hover:shadow-md",
+    badge: "text-block-coral-heading",
+    heading: "text-block-coral-heading group-hover:text-brand-red",
+    body: "text-block-coral-body",
+    cta: "text-block-coral-heading",
+    focus: "focus-visible:outline-brand-blue",
+  },
+};
+
+const spanClassFor = (total: number, index: number) => {
+  if (total === 2) return "";
+  if (total === 4) {
+    if (index === 0 || index === 3) return "md:col-span-2 lg:col-span-2";
+    return "";
+  }
+  if (index === 0) return "md:col-span-2 lg:col-span-2";
+  return "";
+};
+
+const gridClassFor = (total: number) =>
+  total === 2
+    ? "mt-6 grid gap-5 md:grid-cols-2"
+    : "mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3";
+---
+
+<div data-service-bento-catalog class="space-y-14 sm:space-y-16">
+  <nav aria-label={ui.navLabel} class="flex flex-wrap items-center gap-2.5 border-y border-border py-4">
+    {groups.map((group, groupIndex) => (
+      <a
+        href={`#${group.id}`}
+        class="inline-flex min-h-10 items-center gap-2 rounded-[var(--radius-control)] border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-ink transition-all duration-200 hover:border-brand-blue hover:bg-block-blue/50 hover:text-brand-deepblue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue sm:text-sm"
+      >
+        <span class="font-mono text-xs text-brand-red">{String(groupIndex + 1).padStart(2, "0")}</span>
+        <span>{group.title}</span>
+        <span class="rounded bg-surface-inset px-1.5 py-0.5 text-[0.7rem] font-bold text-ink-muted">{group.items.length}</span>
+      </a>
+    ))}
+  </nav>
+
+  {groups.map((group, groupIndex) => {
+    const featured = featuredCardTheme[group.surface];
+    return (
+      <div id={group.id} data-bento-group={group.id} data-reveal class="scroll-mt-24">
+        <div class="flex flex-col gap-2 border-b border-border pb-4 sm:flex-row sm:items-end sm:justify-between">
+          <div class="max-w-3xl">
+            <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-deepblue">
+              <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-brand-red"></span>
+              <span>{String(groupIndex + 1).padStart(2, "0")} · {group.items.length} {ui.unit}</span>
+            </p>
+            <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{group.title}</h2>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">{group.description}</p>
+          </div>
+        </div>
+
+        <div class={gridClassFor(group.items.length)}>
+          {group.items.map((item, itemIndex) => {
+            const isFeatured = itemIndex === 0;
+            const isSecondaryWide = group.items.length === 4 && itemIndex === 3;
+            const spanClass = spanClassFor(group.items.length, itemIndex);
+            return (
+              <article
+                class:list={[
+                  "group relative flex h-full flex-col rounded-[var(--radius-panel)] border p-6 transition-all duration-200 hover:-translate-y-0.5 sm:p-7",
+                  spanClass,
+                  isFeatured
+                    ? featured.card
+                    : isSecondaryWide
+                      ? "border-block-blue-line bg-block-blue/65 hover:border-brand-blue hover:shadow-md"
+                      : "border-border bg-surface hover:border-brand-blue hover:shadow-md",
+                ]}
+              >
+                <div class="flex items-center justify-between gap-3">
+                  <p
+                    class:list={[
+                      "text-[0.7rem] font-bold uppercase tracking-[0.14em]",
+                      isFeatured ? featured.badge : "text-brand-deepblue",
+                    ]}
+                  >
+                    {item.category ?? ui.fallbackCategory}
+                  </p>
+                  <span
+                    aria-hidden="true"
+                    class:list={[
+                      "font-mono text-xs font-semibold opacity-65",
+                      isFeatured ? featured.badge : "text-ink-subtle",
+                    ]}
+                  >
+                    {String(itemIndex + 1).padStart(2, "0")}
+                  </span>
+                </div>
+
+                <h3
+                  class:list={[
+                    "mt-3 font-semibold leading-snug tracking-tight transition-colors",
+                    isFeatured ? "text-xl sm:text-2xl" : "text-lg sm:text-xl",
+                    isFeatured ? featured.heading : "text-ink group-hover:text-brand-deepblue",
+                  ]}
+                >
+                  <a
+                    href={item.href}
+                    class:list={[
+                      "rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2",
+                      isFeatured ? featured.focus : "focus-visible:outline-brand-blue",
+                    ]}
+                  >
+                    {item.title}
+                  </a>
+                </h3>
+
+                <p
+                  class:list={[
+                    "mt-3 text-sm leading-relaxed",
+                    isFeatured && "max-w-2xl sm:text-base",
+                    isFeatured ? featured.body : "text-ink-muted",
+                  ]}
+                >
+                  {item.description}
+                </p>
+
+                <a
+                  href={item.href}
+                  class:list={[
+                    "mt-auto inline-flex min-h-11 items-center gap-2 self-start pt-5 text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2",
+                    isFeatured ? [featured.cta, featured.focus] : "text-brand-deepblue hover:text-brand-blue focus-visible:outline-brand-blue",
+                  ]}
+                >
+                  <span>{ui.cta}</span>
+                  <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+                </a>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    );
+  })}
+</div>

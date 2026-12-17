@@ -32,6 +32,7 @@ const title = `${hero?.title ?? entry.data.title} — Halaman ${page}`;
 <ScheduleArchiveLayout
   title={title}
   description={hero?.description ?? entry.data.intro}
+  slides={hero?.slides}
   canonical={`/schedules/page/${page}/`}
   alternates={schedulePageAlternates(page)}
   lang={entry.data.lang}

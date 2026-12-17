@@ -2,11 +2,13 @@
 import Layout from "./Layout.astro";
 import MainMenuHero from "../components/MainMenuHero.astro";
 import Container from "../components/Container.astro";
+import type { HeroBlock } from "../data/pages";
 import type { SeoAlternate } from "../lib/seo";
 
 interface Props {
   title: string;
   description: string;
+  slides?: HeroBlock["slides"];
   canonical: string;
   alternates?: SeoAlternate[];
   image: string;
@@ -18,6 +20,7 @@ interface Props {
 const {
   title,
   description,
+  slides,
   canonical,
   alternates,
   image,
@@ -40,6 +43,7 @@ const {
       eyebrow={eyebrow}
       title={title}
       description={description}
+      slides={slides}
       image={image}
       imageAlt={imageAlt}
       variant="schedules"

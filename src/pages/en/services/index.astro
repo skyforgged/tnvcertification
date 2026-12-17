@@ -1,7 +1,7 @@
 ---
 import WidePageLayout from "../../../layouts/WidePageLayout.astro";
 import MainMenuHero from "../../../components/MainMenuHero.astro";
-import ServiceCard from "../../../components/ServiceCard.astro";
+import ServiceBentoCatalog from "../../../components/ServiceBentoCatalog.astro";
 import Section from "../../../components/Section.astro";
 import { getPublishedServices, serviceIndexPath, servicePath } from "../../../data/services";
 import { siteSettings } from "../../../site";
@@ -31,14 +31,18 @@ const structuredData = serviceIndexJsonLd(
       variant="services"
     />
     {services.length > 0 ? (
-      <Section spacing="default" class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {services.map((service) => (
-          <ServiceCard
-            title={service.data.title}
-            description={service.data.intro}
-            href={servicePath(service.data)}
-          />
-        ))}
+      <Section id="daftar-layanan" spacing="default">
+        <ServiceBentoCatalog
+          lang="en"
+          items={services.map((service) => ({
+            id: service.data.id,
+            translationKey: service.data.translationKey,
+            title: service.data.title,
+            description: service.data.intro,
+            href: servicePath(service.data),
+            category: service.data.category,
+          }))}
+        />
       </Section>
     ) : <Section spacing="default"><p>Service information will be available soon.</p></Section>}
   </div>

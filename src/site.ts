@@ -2,7 +2,7 @@
  * PT. Inti Prima Sertifikasi — single source of truth for company identity
  * and shared site settings. Company-wide data must not be hardcoded elsewhere.
  */
-const SITE_URL = "https://tnv-certification.com";
+const SITE_URL = "https://www.tnv-certification.com";
 
 export const organization = {
   id: "organization",
@@ -114,8 +114,23 @@ export const siteSettings = {
     logoHome: { id: "beranda", en: "home" },
     backToTop: { id: "Kembali ke atas ↑", en: "Back to top ↑" },
     footerDescription: {
-      id: "PT. Inti Prima Sertifikasi melayani jasa sertifikasi ISO dan penilaian kesesuaian sistem manajemen.",
-      en: "PT. Inti Prima Sertifikasi provides ISO certification and management-system conformity assessment services.",
+      id: "PT. Inti Prima Sertifikasi melayani jasa TNV Certification secara profesional dan kredibel.",
+      en: "PT. Inti Prima Sertifikasi provides professional and credible TNV Certification services.",
+    },
+    serviceSlider: {
+      region: {
+        id: "Sorotan 5 layanan sertifikasi pilihan",
+        en: "Featured 5 certification services",
+      },
+      prev: { id: "Layanan sebelumnya", en: "Previous service" },
+      next: { id: "Layanan berikutnya", en: "Next service" },
+      shuffle: { id: "Acak 5 layanan lain", en: "Shuffle 5 services" },
+      detailCta: { id: "Pelajari skema ini", en: "Explore this scheme" },
+      goTo: { id: "Pilih layanan", en: "Select service" },
+      shuffledStatus: {
+        id: "5 layanan pilihan baru ditampilkan.",
+        en: "5 new featured services loaded.",
+      },
     },
     heroActions: {
       whatsapp: {
@@ -126,8 +141,44 @@ export const siteSettings = {
       viewServiceList: { id: "Lihat daftar layanan", en: "View service list" },
     },
     heroStrip: {
-      id: ["Sertifikasi", "Audit", "Penilaian Kesesuaian", "Informasi Standar"],
-      en: ["Certification", "Auditing", "Conformity Assessment", "Standards Information"],
+      id: [
+        "Sertifikasi ISO 9001",
+        "ISO 14001",
+        "ISO 45001",
+        "ISO/IEC 27001",
+        "IATF 16949",
+        "ISO 22000 & FSSC 22000",
+        "ISO 37001",
+        "CSMS",
+        "Audit & Penilaian Kesesuaian",
+        "Pelatihan Auditor Internal",
+      ],
+      en: [
+        "ISO 9001 Certification",
+        "ISO 14001",
+        "ISO 45001",
+        "ISO/IEC 27001",
+        "IATF 16949",
+        "ISO 22000 & FSSC 22000",
+        "ISO 37001",
+        "CSMS",
+        "Auditing & Conformity Assessment",
+        "Internal Auditor Training",
+      ],
+    },
+    heroRotator: {
+      id: [
+        "Proses audit independen dan terstruktur",
+        "Standar manajemen diakui lintas industri",
+        "Informasi persyaratan yang jelas dan akurat",
+        "Komitmen kredibilitas penilaian kesesuaian",
+      ],
+      en: [
+        "Independent and structured audit process",
+        "Management standards across industries",
+        "Clear and accurate certification requirements",
+        "Credible conformity assessment commitment",
+      ],
     },
   },
   footer: {

@@ -18,7 +18,7 @@ const dateFormatter = new Intl.DateTimeFormat(article.lang === "en" ? "en-US" : 
 const articleLabel = article.lang === "en" ? "Article" : "Artikel";
 ---
 
-<article class="group flex h-full flex-col border-t border-border pt-5">
+<article class="group flex h-full flex-col border-t border-border pt-5 transition-colors duration-200 hover:border-brand-blue">
   <figure class="overflow-hidden rounded-[var(--radius-panel)] bg-surface-muted">
     <img
       src={article.featuredImage.src}
@@ -27,7 +27,7 @@ const articleLabel = article.lang === "en" ? "Article" : "Artikel";
       height="675"
       loading="lazy"
       decoding="async"
-      class="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+      class="aspect-video w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
     />
   </figure>
   <p class="mt-4 flex flex-wrap items-center gap-x-2 text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">

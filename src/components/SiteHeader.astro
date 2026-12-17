@@ -20,7 +20,7 @@ const isCurrent = (href: string) => {
 ---
 <header class="border-b border-brand-deepblue/80 bg-brand-deepblue">
   <div class="mx-auto flex max-w-[var(--content-wide)] flex-col gap-4 px-[var(--page-gutter)] py-4 md:flex-row md:items-center md:justify-between">
-    <a href={navigationHref(primaryNavigation[0], lang)} class="group flex items-center gap-3 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-yellow" aria-label={`${organization.name} — ${siteSettings.ui.logoHome[ui]}`}>
+    <a href={navigationHref(primaryNavigation[0], lang)} class="group flex items-center gap-3 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" aria-label={`${organization.name} — ${siteSettings.ui.logoHome[ui]}`}>
       <img src={organization.logo.url} width="240" height="64" alt={`${organization.groupName} — ${organization.name}`} class="h-12 w-auto max-w-[min(72vw,240px)] rounded bg-white p-1 object-contain object-left" />
       <span class="sr-only">{siteSettings.title}</span>
     </a>
@@ -35,8 +35,8 @@ const isCurrent = (href: string) => {
                   href={href}
                   aria-current={isCurrent(href) ? "page" : undefined}
                   class:list={[
-                    "inline-flex border-b-2 px-3 py-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue",
-                    isCurrent(href) ? "border-brand-orange text-white" : "border-transparent text-blue-100 hover:border-white/60 hover:text-white",
+                    "inline-flex border-b-2 px-3 py-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
+                    isCurrent(href) ? "border-brand-red text-white" : "border-transparent text-blue-100 hover:border-white/60 hover:text-white",
                   ]}
                 >
                   {navigationLabel(item, lang)}

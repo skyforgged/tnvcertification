@@ -1,14 +1,14 @@
 ---
 id: 22
-title: "Jasa Pembuatan CSMS"
-intro: "Jasa Pembuatan CSMS adalah layanan penyiapan materi dan bukti keselamatan kontraktor serta penilaian kesiapan yang disesuaikan dengan persyaratan pemberi kerja atau pemilik proyek."
-metaDescription: "Jasa Pembuatan CSMS untuk menyiapkan dokumen, bukti, dan kesiapan penilaian keselamatan kontraktor sesuai ruang lingkup pekerjaan dan persyaratan pemberi kerja."
+title: "CSMS (Contractor Safety Management System)"
+intro: "CSMS (Contractor Safety Management System) adalah sistem manajemen keselamatan dan kesehatan kerja (K3) yang dipakai perusahaan pemberi kerja untuk menyeleksi, mengawasi, dan mengevaluasi kontraktor, vendor, atau pemasok sejak tahap perencanaan hingga proyek selesai. Di Indonesia, sistem ini paling umum diterapkan di sektor berisiko tinggi seperti migas, pertambangan, konstruksi, dan manufaktur."
+metaDescription: "Pelajari CSMS (Contractor Safety Management System) dan Jasa Pembuatan CSMS dari PT. Inti Prima Sertifikasi untuk kesiapan prakualifikasi dan penilaian K3L kontraktor."
 pubDate: "2026-11-04T00:00:00Z"
-updatedDate: "2026-12-15T06:11:48Z"
+updatedDate: "2026-12-17T23:10:03Z"
 draft: false
 featuredImage:
   src: "/images/jasa-pembuatan-csms.webp"
-  alt: "Jasa Pembuatan CSMS adalah layanan penyiapan materi keselamatan kontraktor oleh PT. Inti Prima Sertifikasi."
+  alt: "CSMS (Contractor Safety Management System) adalah gambaran peninjauan keselamatan kontraktor PT. Inti Prima Sertifikasi."
 slug: "csms"
 translationKey: "page-hal-csms"
 lang: "id"
@@ -16,8 +16,21 @@ blocks:
   - type: hero
     id: hero-csms
     eyebrow: "Contractor Safety Management System"
-    title: "Jasa Pembuatan CSMS"
-    description: "Jasa Pembuatan CSMS membantu kontraktor menata manual K3L, prosedur, identifikasi bahaya, penilaian risiko, dan bukti penerapan agar siap ditinjau sesuai konteks proyek."
+    title: "CSMS (Contractor Safety Management System)"
+    description: "CSMS (Contractor Safety Management System) adalah sistem manajemen keselamatan dan kesehatan kerja (K3) yang dipakai perusahaan pemberi kerja untuk menyeleksi, mengawasi, dan mengevaluasi kontraktor, vendor, atau pemasok sejak tahap perencanaan hingga proyek selesai. Di Indonesia, sistem ini paling umum diterapkan di sektor berisiko tinggi seperti migas, pertambangan, konstruksi, dan manufaktur."
+    slides:
+      - eyebrow: "Kesiapan Kontraktor & Vendor"
+        title: "Jasa Pembuatan CSMS"
+        description: "Jasa Pembuatan CSMS adalah layanan penyiapan materi, perapihan struktur, serta verifikasi pemenuhan bukti Contractor Safety Management System (CSMS) bagi kontraktor atau vendor agar siap melewati prakualifikasi, tender, atau verifikasi K3L/HSE di perusahaan migas, tambang, konstruksi, manufaktur, maupun BUMN."
+      - eyebrow: "Kerangka Evaluasi"
+        title: "Sembilan Elemen Penilaian CSMS"
+        description: "Penilaian CSMS mencakup sembilan elemen inti mulai dari kepemimpinan, kebijakan K3LL, organisasi, manajemen risiko, prosedur kerja aman, implementasi lapangan, audit berkala, hingga pencapaian kinerja."
+      - eyebrow: "Siklus Kontrak Proyek"
+        title: "Prakualifikasi hingga Evaluasi Akhir"
+        description: "Kesiapan kontraktor diuji secara berkesinambungan sejak tahap penilaian risiko awal, prakualifikasi tender, inspeksi pelaksanaan pekerjaan di lapangan, sampai evaluasi akhir proyek."
+      - eyebrow: "Konteks Standar K3"
+        title: "Relasi CSMS & ISO 45001"
+        description: "Penerapan sistem manajemen K3 seperti ISO 45001 memperkuat fondasi keselamatan kerja, sementara CSMS memastikan pemenuhan kriteria spesifik yang ditetapkan oleh pemberi kerja atau pemilik proyek."
   - type: content-section
     id: pengertian-csms
     surface: "white"

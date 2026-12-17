@@ -14,6 +14,6 @@ const spacingClasses: Record<SectionSpacing, string> = {
   spacious: "mt-16 sm:mt-20",
 };
 ---
-<section id={id} aria-label={ariaLabel} aria-labelledby={ariaLabelledBy} class:list={["w-full", spacingClasses[spacing], className]}>
+<section id={id} aria-label={ariaLabel} aria-labelledby={ariaLabelledBy} data-reveal class:list={["w-full", spacingClasses[spacing], className]}>
   <slot />
 </section>

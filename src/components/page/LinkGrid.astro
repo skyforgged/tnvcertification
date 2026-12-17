@@ -10,7 +10,7 @@ const headingId = block.title && block.id ? `${block.id}-heading` : undefined;
   {block.title && <h2 id={headingId} class="mt-2 text-2xl font-semibold tracking-tight text-ink">{block.title}</h2>}
   <div class="mt-6 grid gap-5 sm:grid-cols-2">
     {block.items.map((item) => (
-      <a href={item.href} class="group flex h-full flex-col border-t-2 border-brand-deepblue py-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue">
+      <a href={item.href} class="group flex h-full flex-col border-t-2 border-brand-deepblue py-5 transition-colors duration-200 hover:border-brand-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue">
         {item.eyebrow && <span class="text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">{item.eyebrow}</span>}
         <h3 class="mt-3 text-xl font-semibold tracking-tight text-ink group-hover:text-brand-deepblue">{item.title}</h3>
         {item.description && <p class="mt-2 max-w-xl text-sm leading-relaxed text-ink-muted">{item.description}</p>}

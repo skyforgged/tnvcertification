@@ -116,7 +116,7 @@ const ctaClass = (variant?: CtaBlock["variant"], surface?: Surface) =>
     const semanticClasses = ["block-section", `block-section--${block.type}`, `block-section--surface-${surface}`];
     const layout = block.type === "content-section" ? (block.layout ?? "numbered-grid") : undefined;
     return block.type === "content-section" ? (
-      <section id={id} aria-labelledby={`${id}-heading`} class:list={[...semanticClasses, style.section, "relative overflow-hidden"]}>
+      <section id={id} aria-labelledby={`${id}-heading`} data-reveal class:list={[...semanticClasses, style.section, "relative overflow-hidden"]}>
         {block.eyebrow && <p class:list={["text-xs font-bold uppercase tracking-[0.16em]", style.body]}>{block.eyebrow}</p>}
         <h2 id={`${id}-heading`} class:list={[layout === "highlight" ? "mt-2 text-3xl font-semibold tracking-tight sm:text-5xl" : "mt-2 text-2xl font-semibold tracking-tight sm:text-3xl", style.heading]}>{block.title}</h2>
         {block.description && <p class:list={["mt-4 max-w-[var(--container-reading)] leading-relaxed", style.body]}>{block.description}</p>}
@@ -204,7 +204,7 @@ const ctaClass = (variant?: CtaBlock["variant"], surface?: Surface) =>
         )}
       </section>
     ) : block.type === "faq" ? (
-      <section id={id} aria-label={faqHeading} aria-labelledby={`${id}-heading`} class:list={[...semanticClasses, style.section]}>
+      <section id={id} aria-label={faqHeading} aria-labelledby={`${id}-heading`} data-reveal class:list={[...semanticClasses, style.section]}>
         <h2 id={`${id}-heading`} class:list={["text-2xl font-semibold tracking-tight sm:text-3xl", style.heading]}>{faqHeading}</h2>
         <div class:list={["mt-6 divide-y", style.divider]}>
           {block.items.map((item) => (
@@ -218,7 +218,7 @@ const ctaClass = (variant?: CtaBlock["variant"], surface?: Surface) =>
         </div>
       </section>
     ) : block.type === "howto" ? (
-      <section id={id} aria-label={block.title ?? howToHeading} aria-labelledby={`${id}-heading`} class:list={[...semanticClasses, style.section]}>
+      <section id={id} aria-label={block.title ?? howToHeading} aria-labelledby={`${id}-heading`} data-reveal class:list={[...semanticClasses, style.section]}>
         <h2 id={`${id}-heading`} class:list={["text-2xl font-semibold tracking-tight sm:text-3xl", style.heading]}>{block.title ?? howToHeading}</h2>
         {block.layout === "timeline" ? (
           <ol class="mt-8 space-y-0">

@@ -19,7 +19,7 @@ const fallbackUrl = `https://wa.me/${organization.contact.whatsapp.replace(/[^0-
 const href = link?.url ?? fallbackUrl;
 const label = link?.label ?? "Hubungi tim sertifikasi";
 ---
-<aside id={id} aria-label={ariaLabel} aria-labelledby={headingId} class:list={["relative overflow-hidden border-y py-8 sm:py-10", ...semanticClasses, surfaceClass]}>
+<aside id={id} aria-label={ariaLabel} aria-labelledby={headingId} data-reveal class:list={["relative overflow-hidden border-y py-8 sm:py-10", ...semanticClasses, surfaceClass]}>
   <div class="grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
     <div>
       <h2 id={headingId} class:list={["text-xl font-semibold tracking-tight sm:text-2xl", headingClass]}>{title ?? ariaLabel ?? "Informasi sertifikasi"}</h2>

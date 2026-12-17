@@ -6,13 +6,18 @@ interface BreadcrumbItem {
 interface Props {
   items: BreadcrumbItem[];
   lang?: "id" | "en";
+  variant?: "default" | "overlay";
 }
-const { items, lang = "id" } = Astro.props;
+const { items, lang = "id", variant = "default" } = Astro.props;
 const navigationLabel = lang === "en" ? "Breadcrumb" : "Navigasi lokasi";
+const isOverlay = variant === "overlay";
 ---
 {items.length > 0 && (
-  <nav aria-label={navigationLabel} class="mb-6">
-    <ol class="flex flex-wrap items-center gap-2 text-sm text-ink-muted">
+  <nav aria-label={navigationLabel} class={isOverlay ? "" : "mb-6"}>
+    <ol class:list={[
+      "flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-muted",
+      isOverlay && "inline-flex max-w-full rounded-md bg-white/85 px-3 py-1.5 shadow-xs backdrop-blur-sm",
+    ]}>
       {items.map((item, index) => (
         <li class="flex items-center gap-2">
           {index > 0 && <span aria-hidden="true" class="text-ink-subtle">/</span>}

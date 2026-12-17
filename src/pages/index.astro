@@ -3,12 +3,16 @@ import Layout from "../layouts/Layout.astro";
 import ArticleCard from "../components/ArticleCard.astro";
 import PageHero from "../components/page/PageHero.astro";
 import HomeLinkGrid from "../components/home/HomeLinkGrid.astro";
+import HomeRandomServicesSlider from "../components/home/HomeRandomServicesSlider.astro";
+import HomeShowcaseSection from "../components/home/HomeShowcaseSection.astro";
 import HomeListingSection from "../components/home/HomeListingSection.astro";
 import { getHomepageArticles, getPublishedArticles } from "../data/articles";
+import { getPublishedServices } from "../data/services";
 import {
   getPageBlocks,
   getPageEntry,
   getPageHero,
+  type ContentSectionBlock,
   type LinkGridBlock,
   type ListingBlock,
 } from "../data/pages";
@@ -19,18 +23,23 @@ const entry = await getPageEntry("home");
 const hero = getPageHero(entry);
 const blocks = getPageBlocks(entry);
 const fallbackImage = { src: entry.data.featuredImage.src, alt: entry.data.featuredImage.alt };
+const services = await getPublishedServices("id");
 const articles = getHomepageArticles(getPublishedArticles());
 const linkGrids = blocks.filter((block): block is LinkGridBlock => block.type === "link-grid");
-const listings = blocks.filter((block): block is ListingBlock => block.type === "listing");
+const serviceListings = blocks.filter((block): block is ListingBlock => block.type === "listing" && block.source === "services");
+const contentSections = blocks.filter((block): block is ContentSectionBlock => block.type === "content-section");
+const articleListings = blocks.filter((block): block is ListingBlock => block.type === "listing" && block.source === "articles");
 const structuredData = [tnvCertificationDefinedTerm(entry.data.metaDescription)];
 ---
 
 <Layout title={entry.data.title} description={entry.data.metaDescription} alternates={pageAlternates("home")} ogImage={fallbackImage.src} structuredData={structuredData}>
-  {hero && <PageHero slot="fullBleed" block={hero} fallbackImage={fallbackImage} brandTitle={entry.data.title} brandDescription={entry.data.intro} isHomepage />}
-  <div class="w-full">
-    {linkGrids.map((block) => <HomeLinkGrid block={block} />)}
-    {listings.map((block) => (
-      <HomeListingSection block={block} hasItems={articles.length > 0}>
+  {hero && <PageHero slot="fullBleed" block={hero} fallbackImage={fallbackImage} lang={entry.data.lang} isHomepage />}
+  <div slot="fullBleedSections" class="w-full">
+    {linkGrids.map((block) => <HomeLinkGrid block={block} lang={entry.data.lang} />)}
+    {serviceListings.map((block) => <HomeRandomServicesSlider block={block} services={services} lang="id" />)}
+    {contentSections.map((block) => <HomeShowcaseSection block={block} lang={entry.data.lang} />)}
+    {articleListings.map((block) => (
+      <HomeListingSection block={block} hasItems={articles.length > 0} fullBleedSurface="muted">
         <div class="grid gap-8 md:grid-cols-3">
           {articles.map((article) => <ArticleCard article={article} />)}
         </div>

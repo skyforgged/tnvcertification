@@ -18,17 +18,18 @@ White is the default page surface. Very light neutral gray is reserved for subtl
 | `--color-surface` | `#FFFFFF` | Cards and raised content |
 | `--color-surface-muted` | `#F5F7FA` | Subtle alternate sections |
 | `--color-surface-inset` | `#EEF2F6` | Inset panels and quiet controls |
-| `--color-ink` | `#172033` | Primary text |
-| `--color-ink-muted` | `#536174` | Supporting text |
-| `--color-ink-subtle` | `#697586` | Metadata and secondary labels |
-| `--color-brand-deepblue` | `#1736A8` | Strong brand emphasis |
-| `--color-brand-blue` | `#315CFF` | Links and selected interactive accents |
+| `--color-ink` | `#111111` | Primary text |
+| `--color-ink-muted` | `#444444` | Supporting text |
+| `--color-ink-subtle` | `#666666` | Metadata and secondary labels |
+| `--color-brand-navy` | `#043259` | Elevated dark hero and deep brand surfaces |
+| `--color-brand-deepblue` | `#065596` | Strong brand emphasis, header, and primary buttons |
+| `--color-brand-deepblue-hover` | `#054479` | Hover state for primary deep-blue surfaces |
+| `--color-brand-blue` | `#0871C9` | TNV blue for links and selected interactive accents |
+| `--color-brand-red` | `#E00000` | TNV red for restrained accents and active highlights |
+| `--color-brand-red-hover` | `#B80000` | Hover state for red accent actions |
+| `--color-brand-black` | `#000000` | TNV black for high-contrast wordmark/emphasis use |
 | `--color-border` | `#DCE2EA` | Standard separators and outlines |
 | `--color-border-strong` | `#B8C2D0` | Emphasized boundaries |
-| `--color-brand-orange` | `#FF6B35` | Restrained accent only |
-| `--color-brand-mint` | `#36C9A5` | Restrained accent only |
-| `--color-brand-yellow` | `#FFD447` | Restrained accent only |
-| `--color-brand-pink` | `#F45B91` | Restrained accent only |
 
 Do not assume every brand color is suitable for text on white. Verify actual foreground/background pairs before using an accent for text, controls, or status communication. Never communicate status by color alone.
 
@@ -38,15 +39,15 @@ The following ratios were calculated for the current palette as a preliminary to
 
 | Color | Contrast on white | Preliminary use |
 |---|---:|---|
-| Ink `#172033` | 16.1:1 | Passes normal text |
-| Muted ink `#536174` | 6.3:1 | Passes normal text |
-| Subtle ink `#697586` | 4.7:1 | Passes normal text, narrowly |
-| Deep blue `#1736A8` | 9.9:1 | Passes normal text |
-| Brand blue `#315CFF` | 5.1:1 | Passes normal text |
-| Orange `#FF6B35` | 2.8:1 | Do not use for text or essential UI on white |
-| Mint `#36C9A5` | 2.1:1 | Decorative accent only on white |
-| Pink `#F45B91` | 3.1:1 | Not for normal text on white; verify large text/non-text use |
-| Yellow `#FFD447` | — | Treat as decorative on white until a pair is verified |
+| Brand black `#000000` | 21.0:1 | Passes normal text |
+| Ink `#111111` | 18.9:1 | Passes normal text |
+| Brand navy `#043259` | 13.6:1 | Passes normal text |
+| Muted ink `#444444` | 9.7:1 | Passes normal text |
+| Deep blue `#065596` | 7.6:1 | Passes normal text |
+| Red hover `#B80000` | 6.9:1 | Passes normal text |
+| Subtle ink `#666666` | 5.7:1 | Passes normal text |
+| Brand red `#E00000` | 5.0:1 | Passes normal text (and white text on `#E00000`) |
+| Brand blue `#0871C9` | 5.0:1 | Passes normal text |
 
 These are palette spot-checks, not a full accessibility audit. They do not validate hover, active, disabled, error, selected, border, focus-ring, or text-on-colored-surface combinations. Use deep ink/blue foregrounds on bright accent surfaces only after checking the exact pair. Complete component-level and keyboard interaction review before marking P16 accessibility validation complete.
 
@@ -166,3 +167,17 @@ Review representative pages for:
 - absence of generic template patterns and decorative noise.
 
 P16 is not complete until the tokens and component patterns are exercised on representative page types and the resulting implementation passes build and accessibility/contrast checks.
+
+## 11. Selective visual style and UI effect inventory (2026-12-17)
+
+Besides subtle glassmorphism and grain texture, the following visual styles are recorded as selective UI options for the homepage, catalog, and featured sections (applied with restraint, TNV color tokens, verified contrast, and `prefers-reduced-motion` support):
+
+| Gaya / efek | Kesan visual | Penggunaan yang sesuai |
+|---|---|---|
+| **Glassmorphism & grain texture** | Ringan, berlapis, halus | Panel overlay terpilih (mis. overlay breadcrumb atau panel info di atas hero) dengan kontras teks terverifikasi |
+| **Aurora & mesh gradient** | Futuristik, halus, dinamis | Hero, latar pembuka, atau transisi utama landing page secara terkendali |
+| **Bento Grid UI** | Rapi, terstruktur, modern | Katalog layanan/program, kelompok standar, dan panel informasi |
+| **Claymorphism** | Empuk, ramah, ringan | Kartu interaktif, ikon, tombol, atau aksen edukasi ringan secara selektif |
+| **Glow & spotlight border** | Elegan, fokus | Hover, focus, kartu unggulan, dan elemen aktif (halus, tanpa neon berlebihan) |
+
+> **Catatan:** Gaya **Neubrutalism** tidak digunakan dan dikeluarkan dari inventaris visual situs ini.
