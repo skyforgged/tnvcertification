@@ -20,6 +20,7 @@ const canonical = `/${entry.data.slug}/`;
 const hero = getPageHero(entry);
 const blocks = getPageBlocks(entry).filter((block) => block.type !== "hero");
 const fallbackImage = { src: entry.data.featuredImage.src, alt: entry.data.featuredImage.alt };
+const isAboutPage = entry.data.slug === "about-us";
 ---
 
 <WidePageLayout
@@ -31,13 +32,18 @@ const fallbackImage = { src: entry.data.featuredImage.src, alt: entry.data.featu
   ogImage={entry.data.featuredImage.src}
 >
   <Fragment slot="fullBleed">
-    <div class="mx-auto w-full max-w-[var(--container-landing)] px-[var(--page-gutter)] pt-8 sm:pt-10 lg:pt-12">
-      <Breadcrumbs
-        items={[siteCrumb("/", entry.data.lang), { label: entry.data.title }]}
-        lang={entry.data.lang}
-      />
+    <div class:list={[isAboutPage && "relative"]}>
+      <div class:list={[
+        "mx-auto w-full max-w-[var(--container-landing)] px-[var(--page-gutter)]",
+        isAboutPage ? "absolute inset-x-0 top-0 z-20 pt-6 sm:pt-8 lg:pt-10" : "pt-8 sm:pt-10 lg:pt-12",
+      ]}>
+        <Breadcrumbs
+          items={[siteCrumb("/", entry.data.lang), { label: entry.data.title }]}
+          lang={entry.data.lang}
+        />
+      </div>
+      {hero && <PageHero block={hero} fallbackImage={fallbackImage} isAbout />}
     </div>
-    {hero && <PageHero block={hero} fallbackImage={fallbackImage} isAbout />}
   </Fragment>
   <article class="w-full">
     <PageBlockRenderer blocks={blocks} fallbackImage={fallbackImage} lang={entry.data.lang} />

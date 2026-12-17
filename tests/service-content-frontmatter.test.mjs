@@ -138,3 +138,8 @@ test("ServiceLayout renders a frontmatter hero and blocks without hardcoded labe
   assert.doesNotMatch(layout, /"Beranda"/);
   assert.doesNotMatch(layout, /"Layanan"/);
 });
+
+test("ServiceLayout uses each service featured image while preserving service alt text", () => {
+  assert.doesNotMatch(layout, /const serviceIndexHeroImage/);
+  assert.match(layout, /block=\{\{ \.\.\.hero, image: fallbackImage\.src, imageAlt \}\}/);
+});

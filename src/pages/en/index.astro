@@ -22,7 +22,7 @@ const fallbackImage = { src: entry.data.featuredImage.src, alt: entry.data.featu
 const articles = getHomepageArticles(getPublishedArticles("en"));
 const linkGrids = blocks.filter((block): block is LinkGridBlock => block.type === "link-grid");
 const listings = blocks.filter((block): block is ListingBlock => block.type === "listing");
-const structuredData = [tnvCertificationDefinedTerm(entry.data.intro)];
+const structuredData = [tnvCertificationDefinedTerm(entry.data.metaDescription)];
 ---
 
 <Layout

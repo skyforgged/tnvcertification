@@ -46,6 +46,8 @@ test("published article selector filters by language and keeps ID order", async 
   assert.deepEqual(
     id.map((article) => article.slug),
     [
+      "core-tools-iatf-16949-apqp-fmea-control-plan",
+      "checklist-persiapan-audit-iatf-16949",
       "sistem-manajemen-keselamatan-kontraktor",
       "audit-csms-adalah",
       "membangun-dan-mengembangkan-laboratorium-iso-15189",

@@ -123,6 +123,6 @@ blocks:
     title: "IATF 16949 Certification Service Information"
     description: "Explore the related automotive quality management system certification service and its scope."
     link:
-      label: "View IATF 16949 service"
+      label: "iatf 16949 certification"
       url: "/en/services/iatf-16949-certification/"
 ---

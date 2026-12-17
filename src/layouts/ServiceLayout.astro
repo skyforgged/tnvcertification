@@ -48,7 +48,7 @@ const contactHref = `https://wa.me/${organization.contact.whatsapp.replace(/[^0-
 <Layout title={title} description={description} lang={lang} canonical={canonical} ogImage={ogImage} footerDescription={footerDescription} alternates={alternates} structuredData={structuredData}>
   <Container as="article" variant="wide" gutter={false}>
     <Breadcrumbs items={breadcrumbs} lang={lang === "en" ? "en" : "id"} />
-    {hero && <PageHero block={hero} fallbackImage={fallbackImage} />}
+    {hero && <PageHero block={{ ...hero, image: fallbackImage.src, imageAlt }} fallbackImage={fallbackImage} />}
     <div class="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start lg:gap-10">
       <div class="min-w-0">
         <PageBlockRenderer blocks={blocks} fallbackImage={fallbackImage} lang={lang} />

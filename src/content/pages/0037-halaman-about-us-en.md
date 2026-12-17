@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-11-24T00:00:12Z"
+updatedDate: "2026-12-15T14:24:46Z"
 id: 37
 title: "About Intiprima Sertifikasi"
 intro: "About Intiprima Sertifikasi is the English overview of an organization focused on certification information, training, and conformity assessment. Clear process information, accurate descriptions, and responsible communication guide how the organization presents its work."
@@ -7,8 +7,8 @@ metaDescription: "Read about the focus, working principles, and information stan
 pubDate: "2026-11-24T00:00:11Z"
 draft: false
 featuredImage:
-  src: "/images/illustrations/about-organization-en.webp"
-  alt: "An illustration of About Intiprima Sertifikasi is shown with organizational focus and information themes."
+  src: "/images/about-intiprima-sertifikasi-02.webp"
+  alt: "An About Intiprima Sertifikasi team image is shown in a professional organizational setting."
 slug: "about-us"
 translationKey: "page-hal-about-us"
 lang: "en"
@@ -17,7 +17,7 @@ blocks:
     id: hero-about-en
     eyebrow: "About us"
     title: "About Intiprima Sertifikasi"
-    description: "Learn how the organization presents certification information, training topics, and conformity assessment with clear scope and accurate wording."
+    description: "About Intiprima Sertifikasi is the English overview of an organization focused on certification information, training, and conformity assessment. Clear process information, accurate descriptions, and responsible communication guide how the organization presents its work."
   - type: content-section
     id: organizational-focus-en
     surface: "white"

@@ -9,7 +9,7 @@ const route = await readFile(new URL("../src/pages/[slug].astro", import.meta.ur
 test("about hero uses the elevated navy surface", () => {
   assert.match(hero, /const isAbout = variant === "about";/);
   assert.match(hero, /const isElevated = isHome \|\| isServices \|\| isCsms \|\| isTrainings \|\| isSchedules \|\| isArticles \|\| isAbout;/);
-  assert.match(hero, /isServices \|\| isCsms \|\| isTrainings \|\| isSchedules \|\| isArticles \|\| isAbout/);
+  assert.match(hero, /const isBackgroundHero = isHome \|\| isServices \|\| isCsms \|\| isTrainings \|\| isSchedules \|\| isArticles \|\| isAbout;/);
 });
 
 test("page hero forwards the about variant without extra CTA", () => {
@@ -28,4 +28,9 @@ test("generic page route keeps breadcrumbs above a fullBleed hero", () => {
   assert.ok(heroStart > breadcrumbStart, "hero must follow breadcrumbs");
   assert.ok(articleStart > heroStart, "hero must render before the article content");
   assert.match(route, /<PageHero[\s\S]*?isAbout \/>/);
+});
+
+test("about page overlays breadcrumbs on the hero", () => {
+  assert.match(route, /const isAboutPage = entry\.data\.slug === "about-us";/);
+  assert.match(route, /isAboutPage \? "absolute inset-x-0 top-0 z-20/);
 });

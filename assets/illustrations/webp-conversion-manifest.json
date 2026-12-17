@@ -1,10 +1,6 @@
 {
   "version": 1,
   "entries": {
-    "about-organization.svg": {
-      "source": "5d6f66595dce144d7386482514ff67c2768e73e4185fef79a7628bdb8e76cdfc",
-      "output": "dd782b92dedca30406ebebb06a52fe26e563771106fcad96757bd688c5db02f3"
-    },
     "article-audit-process.svg": {
       "source": "d1dccec14d077adbf4a1b4c98dcfa9a531e12fbd9173c7cbf402908cb6675fdc",
       "output": "4205bb34ff4b4e3d971fa118f23010822363dc414e5fd3869f26c9a9b4e65e0d"
@@ -172,10 +168,6 @@
     "training-iso9001-2026.svg": {
       "source": "1ea978620d94259e4bbe8e9a612df10e2f4ac73621a9ea1a62cbbdf4ee7c51bf",
       "output": "eaca96b9639868479d0f26c15d715cc9dfcc97561b788d4a073d9dc3e4646e65"
-    },
-    "about-organization-en.svg": {
-      "source": "3926257ca266162997f9caa83ad5aeb5719f729b715a1c76251755e6fc5b322e",
-      "output": "8a24cac225e374b5b923c35871d5473c71bccb181d7472f5d26799c1c2840875"
     },
     "training-en-cgmp.svg": {
       "source": "b9a46bde934e264d6d4e41413a70734316233ac73cab94d5c43ffc4da3f085cb",

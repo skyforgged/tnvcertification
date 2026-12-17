@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-10-01T00:00:01Z"
+updatedDate: "2026-12-15T14:24:45Z"
 id: 10
 title: "Tentang Intiprima Sertifikasi"
 intro: "Tentang Intiprima Sertifikasi adalah halaman yang memperkenalkan fokus organisasi dalam informasi sertifikasi, pelatihan, dan penilaian kepatuhan. Kami menempatkan kejelasan proses, ketepatan informasi, dan tanggung jawab sebagai landasan dalam membangun kepercayaan."
@@ -7,8 +7,8 @@ metaDescription: "Kenali fokus, prinsip kerja, dan komitmen PT. Intiprima Sertif
 pubDate: "2026-10-01T00:00:00Z"
 draft: false
 featuredImage:
-  src: "/images/illustrations/about-organization.webp"
-  alt: "Ilustrasi organisasi profesional adalah representasi visual untuk halaman tentang Intiprima Sertifikasi."
+  src: "/images/tentang-intiprima-sertifikasi-01.webp"
+  alt: "Tentang Intiprima Sertifikasi adalah gambaran tim profesional dalam lingkungan kerja organisasi."
 slug: "about-us"
 translationKey: "page-hal-about-us"
 lang: "id"
