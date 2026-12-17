@@ -321,7 +321,7 @@ Replace `className` with `class`. Replace `bg-brand-cream` with `bg-cream`. Keep
 Run:
 ```bash
 corepack pnpm run build
-test -f dist/index.html && grep -q '<title>PT. Intiprima Sertifikasi</title>' dist/index.html
+test -f dist/index.html && grep -q '<title>PT. Inti Prima Sertifikasi</title>' dist/index.html
 ```
 Expected: build green, file exists, title matches.
 

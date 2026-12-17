@@ -279,7 +279,7 @@ blocks:
     id: "cta-cgmp-internal-auditor-training-en"
     surface: "blue"
     title: "Strengthen cGMP internal audit competence"
-    description: "Ask about training scope, industry context, and the audit topics relevant to your organisation with the Intiprima Sertifikasi team."
+    description: "Ask about training scope, industry context, and the audit topics relevant to your organisation with the Inti Prima Sertifikasi team."
     link:
       label: "Contact us"
 ---

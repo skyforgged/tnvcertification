@@ -3,7 +3,7 @@ updatedDate: "2026-12-15T10:40:58Z"
 id: 40
 title: "ISO Certification Articles"
 intro: "ISO Certification Articles is an archive of insights, guides, and discussions about management-system standards, auditing, quality, and organisational compliance."
-metaDescription: "Read ISO Certification Articles about management-system standards, auditing, quality improvement, and organisational compliance from PT. Intiprima Sertifikasi."
+metaDescription: "Read ISO Certification Articles about management-system standards, auditing, quality improvement, and organisational compliance from PT. Inti Prima Sertifikasi."
 pubDate: "2026-11-07T00:00:01Z"
 draft: false
 featuredImage:

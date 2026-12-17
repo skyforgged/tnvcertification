@@ -1,7 +1,7 @@
 ---
 title: "Layanan Sertifikasi Sistem Manajemen Mutu Dirgantara AS9100 / EN9100"
 intro: "Layanan Sertifikasi Sistem Manajemen Mutu Dirgantara AS9100 / EN9100 adalah layanan informasi dan fasilitasi bagi organisasi penerbangan, antariksa, dan pertahanan yang ingin menilai kesiapan serta mengajukan sertifikasi melalui lembaga sertifikasi yang diakui dalam skema IAQG."
-metaDescription: "Pelajari AS9100 Rev D dan EN9100:2018, persyaratan mutu dirgantara, kelayakan organisasi, proses audit ICOP, OASIS, serta fasilitasi sertifikasi oleh PT. Intiprima Sertifikasi."
+metaDescription: "Pelajari AS9100 Rev D dan EN9100:2018, persyaratan mutu dirgantara, kelayakan organisasi, proses audit ICOP, OASIS, serta fasilitasi sertifikasi oleh PT. Inti Prima Sertifikasi."
 pubDate: "2026-11-30T00:00:24Z"
 updatedDate: "2026-11-30T00:00:28Z"
 draft: false
@@ -124,7 +124,7 @@ blocks:
     title: "Proses sertifikasi secara umum"
     steps:
       - title: "Penjajakan ruang lingkup"
-        description: "PT. Intiprima Sertifikasi mengumpulkan informasi tentang aktivitas, produk, lokasi, proses desain/manufaktur, pelanggan, dan standar 9100-series yang relevan."
+        description: "PT. Inti Prima Sertifikasi mengumpulkan informasi tentang aktivitas, produk, lokasi, proses desain/manufaktur, pelanggan, dan standar 9100-series yang relevan."
       - title: "Pemeriksaan kelayakan dan kebutuhan"
         description: "Informasi awal ditelaah untuk mengidentifikasi isu ruang lingkup, persyaratan pelanggan, kebutuhan multi-site, proses khusus, serta kesesuaian calon CB dalam skema."
       - title: "Penawaran dan penetapan CB"
@@ -143,8 +143,8 @@ blocks:
         answer: "Tidak. AS9100/EN9100 memuat persyaratan ISO 9001 dan tambahan khusus penerbangan, antariksa, serta pertahanan, seperti keselamatan produk, konfigurasi, ketertelusuran, dan pengendalian pemasok."
       - question: "Apakah distributor harus menggunakan AS9100?"
         answer: "Tidak selalu. Aktivitas distributor/stockist dapat lebih sesuai dengan 9120, sedangkan organisasi pemeliharaan penerbangan dapat memerlukan 9110. Penentuan harus berdasarkan kegiatan dan persyaratan pelanggan."
-      - question: "Apakah PT. Intiprima Sertifikasi menerbitkan sertifikat AS9100 atau EN9100?"
-        answer: "PT. Intiprima Sertifikasi menyediakan informasi dan fasilitasi pengajuan. Audit serta keputusan sertifikasi dilakukan oleh lembaga sertifikasi yang terakreditasi dan diakui dalam skema IAQG ICOP. Sertifikat ICOP diterbitkan oleh lembaga tersebut setelah penilaian dan peninjauan independen."
+      - question: "Apakah PT. Inti Prima Sertifikasi menerbitkan sertifikat AS9100 atau EN9100?"
+        answer: "PT. Inti Prima Sertifikasi menyediakan informasi dan fasilitasi pengajuan. Audit serta keputusan sertifikasi dilakukan oleh lembaga sertifikasi yang terakreditasi dan diakui dalam skema IAQG ICOP. Sertifikat ICOP diterbitkan oleh lembaga tersebut setelah penilaian dan peninjauan independen."
       - question: "Apakah sertifikat dapat dijamin terbit?"
         answer: "Tidak. Penerbitan sertifikat bergantung pada hasil audit, penyelesaian ketidaksesuaian, peninjauan independen, dan keputusan CB yang berwenang."
       - question: "Apa itu OASIS?"

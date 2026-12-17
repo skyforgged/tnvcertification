@@ -273,7 +273,7 @@ blocks:
     id: "cta-auditor-internal-iso-14001"
     surface: "blue"
     title: "Tingkatkan kompetensi audit sistem manajemen lingkungan"
-    description: "Diskusikan cakupan materi ISO 14001:2026, konteks organisasi, dan kebutuhan latihan audit internal bersama tim Intiprima Sertifikasi."
+    description: "Diskusikan cakupan materi ISO 14001:2026, konteks organisasi, dan kebutuhan latihan audit internal bersama tim Inti Prima Sertifikasi."
     link:
       label: "Hubungi kami"
 ---

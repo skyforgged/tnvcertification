@@ -125,7 +125,7 @@ Catatan status: seluruh 12 skema di `src/data/certification-schemes.ts` kini mem
 | `40 · Layanan Fasilitasi Akreditasi Laboratorium Pengujian dan Kalibrasi SNI ISO/IEC 17025:2017 · layanan-akreditasi-laboratorium-sni-iso-iec-17025.md` | id | published | 13 | 12 | 45 |
 | `41 · SNI ISO/IEC 17025:2017 Testing and Calibration Laboratory Accreditation Facilitation · sni-iso-iec-17025-laboratory-accreditation.md` | en | published | 13 | 12 | 45 |
 
-Kedua halaman menjelaskan akreditasi kompetensi laboratorium, batas ruang lingkup, persyaratan teknis dan tata kelola, ketertelusuran metrologi, pengendalian validitas hasil, serta gambaran umum pengajuan melalui KAN. KAN tetap menjadi pihak yang menilai dan memutus akreditasi; PT. Intiprima Sertifikasi dibatasi pada informasi layanan dan fasilitasi administratif sesuai peran serta perjanjian yang berlaku.
+Kedua halaman menjelaskan akreditasi kompetensi laboratorium, batas ruang lingkup, persyaratan teknis dan tata kelola, ketertelusuran metrologi, pengendalian validitas hasil, serta gambaran umum pengajuan melalui KAN. KAN tetap menjadi pihak yang menilai dan memutus akreditasi; PT. Inti Prima Sertifikasi dibatasi pada informasi layanan dan fasilitasi administratif sesuai peran serta perjanjian yang berlaku.
 
 ## Tambahan terbaru — CSMS (bahasa Inggris)
 

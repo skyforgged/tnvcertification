@@ -199,7 +199,7 @@ The website uses one reusable footer component with two rendering modes: a defau
 - Service pages resolve footer context from their own service data.
 - Articles may optionally declare `serviceId` in frontmatter. This is a foreign-key-style reference to the canonical service record; the article must not duplicate the service name or claim text.
 - When an article has a valid `serviceId`, resolve the service and render its contextual footer. When `serviceId` is absent or cannot be resolved, fall back safely to the default footer.
-- Footer claims must be accurate, natural, and based on the resolved service. Example: “PT. Intiprima Sertifikasi menyediakan layanan Sertifikasi ISO 9001.” Do not hardcode service names or company claims into components.
+- Footer claims must be accurate, natural, and based on the resolved service. Example: “PT. Inti Prima Sertifikasi menyediakan layanan Sertifikasi ISO 9001.” Do not hardcode service names or company claims into components.
 - Company identity and shared company information must come from the central `site.ts` configuration (single source of truth). Service metadata and optional service-specific claim copy should come from canonical service data.
 - Keep footer presentation separate from the context-resolution/data logic. Use a typed resolver or equivalent clear logic to resolve the footer context.
 

@@ -222,8 +222,8 @@ blocks:
         answer: "No. A laboratory may apply for testing, calibration or both, according to its activities, competence, resources and applicable scheme requirements."
       - question: "Is ISO/IEC 17025:2017 still current?"
         answer: "The official ISO page states that the 2017 edition remains current following confirmation in its 2023 review. The BSN catalogue also records SNI ISO/IEC 17025:2017 as valid; check official sources again before applying."
-      - question: "Does PT. Intiprima Sertifikasi issue KAN accreditation?"
-        answer: "No. Accreditation decisions and recognition are determined by KAN or another competent accreditation body. PT. Intiprima Sertifikasi may provide service information and coordinate administrative needs within its agreed role and contractual arrangements."
+      - question: "Does PT. Inti Prima Sertifikasi issue KAN accreditation?"
+        answer: "No. Accreditation decisions and recognition are determined by KAN or another competent accreditation body. PT. Inti Prima Sertifikasi may provide service information and coordinate administrative needs within its agreed role and contractual arrangements."
       - question: "Does facilitation guarantee that a laboratory will be accredited?"
         answer: "No outcome is guaranteed. The decision depends on competence evidence, fulfilment of requirements, assessment results, responses to findings and the independent evaluation of the accreditation body."
   - type: "cta"
@@ -231,7 +231,7 @@ blocks:
     surface: "navy"
     variant: "primary"
     title: "Request information about laboratory accreditation facilitation"
-    description: "Share the laboratory type, testing or calibration field, location and proposed scope. PT. Intiprima Sertifikasi can explain service information and administrative coordination within the role of the parties involved."
+    description: "Share the laboratory type, testing or calibration field, location and proposed scope. PT. Inti Prima Sertifikasi can explain service information and administrative coordination within the role of the parties involved."
 relatedArticles:
   title: "Related articles"
 ---

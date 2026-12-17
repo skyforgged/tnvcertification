@@ -1,14 +1,14 @@
 ---
 updatedDate: "2026-12-15T14:24:45Z"
 id: 10
-title: "Tentang Intiprima Sertifikasi"
-intro: "Tentang Intiprima Sertifikasi adalah halaman yang memperkenalkan fokus organisasi dalam informasi sertifikasi, pelatihan, dan penilaian kepatuhan. Kami menempatkan kejelasan proses, ketepatan informasi, dan tanggung jawab sebagai landasan dalam membangun kepercayaan."
-metaDescription: "Kenali fokus, prinsip kerja, dan komitmen PT. Intiprima Sertifikasi dalam informasi sertifikasi, pelatihan, dan penilaian kepatuhan."
+title: "Tentang Inti Prima Sertifikasi"
+intro: "Tentang Inti Prima Sertifikasi adalah halaman yang memperkenalkan fokus organisasi dalam informasi sertifikasi, pelatihan, dan penilaian kepatuhan. Kami menempatkan kejelasan proses, ketepatan informasi, dan tanggung jawab sebagai landasan dalam membangun kepercayaan."
+metaDescription: "Kenali fokus, prinsip kerja, dan komitmen PT. Inti Prima Sertifikasi dalam informasi sertifikasi, pelatihan, dan penilaian kepatuhan."
 pubDate: "2026-10-01T00:00:00Z"
 draft: false
 featuredImage:
   src: "/images/tentang-intiprima-sertifikasi-01.webp"
-  alt: "Tentang Intiprima Sertifikasi adalah gambaran tim profesional dalam lingkungan kerja organisasi."
+  alt: "Tentang Inti Prima Sertifikasi adalah gambaran tim profesional dalam lingkungan kerja organisasi."
 slug: "about-us"
 translationKey: "page-hal-about-us"
 lang: "id"
@@ -16,8 +16,8 @@ blocks:
   - type: hero
     id: hero-tentang
     eyebrow: "Tentang kami"
-    title: "Tentang Intiprima Sertifikasi"
-    description: "Tentang Intiprima Sertifikasi adalah halaman yang memperkenalkan fokus organisasi dalam informasi sertifikasi, pelatihan, dan penilaian kepatuhan. Kami menempatkan kejelasan proses, ketepatan informasi, dan tanggung jawab sebagai landasan dalam membangun kepercayaan."
+    title: "Tentang Inti Prima Sertifikasi"
+    description: "Tentang Inti Prima Sertifikasi adalah halaman yang memperkenalkan fokus organisasi dalam informasi sertifikasi, pelatihan, dan penilaian kepatuhan. Kami menempatkan kejelasan proses, ketepatan informasi, dan tanggung jawab sebagai landasan dalam membangun kepercayaan."
   - type: content-section
     id: fokus-organisasi
     eyebrow: "Fokus kami"
@@ -40,9 +40,9 @@ blocks:
     title: "Komitmen terhadap informasi yang dapat dipercaya"
     description: "Kami memahami bahwa keputusan terkait sertifikasi dan kepatuhan dapat berdampak pada operasional serta reputasi organisasi. Karena itu, kami menyampaikan informasi layanan secara jelas, termasuk ruang lingkup, persyaratan, dan proses penilaian yang berlaku bagi setiap skema sertifikasi. Kami terus menata informasi agar pengunjung dapat mengenali konteks layanan dan menentukan langkah berikutnya berdasarkan informasi yang relevan. Kepercayaan tumbuh dari kejelasan, ketepatan, dan konsistensi."
   - type: contact
-    id: kontak-intiprima
+    id: kontak-inti-prima
     eyebrow: "Hubungi kami"
-    title: "Hubungi Intiprima Sertifikasi"
+    title: "Hubungi Inti Prima Sertifikasi"
     description: "Gunakan kanal kontak berikut untuk menanyakan informasi sertifikasi, proses audit, atau persyaratan administratif. Detail kontak ditampilkan sesuai data resmi perusahaan."
     labels:
       email: "Email"

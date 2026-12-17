@@ -1,7 +1,7 @@
 # AGENTS.md
 
 ## Project mission
-Build and maintain the PT. Intiprima Sertifikasi website as a polished, content-driven, accessible, SEO-conscious Astro site. Avoid generic AI-generated design patterns and unnecessary complexity.
+Build and maintain the PT. Inti Prima Sertifikasi website as a polished, content-driven, accessible, SEO-conscious Astro site. Avoid generic AI-generated design patterns and unnecessary complexity.
 
 ## Work rules
 - Read relevant existing code and documentation before changing it. Follow the established patterns unless there is a concrete reason to improve them.

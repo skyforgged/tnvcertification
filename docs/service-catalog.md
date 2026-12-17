@@ -292,7 +292,7 @@ These templates require a current, identified principal/client requirement sourc
 
 CSMS must remain marked as planned/pending verification in the service catalog until the scheme, assessment methodology, criteria/scoring, scope, and any required authorization or recognition are verified.
 
-Do not claim that PT. Intiprima Sertifikasi is authorized to issue formal CSMS certificates, provide official scoring, or has specific recognition unless evidence is verified and approved.
+Do not claim that PT. Inti Prima Sertifikasi is authorized to issue formal CSMS certificates, provide official scoring, or has specific recognition unless evidence is verified and approved.
 
 Distinguish this service from **Cybersecurity Management System (CSMS)** in the automotive context (e.g. UN R155); this catalog entry refers specifically to **Contractor Safety Management System**.
 

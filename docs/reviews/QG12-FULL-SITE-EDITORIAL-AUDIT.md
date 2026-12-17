@@ -170,7 +170,7 @@ Sembilan topik CSMS menggunakan deskripsi umum yang berulang mengenai area penin
 
 ## 5. Batas dan kehati-hatian
 
-- Audit ini tidak menyatakan bahwa TNV/Intiprima memiliki atau tidak memiliki akreditasi tertentu. Bukti tersebut tidak dapat dipastikan dari file konten.
+- Audit ini tidak menyatakan bahwa TNV/Inti Prima memiliki atau tidak memiliki akreditasi tertentu. Bukti tersebut tidak dapat dipastikan dari file konten.
 - Daftar sembilan elemen CSMS tidak boleh dipresentasikan sebagai standar nasional tunggal jika sumber sebenarnya adalah kriteria perusahaan/pemilik proyek.
 - Contoh kasus pada artikel hasil remediasi dinyatakan sebagai ilustrasi, bukan pengalaman klien atau data produksi aktual.
 - ISO/IAF/Global ACI facts perlu diperiksa kembali terhadap sumber resmi ketika ada perubahan standar, aturan transisi, atau skema.

@@ -3,7 +3,7 @@ updatedDate: "2026-12-15T10:40:57Z"
 id: 25
 title: "Artikel Sertifikasi ISO"
 intro: "Artikel Sertifikasi ISO adalah arsip wawasan, panduan, dan pembahasan seputar standar sistem manajemen, audit, mutu, serta kepatuhan organisasi."
-metaDescription: "Baca Artikel Sertifikasi ISO tentang standar sistem manajemen, audit, peningkatan mutu, dan kepatuhan organisasi dari PT. Intiprima Sertifikasi."
+metaDescription: "Baca Artikel Sertifikasi ISO tentang standar sistem manajemen, audit, peningkatan mutu, dan kepatuhan organisasi dari PT. Inti Prima Sertifikasi."
 pubDate: "2026-11-07T00:00:00Z"
 draft: false
 featuredImage:

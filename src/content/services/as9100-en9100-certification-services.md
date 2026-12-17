@@ -1,7 +1,7 @@
 ---
 title: "AS9100 / EN9100 Aerospace Quality Management System Certification Services"
 intro: "AS9100 / EN9100 Aerospace Quality Management System Certification Services is an information and application facilitation service for aviation, space, and defense organizations seeking certification through a certification body recognized under the IAQG scheme."
-metaDescription: "Explore AS9100 Rev D and EN9100:2018, aerospace quality requirements, organizational eligibility, ICOP audit processes, OASIS, and certification facilitation by PT. Intiprima Sertifikasi."
+metaDescription: "Explore AS9100 Rev D and EN9100:2018, aerospace quality requirements, organizational eligibility, ICOP audit processes, OASIS, and certification facilitation by PT. Inti Prima Sertifikasi."
 pubDate: "2026-11-30T00:00:11Z"
 updatedDate: "2026-11-30T00:00:12Z"
 draft: false
@@ -124,7 +124,7 @@ blocks:
     title: "Certification process overview"
     steps:
       - title: "Initial scope discussion"
-        description: "PT. Intiprima Sertifikasi gathers information about activities, products, sites, design/manufacturing processes, customers, and the relevant 9100-series standard."
+        description: "PT. Inti Prima Sertifikasi gathers information about activities, products, sites, design/manufacturing processes, customers, and the relevant 9100-series standard."
       - title: "Eligibility and needs review"
         description: "Initial information is reviewed to identify scope issues, customer requirements, multi-site needs, special processes, and the suitability of a participating CB."
       - title: "Quotation and CB selection"
@@ -143,8 +143,8 @@ blocks:
         answer: "No. AS9100/EN9100 includes ISO 9001 requirements plus aerospace-specific additions such as product safety, configuration, traceability, and supplier controls."
       - question: "Should a distributor use AS9100?"
         answer: "Not necessarily. Distributor or stockist activities may be better aligned with 9120, while aviation maintenance organizations may need 9110. The choice depends on actual activities and customer requirements."
-      - question: "Does PT. Intiprima Sertifikasi issue AS9100 or EN9100 certificates?"
-        answer: "PT. Intiprima Sertifikasi provides information and application facilitation. Audits and certification decisions are performed by a certification body accredited and recognized under the IAQG ICOP scheme. An ICOP certificate is issued by that body after assessment and independent review."
+      - question: "Does PT. Inti Prima Sertifikasi issue AS9100 or EN9100 certificates?"
+        answer: "PT. Inti Prima Sertifikasi provides information and application facilitation. Audits and certification decisions are performed by a certification body accredited and recognized under the IAQG ICOP scheme. An ICOP certificate is issued by that body after assessment and independent review."
       - question: "Can certification be guaranteed?"
         answer: "No. A certificate depends on audit results, closure of nonconformities, independent review, and the decision of the authorized CB."
       - question: "What is OASIS?"

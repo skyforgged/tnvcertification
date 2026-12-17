@@ -1,17 +1,17 @@
 /**
- * PT. Intiprima Sertifikasi — single source of truth for company identity
+ * PT. Inti Prima Sertifikasi — single source of truth for company identity
  * and shared site settings. Company-wide data must not be hardcoded elsewhere.
  */
 const SITE_URL = "https://tnv-certification.com";
 
 export const organization = {
   id: "organization",
-  name: "PT. Intiprima Sertifikasi",
+  name: "PT. Inti Prima Sertifikasi",
   groupName: "TNV Group",
   slug: "pt-intiprima-sertifikasi",
-  shortName: "Intiprima Sertifikasi",
+  shortName: "Inti Prima Sertifikasi",
   description:
-    "PT. Intiprima Sertifikasi merupakan bagian dari TNV Group yang berfokus pada layanan sertifikasi dengan komitmen terhadap kredibilitas dan hasil yang bernilai bagi klien.",
+    "PT. Inti Prima Sertifikasi merupakan bagian dari TNV Group yang berfokus pada layanan sertifikasi dengan komitmen terhadap kredibilitas dan hasil yang bernilai bagi klien.",
   url: SITE_URL,
   logo: {
     url: "/logo.svg",
@@ -114,8 +114,8 @@ export const siteSettings = {
     logoHome: { id: "beranda", en: "home" },
     backToTop: { id: "Kembali ke atas ↑", en: "Back to top ↑" },
     footerDescription: {
-      id: "PT. Intiprima Sertifikasi melayani jasa sertifikasi ISO dan penilaian kesesuaian sistem manajemen.",
-      en: "PT. Intiprima Sertifikasi provides ISO certification and management-system conformity assessment services.",
+      id: "PT. Inti Prima Sertifikasi melayani jasa sertifikasi ISO dan penilaian kesesuaian sistem manajemen.",
+      en: "PT. Inti Prima Sertifikasi provides ISO certification and management-system conformity assessment services.",
     },
     heroActions: {
       whatsapp: {

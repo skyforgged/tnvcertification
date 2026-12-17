@@ -1,6 +1,6 @@
-# PT. Intiprima Sertifikasi
+# PT. Inti Prima Sertifikasi
 
-Content-driven Astro site for PT. Intiprima Sertifikasi.
+Content-driven Astro site for PT. Inti Prima Sertifikasi.
 
 ## Requirements
 

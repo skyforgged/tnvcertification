@@ -134,9 +134,9 @@ blocks:
     surface: "blue"
     eyebrow: "Service responsibilities"
     title: "Administrative facilitation and role boundaries"
-    description: "PT. Intiprima Sertifikasi provides service information and may coordinate administrative requirements or application facilitation within the contract scope and authority of the parties involved. Related services may involve TNV, KAN or other parties according to their roles and valid agreements. Technical assessment and accreditation decisions remain the responsibility of the accreditation body."
+    description: "PT. Inti Prima Sertifikasi provides service information and may coordinate administrative requirements or application facilitation within the contract scope and authority of the parties involved. Related services may involve TNV, KAN or other parties according to their roles and valid agreements. Technical assessment and accreditation decisions remain the responsibility of the accreditation body."
     items:
-      - title: "PT. Intiprima Sertifikasi"
+      - title: "PT. Inti Prima Sertifikasi"
         description: "Provides service information, coordinates administrative matters, connects relevant parties and explains the application pathway within an authorised assignment or agreement."
       - title: "Applicant laboratory"
         description: "Is responsible for accurate information, personnel competence, system implementation, technical evidence and responses to assessment findings."
@@ -196,8 +196,8 @@ blocks:
         answer: "Yes. POCT requirements have been incorporated into ISO 15189:2022. Laboratories define programme controls and responsibilities for operators, devices, result quality and records."
       - question: "Who makes accreditation decisions in Indonesia?"
         answer: "For ISO 15189 laboratory competence accreditation, KAN is Indonesia's national accreditation body and makes decisions independently. Healthcare-facility accreditation by a Ministry of Health-appointed LPA is a different programme with a separate basis and purpose."
-      - question: "Does PT. Intiprima Sertifikasi issue KAN accreditation certificates?"
-        answer: "No. Accreditation certificates or decisions are issued by the competent accreditation body. PT. Intiprima Sertifikasi may provide information and administrative facilitation within the applicable service role and agreement."
+      - question: "Does PT. Inti Prima Sertifikasi issue KAN accreditation certificates?"
+        answer: "No. Accreditation certificates or decisions are issued by the competent accreditation body. PT. Inti Prima Sertifikasi may provide information and administrative facilitation within the applicable service role and agreement."
       - question: "Can accreditation be guaranteed?"
         answer: "No facilitator can guarantee an accreditation decision. Granting accreditation depends on assessment results, fulfilment of requirements, responses to findings and the accreditation body's independent decision."
   - type: "cta"
@@ -205,7 +205,7 @@ blocks:
     surface: "navy"
     variant: "primary"
     title: "Request information about medical laboratory accreditation facilitation"
-    description: "Share your laboratory type, location, examination fields and intended scope. PT. Intiprima Sertifikasi can explain service information and administrative coordination according to the needs and authority of the relevant parties."
+    description: "Share your laboratory type, location, examination fields and intended scope. PT. Inti Prima Sertifikasi can explain service information and administrative coordination according to the needs and authority of the relevant parties."
 relatedArticles:
   title: "Related articles"
 ---

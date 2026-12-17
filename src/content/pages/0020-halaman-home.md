@@ -16,7 +16,7 @@ blocks:
   - type: hero
     id: hero-beranda
     eyebrow: "Informasi • Layanan • Wawasan"
-    title: "PT. Intiprima Sertifikasi melayani jasa TNV Certification secara profesional dan kredibel."
+    title: "PT. Inti Prima Sertifikasi melayani jasa TNV Certification secara profesional dan kredibel."
     description: "Telusuri informasi layanan sertifikasi, standar sistem manajemen, dan wawasan terkini yang disusun agar mudah dipahami."
   - type: link-grid
     id: jelajahi-situs

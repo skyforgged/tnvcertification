@@ -1,6 +1,6 @@
 # Project Capabilities & Skill Roadmap
 
-Work in progress checklist of the capabilities (plugins/skills/artifacts) we need to prepare before the PT. Intiprima Sertifikasi website can be built and delivered. Organized by subsystem, with what each needs and a recommended build order.
+Work in progress checklist of the capabilities (plugins/skills/artifacts) we need to prepare before the PT. Inti Prima Sertifikasi website can be built and delivered. Organized by subsystem, with what each needs and a recommended build order.
 
 ## 1) Stack & project setup
 - Astro 7+ stable skeleton.

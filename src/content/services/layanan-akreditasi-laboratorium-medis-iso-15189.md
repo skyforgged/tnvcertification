@@ -134,9 +134,9 @@ blocks:
     surface: "blue"
     eyebrow: "Peran layanan"
     title: "Fasilitasi administratif dan pembagian tanggung jawab"
-    description: "PT. Intiprima Sertifikasi menyediakan informasi layanan dan dapat mengoordinasikan kebutuhan administratif atau fasilitasi pengajuan sesuai ruang lingkup kontrak serta kewenangan pihak yang terlibat. Layanan terkait dapat melibatkan TNV, KAN, atau pihak lain sesuai peran dan perjanjian yang berlaku. Penilaian teknis dan keputusan akreditasi tetap menjadi kewenangan badan akreditasi."
+    description: "PT. Inti Prima Sertifikasi menyediakan informasi layanan dan dapat mengoordinasikan kebutuhan administratif atau fasilitasi pengajuan sesuai ruang lingkup kontrak serta kewenangan pihak yang terlibat. Layanan terkait dapat melibatkan TNV, KAN, atau pihak lain sesuai peran dan perjanjian yang berlaku. Penilaian teknis dan keputusan akreditasi tetap menjadi kewenangan badan akreditasi."
     items:
-      - title: "PT. Intiprima Sertifikasi"
+      - title: "PT. Inti Prima Sertifikasi"
         description: "Menyampaikan informasi layanan, mengoordinasikan administrasi, menghubungkan pihak terkait, dan menjelaskan alur pengajuan sesuai penugasan atau perjanjian yang sah."
       - title: "Laboratorium pemohon"
         description: "Bertanggung jawab atas kebenaran data, kompetensi personel, penerapan sistem, bukti teknis, dan tindak lanjut hasil asesmen."
@@ -196,8 +196,8 @@ blocks:
         answer: "Ya. Persyaratan POCT telah diintegrasikan ke ISO 15189:2022. Laboratorium menetapkan pengendalian program dan tanggung jawab atas operator, perangkat, mutu hasil, serta rekamannya."
       - question: "Siapa yang memberikan keputusan akreditasi di Indonesia?"
         answer: "Untuk akreditasi kompetensi ISO 15189 dalam skema akreditasi laboratorium, KAN merupakan badan akreditasi nasional Indonesia dan menetapkan keputusan secara independen. Akreditasi fasilitas pelayanan kesehatan oleh LPA yang ditetapkan Kementerian Kesehatan adalah jalur berbeda dengan dasar dan tujuan tersendiri."
-      - question: "Apakah PT. Intiprima Sertifikasi menerbitkan sertifikat akreditasi KAN?"
-        answer: "Tidak. Sertifikat atau keputusan akreditasi diterbitkan oleh badan akreditasi yang berwenang. PT. Intiprima Sertifikasi dapat menyediakan informasi dan fasilitasi administratif sesuai peran serta perjanjian layanan yang berlaku."
+      - question: "Apakah PT. Inti Prima Sertifikasi menerbitkan sertifikat akreditasi KAN?"
+        answer: "Tidak. Sertifikat atau keputusan akreditasi diterbitkan oleh badan akreditasi yang berwenang. PT. Inti Prima Sertifikasi dapat menyediakan informasi dan fasilitasi administratif sesuai peran serta perjanjian layanan yang berlaku."
       - question: "Apakah laboratorium dapat memastikan akreditasi akan diberikan?"
         answer: "Keputusan bergantung pada hasil asesmen, pemenuhan persyaratan, tindak lanjut temuan, dan keputusan independen badan akreditasi."
   - type: "cta"
@@ -205,7 +205,7 @@ blocks:
     surface: "navy"
     variant: "primary"
     title: "Dapatkan informasi fasilitasi akreditasi laboratorium medis"
-    description: "Sampaikan jenis laboratorium, lokasi, bidang pemeriksaan, dan ruang lingkup yang ingin diajukan. PT. Intiprima Sertifikasi dapat menjelaskan informasi layanan dan koordinasi administratif sesuai kebutuhan serta kewenangan pihak terkait."
+    description: "Sampaikan jenis laboratorium, lokasi, bidang pemeriksaan, dan ruang lingkup yang ingin diajukan. PT. Inti Prima Sertifikasi dapat menjelaskan informasi layanan dan koordinasi administratif sesuai kebutuhan serta kewenangan pihak terkait."
 relatedArticles:
   title: "Artikel terkait"
 ---

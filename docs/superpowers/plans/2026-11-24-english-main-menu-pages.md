@@ -445,7 +445,7 @@ Expected: FAIL because content and route files do not exist.
 
 - [ ] **Step 3: Add the English Home entry and route**
 
-Create `0030-halaman-home-en.md` with `slug: home`, `translationKey: page-hal-home`, `lang: en`, `pubDate: "2026-11-24T00:00:00Z"`, one hero, a link-grid with `/en/services/` and `/en/articles/`, and a `listing` block for articles. Use title `Intiprima Sertifikasi Home`; intro and alt begin with that exact title plus `is`. Copy must be substantive English information about certification information, services, and published insights. Use `featuredImage.src: "/images/illustrations/home-assurance-en.webp"`. Keep all visible copy in English.
+Create `0030-halaman-home-en.md` with `slug: home`, `translationKey: page-hal-home`, `lang: en`, `pubDate: "2026-11-24T00:00:00Z"`, one hero, a link-grid with `/en/services/` and `/en/articles/`, and a `listing` block for articles. Use title `Inti Prima Sertifikasi Home`; intro and alt begin with that exact title plus `is`. Copy must be substantive English information about certification information, services, and published insights. Use `featuredImage.src: "/images/illustrations/home-assurance-en.webp"`. Keep all visible copy in English.
 
 Create `src/pages/en/index.astro` mirroring `src/pages/index.astro`, but call `getPageEntry("home", "en")`, set `lang="en"`, `canonical="/en/"`, `alternates={pageAlternates("home")}`, and pass `lang={entry.data.lang}` to `PageHero`.
 
@@ -562,7 +562,7 @@ Expected: FAIL for missing About files and generic-route filter.
 
 - [ ] **Step 3: Add the English About entry and route**
 
-Create the entry with `slug: about-us`, `translationKey: page-hal-about-us`, `lang: en`, title `About Intiprima Sertifikasi`, and the same publication date as the other English entries. Include a hero, focus/organization content, principles, a trust-and-accuracy section, and a `contact` block with English labels. Contact values come from `site.ts` through `ContactPanel`; do not duplicate them in frontmatter. Use `featuredImage.src: "/images/illustrations/about-organization-en.webp"`.
+Create the entry with `slug: about-us`, `translationKey: page-hal-about-us`, `lang: en`, title `About Inti Prima Sertifikasi`, and the same publication date as the other English entries. Include a hero, focus/organization content, principles, a trust-and-accuracy section, and a `contact` block with English labels. Contact values come from `site.ts` through `ContactPanel`; do not duplicate them in frontmatter. Use `featuredImage.src: "/images/illustrations/about-organization-en.webp"`.
 
 Create `src/pages/en/about-us/index.astro` mirroring the generic page route with `lang="en"`, `canonical="/en/about-us/"`, `alternates={pageAlternates("about-us")}`, and `breadcrumbs={[siteCrumb("/", "en"), { label: entry.data.title }]}`.
 

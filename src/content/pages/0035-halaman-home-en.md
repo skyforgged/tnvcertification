@@ -16,7 +16,7 @@ blocks:
   - type: hero
     id: hero-home-en
     eyebrow: "Certification information"
-    title: "PT. Intiprima Sertifikasi provides professional and credible TNV Certification services."
+    title: "PT. Inti Prima Sertifikasi provides professional and credible TNV Certification services."
     description: "Find English-language information about certification scope, audit processes, assessment activities, and the standards that shape organizational assurance."
   - type: link-grid
     id: explore-site-en

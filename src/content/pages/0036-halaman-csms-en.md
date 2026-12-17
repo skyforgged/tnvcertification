@@ -8,7 +8,7 @@ pubDate: "2026-11-24T00:00:10Z"
 draft: false
 featuredImage:
   src: "/images/jasa-pembuatan-csms-en.webp"
-  alt: "An overview of CSMS Preparation Services is shown through contractor safety document preparation by PT. Intiprima Sertifikasi."
+  alt: "An overview of CSMS Preparation Services is shown through contractor safety document preparation by PT. Inti Prima Sertifikasi."
 slug: "csms"
 translationKey: "page-hal-csms"
 lang: "en"

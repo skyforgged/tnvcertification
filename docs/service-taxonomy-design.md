@@ -4,7 +4,7 @@
 
 **P4 taxonomy implementation started: 12 candidate category groups now have 24 bilingual records, all marked `planned`. No public category routes or active service claims are created. No certification scheme records have been approved.**
 
-This design uses the current collection architecture and the preliminary competitor research in `docs/iso-competitor-research/`. Competitor presence is market research only; it is not evidence of PT. Intiprima Sertifikasi's accreditation, authorization, capability or approved service scope.
+This design uses the current collection architecture and the preliminary competitor research in `docs/iso-competitor-research/`. Competitor presence is market research only; it is not evidence of PT. Inti Prima Sertifikasi's accreditation, authorization, capability or approved service scope.
 
 ## 1. Separate the content concepts
 

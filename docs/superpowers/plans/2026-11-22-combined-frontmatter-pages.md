@@ -125,18 +125,18 @@ Expected: FAIL because the six new files do not exist.
 - [ ] **Step 3: Create the six entries**
 
 Use `draft: false`, distinct `pubDate` values in 2026, unique `translationKey` values `page-hal-<slug>`, and existing images from `public/images/illustrations/`:
-- `home`: title `Beranda Intiprima Sertifikasi`; `featuredImage.src` `/images/illustrations/home-assurance.webp`; blocks: one `hero` (eyebrow `Informasi • Layanan • Wawasan`, title `Sertifikasi dan kepatuhan, dengan informasi yang jelas.`, description from `siteSettings.description` copy in markdown), one `link-grid` with the two existing homepage links (`/services/`, `/articles/`), one `listing` with `source: articles` and title `Artikel Terbaru`, eyebrow `Wawasan terbaru`.
-- `services`: title `Layanan Intiprima Sertifikasi`; image `/images/illustrations/services-assessment.webp`; blocks: `hero` (eyebrow `Layanan profesional`, title `Layanan Kami`, existing description), `listing` with `source: services` and empty copy, `listing` with `source: articles` and title `Artikel Terbaru`.
+- `home`: title `Beranda Inti Prima Sertifikasi`; `featuredImage.src` `/images/illustrations/home-assurance.webp`; blocks: one `hero` (eyebrow `Informasi • Layanan • Wawasan`, title `Sertifikasi dan kepatuhan, dengan informasi yang jelas.`, description from `siteSettings.description` copy in markdown), one `link-grid` with the two existing homepage links (`/services/`, `/articles/`), one `listing` with `source: articles` and title `Artikel Terbaru`, eyebrow `Wawasan terbaru`.
+- `services`: title `Layanan Inti Prima Sertifikasi`; image `/images/illustrations/services-assessment.webp`; blocks: `hero` (eyebrow `Layanan profesional`, title `Layanan Kami`, existing description), `listing` with `source: services` and empty copy, `listing` with `source: articles` and title `Artikel Terbaru`.
 - `csms`: title `Contractor Safety Management System (CSMS)`; image `/images/illustrations/csms-safety.webp`; blocks: `hero`, four `content-section` blocks carrying the existing four sections and six readiness items, one `cta` block linking to `/services/`.
-- `trainings`: title `Program Pelatihan Intiprima Sertifikasi`; image `/images/illustrations/training-competency.webp`; blocks: `hero` and `listing` with `source: trainings` plus the existing empty-state copy.
-- `schedules`: title `Jadwal Pelatihan Intiprima Sertifikasi`; image `/images/illustrations/schedules-calendar.webp`; blocks: `hero` and `listing` with `source: schedules` plus the existing empty-state copy and link `/trainings/`.
-- `articles`: title `Artikel Intiprima Sertifikasi`; image `/images/illustrations/articles-editorial.webp`; blocks: `hero` and `listing` with `source: articles` plus `emptyTitle: "Artikel belum tersedia."`.
+- `trainings`: title `Program Pelatihan Inti Prima Sertifikasi`; image `/images/illustrations/training-competency.webp`; blocks: `hero` and `listing` with `source: trainings` plus the existing empty-state copy.
+- `schedules`: title `Jadwal Pelatihan Inti Prima Sertifikasi`; image `/images/illustrations/schedules-calendar.webp`; blocks: `hero` and `listing` with `source: schedules` plus the existing empty-state copy and link `/trainings/`.
+- `articles`: title `Artikel Inti Prima Sertifikasi`; image `/images/illustrations/articles-editorial.webp`; blocks: `hero` and `listing` with `source: articles` plus `emptyTitle: "Artikel belum tersedia."`.
 
 Every body must be `# <title>`, then the exact `intro` paragraph, then at least one `## ` section with a short factual paragraph. Never invent dates, prices, claims, or relationships.
 
 - [ ] **Step 4: Add the contact block to `about-us`**
 
-Append to `blocks:` in `0010-halaman-about-us.md` one `contact` block with id `kontak-intiprima`, title `Hubungi Intiprima Sertifikasi`, description asking visitors to use the contact channels for certification information, and `labels` for email, phone, and address. Do not put actual contact values in the markdown.
+Append to `blocks:` in `0010-halaman-about-us.md` one `contact` block with id `kontak-inti-prima`, title `Hubungi Inti Prima Sertifikasi`, description asking visitors to use the contact channels for certification information, and `labels` for email, phone, and address. Do not put actual contact values in the markdown.
 
 - [ ] **Step 5: Run the content test and the build gate**
 

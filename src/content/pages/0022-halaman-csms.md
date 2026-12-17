@@ -8,7 +8,7 @@ updatedDate: "2026-12-15T06:11:48Z"
 draft: false
 featuredImage:
   src: "/images/jasa-pembuatan-csms.webp"
-  alt: "Jasa Pembuatan CSMS adalah layanan penyiapan materi keselamatan kontraktor oleh PT. Intiprima Sertifikasi."
+  alt: "Jasa Pembuatan CSMS adalah layanan penyiapan materi keselamatan kontraktor oleh PT. Inti Prima Sertifikasi."
 slug: "csms"
 translationKey: "page-hal-csms"
 lang: "id"

@@ -2,7 +2,7 @@
   "name": "tnv-certification",
   "version": "0.1.0",
   "private": true,
-  "description": "PT. Intiprima Sertifikasi - website content-driven Astro + TypeScript + Tailwind CSS",
+  "description": "PT. Inti Prima Sertifikasi - website content-driven Astro + TypeScript + Tailwind CSS",
   "type": "module",
   "packageManager": "pnpm@12.21.0",
   "scripts": {

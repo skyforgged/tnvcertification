@@ -1,14 +1,14 @@
 ---
 updatedDate: "2026-12-15T14:24:46Z"
 id: 37
-title: "About Intiprima Sertifikasi"
-intro: "About Intiprima Sertifikasi is the English overview of an organization focused on certification information, training, and conformity assessment. Clear process information, accurate descriptions, and responsible communication guide how the organization presents its work."
-metaDescription: "Read about the focus, working principles, and information standards of PT. Intiprima Sertifikasi in certification and conformity assessment."
+title: "About Inti Prima Sertifikasi"
+intro: "About Inti Prima Sertifikasi is the English overview of an organization focused on certification information, training, and conformity assessment. Clear process information, accurate descriptions, and responsible communication guide how the organization presents its work."
+metaDescription: "Read about the focus, working principles, and information standards of PT. Inti Prima Sertifikasi in certification and conformity assessment."
 pubDate: "2026-11-24T00:00:11Z"
 draft: false
 featuredImage:
   src: "/images/about-intiprima-sertifikasi-02.webp"
-  alt: "An About Intiprima Sertifikasi team image is shown in a professional organizational setting."
+  alt: "An About Inti Prima Sertifikasi team image is shown in a professional organizational setting."
 slug: "about-us"
 translationKey: "page-hal-about-us"
 lang: "en"
@@ -16,8 +16,8 @@ blocks:
   - type: hero
     id: hero-about-en
     eyebrow: "About us"
-    title: "About Intiprima Sertifikasi"
-    description: "About Intiprima Sertifikasi is the English overview of an organization focused on certification information, training, and conformity assessment. Clear process information, accurate descriptions, and responsible communication guide how the organization presents its work."
+    title: "About Inti Prima Sertifikasi"
+    description: "About Inti Prima Sertifikasi is the English overview of an organization focused on certification information, training, and conformity assessment. Clear process information, accurate descriptions, and responsible communication guide how the organization presents its work."
   - type: content-section
     id: organizational-focus-en
     surface: "white"
@@ -44,10 +44,10 @@ blocks:
     title: "Trust and accuracy in published information"
     description: "Decisions about certification and conformity can affect operations and reputation. We therefore separate factual scope descriptions from general background, align process explanations with the standards referenced, and keep published wording consistent. Readers can use this information to understand the context before taking the next step."
   - type: contact
-    id: contact-intiprima-en
+    id: contact-inti-prima-en
     surface: "blue"
     eyebrow: "Get in touch"
-    title: "Contact Intiprima Sertifikasi"
+    title: "Contact Inti Prima Sertifikasi"
     description: "Use the channels below to ask about certification information, audit processes, or administrative requirements. Contact details follow the company's official records."
     labels:
       email: "Email"

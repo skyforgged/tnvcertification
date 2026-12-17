@@ -8,19 +8,19 @@ const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 test("footer templates use the company name and avoid repeated subject prefixes", () => {
   assert.equal(
     siteSettings.footer.serviceDescription("Sertifikasi Sistem Manajemen Mutu ISO 9001:2026", "id"),
-    "PT. Intiprima Sertifikasi menyediakan jasa sertifikasi Sistem Manajemen Mutu ISO 9001:2026.",
+    "PT. Inti Prima Sertifikasi menyediakan jasa sertifikasi Sistem Manajemen Mutu ISO 9001:2026.",
   );
   assert.equal(
     siteSettings.footer.serviceDescription("ISO 9001:2026 Quality Management System Certification", "en"),
-    "PT. Intiprima Sertifikasi provides certification services for ISO 9001:2026 Quality Management System Certification.",
+    "PT. Inti Prima Sertifikasi provides certification services for ISO 9001:2026 Quality Management System Certification.",
   );
   assert.equal(
     siteSettings.footer.trainingDescription("Pelatihan Auditor Internal ISO 45001", "id"),
-    "PT. Intiprima Sertifikasi melayani pelatihan Auditor Internal ISO 45001.",
+    "PT. Inti Prima Sertifikasi melayani pelatihan Auditor Internal ISO 45001.",
   );
   assert.equal(
     siteSettings.footer.trainingDescription("ISO 45001 Internal Auditor Training", "en"),
-    "PT. Intiprima Sertifikasi provides training on ISO 45001 Internal Auditor Training.",
+    "PT. Inti Prima Sertifikasi provides training on ISO 45001 Internal Auditor Training.",
   );
 });
 
@@ -31,7 +31,7 @@ test("SiteFooter accepts a description prop and falls back to the localized site
   assert.match(source, /\{footerDescription\}/);
   assert.equal(
     siteSettings.ui.footerDescription.id,
-    "PT. Intiprima Sertifikasi melayani jasa sertifikasi ISO dan penilaian kesesuaian sistem manajemen.",
+    "PT. Inti Prima Sertifikasi melayani jasa sertifikasi ISO dan penilaian kesesuaian sistem manajemen.",
   );
 });
 

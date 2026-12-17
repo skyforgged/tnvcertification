@@ -222,8 +222,8 @@ blocks:
         answer: "Tidak. Laboratorium dapat mengajukan kegiatan pengujian, kalibrasi, atau keduanya sesuai aktivitas, kompetensi, sumber daya, dan persyaratan skema yang berlaku."
       - question: "Apakah ISO/IEC 17025:2017 masih berlaku?"
         answer: "Halaman resmi ISO menyatakan edisi 2017 tetap berlaku setelah dikonfirmasi pada tinjauan tahun 2023. Status SNI ISO/IEC 17025:2017 pada katalog BSN juga tercatat Berlaku; periksa kembali sumber resmi sebelum mengajukan."
-      - question: "Apakah PT. Intiprima Sertifikasi menerbitkan akreditasi KAN?"
-        answer: "Tidak. Keputusan dan pengakuan akreditasi ditetapkan oleh KAN atau badan akreditasi lain yang berwenang. PT. Intiprima Sertifikasi dapat memberikan informasi layanan dan mengoordinasikan kebutuhan administratif sesuai peran serta perjanjian yang berlaku."
+      - question: "Apakah PT. Inti Prima Sertifikasi menerbitkan akreditasi KAN?"
+        answer: "Tidak. Keputusan dan pengakuan akreditasi ditetapkan oleh KAN atau badan akreditasi lain yang berwenang. PT. Inti Prima Sertifikasi dapat memberikan informasi layanan dan mengoordinasikan kebutuhan administratif sesuai peran serta perjanjian yang berlaku."
       - question: "Apakah fasilitasi menjamin laboratorium memperoleh akreditasi?"
         answer: "Tidak ada jaminan hasil. Keputusan bergantung pada bukti kompetensi, pemenuhan persyaratan, hasil asesmen, tindak lanjut temuan, dan evaluasi independen badan akreditasi."
   - type: "cta"
@@ -231,7 +231,7 @@ blocks:
     surface: "navy"
     variant: "primary"
     title: "Dapatkan informasi fasilitasi akreditasi laboratorium"
-    description: "Sampaikan jenis laboratorium, bidang pengujian atau kalibrasi, lokasi, dan ruang lingkup yang ingin diajukan. PT. Intiprima Sertifikasi dapat menjelaskan informasi layanan dan koordinasi administratif sesuai peran pihak terkait."
+    description: "Sampaikan jenis laboratorium, bidang pengujian atau kalibrasi, lokasi, dan ruang lingkup yang ingin diajukan. PT. Inti Prima Sertifikasi dapat menjelaskan informasi layanan dan koordinasi administratif sesuai peran pihak terkait."
 relatedArticles:
   title: "Artikel terkait"
 ---

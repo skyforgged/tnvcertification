@@ -279,7 +279,7 @@ blocks:
     id: "cta-pelatihan-auditor-internal-cgmp"
     surface: "blue"
     title: "Tingkatkan kompetensi audit internal cGMP"
-    description: "Diskusikan kebutuhan pelatihan, konteks industri, dan cakupan materi yang relevan dengan proses organisasi Anda bersama tim Intiprima Sertifikasi."
+    description: "Diskusikan kebutuhan pelatihan, konteks industri, dan cakupan materi yang relevan dengan proses organisasi Anda bersama tim Inti Prima Sertifikasi."
     link:
       label: "Hubungi kami"
 ---

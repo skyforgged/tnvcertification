@@ -9,7 +9,7 @@ import { serviceIndexJsonLd } from "../../../lib/structured-data";
 import { pageAlternates } from "../../../lib/page-alternates";
 const services = await getPublishedServices("en");
 const heroTitle = "ISO Certification";
-const heroDescription = "PT. Intiprima Sertifikasi provides ISO certification through a structured, independent process aligned with the organization’s scope.";
+const heroDescription = "PT. Inti Prima Sertifikasi provides ISO certification through a structured, independent process aligned with the organization’s scope.";
 const structuredData = serviceIndexJsonLd(
   services.map((service) => ({
     name: service.data.title,
@@ -19,14 +19,14 @@ const structuredData = serviceIndexJsonLd(
   { name: heroTitle, description: heroDescription, lang: "en" },
 );
 ---
-<WidePageLayout title={`ISO Certification | ${siteSettings.title}`} description="PT. Intiprima Sertifikasi provides ISO certification through a structured, independent process aligned with the organization’s scope." canonical={serviceIndexPath("en")} lang="en" ogImage="/images/iso-certification-02.webp" alternates={pageAlternates("services")} structuredData={structuredData}>
+<WidePageLayout title={`ISO Certification | ${siteSettings.title}`} description="PT. Inti Prima Sertifikasi provides ISO certification through a structured, independent process aligned with the organization’s scope." canonical={serviceIndexPath("en")} lang="en" ogImage="/images/iso-certification-02.webp" alternates={pageAlternates("services")} structuredData={structuredData}>
   <div class="w-full">
     <MainMenuHero
       eyebrow="Professional services"
       title={heroTitle}
       description={heroDescription}
       image="/images/iso-certification-02.webp"
-      imageAlt="ISO certification is provided by PT. Intiprima Sertifikasi through a structured conformity assessment process."
+      imageAlt="ISO certification is provided by PT. Inti Prima Sertifikasi through a structured conformity assessment process."
       imagePriority
       variant="services"
     />
