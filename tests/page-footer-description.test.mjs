@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { siteSettings } from "../src/site.ts";
+import { footerFeaturedServices, siteSettings } from "../src/site.ts";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
@@ -61,4 +61,19 @@ test("service and training detail pages set footerDescription from the site temp
   const training = await read("../src/pages/trainings/[slug].astro");
   assert.match(training, /siteSettings\.footer\.trainingDescription\(training\.data\.title, lang\)/);
   assert.match(training, /footerDescription=\{footerDescription\}/);
+});
+
+test("SiteFooter renders featured services, SSOT contact details, and logo without breaking dynamic footerDescription", async () => {
+  const source = await read("../src/components/SiteFooter.astro");
+  assert.match(source, /footerFeaturedServices/);
+  assert.match(source, /organization\.contact/);
+  assert.match(source, /organization\.logo\.url/);
+  assert.doesNotMatch(source, /data-page-image/);
+  assert.doesNotMatch(source, /WTC 3|tnvcertification25@gmail\.com|\+62 822/);
+  assert.equal(footerFeaturedServices.length, 6);
+  for (const item of footerFeaturedServices) {
+    assert.ok(item.href.startsWith("/services/"));
+    assert.ok(item.hrefEn.startsWith("/en/services/"));
+    assert.ok(item.label && item.labelEn);
+  }
 });

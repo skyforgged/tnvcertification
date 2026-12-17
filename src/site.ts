@@ -117,6 +117,13 @@ export const siteSettings = {
       id: "PT. Inti Prima Sertifikasi melayani jasa TNV Certification secara profesional dan kredibel.",
       en: "PT. Inti Prima Sertifikasi provides professional and credible TNV Certification services.",
     },
+    footerLabels: {
+      keyServices: { id: "Layanan utama", en: "Key services" },
+      officeContact: { id: "Kantor & kontak", en: "Office & contact" },
+      phone: { id: "Telepon / WhatsApp", en: "Phone / WhatsApp" },
+      email: { id: "Email", en: "Email" },
+      groupAffiliation: { id: "Bagian dari TNV Group", en: "Part of TNV Group" },
+    },
     serviceSlider: {
       region: {
         id: "Sorotan 5 layanan sertifikasi pilihan",
@@ -215,6 +222,45 @@ export const localizedCrumbs = {
     "/about-us/": { label: "About", href: "/en/about-us/" },
   },
 } as const;
+
+export const footerFeaturedServices = [
+  {
+    label: "Sertifikasi ISO 9001:2026",
+    labelEn: "ISO 9001:2026 Certification",
+    href: "/services/sertifikasi-iso-9001-2026/",
+    hrefEn: "/en/services/iso-9001-2026-certification/",
+  },
+  {
+    label: "Sertifikasi ISO 14001:2026",
+    labelEn: "ISO 14001:2026 Certification",
+    href: "/services/sertifikasi-iso-14001-2026/",
+    hrefEn: "/en/services/iso-14001-2026-certification/",
+  },
+  {
+    label: "Sertifikasi ISO 45001",
+    labelEn: "ISO 45001 Certification",
+    href: "/services/sertifikasi-iso-45001/",
+    hrefEn: "/en/services/iso-45001-certification/",
+  },
+  {
+    label: "Sertifikasi ISO/IEC 27001",
+    labelEn: "ISO/IEC 27001 Certification",
+    href: "/services/sertifikasi-iso-iec-27001/",
+    hrefEn: "/en/services/iso-iec-27001-certification/",
+  },
+  {
+    label: "Sertifikasi ISO 22000",
+    labelEn: "ISO 22000 Certification",
+    href: "/services/sertifikasi-iso-22000/",
+    hrefEn: "/en/services/iso-22000-certification/",
+  },
+  {
+    label: "Penilaian CSMS",
+    labelEn: "CSMS Readiness Assessment",
+    href: "/services/csms-contractor-safety-management-system/",
+    hrefEn: "/en/services/contractor-safety-management-system-assessment/",
+  },
+] as const;
 
 export const footerNavigation = [
   {

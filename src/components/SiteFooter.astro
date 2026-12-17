@@ -1,5 +1,11 @@
 ---
-import { organization, siteSettings, footerNavigation, primaryNavigation } from "../site";
+import {
+  organization,
+  siteSettings,
+  footerNavigation,
+  footerFeaturedServices,
+  primaryNavigation,
+} from "../site";
 import { navigationHref, navigationLabel, uiLang } from "../lib/navigation";
 
 interface Props { lang: string; description?: string; }
@@ -7,39 +13,134 @@ interface Props { lang: string; description?: string; }
 const { lang, description } = Astro.props;
 const ui = uiLang(lang);
 const footerDescription = description ?? siteSettings.ui.footerDescription[ui];
+const labels = siteSettings.ui.footerLabels;
+const { address, phone, email, whatsapp, addressLabels } = organization.contact;
+const phoneHref = `tel:${phone.replace(/[^\d+]/g, "")}`;
+const whatsappHref = `https://wa.me/${whatsapp.replace(/\D/g, "")}`;
+const fullAddress = `${address.street}, ${address.city}, ${address.province} ${address.postalCode}, ${addressLabels.country}`;
 ---
 <footer class="mt-auto border-t-4 border-brand-red bg-ink text-white">
-  <div class="mx-auto grid max-w-[var(--content-wide)] gap-10 px-[var(--page-gutter)] py-14 md:grid-cols-[minmax(0,1.55fr)_1fr_1fr] md:py-16">
-    <div class="max-w-lg">
-      <p class="inline-flex items-center gap-2 text-[0.7rem] font-bold uppercase tracking-[0.18em] text-neutral-400">
-        <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-brand-red"></span>
-        {siteSettings.brandName} · {organization.groupName}
-      </p>
-      <a href={navigationHref(primaryNavigation[0], lang)} class="mt-2.5 inline-flex rounded-sm text-xl font-bold tracking-tight text-white transition-colors hover:text-blue-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-red">
+  <div class="mx-auto grid max-w-[var(--content-wide)] gap-10 px-[var(--page-gutter)] py-14 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,0.85fr)_minmax(0,1.05fr)_minmax(0,1.2fr)] lg:gap-10 lg:py-16">
+    <div class="sm:col-span-2 lg:col-span-1">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="inline-flex items-center rounded-[var(--radius-control)] bg-white px-2.5 py-1.5">
+          <img
+            src={organization.logo.url}
+            alt=""
+            aria-hidden="true"
+            width={112}
+            height={30}
+            loading="lazy"
+            decoding="async"
+            class="h-6 w-auto"
+          />
+        </span>
+        <span class="inline-flex items-center gap-1.5 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-neutral-300">
+          <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-brand-red"></span>
+          {siteSettings.brandName} · {organization.groupName}
+        </span>
+      </div>
+
+      <a
+        href={navigationHref(primaryNavigation[0], lang)}
+        class="mt-4 inline-flex rounded-sm text-xl font-bold tracking-tight text-white transition-colors hover:text-blue-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-red"
+      >
         {organization.name}
       </a>
-      <p class="mt-4 border-l-2 border-brand-red pl-4 text-sm font-medium leading-relaxed text-neutral-200 sm:text-[0.95rem]">
+
+      <p class="mt-4 max-w-md border-l-2 border-brand-red pl-4 text-sm font-medium leading-relaxed text-neutral-200 sm:text-[0.95rem]">
         {footerDescription}
       </p>
     </div>
-    {footerNavigation.map((group) => (
-      <nav aria-label={navigationLabel({ label: group.title, labelEn: group.titleEn }, lang)}>
-        <h2 class="text-xs font-bold uppercase tracking-[0.16em] text-neutral-300">{navigationLabel({ label: group.title, labelEn: group.titleEn }, lang)}</h2>
-        <ul class="mt-4 space-y-2.5">
-          {group.links.map((link) => (
-            <li>
-              <a href={navigationHref(link, lang)} class="text-sm text-neutral-300 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-red">
-                {navigationLabel(link, lang)}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    ))}
+
+    <div class="space-y-6">
+      {footerNavigation.map((group, groupIndex) => (
+        <nav
+          aria-label={navigationLabel({ label: group.title, labelEn: group.titleEn }, lang)}
+          class={groupIndex > 0 ? "border-t border-white/15 pt-5" : undefined}
+        >
+          <h2 class="text-xs font-bold uppercase tracking-[0.16em] text-neutral-200">
+            {navigationLabel({ label: group.title, labelEn: group.titleEn }, lang)}
+          </h2>
+          <ul class="mt-3.5 space-y-2">
+            {group.links.map((link) => (
+              <li>
+                <a
+                  href={navigationHref(link, lang)}
+                  class="inline-flex py-0.5 text-sm text-neutral-300 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-red"
+                >
+                  {navigationLabel(link, lang)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+
+    <nav aria-label={labels.keyServices[ui]}>
+      <h2 class="text-xs font-bold uppercase tracking-[0.16em] text-neutral-200">
+        {labels.keyServices[ui]}
+      </h2>
+      <ul class="mt-3.5 space-y-2">
+        {footerFeaturedServices.map((service) => (
+          <li>
+            <a
+              href={navigationHref(service, lang)}
+              class="inline-flex py-0.5 text-sm text-neutral-300 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-red"
+            >
+              {navigationLabel(service, lang)}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="text-xs font-bold uppercase tracking-[0.16em] text-neutral-200">
+        {labels.officeContact[ui]}
+      </h2>
+      <address class="mt-3.5 space-y-3 text-sm not-italic leading-relaxed text-neutral-300">
+        <p>{fullAddress}</p>
+        <div class="space-y-1.5 pt-1">
+          <p>
+            <span class="block text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-neutral-400">
+              {labels.phone[ui]}
+            </span>
+            <a
+              href={phoneHref}
+              class="inline-flex py-0.5 font-medium text-neutral-200 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-red"
+            >
+              {phone}
+            </a>
+          </p>
+          <p>
+            <span class="block text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-neutral-400">
+              {labels.email[ui]}
+            </span>
+            <a
+              href={`mailto:${email}`}
+              class="inline-flex break-all py-0.5 font-medium text-neutral-200 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-red"
+            >
+              {email}
+            </a>
+          </p>
+        </div>
+      </address>
+
+      <a
+        href={whatsappHref}
+        class="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-[var(--radius-control)] bg-brand-deepblue px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
+      >
+        <span>{siteSettings.ui.heroActions.whatsapp[ui]}</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
   </div>
+
   <div class="border-t border-white/15">
-    <div class="mx-auto flex max-w-[var(--content-wide)] flex-wrap items-center justify-between gap-3 px-[var(--page-gutter)] py-5 text-xs text-neutral-400">
-      <p>© {new Date().getFullYear()} {organization.name}.</p>
+    <div class="mx-auto flex max-w-[var(--content-wide)] flex-wrap items-center justify-between gap-3 px-[var(--page-gutter)] py-5 text-xs text-neutral-300">
+      <p>© {new Date().getFullYear()} {organization.name} · {labels.groupAffiliation[ui]}.</p>
       <a href="#top" class="font-medium text-neutral-200 underline underline-offset-4 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-red">{siteSettings.ui.backToTop[ui]}</a>
     </div>
   </div>
