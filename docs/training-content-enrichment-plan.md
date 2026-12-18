@@ -1,6 +1,6 @@
 # Rencana Enrichment Konten Pelatihan
 
-**Status:** Berjalan; seluruh 27 program sudah memiliki halaman ID dan EN, sedangkan pengayaan editorial masih ditinjau per program
+**Status:** Pelaksanaan konten bertahap; status ketersediaan halaman, kelengkapan substansi, dan CI dicatat terpisah di `docs/training-programme-batch-tracking.md`
 **Cakupan:** Seluruh program pelatihan yang sudah terdaftar di repository  
 **Lokasi konten:** `src/content/training/`  
 **Sumber of truth:** Repository ini
@@ -14,8 +14,7 @@
    sudah tersedia.
 
 Dengan prioritas ini, pengayaan halaman lama tidak boleh menghambat penambahan
-program baru. Tracking kelengkapan jumlah program tetap berada di A5 pada spesifikasi
-jadwal pelatihan.
+program baru. Jumlah program dan progres substansi dicatat terpisah. A5 pada spesifikasi jadwal pelatihan adalah acuan katalog jadwal, bukan bukti bahwa materi pelatihan pada setiap halaman sudah lengkap. Gunakan `docs/training-programme-batch-tracking.md` sebagai tracking 27 program dan status ID/EN/CI.
 
 ## Tujuan
 
@@ -124,8 +123,7 @@ Untuk setiap program pelatihan:
 ## Catatan awal
 
 Pelatihan Auditor Internal FSSC 22000 merupakan contoh awal pendekatan enrichment ini.
-Seluruh 27 program kini sudah memiliki halaman Indonesia dan English, tetapi keberadaan
-halaman tidak otomatis berarti pengayaan editorialnya selesai. Program lain tetap perlu
+Seluruh 27 program memiliki pasangan halaman Indonesia dan English. Keberadaan file tidak otomatis berarti konten substantif selesai. Gunakan dokumen tracking batch untuk membedakan status halaman tersedia, konten selesai, dan CI lulus. Program lain tetap perlu
 ditinjau satu per satu melalui riset mandiri, pemeriksaan sumber primer, dan validasi
 substansi sesuai rencana di atas.
 
