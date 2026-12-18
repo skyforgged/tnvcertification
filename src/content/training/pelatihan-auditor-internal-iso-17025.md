@@ -4,7 +4,9 @@ title: "Pelatihan Auditor Internal ISO 17025"
 intro: "Pelatihan Auditor Internal ISO 17025 adalah program pembelajaran praktis untuk merencanakan, melaksanakan, mendokumentasikan, dan menindaklanjuti audit internal sistem manajemen laboratorium pengujian dan kalibrasi organisasi berdasarkan persyaratan yang berlaku."
 metaDescription: "Bangun kompetensi audit internal ISO/IEC 17025 melalui pemahaman kriteria, sampling berbasis proses, bukti objektif, temuan, pelaporan, dan tindak lanjut."
 pubDate: "2026-11-23T00:00:28Z"
-updatedDate: "2026-12-19T00:00:07Z"/images/training/iso-17025.webp", alt: "Pelatihan Auditor Internal ISO 17025 adalah program pembelajaran profesional untuk audit internal sistem manajemen laboratorium pengujian dan kalibrasi." }
+updatedDate: "2026-12-18T23:01:07Z"
+draft: false
+featuredImage: { src: "/images/training/iso-17025.webp", alt: "Pelatihan Auditor Internal ISO 17025 adalah program pembelajaran profesional untuk audit internal sistem manajemen laboratorium pengujian dan kalibrasi." }
 slug: "pelatihan-auditor-internal-iso-17025"
 translationKey: "training-pelatihan-auditor-internal-iso-17025"
 lang: "id"
