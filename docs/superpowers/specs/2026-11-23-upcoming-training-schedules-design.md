@@ -255,27 +255,31 @@ dan English.
 
 #### Lead Auditor / Auditor Utama
 
-| # | Program | Status |
-|---:|---|---|
-| 1 | ISO 9001 | Belum dibuat |
-| 2 | ISO 27001 | Belum dibuat |
-| 3 | ISO 14001 | Belum dibuat |
-| 4 | Migrasi ISO 14001 | Belum dibuat |
-| 5 | ISO 22000 | Belum dibuat |
-| 6 | ISO 13485 | Belum dibuat |
-| 7 | ISO 22301 | Belum dibuat |
-| 8 | ISO 45001 | Belum dibuat |
-| 9 | ISO 50001 | Belum dibuat |
-| 10 | ISO 17025 | Belum dibuat |
-| 11 | ISO 15189 | Belum dibuat |
-| 12 | FSSC 22000 | Belum dibuat |
-| 13 | Migrasi ISO 45001 | Belum dibuat |
+| # | Program | Status | Konten |
+|---:|---|---|---|
+| 1 | ISO 9001 | Sudah | ID + EN |
+| 2 | ISO 14001:2026 | Sudah | ID + EN |
+| 3 | ISO 45001 | Sudah | ID + EN |
+| 4 | ISO 50001 | Sudah | ID + EN |
+| 5 | ISO/IEC 27001 | Sudah | ID + EN |
+| 6 | ISO 22000 | Sudah | ID + EN |
+| 7 | ISO 22301 | Sudah | ID + EN |
+| 8 | IATF 16949 | Sudah | ID + EN |
+| 9 | ISO 13485 | Sudah | ID + EN |
+| 10 | ISO 15189 | Sudah | ID + EN |
+| 11 | ISO/IEC 17025 | Sudah | ID + EN |
+| 12 | FSSC 22000 | Sudah | ID + EN |
+| 13 | cGMP | Sudah | ID + EN |
 
-**Ringkasan Lead Auditor:** 0 dari 13 program unik sudah tersedia; 13 tersisa.
+**Ringkasan Lead Auditor:** 13 dari 13 program unik sudah tersedia; 0 tersisa.
 
 Tracking ini menghitung program unik, bukan jumlah file bahasa. Dengan demikian,
-konten yang tersedia saat ini berjumlah 28 file: 14 file Indonesia dan 14 file English,
-seluruhnya untuk program Auditor Internal.
+konten yang tersedia saat ini berjumlah 54 file: 27 file Indonesia dan 27 file English,
+yang mencakup 14 program Auditor Internal dan 13 program Lead Auditor.
+
+Kelengkapan halaman tidak sama dengan kelengkapan pengayaan editorial. Pendalaman
+silabus, konteks teknis, sumber primer, dan pemeriksaan kualitas setiap halaman tetap
+dilacak secara terpisah dalam `docs/training-content-enrichment-plan.md`.
 
 ---
 

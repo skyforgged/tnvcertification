@@ -1,5 +1,9 @@
 # Rekap isi konten training per entri
 
+> Catatan: tabel di bawah adalah snapshot historis 28 entri pada 2026-11-29. Katalog
+> saat ini sudah berkembang menjadi 54 entri (27 program ID + 27 pasangan EN); daftar
+> kelengkapan program terbaru berada di A5 pada spesifikasi jadwal pelatihan.
+
 Rekap dibuat 2026-11-29 dari 28 entri di `src/content/training/`, setelah pembaruan konten cGMP. Tabel di bawah diurutkan dari konten paling sedikit ke paling banyak, sehingga entri yang perlu diperluas berada di atas.
 
 ## Temuan singkat
