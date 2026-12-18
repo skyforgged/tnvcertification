@@ -6,7 +6,7 @@ metaDescription: "Bangun kompetensi audit internal ISO/IEC 17025 melalui pemaham
 pubDate: "2026-11-23T00:00:28Z"
 updatedDate: "2026-12-18T15:40:12Z"
 draft: false
-featuredImage: { src: "/images/illustrations/training-auditor-internal-iso-17025.webp", alt: "Pelatihan Auditor Internal ISO 17025 adalah program pembelajaran profesional untuk audit internal sistem manajemen laboratorium pengujian dan kalibrasi." }
+featuredImage: { src: "/images/training/iso-17025.webp", alt: "Pelatihan Auditor Internal ISO 17025 adalah program pembelajaran profesional untuk audit internal sistem manajemen laboratorium pengujian dan kalibrasi." }
 slug: "pelatihan-auditor-internal-iso-17025"
 translationKey: "training-pelatihan-auditor-internal-iso-17025"
 lang: "id"

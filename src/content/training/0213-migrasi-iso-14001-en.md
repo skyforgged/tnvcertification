@@ -7,8 +7,8 @@ pubDate: "2026-11-23T00:00:21Z"
 updatedDate: "2026-11-23T00:00:22Z"
 draft: false
 featuredImage:
-  src: "/images/illustrations/training-en-iso-14001-migration.webp"
-  alt: "Illustration of ISO 14001 Migration Internal Auditor Training is shown with internal audit activity for the migration of the ISO 14001 environmental management system."
+  src: "/images/training/en-iso-14001-migration.webp"
+  alt: "Photo of ISO 14001 Migration Internal Auditor Training is shown with environmental management audit activity."
 slug: "pelatihan-internal-auditor-migrasi-iso-14001"
 translationKey: "training-pelatihan-internal-auditor-migrasi-iso-14001"
 lang: "en"

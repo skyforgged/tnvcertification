@@ -7,7 +7,7 @@ pubDate: "2026-11-23T00:00:22Z"
 updatedDate: "2026-11-29T00:00:06Z"
 draft: false
 featuredImage:
-  src: "/images/illustrations/training-auditor-internal-cgmp.webp"
+  src: "/images/training/cgmp.webp"
   alt: "Pelatihan Auditor Internal cGMP adalah pembelajaran teknik audit terhadap penerapan praktik produksi yang baik."
 slug: "pelatihan-auditor-internal-cgmp"
 translationKey: "training-pelatihan-auditor-internal-cgmp"

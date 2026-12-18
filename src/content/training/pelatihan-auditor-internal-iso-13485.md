@@ -6,7 +6,7 @@ metaDescription: "Bangun kompetensi audit internal ISO 13485 melalui pemahaman k
 pubDate: "2026-11-23T00:00:25Z"
 updatedDate: "2026-12-18T15:40:28Z"
 draft: false
-featuredImage: { src: "/images/illustrations/training-auditor-internal-iso-13485.webp", alt: "Pelatihan Auditor Internal ISO 13485 adalah program pembelajaran profesional untuk audit internal sistem manajemen mutu perangkat medis." }
+featuredImage: { src: "/images/training/iso-13485.webp", alt: "Pelatihan Auditor Internal ISO 13485 adalah program pembelajaran profesional untuk audit internal sistem manajemen mutu perangkat medis." }
 slug: "pelatihan-auditor-internal-iso-13485"
 translationKey: "training-pelatihan-auditor-internal-iso-13485"
 lang: "id"
