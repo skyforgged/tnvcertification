@@ -92,12 +92,18 @@ const ui = uiLang(seo.lang);
       (() => {
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
         const desktopMq = window.matchMedia("(min-width: 768px)");
-        const targets = Array.from(document.querySelectorAll("[data-page-parallax]"));
-        if (targets.length === 0) return;
+        const curtains = Array.from(document.querySelectorAll("[data-sticky-curtain]"));
+        if (curtains.length === 0) return;
 
         let rafId = 0;
         const reset = () => {
-          for (const el of targets) el.style.setProperty("--page-parallax-y", "0px");
+          for (const el of curtains) {
+            el.style.setProperty("--curtain-media-y", "0px");
+            el.style.setProperty("--curtain-media-scale", "1");
+            el.style.setProperty("--curtain-copy-y", "0px");
+            el.style.setProperty("--curtain-copy-opacity", "1");
+            el.style.setProperty("--curtain-dim-opacity", "0");
+          }
         };
         const update = () => {
           rafId = 0;
@@ -105,14 +111,18 @@ const ui = uiLang(seo.lang);
             reset();
             return;
           }
-          const viewportCenter = window.innerHeight * 0.5;
-          for (const el of targets) {
-            const speed = Number.parseFloat(el.getAttribute("data-page-parallax") || "0.18") || 0.18;
-            const rect = el.getBoundingClientRect();
-            const sectionCenter = rect.top + rect.height * 0.5;
-            const raw = (viewportCenter - sectionCenter) * speed;
-            const clamped = Math.max(-260, Math.min(260, raw));
-            el.style.setProperty("--page-parallax-y", `${clamped.toFixed(2)}px`);
+          for (const el of curtains) {
+            const cover = el.nextElementSibling;
+            if (!cover) continue;
+            const curtainRect = el.getBoundingClientRect();
+            const coverRect = cover.getBoundingClientRect();
+            const coveredPx = Math.max(0, curtainRect.bottom - coverRect.top);
+            const progress = Math.max(0, Math.min(1, coveredPx / Math.max(1, curtainRect.height)));
+            el.style.setProperty("--curtain-media-y", `${(-progress * 54).toFixed(2)}px`);
+            el.style.setProperty("--curtain-media-scale", `${(1 + progress * 0.045).toFixed(4)}`);
+            el.style.setProperty("--curtain-copy-y", `${(-progress * 26).toFixed(2)}px`);
+            el.style.setProperty("--curtain-copy-opacity", `${(1 - progress * 0.55).toFixed(3)}`);
+            el.style.setProperty("--curtain-dim-opacity", `${(progress * 0.42).toFixed(3)}`);
           }
         };
         const schedule = () => {

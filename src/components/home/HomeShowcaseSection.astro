@@ -5,12 +5,15 @@ import type { ContentSectionBlock } from "../../data/pages";
 interface Props {
   block: ContentSectionBlock;
   lang?: "id" | "en";
+  hideImage?: boolean;
+  className?: string;
 }
 
-const { block } = Astro.props;
+const { block, hideImage = false, className = "" } = Astro.props;
 const headingId = `${block.id}-heading`;
 const isDarkProcess = block.surface === "navy" || block.layout === "editorial";
 const items = block.items ?? [];
+const showImage = Boolean(block.image && !hideImage);
 ---
 
 {isDarkProcess ? (
@@ -18,7 +21,7 @@ const items = block.items ?? [];
     id={block.id}
     aria-labelledby={headingId}
     data-reveal
-    class="w-full border-t-4 border-brand-red bg-brand-navy py-16 text-white sm:py-20 lg:py-24"
+    class:list={["w-full border-t-4 border-brand-red bg-brand-navy py-16 text-white sm:py-20 lg:py-24", className]}
   >
     <div class="mx-auto max-w-[var(--content-wide)] px-[var(--page-gutter)]">
       <div class="grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-start lg:gap-14">
@@ -37,7 +40,7 @@ const items = block.items ?? [];
               {block.description}
             </p>
           )}
-          {block.image && (
+          {showImage && block.image ? (
             <figure class="mt-8">
               <div class="overflow-hidden rounded-[var(--radius-panel)] border border-white/15 bg-brand-deepblue/40 shadow-lg">
                 <img
@@ -55,6 +58,11 @@ const items = block.items ?? [];
                 <span>{siteSettings.brandName}</span>
               </figcaption>
             </figure>
+          ) : (
+            <p class="mt-8 inline-flex items-center gap-3 text-xs font-medium tracking-wide text-blue-200/85">
+              <span aria-hidden="true" class="h-0.5 w-7 bg-brand-red"></span>
+              <span>{organization.name} · {siteSettings.brandName}</span>
+            </p>
           )}
         </div>
 
@@ -90,10 +98,10 @@ const items = block.items ?? [];
     id={block.id}
     aria-labelledby={headingId}
     data-reveal
-    class="w-full border-y border-block-cream-line bg-block-cream py-16 sm:py-20 lg:py-24"
+    class:list={["w-full border-y border-block-cream-line bg-block-cream py-16 sm:py-20 lg:py-24", className]}
   >
     <div class="mx-auto max-w-[var(--content-wide)] px-[var(--page-gutter)]">
-      <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-14">
+      <div class:list={["grid gap-10", showImage ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-14" : ""]}>
         <div>
           {block.eyebrow && (
             <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-deepblue">
@@ -105,12 +113,12 @@ const items = block.items ?? [];
             {block.title}
           </h2>
           {block.description && (
-            <p class="mt-4 max-w-xl text-base leading-relaxed text-ink-muted">
+            <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted">
               {block.description}
             </p>
           )}
           {items.length > 0 && (
-            <div class="mt-8 grid gap-4">
+            <div class:list={["mt-8 grid gap-4", showImage ? "" : "md:grid-cols-2"]}>
               {items.map((item, index) => (
                 <div
                   class:list={[
@@ -134,7 +142,7 @@ const items = block.items ?? [];
           )}
         </div>
 
-        {block.image && (
+        {showImage && block.image && (
           <figure class="relative">
             <div
               aria-hidden="true"
