@@ -351,6 +351,20 @@
     will-change: transform;
   }
 
+  .service-group-heading {
+    padding: 1rem 1.25rem;
+    border-color: rgb(255 255 255 / 0.3);
+    background: #1c19197a;
+    color: #ffffff;
+    backdrop-filter: blur(3px);
+  }
+
+  @media (min-width: 640px) {
+    .service-group-heading {
+      padding: 1.25rem 1.5rem;
+    }
+  }
+
   @media (max-width: 767px) {
     .home-sticky-curtain {
       position: relative;

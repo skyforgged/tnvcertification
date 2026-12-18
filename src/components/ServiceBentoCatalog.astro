@@ -112,14 +112,14 @@ const gridClassFor = (total: number) =>
           <section id={group.id} data-bento-group={group.id} data-reveal class="service-group-section scroll-mt-24">
             <figure class="service-group-panorama background-parallax-section relative isolate left-1/2 mt-8 min-h-[20rem] w-screen -translate-x-1/2 overflow-hidden bg-brand-navy sm:min-h-[24rem]" data-background-parallax>
               <div class="service-group-panorama-content relative z-10 mx-auto flex min-h-[20rem] w-full max-w-[var(--container-landing)] items-center px-[var(--page-gutter)] py-8 sm:min-h-[24rem] sm:py-10">
-                <div class="service-group-heading flex flex-col gap-2 border-b border-border pb-4 sm:flex-row sm:items-end sm:justify-between">
+                <div class="service-group-heading flex flex-col gap-2 border-b sm:flex-row sm:items-end sm:justify-between">
                   <div class="max-w-3xl">
-                    <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-deepblue">
+                    <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-white">
                       <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-brand-red"></span>
                       <span>{String(groupIndex + 1).padStart(2, "0")} · {group.items.length} {ui.unit}</span>
                     </p>
-                    <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{group.title}</h2>
-                    <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted sm:text-[1.0625rem]">{group.description}</p>
+                    <h2 class="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">{group.title}</h2>
+                    <p class="mt-2 text-[0.9375rem] leading-relaxed text-white/85 sm:text-[1.0625rem]">{group.description}</p>
                   </div>
                 </div>
               </div>
