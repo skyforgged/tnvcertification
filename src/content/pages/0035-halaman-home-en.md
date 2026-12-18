@@ -71,6 +71,10 @@ blocks:
     eyebrow: "A clear process"
     title: "From organizational need to trusted evidence"
     description: "Good certification starts with a clear scope and ends with a decision that can be responsibly understood."
+    fullWidth:
+      eyebrow: "Certification Process"
+      title: "Clear stages, trusted decisions"
+      description: "From defining the scope to making the certification decision, each stage is based on objective evidence and applicable requirements."
     image:
       src: "/images/home/tnv-certification-assessment-roadmap.webp"
       alt: "TNV Certification is a third-party certification body with structured conformity assessment stages from scope definition to certification decision."
@@ -90,6 +94,10 @@ blocks:
     eyebrow: "For organizations and teams"
     title: "Information that helps you prepare"
     description: "Use services, training, schedules, and articles according to the stage you are working through."
+    fullWidth:
+      eyebrow: "Certification Insights"
+      title: "Information for the next step"
+      description: "Find service, audit, training, schedule, and article information to help your organization understand its certification needs."
     image:
       src: "/images/home/tnv-certification-insights.webp"
       alt: "TNV Certification supports organization leaders and management-system personnel through credible ISO standard, audit, and training information."

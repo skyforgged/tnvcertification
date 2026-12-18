@@ -1,0 +1,58 @@
+---
+import type { ContentSectionBlock } from "../../data/pages";
+
+interface Props {
+  block: ContentSectionBlock;
+  layerClass?: string;
+  elevatedCover?: boolean;
+}
+
+const { block, layerClass = "z-10", elevatedCover = false } = Astro.props;
+const headingId = `${block.id}-fullwidth-heading`;
+const copy = block.fullWidth ?? {
+  title: block.title,
+  description: block.description,
+};
+---
+
+{block.image && (
+  <section
+    class:list={[
+      "home-fullwidth-image-section home-sticky-curtain w-full bg-brand-navy text-white",
+      layerClass,
+      elevatedCover && "shadow-[0_-24px_54px_-22px_rgba(4,50,89,0.42)]",
+    ]}
+    aria-labelledby={headingId}
+    data-sticky-curtain
+  >
+    <div class="home-fullwidth-image-frame relative h-[min(78vh,46rem)] min-h-[26rem] w-full overflow-hidden">
+      <div class="home-sticky-curtain-media absolute inset-0">
+        <img
+          src={block.image.src}
+          alt={block.image.alt}
+          width="1672"
+          height="941"
+          loading="lazy"
+          decoding="async"
+          class="block h-full w-full object-cover"
+        />
+      </div>
+      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-r from-brand-navy/82 via-brand-navy/45 to-black/20"></div>
+      <div aria-hidden="true" class="home-sticky-curtain-dim pointer-events-none absolute inset-0 bg-brand-navy"></div>
+      <div class="home-sticky-curtain-copy relative z-10 mx-auto flex h-full max-w-[var(--content-wide)] items-center px-[var(--page-gutter)] pb-8">
+        <div class="max-w-2xl">
+          {copy.eyebrow && (
+            <p class="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-white/90">
+              <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-brand-red"></span>
+              {copy.eyebrow}
+            </p>
+          )}
+          <h2 id={headingId} class="max-w-3xl text-3xl font-semibold leading-tight tracking-[-0.03em] text-white sm:text-4xl lg:text-5xl">
+            {copy.title}
+          </h2>
+          {copy.description && <p class="mt-4 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">{copy.description}</p>}
+        </div>
+      </div>
+    </div>
+  </section>
+)}

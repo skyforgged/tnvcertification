@@ -106,6 +106,11 @@ const contentSectionBlock = z.object({
   eyebrow: z.string().optional(),
   title: z.string().min(1),
   description: z.string().optional(),
+  fullWidth: z.object({
+    eyebrow: z.string().optional(),
+    title: z.string().min(1),
+    description: z.string().optional(),
+  }).optional(),
   image: imageObjectSchema.optional(),
   content: z.array(editorialContentBlock).optional(),
   items: z.array(z.object({

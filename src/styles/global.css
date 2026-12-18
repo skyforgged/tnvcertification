@@ -315,14 +315,52 @@
     color: var(--color-brand-deepblue);
   }
 
-  [data-parallax] {
-    transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.08);
+  .home-parallax-deck {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .home-sticky-curtain {
+    position: sticky;
+    top: 0;
+  }
+
+  .home-sticky-curtain-media {
+    transform: translate3d(0, var(--curtain-media-y, 0px), 0) scale(var(--curtain-media-scale, 1));
     will-change: transform;
   }
 
+  .home-sticky-curtain-copy {
+    transform: translate3d(0, var(--curtain-copy-y, 0px), 0);
+    opacity: var(--curtain-copy-opacity, 1);
+    will-change: transform, opacity;
+  }
+
+  .home-sticky-curtain-dim {
+    opacity: var(--curtain-dim-opacity, 0);
+    will-change: opacity;
+  }
+
+  .home-curtain-cover {
+    position: relative;
+    box-shadow: 0 -24px 54px -22px rgba(4, 50, 89, 0.34);
+  }
+
   @media (max-width: 767px) {
-    [data-parallax] {
+    .home-sticky-curtain {
+      position: relative;
+      top: auto;
+    }
+
+    .home-sticky-curtain-media,
+    .home-sticky-curtain-copy {
       transform: none !important;
+      opacity: 1 !important;
+      will-change: auto;
+    }
+
+    .home-sticky-curtain-dim {
+      opacity: 0 !important;
       will-change: auto;
     }
   }
@@ -412,8 +450,20 @@
     transform: none !important;
   }
 
-  [data-parallax] {
+  .home-sticky-curtain {
+    position: relative;
+    top: auto;
+  }
+
+  .home-sticky-curtain-media,
+  .home-sticky-curtain-copy {
     transform: none !important;
+    opacity: 1 !important;
+    will-change: auto;
+  }
+
+  .home-sticky-curtain-dim {
+    opacity: 0 !important;
     will-change: auto;
   }
 }

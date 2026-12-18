@@ -92,60 +92,47 @@ const ui = uiLang(seo.lang);
       (() => {
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
         const desktopMq = window.matchMedia("(min-width: 768px)");
-        const targets = Array.from(document.querySelectorAll("[data-parallax]"));
-        if (targets.length === 0 || reducedMotion.matches) return;
+        const curtains = Array.from(document.querySelectorAll("[data-sticky-curtain]"));
+        if (curtains.length === 0) return;
 
-        const visible = new Set();
         let rafId = 0;
-
         const reset = () => {
-          for (const el of targets) el.style.setProperty("--parallax-y", "0px");
+          for (const el of curtains) {
+            el.style.setProperty("--curtain-media-y", "0px");
+            el.style.setProperty("--curtain-media-scale", "1");
+            el.style.setProperty("--curtain-copy-y", "0px");
+            el.style.setProperty("--curtain-copy-opacity", "1");
+            el.style.setProperty("--curtain-dim-opacity", "0");
+          }
         };
-
         const update = () => {
           rafId = 0;
           if (reducedMotion.matches || !desktopMq.matches) {
             reset();
             return;
           }
-          const viewportCenter = window.innerHeight * 0.5;
-          for (const el of visible) {
-            const speed = Number.parseFloat(el.getAttribute("data-parallax") || "0.12") || 0.12;
-            const host = el.parentElement || el;
-            const rect = host.getBoundingClientRect();
-            const hostCenter = rect.top + rect.height * 0.5;
-            const raw = (viewportCenter - hostCenter) * speed;
-            const clamped = Math.max(-36, Math.min(36, raw));
-            el.style.setProperty("--parallax-y", `${clamped.toFixed(2)}px`);
+          for (const el of curtains) {
+            const cover = el.nextElementSibling;
+            if (!cover) continue;
+            const curtainRect = el.getBoundingClientRect();
+            const coverRect = cover.getBoundingClientRect();
+            const coveredPx = Math.max(0, curtainRect.bottom - coverRect.top);
+            const progress = Math.max(0, Math.min(1, coveredPx / Math.max(1, curtainRect.height)));
+            el.style.setProperty("--curtain-media-y", `${(-progress * 54).toFixed(2)}px`);
+            el.style.setProperty("--curtain-media-scale", `${(1 + progress * 0.045).toFixed(4)}`);
+            el.style.setProperty("--curtain-copy-y", `${(-progress * 26).toFixed(2)}px`);
+            el.style.setProperty("--curtain-copy-opacity", `${(1 - progress * 0.55).toFixed(3)}`);
+            el.style.setProperty("--curtain-dim-opacity", `${(progress * 0.42).toFixed(3)}`);
           }
         };
-
         const schedule = () => {
-          if (rafId !== 0) return;
-          rafId = window.requestAnimationFrame(update);
+          if (rafId === 0) rafId = window.requestAnimationFrame(update);
         };
-
-        if ("IntersectionObserver" in window) {
-          const io = new IntersectionObserver(
-            (entries) => {
-              for (const entry of entries) {
-                if (entry.isIntersecting) visible.add(entry.target);
-                else visible.delete(entry.target);
-              }
-              schedule();
-            },
-            { rootMargin: "120px 0px 120px 0px" }
-          );
-          for (const el of targets) io.observe(el);
-        } else {
-          for (const el of targets) visible.add(el);
-        }
-
+        update();
         window.addEventListener("scroll", schedule, { passive: true });
         window.addEventListener("resize", schedule, { passive: true });
         reducedMotion.addEventListener?.("change", schedule);
         desktopMq.addEventListener?.("change", schedule);
-        schedule();
       })();
     </script>
   </body>

@@ -108,8 +108,20 @@ test("rendered homepage HTML enforces single H1, immediate intro, 5 hero slides,
 
     assert.ok(html.includes("/images/home/tnv-certification-assessment-roadmap.webp"), `${item.label} must render roadmap image`);
     assert.ok(html.includes("/images/home/tnv-certification-insights.webp"), `${item.label} must render insights image`);
-    assert.ok(html.includes('data-parallax="0.16"'), `${item.label} must mark hero backdrop for parallax`);
-    assert.ok(html.includes('data-parallax="0.12"'), `${item.label} must mark showcase visuals for parallax`);
+    assert.equal(
+      (html.match(/\/images\/home\/tnv-certification-assessment-roadmap\.webp/g) ?? []).length,
+      1,
+      `${item.label} must render the roadmap image once in its full-width sticky curtain band`,
+    );
+    assert.equal(
+      (html.match(/\/images\/home\/tnv-certification-insights\.webp/g) ?? []).length,
+      1,
+      `${item.label} must render the insights image once in its full-width sticky curtain band`,
+    );
+    assert.ok(html.includes("home-fullwidth-image-section"), `${item.label} must render full-width image sections`);
+    assert.equal((html.match(/data-parallax=/g) ?? []).length, 0, `${item.label} must not use image-level parallax`);
+    assert.equal((html.match(/<section\b[^>]*\bdata-sticky-curtain\b/g) ?? []).length, 2, `${item.label} must render two sticky curtain sections`);
+    assert.ok(html.includes("home-curtain-cover"), `${item.label} must cover sticky curtain sections with elevated solid bands`);
 
     const footerMatch = html.match(/<footer\b[\s\S]*?<\/footer>/i)?.[0] ?? "";
     assert.ok(

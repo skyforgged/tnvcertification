@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-12-17T23:10:01Z"
+updatedDate: "2026-12-18T05:26:16Z"
 id: 20
 title: "TNV Certification"
 intro: "TNV Certification adalah lembaga sertifikasi pihak ketiga (Transparent Neutral Veritas) yang menyediakan layanan audit dan sertifikasi sistem manajemen, kompetensi personel, serta kesesuaian produk berdasarkan standar internasional."
@@ -19,18 +19,18 @@ blocks:
     title: "TNV Certification"
     description: "TNV Certification adalah lembaga sertifikasi pihak ketiga (Transparent Neutral Veritas) yang menyediakan layanan audit dan sertifikasi sistem manajemen, kompetensi personel, serta kesesuaian produk berdasarkan standar internasional."
     slides:
+      - eyebrow: "Jejaring & Acuan Internasional"
+        title: "TNV Global Certification"
+        description: "Bagian dari ekosistem TNV Group yang menjalankan penilaian kesesuaian berbasis standar internasional dengan prinsip independensi, imparsialitas, dan kredibilitas keputusan sertifikasi."
       - eyebrow: "Layanan di Indonesia"
         title: "TNV Certification Indonesia"
-        description: "Melayani organisasi di Indonesia melalui PT. Inti Prima Sertifikasi dengan informasi ruang lingkup, persyaratan, dan tahapan sertifikasi yang jelas serta transparan."
+        description: "Hadir di Indonesia melalui PT. Inti Prima Sertifikasi untuk melayani organisasi lintas industri dengan informasi ruang lingkup, persyaratan, dan tahapan sertifikasi yang jelas serta transparan."
       - eyebrow: "Standar Sistem Manajemen"
-        title: "TNV Certification ISO"
-        description: "Menyediakan layanan sertifikasi sistem manajemen berstandar internasional—mencakup mutu, tata kelola, lingkungan, K3, keamanan informasi, hingga keamanan pangan."
-      - eyebrow: "Audit Pihak Ketiga"
-        title: "TNV Certification Audit"
-        description: "Menjalankan penilaian kesesuaian pihak ketiga secara netral dan berbasis bukti objektif demi menghasilkan keputusan sertifikasi yang kredibel."
-      - eyebrow: "Lintas Sektor Usaha"
-        title: "TNV Certification Industri"
-        description: "Mendukung kesiapan organisasi lintas sektor—dari manufaktur, konstruksi, energi, teknologi informasi, pangan, hingga fasilitasi akreditasi laboratorium."
+        title: "TNV ISO Certification"
+        description: "Menyediakan layanan audit dan sertifikasi berbagai standar ISO—meliputi mutu (ISO 9001), lingkungan (ISO 14001), K3 (ISO 45001), energi, keamanan informasi, privasi, AI, anti-penyuapan, hingga keamanan pangan."
+      - eyebrow: "Penilaian Kesesuaian & Skema Sektoral"
+        title: "TNV Assessment Certification"
+        description: "Menjalankan audit dan penilaian kesesuaian secara independen—mencakup skema manajemen, standar khusus industri (IATF 16949, AS9100, FSSC 22000, SA8000, SMK3, CSMS), hingga fasilitasi akreditasi laboratorium."
   - type: link-grid
     id: jelajahi-situs
     eyebrow: "Navigasi utama"
@@ -71,6 +71,10 @@ blocks:
     eyebrow: "Proses yang jelas"
     title: "Dari kebutuhan ke bukti yang dapat dipercaya"
     description: "Sertifikasi yang baik dimulai dari ruang lingkup yang jelas dan berakhir pada keputusan yang dapat dipertanggungjawabkan."
+    fullWidth:
+      eyebrow: "Proses Sertifikasi"
+      title: "Tahapan yang jelas, keputusan yang dapat dipercaya"
+      description: "Mulai dari penetapan ruang lingkup hingga keputusan sertifikasi, setiap tahap dilakukan berdasarkan bukti objektif dan persyaratan yang berlaku."
     image:
       src: "/images/home/tnv-certification-assessment-roadmap.webp"
       alt: "TNV Certification adalah lembaga sertifikasi pihak ketiga dengan tahapan penilaian kesesuaian yang terstruktur mulai dari ruang lingkup hingga keputusan sertifikasi."
@@ -90,6 +94,10 @@ blocks:
     eyebrow: "Untuk organisasi dan tim Anda"
     title: "Informasi yang membantu Anda bersiap"
     description: "Gunakan layanan, pelatihan, jadwal, dan artikel sesuai tahap yang sedang Anda hadapi."
+    fullWidth:
+      eyebrow: "Wawasan Sertifikasi"
+      title: "Informasi untuk menentukan langkah"
+      description: "Temukan informasi layanan, audit, pelatihan, jadwal, dan artikel yang membantu organisasi memahami kebutuhan sertifikasinya."
     image:
       src: "/images/home/tnv-certification-insights.webp"
       alt: "TNV Certification mendukung kesiapan pimpinan dan penanggung jawab sistem manajemen melalui informasi standar ISO, audit, dan pelatihan yang kredibel."
