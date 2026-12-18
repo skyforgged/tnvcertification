@@ -58,6 +58,16 @@ const ui = uiLang(seo.lang);
       )}
     </main>
     <SiteFooter lang={seo.lang} description={footerDescription} />
+    <a
+      href="#top"
+      data-back-to-top
+      data-visible="false"
+      aria-label={siteSettings.ui.backToTop[ui]}
+      class="back-to-top fixed bottom-5 right-5 z-50 inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-brand-deepblue text-xl font-semibold text-white shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue sm:bottom-7 sm:right-7"
+    >
+      <span aria-hidden="true">↑</span>
+      <span class="sr-only">{siteSettings.ui.backToTop[ui]}</span>
+    </a>
     <script is:inline>
       (() => {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -167,6 +177,21 @@ const ui = uiLang(seo.lang);
         window.addEventListener("resize", schedule, { passive: true });
         reducedMotion.addEventListener?.("change", schedule);
         desktopMq.addEventListener?.("change", schedule);
+      })();
+    </script>
+    <script is:inline>
+      (() => {
+        const button = document.querySelector("[data-back-to-top]");
+        if (!button) return;
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const update = () => button.setAttribute("data-visible", window.scrollY > 480 ? "true" : "false");
+        button.addEventListener("click", (event) => {
+          event.preventDefault();
+          window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
+          history.replaceState(null, "", "#top");
+        });
+        update();
+        window.addEventListener("scroll", update, { passive: true });
       })();
     </script>
   </body>

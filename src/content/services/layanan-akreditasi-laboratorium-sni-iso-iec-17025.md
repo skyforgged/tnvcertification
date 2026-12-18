@@ -4,7 +4,7 @@ intro: "Layanan Fasilitasi Akreditasi Laboratorium Pengujian dan Kalibrasi SNI I
 metaDescription: "Pelajari akreditasi laboratorium pengujian dan kalibrasi SNI ISO/IEC 17025:2017, ruang lingkup, kompetensi teknis, ketertelusuran, dan tahapan pengajuan KAN."
 pubDate: "2026-11-30T00:00:23Z"
 updatedDate: "2026-11-30T00:00:27Z"
-draft: false
+draft: true
 id: 40
 featuredImage:
   src: "/images/illustrations/service-iso-iec-17025.webp"
