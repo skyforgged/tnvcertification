@@ -4,8 +4,8 @@ programType: "lead-auditor"
 title: "ISO 13485 Lead Auditor Training"
 intro: "ISO 13485 Lead Auditor Training is a professional learning programme for interpreting ISO 13485:2016 requirements, planning and conducting audits, evaluating objective evidence, and leading audit teams through reporting and follow-up."
 metaDescription: "Develop medical-device QMS audit leadership: regulatory criteria, team coordination, technical evidence, findings, reporting, and follow-up."
-pubDate: "2026-12-19T00:01:11Z"
-updatedDate: "2026-12-19T00:01:11Z"
+pubDate: "2026-12-19T00:10:18Z"
+updatedDate: "2026-12-19T00:10:19Z"
 draft: false
 featuredImage: { src: "/images/training/en-lead-iso-13485.webp", alt: "Photo of ISO 13485 Lead Auditor Training is an audit team reviewing medical-device quality evidence." }
 slug: "pelatihan-lead-auditor-iso-13485"

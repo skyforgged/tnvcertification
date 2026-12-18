@@ -4,8 +4,8 @@ programType: "lead-auditor"
 title: "ISO/IEC 27001 Lead Auditor Training"
 intro: "ISO/IEC 27001 Lead Auditor Training is a professional learning programme for interpreting ISO/IEC 27001:2022/Amd 1:2024, planning and conducting audits, evaluating objective evidence, and leading audit teams through reporting and follow-up."
 metaDescription: "Develop information security and risk management audit leadership: criteria, team coordination, technical evidence, findings, reporting, and follow-up."
-pubDate: "2026-12-19T00:00:01Z"
-updatedDate: "2026-12-19T00:00:01Z"
+pubDate: "2026-12-19T00:10:02Z"
+updatedDate: "2026-12-19T00:10:03Z"
 draft: false
 featuredImage: { src: "/images/training/en-lead-iso-27001.webp", alt: "Photo of ISO/IEC 27001 Lead Auditor Training is an audit team reviewing information security evidence." }
 slug: "pelatihan-lead-auditor-iso-iec-27001"

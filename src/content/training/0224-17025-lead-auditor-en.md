@@ -4,8 +4,8 @@ programType: "lead-auditor"
 title: "ISO/IEC 17025 Lead Auditor Training"
 intro: "ISO/IEC 17025 Lead Auditor Training is a professional learning programme for interpreting ISO/IEC 17025:2017, planning and conducting audits, evaluating objective evidence, and leading audit teams through reporting and follow-up."
 metaDescription: "Develop laboratory competence, impartiality, and consistent operation audit leadership: criteria, team coordination, evidence, findings, reporting, and follow-up."
-pubDate: "2026-12-19T00:01:13Z"
-updatedDate: "2026-12-19T00:01:13Z"
+pubDate: "2026-12-19T00:10:26Z"
+updatedDate: "2026-12-19T00:10:27Z"
 draft: false
 featuredImage: { src: "/images/training/en-lead-iso-17025.webp", alt: "Photo of ISO/IEC 17025 Lead Auditor Training is an audit team reviewing laboratory competence evidence." }
 slug: "pelatihan-lead-auditor-iso-iec-17025"

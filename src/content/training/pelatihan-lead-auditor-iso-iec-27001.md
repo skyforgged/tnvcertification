@@ -4,8 +4,8 @@ programType: "lead-auditor"
 title: "Pelatihan Lead Auditor ISO/IEC 27001"
 intro: "Pelatihan Lead Auditor ISO/IEC 27001 adalah program pembelajaran profesional untuk menafsirkan persyaratan ISO/IEC 27001:2022/Amd 1:2024, merencanakan dan melaksanakan audit, mengevaluasi bukti objektif, serta memimpin tim audit hingga pelaporan dan tindak lanjut."
 metaDescription: "Kembangkan kepemimpinan audit keamanan informasi dan pengelolaan risiko: kriteria, koordinasi tim, bukti teknis, temuan, pelaporan, dan tindak lanjut."
-pubDate: "2026-12-19T00:00:00Z"
-updatedDate: "2026-12-19T00:00:00Z"
+pubDate: "2026-12-19T00:10:00Z"
+updatedDate: "2026-12-19T00:10:01Z"
 draft: false
 featuredImage: { src: "/images/training/lead-iso-27001.webp", alt: "Pelatihan Lead Auditor ISO/IEC 27001 adalah kegiatan audit tim untuk keamanan informasi." }
 slug: "pelatihan-lead-auditor-iso-iec-27001"

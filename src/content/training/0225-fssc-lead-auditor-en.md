@@ -4,8 +4,8 @@ programType: "lead-auditor"
 title: "FSSC 22000 Lead Auditor Training"
 intro: "FSSC 22000 Lead Auditor Training is a professional learning programme for interpreting FSSC 22000 Version 7, planning and conducting audits, evaluating objective evidence, and leading audit teams through reporting and follow-up."
 metaDescription: "Develop the FSSC 22000 food safety management certification scheme audit leadership: criteria, team coordination, evidence, findings, reporting, and follow-up."
-pubDate: "2026-12-19T00:01:15Z"
-updatedDate: "2026-12-19T00:01:15Z"
+pubDate: "2026-12-19T00:10:30Z"
+updatedDate: "2026-12-19T00:10:31Z"
 draft: false
 featuredImage: { src: "/images/training/en-lead-fssc-22000.webp", alt: "Photo of FSSC 22000 Lead Auditor Training is an audit team reviewing food safety scheme evidence." }
 slug: "pelatihan-lead-auditor-fssc-22000"

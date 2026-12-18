@@ -4,8 +4,8 @@ programType: "lead-auditor"
 title: "ISO 15189 Lead Auditor Training"
 intro: "ISO 15189 Lead Auditor Training is a professional learning programme for interpreting ISO 15189:2022, planning and conducting audits, evaluating objective evidence, and leading audit teams through reporting and follow-up."
 metaDescription: "Develop quality and competence in medical laboratories audit leadership: criteria, team coordination, evidence, findings, reporting, and follow-up."
-pubDate: "2026-12-19T00:01:11Z"
-updatedDate: "2026-12-19T00:01:11Z"
+pubDate: "2026-12-19T00:10:22Z"
+updatedDate: "2026-12-19T00:10:23Z"
 draft: false
 featuredImage: { src: "/images/training/en-lead-iso-15189.webp", alt: "Photo of ISO 15189 Lead Auditor Training is an audit team reviewing medical laboratory evidence." }
 slug: "pelatihan-lead-auditor-iso-15189"

@@ -4,8 +4,8 @@ programType: "lead-auditor"
 title: "IATF 16949 Lead Auditor Training"
 intro: "IATF 16949 Lead Auditor Training is a professional learning programme for interpreting IATF 16949:2016 dan Sanctioned Interpretations yang berlaku, planning and conducting audits, evaluating objective evidence, and leading audit teams through reporting and follow-up."
 metaDescription: "Develop automotive quality and customer-specific requirements audit leadership: criteria, team coordination, technical evidence, findings, reporting, and follow-up."
-pubDate: "2026-12-19T00:00:07Z"
-updatedDate: "2026-12-19T00:00:07Z"
+pubDate: "2026-12-19T00:10:14Z"
+updatedDate: "2026-12-19T00:10:15Z"
 draft: false
 featuredImage: { src: "/images/training/en-lead-iatf-16949.webp", alt: "Photo of IATF 16949 Lead Auditor Training is an audit team reviewing automotive quality evidence." }
 slug: "pelatihan-lead-auditor-iatf-16949"

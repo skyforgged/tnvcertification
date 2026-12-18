@@ -4,8 +4,8 @@ programType: "lead-auditor"
 title: "Pelatihan Lead Auditor ISO/IEC 17025"
 intro: "Pelatihan Lead Auditor ISO/IEC 17025 adalah program pembelajaran profesional untuk menafsirkan persyaratan ISO/IEC 17025:2017, merencanakan dan melaksanakan audit, mengevaluasi bukti objektif, serta memimpin tim audit hingga pelaporan dan tindak lanjut."
 metaDescription: "Kembangkan kepemimpinan audit kompetensi, ketidakberpihakan, dan konsistensi laboratorium: kriteria, koordinasi tim, bukti, temuan, pelaporan, dan tindak lanjut."
-pubDate: "2026-12-19T00:01:12Z"
-updatedDate: "2026-12-19T00:01:12Z"
+pubDate: "2026-12-19T00:10:24Z"
+updatedDate: "2026-12-19T00:10:25Z"
 draft: false
 featuredImage: { src: "/images/training/lead-iso-17025.webp", alt: "Pelatihan Lead Auditor ISO/IEC 17025 adalah kegiatan audit tim untuk kompetensi laboratorium pengujian dan kalibrasi." }
 slug: "pelatihan-lead-auditor-iso-iec-17025"

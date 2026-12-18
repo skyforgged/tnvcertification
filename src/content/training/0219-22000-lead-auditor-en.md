@@ -4,8 +4,8 @@ programType: "lead-auditor"
 title: "ISO 22000 Lead Auditor Training"
 intro: "ISO 22000 Lead Auditor Training is a professional learning programme for interpreting ISO 22000:2018/Amd 1:2024, planning and conducting audits, evaluating objective evidence, and leading audit teams through reporting and follow-up."
 metaDescription: "Develop food safety throughout the food chain audit leadership: criteria, team coordination, technical evidence, findings, reporting, and follow-up."
-pubDate: "2026-12-19T00:00:03Z"
-updatedDate: "2026-12-19T00:00:03Z"
+pubDate: "2026-12-19T00:10:06Z"
+updatedDate: "2026-12-19T00:10:07Z"
 draft: false
 featuredImage: { src: "/images/training/en-lead-iso-22000.webp", alt: "Photo of ISO 22000 Lead Auditor Training is an audit team reviewing food safety evidence." }
 slug: "pelatihan-lead-auditor-iso-22000"

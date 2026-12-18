@@ -4,8 +4,8 @@ programType: "lead-auditor"
 title: "Pelatihan Lead Auditor IATF 16949"
 intro: "Pelatihan Lead Auditor IATF 16949 adalah program pembelajaran profesional untuk menafsirkan persyaratan IATF 16949:2016 dan Sanctioned Interpretations yang berlaku, merencanakan dan melaksanakan audit, mengevaluasi bukti objektif, serta memimpin tim audit hingga pelaporan dan tindak lanjut."
 metaDescription: "Kembangkan kepemimpinan audit sistem mutu otomotif dan persyaratan khusus pelanggan: kriteria, koordinasi tim, bukti teknis, temuan, pelaporan, dan tindak lanjut."
-pubDate: "2026-12-19T00:00:06Z"
-updatedDate: "2026-12-19T00:00:06Z"
+pubDate: "2026-12-19T00:10:12Z"
+updatedDate: "2026-12-19T00:10:13Z"
 draft: false
 featuredImage: { src: "/images/training/lead-iatf-16949.webp", alt: "Pelatihan Lead Auditor IATF 16949 adalah kegiatan audit tim untuk mutu otomotif." }
 slug: "pelatihan-lead-auditor-iatf-16949"
