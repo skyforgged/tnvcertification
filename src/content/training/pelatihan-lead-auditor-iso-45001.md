@@ -7,7 +7,7 @@ metaDescription: "Pelatihan lead auditor ISO 45001:2018/Amd 1:2024 mencakup pere
 pubDate: "2026-12-18T19:04:00Z"
 updatedDate: "2026-12-18T20:32:00Z"
 draft: false
-featuredImage: { src: "/images/training/en-iso-45001.webp", alt: "Pelatihan Lead Auditor ISO 45001 adalah kegiatan memimpin audit sistem manajemen kesehatan dan keselamatan kerja berbasis bukti." }
+featuredImage: { src: "/images/illustrations/training-auditor-internal-iso-45001.webp", alt: "Ilustrasi Pelatihan Lead Auditor ISO 45001 adalah gambaran audit kesehatan dan keselamatan kerja." }
 slug: "pelatihan-lead-auditor-iso-45001"
 translationKey: "training-pelatihan-lead-auditor-iso-45001"
 lang: "id"

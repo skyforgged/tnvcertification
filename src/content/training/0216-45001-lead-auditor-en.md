@@ -7,7 +7,7 @@ metaDescription: "Develop lead auditor skills for ISO 45001:2018/Amd 1:2024: aud
 pubDate: "2026-12-18T19:05:00Z"
 updatedDate: "2026-12-18T20:36:00Z"
 draft: false
-featuredImage: { src: "/images/training/iso-45001.webp", alt: "Photo of ISO 45001 Lead Auditor Training is shown in a occupational health and safety management system audit setting." }
+featuredImage: { src: "/images/illustrations/article-en-iso45001-certification.webp", alt: "Illustration of ISO 45001 Lead Auditor Training is an occupational safety audit scene." }
 slug: "pelatihan-lead-auditor-iso-45001"
 translationKey: "training-pelatihan-lead-auditor-iso-45001"
 lang: "en"

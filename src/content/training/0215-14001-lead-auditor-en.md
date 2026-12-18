@@ -7,7 +7,7 @@ metaDescription: "Develop lead auditor skills for ISO 14001:2026: audit planning
 pubDate: "2026-12-18T19:03:00Z"
 updatedDate: "2026-12-18T20:35:00Z"
 draft: false
-featuredImage: { src: "/images/training/iso-14001.webp", alt: "Photo of ISO 14001:2026 Lead Auditor Training is shown in a environmental management system audit setting." }
+featuredImage: { src: "/images/illustrations/article-iso14001-certification-en.webp", alt: "Illustration of ISO 14001:2026 Lead Auditor Training is an environmental audit scene." }
 slug: "pelatihan-lead-auditor-iso-14001-2026"
 translationKey: "training-pelatihan-lead-auditor-iso-14001-2026"
 lang: "en"
