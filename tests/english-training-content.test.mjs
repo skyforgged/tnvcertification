@@ -6,20 +6,20 @@ import { parse as parseYaml } from "yaml";
 import { parseFrontmatterContent } from "../src/lib/content-validation.ts";
 
 const trainingMap = [
-  { id: 200, slug: "pelatihan-auditor-internal-cgmp", file: "0200-cgmp-en.md", title: "cGMP Internal Auditor Training", image: "cgmp.webp" },
-  { id: 201, slug: "pelatihan-auditor-internal-fssc-22000", file: "0201-fssc-22000-en.md", title: "FSSC 22000 Internal Auditor Training", image: "fssc-22000.webp" },
-  { id: 202, slug: "pelatihan-auditor-internal-iatf-16949", file: "0202-iatf-16949-en.md", title: "IATF 16949 Internal Auditor Training", image: "iatf-16949.webp" },
-  { id: 203, slug: "pelatihan-auditor-internal-iso-13485", file: "0203-iso-13485-en.md", title: "ISO 13485 Internal Auditor Training", image: "iso-13485.webp" },
-  { id: 204, slug: "pelatihan-auditor-internal-iso-14001", file: "0204-iso-14001-en.md", title: "ISO 14001 Internal Auditor Training", image: "iso-14001.webp" },
-  { id: 205, slug: "pelatihan-auditor-internal-iso-15189", file: "0205-iso-15189-en.md", title: "ISO 15189 Internal Auditor Training", image: "iso-15189.webp" },
-  { id: 206, slug: "pelatihan-auditor-internal-iso-17025", file: "0206-iso-17025-en.md", title: "ISO 17025 Internal Auditor Training", image: "iso-17025.webp" },
-  { id: 207, slug: "pelatihan-auditor-internal-iso-22000", file: "0207-iso-22000-en.md", title: "ISO 22000 Internal Auditor Training", image: "iso-22000.webp" },
-  { id: 208, slug: "pelatihan-auditor-internal-iso-22301", file: "0208-iso-22301-en.md", title: "ISO 22301 Internal Auditor Training", image: "iso-22301.webp" },
-  { id: 209, slug: "pelatihan-auditor-internal-iso-27001", file: "0209-iso-27001-en.md", title: "ISO 27001 Internal Auditor Training", image: "iso-27001.webp" },
-  { id: 210, slug: "pelatihan-auditor-internal-iso-45001", file: "0210-iso-45001-en.md", title: "ISO 45001 Internal Auditor Training", image: "iso-45001.webp" },
-  { id: 211, slug: "pelatihan-auditor-internal-iso-50001", file: "0211-iso-50001-en.md", title: "ISO 50001 Internal Auditor Training", image: "iso-50001.webp" },
-  { id: 212, slug: "pelatihan-auditor-internal-iso-9001", file: "0212-iso-9001-en.md", title: "ISO 9001 Internal Auditor Training", image: "iso-9001.webp" },
-  { id: 213, slug: "pelatihan-internal-auditor-migrasi-iso-14001", file: "0213-migrasi-iso-14001-en.md", title: "ISO 14001 Migration Internal Auditor Training", image: "iso-14001-migration.webp" },
+  { id: 200, slug: "pelatihan-auditor-internal-cgmp", file: "0200-cgmp-en.md", title: "cGMP Internal Auditor Training", image: "en-cgmp.webp" },
+  { id: 201, slug: "pelatihan-auditor-internal-fssc-22000", file: "0201-fssc-22000-en.md", title: "FSSC 22000 Internal Auditor Training", image: "en-fssc-22000.webp" },
+  { id: 202, slug: "pelatihan-auditor-internal-iatf-16949", file: "0202-iatf-16949-en.md", title: "IATF 16949 Internal Auditor Training", image: "en-iatf-16949.webp" },
+  { id: 203, slug: "pelatihan-auditor-internal-iso-13485", file: "0203-iso-13485-en.md", title: "ISO 13485 Internal Auditor Training", image: "en-iso-13485.webp" },
+  { id: 204, slug: "pelatihan-auditor-internal-iso-14001", file: "0204-iso-14001-en.md", title: "ISO 14001 Internal Auditor Training", image: "en-iso-14001.webp" },
+  { id: 205, slug: "pelatihan-auditor-internal-iso-15189", file: "0205-iso-15189-en.md", title: "ISO 15189 Internal Auditor Training", image: "en-iso-15189.webp" },
+  { id: 206, slug: "pelatihan-auditor-internal-iso-17025", file: "0206-iso-17025-en.md", title: "ISO 17025 Internal Auditor Training", image: "en-iso-17025.webp" },
+  { id: 207, slug: "pelatihan-auditor-internal-iso-22000", file: "0207-iso-22000-en.md", title: "ISO 22000 Internal Auditor Training", image: "en-iso-22000.webp" },
+  { id: 208, slug: "pelatihan-auditor-internal-iso-22301", file: "0208-iso-22301-en.md", title: "ISO 22301 Internal Auditor Training", image: "en-iso-22301.webp" },
+  { id: 209, slug: "pelatihan-auditor-internal-iso-27001", file: "0209-iso-27001-en.md", title: "ISO 27001 Internal Auditor Training", image: "en-iso-27001.webp" },
+  { id: 210, slug: "pelatihan-auditor-internal-iso-45001", file: "0210-iso-45001-en.md", title: "ISO 45001 Internal Auditor Training", image: "en-iso-45001.webp" },
+  { id: 211, slug: "pelatihan-auditor-internal-iso-50001", file: "0211-iso-50001-en.md", title: "ISO 50001 Internal Auditor Training", image: "en-iso-50001.webp" },
+  { id: 212, slug: "pelatihan-auditor-internal-iso-9001", file: "0212-iso-9001-en.md", title: "ISO 9001 Internal Auditor Training", image: "en-iso-9001.webp" },
+  { id: 213, slug: "pelatihan-internal-auditor-migrasi-iso-14001", file: "0213-migrasi-iso-14001-en.md", title: "ISO 14001 Migration Internal Auditor Training", image: "en-iso-14001-migration.webp" },
 ];
 
 const trainingDir = new URL("../src/content/training/", import.meta.url);
