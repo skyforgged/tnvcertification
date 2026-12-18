@@ -5,14 +5,15 @@ Build and maintain the PT. Inti Prima Sertifikasi website as a polished, content
 
 ## Work rules
 - Read relevant existing code and documentation before changing it. Follow the established patterns unless there is a concrete reason to improve them.
-- Commit directly to `main` only when working in the upstream repository (`tnvcertification/tnvcertification`). When working in a fork, create a branch from the latest `upstream/main`, commit there, and open a pull request against upstream `main`; do not commit fork work directly to the fork's `main`.
+- Check write access to the upstream repository before starting work. If upstream write access is available, create new content and make content changes directly on `tnvcertification/tnvcertification` `main`, validate, and push `main`; do not create a pull request for content creation or content changes made directly in upstream. If upstream write access is unavailable, create a branch from the latest `upstream/main` in the fork, push that branch to `origin`, and open the pull request from the fork against upstream `main`.
 - Keep changes focused. Do not rewrite unrelated files, introduce speculative abstractions, or add dependencies without a clear need.
 - Report what changed, validation performed, and any validation that could not be run. Never claim tests/builds succeeded without actually running them.
 - Before merge, release validation, push, or merged-branch deletion work, read `docs/agent-operational-memory.md`.
 
-### Fork-to-upstream pull request workflow
+### Fork-to-upstream pull request workflow (only when upstream is not writable)
 
-- `origin` is the fork (`skyforgged/tnvcertification`); `upstream` is `tnvcertification/tnvcertification`. Never push feature work directly to `upstream`.
+- `origin` is the fork (`skyforgged/tnvcertification`); `upstream` is `tnvcertification/tnvcertification`. Verify repository permissions and remotes before deciding whether this workflow applies.
+- If upstream is writable, follow the upstream `main` workflow instead: update `main`, validate, and push directly to upstream. Do not open a fork PR for that work.
 - Before starting fork work, fetch both remotes and branch from the latest upstream base:
   ```bash
   git fetch upstream origin
@@ -29,6 +30,12 @@ Build and maintain the PT. Inti Prima Sertifikasi website as a polished, content
   - The PR must be created in upstream; a branch or PR within the fork is not the upstream contribution.
 - If the GitHub connector rejects cross-fork creation with a collaborator error, use the GitHub REST pull-request endpoint with the same `head` value (`skyforgged:feat/<short-name>`) and a secure PAT; do not change the target repository to the fork.
 - After opening the PR, verify its `head.label`, `base.label`, URL, and CI status before reporting completion.
+
+### Content date uniqueness
+
+- Every content entry's `pubDate` and `updatedDate` must be explicit UTC timestamps with second precision, using the `Z` suffix (for example, `2026-12-19T00:10:01Z`).
+- `pubDate` values must be unique across the repository, and `updatedDate` values must also be unique across the repository; no two entries may share the same timestamp at UTC-second precision.
+- For each entry, `updatedDate` must be later than `pubDate`. Run the repository content-date audit before commit and treat duplicate or equal timestamps as a blocking error.
 
 ## Source of truth and content
 - Treat `site.ts` as the single source of truth (SSOT) for company identity, contact details, addresses, shared site settings, and other company-wide information.
