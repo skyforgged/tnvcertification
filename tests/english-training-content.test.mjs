@@ -80,7 +80,7 @@ test("published English training entries pair with ID entries and satisfy editor
 
   const metas = new Set();
   const images = new Set();
-  for (const [index, item] of trainingMap.entries()) {
+  for (const item of trainingMap) {
     const entry = await readEntry(trainingDir, item.file);
     assertEnglishEntry(entry);
     assert.equal(entry.data.id, item.id, item.file);
