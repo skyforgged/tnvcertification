@@ -7,7 +7,7 @@ metaDescription: "Develop lead auditor skills for ISO 50001:2018: audit planning
 pubDate: "2026-12-18T19:07:00Z"
 updatedDate: "2026-12-18T20:37:00Z"
 draft: false
-featuredImage: { src: "/images/illustrations/article-en-audit-process.webp", alt: "Illustration of ISO 50001 Lead Auditor Training is an audit process scene." }
+featuredImage: { src: "/images/illustrations/training-en-iso-50001.webp", alt: "Illustration of ISO 50001 Lead Auditor Training is an energy performance audit scene." }
 slug: "pelatihan-lead-auditor-iso-50001"
 translationKey: "training-pelatihan-lead-auditor-iso-50001"
 lang: "en"

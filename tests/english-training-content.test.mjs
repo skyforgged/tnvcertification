@@ -20,10 +20,10 @@ const trainingMap = [
   { id: 211, slug: "pelatihan-auditor-internal-iso-50001", file: "0211-iso-50001-en.md", title: "ISO 50001 Internal Auditor Training", image: "en-iso-50001.webp" },
   { id: 212, slug: "pelatihan-auditor-internal-iso-9001", file: "0212-iso-9001-en.md", title: "ISO 9001 Internal Auditor Training", image: "en-iso-9001.webp" },
   { id: 213, slug: "pelatihan-internal-auditor-migrasi-iso-14001", file: "0213-migrasi-iso-14001-en.md", title: "ISO 14001 Migration Internal Auditor Training", image: "en-iso-14001-migration.webp" },
-  { id: 214, slug: "pelatihan-lead-auditor-iso-9001", file: "0214-9001-lead-auditor-en.md", title: "ISO 9001 Lead Auditor Training", image: "../illustrations/article-en-iso9001-certification.webp", programType: "lead-auditor" },
-  { id: 215, slug: "pelatihan-lead-auditor-iso-14001-2026", file: "0215-14001-lead-auditor-en.md", title: "ISO 14001:2026 Lead Auditor Training", image: "../illustrations/article-iso14001-certification-en.webp", programType: "lead-auditor" },
-  { id: 216, slug: "pelatihan-lead-auditor-iso-45001", file: "0216-45001-lead-auditor-en.md", title: "ISO 45001 Lead Auditor Training", image: "../illustrations/article-en-iso45001-certification.webp", programType: "lead-auditor" },
-  { id: 217, slug: "pelatihan-lead-auditor-iso-50001", file: "0217-50001-lead-auditor-en.md", title: "ISO 50001 Lead Auditor Training", image: "../illustrations/article-en-audit-process.webp", programType: "lead-auditor" },
+  { id: 214, slug: "pelatihan-lead-auditor-iso-9001", file: "0214-9001-lead-auditor-en.md", title: "ISO 9001 Lead Auditor Training", image: "../illustrations/training-en-iso-9001.webp", programType: "lead-auditor" },
+  { id: 215, slug: "pelatihan-lead-auditor-iso-14001-2026", file: "0215-14001-lead-auditor-en.md", title: "ISO 14001:2026 Lead Auditor Training", image: "../illustrations/training-en-iso-14001.webp", programType: "lead-auditor" },
+  { id: 216, slug: "pelatihan-lead-auditor-iso-45001", file: "0216-45001-lead-auditor-en.md", title: "ISO 45001 Lead Auditor Training", image: "../illustrations/training-en-iso-45001.webp", programType: "lead-auditor" },
+  { id: 217, slug: "pelatihan-lead-auditor-iso-50001", file: "0217-50001-lead-auditor-en.md", title: "ISO 50001 Lead Auditor Training", image: "../illustrations/training-en-iso-50001.webp", programType: "lead-auditor" },
 ];
 
 const trainingDir = new URL("../src/content/training/", import.meta.url);
