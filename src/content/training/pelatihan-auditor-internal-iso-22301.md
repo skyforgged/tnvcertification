@@ -4,7 +4,9 @@ title: "Pelatihan Auditor Internal ISO 22301"
 intro: "Pelatihan Auditor Internal ISO 22301 adalah program pembelajaran praktis untuk merencanakan, melaksanakan, mendokumentasikan, dan menindaklanjuti audit internal sistem manajemen keberlangsungan bisnis organisasi berdasarkan persyaratan yang berlaku."
 metaDescription: "Bangun kompetensi audit internal ISO 22301 melalui pemahaman kriteria, sampling berbasis proses, bukti objektif, temuan, pelaporan, dan tindak lanjut."
 pubDate: "2026-11-23T00:00:30Z"
-updatedDate: "2026-12-19T00:00:11Z"/images/training/iso-22301.webp", alt: "Pelatihan Auditor Internal ISO 22301 adalah program pembelajaran profesional untuk audit internal sistem manajemen keberlangsungan bisnis." }
+updatedDate: "2026-12-18T23:01:11Z"
+draft: false
+featuredImage: { src: "/images/training/iso-22301.webp", alt: "Pelatihan Auditor Internal ISO 22301 adalah program pembelajaran profesional untuk audit internal sistem manajemen keberlangsungan bisnis." }
 slug: "pelatihan-auditor-internal-iso-22301"
 translationKey: "training-pelatihan-auditor-internal-iso-22301"
 lang: "id"
