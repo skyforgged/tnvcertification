@@ -135,7 +135,7 @@ test("batch 1 internal auditor pages contain applied audit material and no unres
 
   for (const file of [...batchOne, ...english]) {
     const raw = readFileSync(new URL(file, directory), "utf8");
-    assert.doesNotMatch(raw, /\\$\\{[^}]+\\}/, `${file}: unresolved template token`);
+    assert.ok(!raw.includes("${"), `${file}: unresolved template token`);
     assert.match(raw, /-practice(?:-en)?"/, `${file}: applied audit section is missing`);
   }
 });
