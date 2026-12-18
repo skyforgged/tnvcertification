@@ -4,7 +4,7 @@ intro: "ISO 15189:2022 Medical Laboratory Accreditation Facilitation is an infor
 metaDescription: "Explore ISO 15189:2022 medical laboratory accreditation, examination scope, patient safety, POCT, quality controls and the general KAN application pathway in Indonesia."
 pubDate: "2026-11-30T00:00:15Z"
 updatedDate: "2026-11-30T00:00:16Z"
-draft: false
+draft: true
 id: 39
 featuredImage:
   src: "/images/illustrations/service-en-iso-15189.webp"

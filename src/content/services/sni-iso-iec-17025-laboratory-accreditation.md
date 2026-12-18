@@ -4,7 +4,7 @@ intro: "SNI ISO/IEC 17025:2017 Testing and Calibration Laboratory Accreditation 
 metaDescription: "Understand SNI ISO/IEC 17025:2017 laboratory accreditation, scope, technical competence, metrological traceability, and the general KAN application pathway."
 pubDate: "2026-11-30T00:00:37Z"
 updatedDate: "2026-11-30T00:00:45Z"
-draft: false
+draft: true
 id: 41
 featuredImage:
   src: "/images/illustrations/service-en-iso-iec-17025.webp"
