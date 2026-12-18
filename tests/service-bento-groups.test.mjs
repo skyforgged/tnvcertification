@@ -28,8 +28,8 @@ async function loadPublished(lang) {
 }
 
 for (const lang of ["id", "en"]) {
-  const expectedCount = lang === "id" ? 18 : 20;
-  const expectedGroupSizes = lang === "id" ? [5, 4, 4, 5] : [5, 4, 4, 5, 2];
+  const expectedCount = lang === "id" ? 18 : 18;
+  const expectedGroupSizes = [5, 4, 4, 5];
   test(`all ${expectedCount} published ${lang} services map cleanly into canonical Bento groups without loss or fallback`, async () => {
     const items = await loadPublished(lang);
     assert.equal(items.length, expectedCount, `expected ${expectedCount} published ${lang} services`);

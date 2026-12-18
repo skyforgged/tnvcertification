@@ -27,8 +27,10 @@ test("only explicitly approved content entries remain drafts", () => {
     .filter(({ data }) => data.draft === true)
     .map(({ file, data }) => `${file} (${data.title ?? "untitled"})`);
   assert.deepEqual(drafts, [
+    "iso-15189-medical-laboratory-accreditation.md (ISO 15189:2022 Medical Laboratory Accreditation Facilitation)",
     "layanan-akreditasi-laboratorium-medis-iso-15189.md (Layanan Fasilitasi Akreditasi Laboratorium Medis SNI ISO 15189:2022)",
     "layanan-akreditasi-laboratorium-sni-iso-iec-17025.md (Layanan Fasilitasi Akreditasi Laboratorium Pengujian dan Kalibrasi SNI ISO/IEC 17025:2017)",
+    "sni-iso-iec-17025-laboratory-accreditation.md (SNI ISO/IEC 17025:2017 Testing and Calibration Laboratory Accreditation Facilitation)",
   ]);
 });
 
