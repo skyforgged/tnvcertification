@@ -16,7 +16,7 @@ Dokumen ini menjadi sumber tracking status substansi konten program pelatihan. K
 | Batch | Nomor | Program | Status konten | Status CI |
 |---|---:|---|---|---|
 | 1 | 1–9 | 9 Internal Auditor | Selesai | Lulus — Quality gates run #977 (PR #117, batch 1 saja) |
-| 2 | 10–18 | 5 Internal Auditor + 4 Lead Auditor | Selesai | Menunggu — PR #118 menjalankan Quality gates gabungan batch 1–2 |
+| 2 | 10–18 | 5 Internal Auditor + 4 Lead Auditor | Selesai | Lulus — Quality gates run #981 (PR #118, gabungan batch 1–2) |
 | 3 | 19–27 | 9 Lead Auditor | Belum dikerjakan | Belum dijalankan |
 
 **Aturan urutan:** batch berikutnya hanya dimulai setelah CI batch sebelumnya lulus. Pengayaan tambahan pada halaman yang sudah selesai tidak boleh menggantikan pembuatan konten program yang belum dikerjakan.
@@ -66,6 +66,6 @@ Dokumen ini menjadi sumber tracking status substansi konten program pelatihan. K
 ## Catatan validasi
 
 - Batch 1 lulus seluruh pemeriksaan Quality gates pada run #977: Type/Astro, lint, production build, tests, page-image uniqueness, SEO/link audit, dan block-section audit.
-- Batch 2 telah ditulis dan diperiksa untuk placeholder serta struktur blok. Status CI tetap **menunggu** sampai workflow PR #118 selesai.
+- Batch 2 telah ditulis dan diperiksa untuk placeholder serta struktur blok. Quality gates gabungan batch 1–2 lulus pada run #981 di PR #118.
 - PR #118 mencakup perubahan batch 1 dan batch 2 agar workflow yang dibatasi ke pull request menuju `main` dapat menjalankan Quality gates pada gabungan perubahan.
-- Batch 3 tidak boleh dimulai sebelum CI gabungan batch 1–2 berstatus sukses.
+- Batch 3 dapat dimulai setelah keputusan pengguna untuk melanjutkan; prasyarat Quality gates batch 1–2 telah terpenuhi pada run #981.
