@@ -107,3 +107,35 @@ test("each training uses a distinct primary image source", () => {
     assert.match(String(source), /^\/images\/training\/[\w-]+\.webp$/);
   }
 });
+
+
+test("batch 1 internal auditor pages contain applied audit material and no unresolved template tokens", () => {
+  const batchOne = [
+    "pelatihan-auditor-internal-iso-50001.md",
+    "pelatihan-auditor-internal-iso-9001.md",
+    "pelatihan-auditor-internal-iatf-16949.md",
+    "pelatihan-auditor-internal-iso-17025.md",
+    "pelatihan-auditor-internal-iso-22000.md",
+    "pelatihan-auditor-internal-iso-22301.md",
+    "pelatihan-auditor-internal-iso-27001.md",
+    "pelatihan-auditor-internal-iso-13485.md",
+    "pelatihan-auditor-internal-iso-15189.md",
+  ];
+  const english = [
+    "0211-iso-50001-en.md",
+    "0212-iso-9001-en.md",
+    "0202-iatf-16949-en.md",
+    "0206-iso-17025-en.md",
+    "0207-iso-22000-en.md",
+    "0208-iso-22301-en.md",
+    "0209-iso-27001-en.md",
+    "0203-iso-13485-en.md",
+    "0205-iso-15189-en.md",
+  ];
+
+  for (const file of [...batchOne, ...english]) {
+    const raw = readFileSync(new URL(file, directory), "utf8");
+    assert.doesNotMatch(raw, /\\$\\{[^}]+\\}/, `${file}: unresolved template token`);
+    assert.match(raw, /-practice(?:-en)?"/, `${file}: applied audit section is missing`);
+  }
+});
