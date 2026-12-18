@@ -45,25 +45,27 @@ const structuredData = [tnvCertificationDefinedTerm(entry.data.metaDescription)]
   {hero && <PageHero slot="fullBleed" block={hero} fallbackImage={fallbackImage} lang={entry.data.lang} isHomepage />}
   <div slot="fullBleedSections" class="home-parallax-deck w-full">
     {linkGrids.map((block) => <HomeLinkGrid block={block} lang={entry.data.lang} />)}
+    {contentSections[0] && (
+      <div class="home-parallax-group relative isolate">
+        <HomeFullWidthImageSection block={contentSections[0]} layerClass="z-10" />
+        <HomeShowcaseSection block={contentSections[0]} lang={entry.data.lang} hideImage className="home-curtain-cover z-20" />
+      </div>
+    )}
     {serviceListings.map((block) => <HomeRandomServicesSlider block={block} services={services} lang="en" />)}
-    {contentSections[0] && (
-      <HomeFullWidthImageSection block={contentSections[0]} layerClass="z-10" />
-    )}
-    {contentSections[0] && (
-      <HomeShowcaseSection block={contentSections[0]} lang={entry.data.lang} hideImage className="home-curtain-cover z-20" />
-    )}
-    {contentSections[1] && (
-      <HomeFullWidthImageSection block={contentSections[1]} layerClass="z-20" />
-    )}
-    {contentSections[1] && (
-      <HomeShowcaseSection block={contentSections[1]} lang={entry.data.lang} hideImage className="home-curtain-cover z-30" />
-    )}
-    {articleListings.map((block) => (
-      <HomeListingSection block={block} hasItems={articles.length > 0} fullBleedSurface="muted" className="relative z-30">
-        <div class="grid gap-8 md:grid-cols-3">
-          {articles.map((article) => <ArticleCard article={article} />)}
-        </div>
-      </HomeListingSection>
-    ))}
+    <div class="home-parallax-group relative isolate">
+      {contentSections[1] && (
+        <HomeFullWidthImageSection block={contentSections[1]} layerClass="z-10" />
+      )}
+      {contentSections[1] && (
+        <HomeShowcaseSection block={contentSections[1]} lang={entry.data.lang} hideImage className="home-curtain-cover z-20" />
+      )}
+      {articleListings.map((block) => (
+        <HomeListingSection block={block} hasItems={articles.length > 0} fullBleedSurface="muted" className="relative z-20">
+          <div class="grid gap-8 md:grid-cols-3">
+            {articles.map((article) => <ArticleCard article={article} />)}
+          </div>
+        </HomeListingSection>
+      ))}
+    </div>
   </div>
 </Layout>
