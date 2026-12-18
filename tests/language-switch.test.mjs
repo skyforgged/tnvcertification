@@ -73,6 +73,14 @@ test("service index links both ways", () => {
   assert.equal(english[1].active, true);
 });
 
+test("service index remains available when only the Indonesian page entry exists", () => {
+  const id = options("/services/", "id", {
+    pages: [...pages, { lang: "id", slug: "services", translationKey: "page-hal-services" }],
+  }).find((option) => option.lang === "en");
+  assert.equal(id.href, "/en/services/");
+  assert.equal(id.available, true);
+});
+
 test("language switch resolves localized main-menu pages", () => {
   assert.deepEqual(shape(options("/", "id", { pages }).filter((option) => option.lang === "en")), [
     { lang: "en", href: "/en/", active: false, available: true },

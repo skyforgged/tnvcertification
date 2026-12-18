@@ -77,7 +77,10 @@ function counterpartHref(
   const pageSource = pages.find(
     (entry) => entry.lang === currentLang && pagePath(entry) === pathname,
   );
-  if (pageSource) return findCounterpart(pages, pageSource, lang, pagePath);
+  if (pageSource) {
+    const counterpart = findCounterpart(pages, pageSource, lang, pagePath);
+    if (counterpart) return counterpart;
+  }
 
   if (SERVICE_DETAIL_PATH.test(pathname)) {
     const source = services.find(
