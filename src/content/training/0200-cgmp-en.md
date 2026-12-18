@@ -7,8 +7,8 @@ pubDate: "2026-11-23T00:00:08Z"
 updatedDate: "2026-11-29T00:00:04Z"
 draft: false
 featuredImage:
-  src: "/images/illustrations/training-en-cgmp.webp"
-  alt: "Illustration of cGMP Internal Auditor Training is shown with internal audit activity for current good manufacturing practice (cGMP)."
+  src: "/images/training/cgmp.webp"
+  alt: "cGMP Internal Auditor Training is shown with internal audit activity for current good manufacturing practice (cGMP)."
 slug: "pelatihan-auditor-internal-cgmp"
 translationKey: "training-pelatihan-auditor-internal-cgmp"
 lang: "en"

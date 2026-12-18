@@ -6,7 +6,7 @@ metaDescription: "Bangun kompetensi audit internal ISO 22301 melalui pemahaman k
 pubDate: "2026-11-23T00:00:30Z"
 updatedDate: "2026-12-18T15:40:20Z"
 draft: false
-featuredImage: { src: "/images/illustrations/training-auditor-internal-iso-22301.webp", alt: "Pelatihan Auditor Internal ISO 22301 adalah program pembelajaran profesional untuk audit internal sistem manajemen keberlangsungan bisnis." }
+featuredImage: { src: "/images/training/iso-22301.webp", alt: "Pelatihan Auditor Internal ISO 22301 adalah program pembelajaran profesional untuk audit internal sistem manajemen keberlangsungan bisnis." }
 slug: "pelatihan-auditor-internal-iso-22301"
 translationKey: "training-pelatihan-auditor-internal-iso-22301"
 lang: "id"

@@ -7,8 +7,8 @@ pubDate: "2026-11-23T00:00:26Z"
 updatedDate: "2026-11-29T00:00:07Z"
 draft: false
 featuredImage:
-  src: "/images/illustrations/training-iso14001-2026.webp"
-  alt: "Pelatihan Auditor Internal ISO 14001 adalah ilustrasi auditor yang meninjau pengendalian dan kinerja lingkungan organisasi."
+  src: "/images/training/iso-14001.webp"
+  alt: "Pelatihan Auditor Internal ISO 14001 adalah auditor yang meninjau pengendalian dan kinerja lingkungan organisasi."
 slug: "pelatihan-auditor-internal-iso-14001"
 translationKey: "training-pelatihan-auditor-internal-iso-14001"
 lang: "id"

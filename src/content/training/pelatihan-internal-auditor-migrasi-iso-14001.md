@@ -7,8 +7,8 @@ pubDate: "2026-11-23T00:00:35Z"
 updatedDate: "2026-11-23T00:00:36Z"
 draft: false
 featuredImage:
-  src: "/images/illustrations/training-internal-auditor-migrasi-iso-14001.webp"
-  alt: "Pelatihan Internal Auditor Migrasi ISO 14001 adalah ilustrasi kegiatan audit internal migrasi sistem manajemen lingkungan ISO 14001."
+  src: "/images/training/iso-14001-migration.webp"
+  alt: "Pelatihan Internal Auditor Migrasi ISO 14001 adalah kegiatan audit internal migrasi sistem manajemen lingkungan ISO 14001."
 slug: "pelatihan-internal-auditor-migrasi-iso-14001"
 translationKey: "training-pelatihan-internal-auditor-migrasi-iso-14001"
 lang: "id"

@@ -7,8 +7,8 @@ pubDate: "2026-11-23T00:00:32Z"
 updatedDate: "2026-11-23T00:00:33Z"
 draft: false
 featuredImage:
-  src: "/images/illustrations/training-auditor-internal-iso-45001.webp"
-  alt: "Pelatihan Auditor Internal ISO 45001 adalah ilustrasi kegiatan audit internal sistem manajemen kesehatan dan keselamatan kerja ISO 45001."
+  src: "/images/training/iso-45001.webp"
+  alt: "Pelatihan Auditor Internal ISO 45001 adalah kegiatan audit internal sistem manajemen kesehatan dan keselamatan kerja ISO 45001."
 slug: "pelatihan-auditor-internal-iso-45001"
 translationKey: "training-pelatihan-auditor-internal-iso-45001"
 lang: "id"

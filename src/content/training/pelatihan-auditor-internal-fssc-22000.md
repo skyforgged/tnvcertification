@@ -7,7 +7,7 @@ pubDate: "2026-11-23T00:00:23Z"
 updatedDate: "2026-11-24T00:00:14Z"
 draft: false
 featuredImage:
-  src: "/images/illustrations/training-fssc-22000.webp"
+  src: "/images/training/fssc-22000.webp"
   alt: "Pelatihan Auditor Internal FSSC 22000 adalah program pembelajaran teknik audit sistem keamanan pangan."
 slug: "pelatihan-auditor-internal-fssc-22000"
 translationKey: "training-pelatihan-auditor-internal-fssc-22000"

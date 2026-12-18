@@ -6,7 +6,7 @@ metaDescription: "Bangun kompetensi audit internal IATF 16949 melalui pemahaman 
 pubDate: "2026-11-23T00:00:24Z"
 updatedDate: "2026-12-18T15:40:08Z"
 draft: false
-featuredImage: { src: "/images/illustrations/training-auditor-internal-iatf-16949.webp", alt: "Pelatihan Auditor Internal IATF 16949 adalah program pembelajaran profesional untuk audit internal sistem manajemen mutu otomotif." }
+featuredImage: { src: "/images/training/iatf-16949.webp", alt: "Pelatihan Auditor Internal IATF 16949 adalah program pembelajaran profesional untuk audit internal sistem manajemen mutu otomotif." }
 slug: "pelatihan-auditor-internal-iatf-16949"
 translationKey: "training-pelatihan-auditor-internal-iatf-16949"
 lang: "id"

@@ -6,7 +6,7 @@ metaDescription: "Bangun kompetensi audit internal ISO/IEC 27001 melalui pemaham
 pubDate: "2026-11-23T00:00:31Z"
 updatedDate: "2026-12-18T15:40:24Z"
 draft: false
-featuredImage: { src: "/images/illustrations/training-auditor-internal-iso-27001.webp", alt: "Pelatihan Auditor Internal ISO 27001 adalah program pembelajaran profesional untuk audit internal sistem manajemen keamanan informasi." }
+featuredImage: { src: "/images/training/iso-27001.webp", alt: "Pelatihan Auditor Internal ISO 27001 adalah program pembelajaran profesional untuk audit internal sistem manajemen keamanan informasi." }
 slug: "pelatihan-auditor-internal-iso-27001"
 translationKey: "training-pelatihan-auditor-internal-iso-27001"
 lang: "id"

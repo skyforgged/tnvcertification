@@ -6,7 +6,7 @@ metaDescription: "Bangun kompetensi audit internal ISO 9001 melalui pemahaman kr
 pubDate: "2026-11-23T00:00:34Z"
 updatedDate: "2026-12-18T15:40:04Z"
 draft: false
-featuredImage: { src: "/images/illustrations/training-iso9001-2026.webp", alt: "Pelatihan Auditor Internal ISO 9001 adalah program pembelajaran profesional untuk audit internal sistem manajemen mutu." }
+featuredImage: { src: "/images/training/iso-9001.webp", alt: "Pelatihan Auditor Internal ISO 9001 adalah program pembelajaran profesional untuk audit internal sistem manajemen mutu." }
 slug: "pelatihan-auditor-internal-iso-9001"
 translationKey: "training-pelatihan-auditor-internal-iso-9001"
 lang: "id"

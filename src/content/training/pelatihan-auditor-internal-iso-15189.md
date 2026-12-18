@@ -6,7 +6,7 @@ metaDescription: "Bangun kompetensi audit internal ISO 15189 melalui pemahaman k
 pubDate: "2026-11-23T00:00:27Z"
 updatedDate: "2026-12-18T15:40:32Z"
 draft: false
-featuredImage: { src: "/images/illustrations/training-auditor-internal-iso-15189.webp", alt: "Pelatihan Auditor Internal ISO 15189 adalah program pembelajaran profesional untuk audit internal sistem manajemen mutu dan kompetensi laboratorium medik." }
+featuredImage: { src: "/images/training/iso-15189.webp", alt: "Pelatihan Auditor Internal ISO 15189 adalah program pembelajaran profesional untuk audit internal sistem manajemen mutu dan kompetensi laboratorium medik." }
 slug: "pelatihan-auditor-internal-iso-15189"
 translationKey: "training-pelatihan-auditor-internal-iso-15189"
 lang: "id"
