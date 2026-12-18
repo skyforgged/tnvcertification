@@ -139,3 +139,57 @@ test("batch 1 internal auditor pages contain applied audit material and no unres
     assert.match(raw, /-practice(?:-en)?"/, `${file}: applied audit section is missing`);
   }
 });
+
+
+test("batch 2 training pages contain no unresolved templates", () => {
+  const batchTwo = [
+    "pelatihan-auditor-internal-iso-14001.md",
+    "0204-iso-14001-en.md",
+    "pelatihan-auditor-internal-iso-45001.md",
+    "0210-iso-45001-en.md",
+    "pelatihan-auditor-internal-fssc-22000.md",
+    "0201-fssc-22000-en.md",
+    "pelatihan-auditor-internal-cgmp.md",
+    "0200-cgmp-en.md",
+    "pelatihan-internal-auditor-migrasi-iso-14001.md",
+    "0213-migrasi-iso-14001-en.md",
+    "pelatihan-lead-auditor-iso-9001.md",
+    "0214-9001-lead-auditor-en.md",
+    "pelatihan-lead-auditor-iso-14001.md",
+    "0215-14001-lead-auditor-en.md",
+    "pelatihan-lead-auditor-iso-45001.md",
+    "0216-45001-lead-auditor-en.md",
+    "pelatihan-lead-auditor-iso-50001.md",
+    "0217-50001-lead-auditor-en.md",
+  ];
+
+  for (const file of batchTwo) {
+    const raw = readFileSync(new URL(file, directory), "utf8");
+    assert.ok(!raw.includes("${"), `${file}: unresolved template token`);
+  }
+});
+
+test("batch 2 expanded training pages include applied audit and workflow blocks", () => {
+  const expanded = [
+    "pelatihan-auditor-internal-iso-45001.md",
+    "0210-iso-45001-en.md",
+    "pelatihan-internal-auditor-migrasi-iso-14001.md",
+    "0213-migrasi-iso-14001-en.md",
+    "pelatihan-lead-auditor-iso-9001.md",
+    "0214-9001-lead-auditor-en.md",
+    "pelatihan-lead-auditor-iso-14001.md",
+    "0215-14001-lead-auditor-en.md",
+    "pelatihan-lead-auditor-iso-45001.md",
+    "0216-45001-lead-auditor-en.md",
+    "pelatihan-lead-auditor-iso-50001.md",
+    "0217-50001-lead-auditor-en.md",
+  ];
+
+  for (const file of expanded) {
+    const raw = readFileSync(new URL(file, directory), "utf8");
+    assert.match(raw, /applied-audit/, `${file}: applied audit section is missing`);
+    assert.match(raw, /"type":"howto"/, `${file}: how-to workflow is missing`);
+    assert.match(raw, /"type":"faq"/, `${file}: FAQ block is missing`);
+    assert.match(raw, /"type":"cta"/, `${file}: training CTA is missing`);
+  }
+});
