@@ -20,7 +20,7 @@ const structuredData = serviceIndexJsonLd(
 );
 ---
 <WidePageLayout title={`ISO Certification | ${siteSettings.title}`} description="PT. Inti Prima Sertifikasi provides ISO certification through a structured, independent process aligned with the organization’s scope." canonical={serviceIndexPath("en")} lang="en" ogImage="/images/iso-certification-02.webp" alternates={pageAlternates("services")} structuredData={structuredData}>
-  <div class="w-full">
+  <div slot="fullBleed" class="w-full">
     <MainMenuHero
       eyebrow="Professional services"
       title={heroTitle}
@@ -30,6 +30,8 @@ const structuredData = serviceIndexJsonLd(
       imagePriority
       variant="services"
     />
+  </div>
+  <div class="w-full">
     {services.length > 0 ? (
       <Section id="daftar-layanan" spacing="default">
         <ServiceBentoCatalog
