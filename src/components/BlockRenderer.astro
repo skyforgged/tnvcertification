@@ -150,14 +150,21 @@ const ctaClass = (variant?: CtaBlock["variant"], surface?: Surface) =>
           </ul>
         )}
         {block.items && layout === "bento" && (
-          <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {block.items.map((item, itemIndex) => (
-              <li class:list={["border border-current/15 p-5 sm:p-6", itemIndex === 0 ? "sm:col-span-2 lg:row-span-2" : "", style.body]}>
-                <span class="text-xs font-semibold tracking-widest opacity-60">{String(itemIndex + 1).padStart(2, "0")}</span>
-                <h3 class:list={["block-section-item-heading mt-3 text-lg font-semibold tracking-tight", style.heading]}>{item.title}</h3>
-                <p class:list={["block-section-item-description mt-2 leading-relaxed", style.body]}>{item.description}</p>
-              </li>
-            ))}
+          <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+            {block.items.map((item, itemIndex) => {
+              const isOddFeatured = block.items!.length % 2 === 1 && itemIndex === 0;
+              return (
+                <li class:list={[
+                  "flex flex-col rounded-[var(--radius-panel)] border border-current/15 p-5 sm:p-6",
+                  isOddFeatured ? "sm:col-span-2" : "",
+                  style.body,
+                ]}>
+                  <span class="font-mono text-xs font-semibold tracking-widest opacity-60">{String(itemIndex + 1).padStart(2, "0")}</span>
+                  <h3 class:list={["block-section-item-heading mt-3 text-lg font-semibold tracking-tight", style.heading]}>{item.title}</h3>
+                  <p class:list={["block-section-item-description mt-2 leading-relaxed", isOddFeatured ? "max-w-[var(--container-reading)]" : "", style.body]}>{item.description}</p>
+                </li>
+              );
+            })}
           </ul>
         )}
         {block.items && layout === "highlight" && (

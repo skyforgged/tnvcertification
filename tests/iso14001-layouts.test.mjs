@@ -31,3 +31,13 @@ test("FAQ is rendered using semantic details and summary disclosure elements", (
   assert.match(renderer, /<details class="group py-5/);
   assert.match(renderer, /<summary class:list=/);
 });
+
+test("bento layout uses balanced 2-column grid with odd-count featured lead card", () => {
+  const bentoBlock = renderer.slice(
+    renderer.indexOf('{block.items && layout === "bento"'),
+    renderer.indexOf('{block.items && layout === "highlight"'),
+  );
+  assert.match(bentoBlock, /grid gap-4 sm:grid-cols-2"/);
+  assert.doesNotMatch(bentoBlock, /lg:grid-cols-3|lg:row-span-2/);
+  assert.match(bentoBlock, /length % 2 === 1 && itemIndex === 0/);
+});
