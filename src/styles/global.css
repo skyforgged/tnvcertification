@@ -346,6 +346,11 @@
     box-shadow: 0 -24px 54px -22px rgba(4, 50, 89, 0.34);
   }
 
+  .background-parallax-media {
+    transform: translate3d(0, var(--background-parallax-y, 0px), 0) scale(1.16);
+    will-change: transform;
+  }
+
   @media (max-width: 767px) {
     .home-sticky-curtain {
       position: relative;

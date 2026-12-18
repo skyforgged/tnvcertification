@@ -91,6 +91,40 @@ const ui = uiLang(seo.lang);
     <script is:inline>
       (() => {
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const sections = Array.from(document.querySelectorAll("[data-background-parallax]"));
+        if (sections.length === 0) return;
+
+        let rafId = 0;
+        const reset = () => {
+          for (const section of sections) {
+            section.style.setProperty("--background-parallax-y", "0px");
+          }
+        };
+        const update = () => {
+          rafId = 0;
+          if (reducedMotion.matches) {
+            reset();
+            return;
+          }
+          for (const section of sections) {
+            const rect = section.getBoundingClientRect();
+            const centerOffset = rect.top + rect.height / 2 - window.innerHeight / 2;
+            const offset = Math.max(-84, Math.min(84, centerOffset * -0.24));
+            section.style.setProperty("--background-parallax-y", `${offset.toFixed(2)}px`);
+          }
+        };
+        const schedule = () => {
+          if (rafId === 0) rafId = window.requestAnimationFrame(update);
+        };
+        update();
+        window.addEventListener("scroll", schedule, { passive: true });
+        window.addEventListener("resize", schedule, { passive: true });
+        reducedMotion.addEventListener?.("change", schedule);
+      })();
+    </script>
+    <script is:inline>
+      (() => {
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
         const desktopMq = window.matchMedia("(min-width: 768px)");
         const curtains = Array.from(document.querySelectorAll("[data-sticky-curtain]"));
         if (curtains.length === 0) return;

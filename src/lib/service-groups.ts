@@ -12,6 +12,10 @@ export interface ServiceGroupDefinition {
   title: Record<ServiceLang, string>;
   description: Record<ServiceLang, string>;
   keys: readonly string[];
+  panorama?: {
+    src: string;
+    alt: Record<ServiceLang, string>;
+  };
 }
 
 export const serviceGroupDefinitions: readonly ServiceGroupDefinition[] = [
@@ -51,6 +55,13 @@ export const serviceGroupDefinitions: readonly ServiceGroupDefinition[] = [
       "service-penilaian-smk3-pp50-2012",
       "service-csms-contractor-safety-management-system",
     ],
+    panorama: {
+      src: "/images/services/k3-lingkungan-keselamatan-kontraktor.webp",
+      alt: {
+        id: "K3, Lingkungan & Keselamatan Kontraktor adalah kerangka pengelolaan risiko terpadu (sering disebut HSE/SMKK/CSMS) untuk melindungi pekerja, lingkungan sekitar, dan keberlangsungan proyek sejak tahap tender hingga serah terima.",
+        en: "OHS, Environment & Contractor Safety is an integrated risk management framework (often called HSE, SMKK or CSMS) for protecting workers, surrounding environments and project continuity from tender to handover.",
+      },
+    },
   },
   {
     id: "bento-keamanan-informasi-ti-ai",
@@ -122,6 +133,7 @@ export interface ServiceBentoGroup {
   title: string;
   description: string;
   items: GroupedServiceItem[];
+  panorama?: ServiceGroupDefinition["panorama"];
 }
 
 export function groupServicesForBento(
@@ -148,6 +160,7 @@ export function groupServicesForBento(
         title: def.title[lang],
         description: def.description[lang],
         items: matched,
+        panorama: def.panorama,
       });
     }
   }
