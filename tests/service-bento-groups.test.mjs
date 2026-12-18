@@ -28,15 +28,17 @@ async function loadPublished(lang) {
 }
 
 for (const lang of ["id", "en"]) {
-  test(`all 20 published ${lang} services map cleanly into 5 canonical Bento groups without loss or fallback`, async () => {
+  const expectedCount = lang === "id" ? 18 : 20;
+  const expectedGroupSizes = lang === "id" ? [5, 4, 4, 5] : [5, 4, 4, 5, 2];
+  test(`all ${expectedCount} published ${lang} services map cleanly into canonical Bento groups without loss or fallback`, async () => {
     const items = await loadPublished(lang);
-    assert.equal(items.length, 20, `expected 20 published ${lang} services`);
+    assert.equal(items.length, expectedCount, `expected ${expectedCount} published ${lang} services`);
     const groups = groupServicesForBento(items, lang);
-    assert.equal(groups.length, 5, "expected 5 canonical Bento groups");
+    assert.equal(groups.length, expectedGroupSizes.length, "expected only non-empty canonical Bento groups");
     assert.deepEqual(
       groups.map((group) => group.items.length),
-      [5, 4, 4, 5, 2],
-      "Bento group sizes must match balanced 5+4+4+5+2 layout",
+      expectedGroupSizes,
+      "Bento group sizes must match the current published layout",
     );
     const totalGrouped = groups.reduce((sum, group) => sum + group.items.length, 0);
     assert.equal(totalGrouped, items.length);

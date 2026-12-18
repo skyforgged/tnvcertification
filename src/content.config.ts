@@ -5,6 +5,7 @@ import { collectionRegistry } from "./data/collections.ts";
 import { isSupportedLinkUrl } from "./lib/link-url.ts";
 import { numericEntryId } from "./lib/numeric-entry-id.ts";
 import { pageEntryId } from "./lib/page-entry-id.ts";
+import { categoryEntryId } from "./lib/category-entry-id.ts";
 import { trainingVenueIds } from "./site.ts";
 
 /**
@@ -504,7 +505,9 @@ export const collections = {
     generateId: ({ data }) => numericEntryId(data),
   }),
   services: collection("services", serviceSchema),
-  categories: collection("categories", categorySchema),
+  categories: collection("categories", categorySchema, {
+    generateId: ({ data }) => categoryEntryId(data),
+  }),
   certifications: collection("certifications", certificationSchema),
   training: collection("training", trainingSchema, {
     generateId: ({ data }) => numericEntryId(data),

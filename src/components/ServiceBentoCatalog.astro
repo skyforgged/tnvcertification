@@ -107,98 +107,124 @@ const gridClassFor = (total: number) =>
   {groups.map((group, groupIndex) => {
     const featured = featuredCardTheme[group.surface];
     return (
-      <div id={group.id} data-bento-group={group.id} data-reveal class="scroll-mt-24">
-        <div class="flex flex-col gap-2 border-b border-border pb-4 sm:flex-row sm:items-end sm:justify-between">
-          <div class="max-w-3xl">
-            <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-deepblue">
-              <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-brand-red"></span>
-              <span>{String(groupIndex + 1).padStart(2, "0")} · {group.items.length} {ui.unit}</span>
-            </p>
-            <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{group.title}</h2>
-            <p class="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">{group.description}</p>
-          </div>
-        </div>
-
-        <div class={gridClassFor(group.items.length)}>
-          {group.items.map((item, itemIndex) => {
-            const isFeatured = itemIndex === 0;
-            const isSecondaryWide = group.items.length === 4 && itemIndex === 3;
-            const spanClass = spanClassFor(group.items.length, itemIndex);
-            return (
-              <article
-                class:list={[
-                  "group relative flex h-full flex-col rounded-[var(--radius-panel)] border p-6 transition-all duration-200 hover:-translate-y-0.5 sm:p-7",
-                  spanClass,
-                  isFeatured
-                    ? featured.card
-                    : isSecondaryWide
-                      ? "border-block-blue-line bg-block-blue/65 hover:border-brand-blue hover:shadow-md"
-                      : "border-border bg-surface hover:border-brand-blue hover:shadow-md",
-                ]}
-              >
-                <div class="flex items-center justify-between gap-3">
-                  <p
-                    class:list={[
-                      "text-[0.7rem] font-bold uppercase tracking-[0.14em]",
-                      isFeatured ? featured.badge : "text-brand-deepblue",
-                    ]}
-                  >
-                    {item.category ?? ui.fallbackCategory}
-                  </p>
-                  <span
-                    aria-hidden="true"
-                    class:list={[
-                      "font-mono text-xs font-semibold opacity-65",
-                      isFeatured ? featured.badge : "text-ink-subtle",
-                    ]}
-                  >
-                    {String(itemIndex + 1).padStart(2, "0")}
-                  </span>
+      <>
+        {group.panorama && (
+          <section id={group.id} data-bento-group={group.id} data-reveal class="service-group-section scroll-mt-24">
+            <figure class="service-group-panorama background-parallax-section relative isolate left-1/2 mt-8 min-h-[20rem] w-screen -translate-x-1/2 overflow-hidden bg-brand-navy sm:min-h-[24rem]" data-background-parallax>
+              <div class="service-group-panorama-content relative z-10 mx-auto flex min-h-[20rem] w-full max-w-[var(--container-landing)] items-center px-[var(--page-gutter)] py-8 sm:min-h-[24rem] sm:py-10">
+                <div class="service-group-heading flex flex-col gap-2 border-b sm:flex-row sm:items-end sm:justify-between">
+                  <div class="max-w-3xl">
+                    <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-white">
+                      <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-brand-red"></span>
+                      <span>{String(groupIndex + 1).padStart(2, "0")} · {group.items.length} {ui.unit}</span>
+                    </p>
+                    <h2 class="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">{group.title}</h2>
+                    <p class="mt-2 text-[0.9375rem] leading-relaxed text-white/85 sm:text-[1.0625rem]">{group.description}</p>
+                  </div>
                 </div>
+              </div>
+              <div class="background-parallax-media absolute inset-x-0 -inset-y-36" aria-hidden="true">
+                <img src={group.panorama.src} alt={group.panorama.alt[lang]} width="1817" height="866" loading="lazy" decoding="async" class="h-full w-full object-cover" />
+              </div>
+            </figure>
+          </section>
+        )}
 
-                <h3
+        <div id={group.panorama ? undefined : group.id} data-bento-group={group.panorama ? undefined : group.id} data-reveal class:list={["scroll-mt-24", group.panorama && "pt-2"]}>
+          {!group.panorama && (
+            <div class="flex flex-col gap-2 border-b border-border pb-4 sm:flex-row sm:items-end sm:justify-between">
+              <div class="max-w-3xl">
+                <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-deepblue">
+                  <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-brand-red"></span>
+                  <span>{String(groupIndex + 1).padStart(2, "0")} · {group.items.length} {ui.unit}</span>
+                </p>
+                <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{group.title}</h2>
+                <p class="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">{group.description}</p>
+              </div>
+            </div>
+          )}
+
+          <div class={gridClassFor(group.items.length)}>
+            {group.items.map((item, itemIndex) => {
+              const isFeatured = itemIndex === 0;
+              const isSecondaryWide = group.items.length === 4 && itemIndex === 3;
+              const spanClass = spanClassFor(group.items.length, itemIndex);
+              return (
+                <article
                   class:list={[
-                    "mt-3 font-semibold leading-snug tracking-tight transition-colors",
-                    isFeatured ? "text-xl sm:text-2xl" : "text-lg sm:text-xl",
-                    isFeatured ? featured.heading : "text-ink group-hover:text-brand-deepblue",
+                    "group relative flex h-full flex-col rounded-[var(--radius-panel)] border p-6 transition-all duration-200 hover:-translate-y-0.5 sm:p-7",
+                    spanClass,
+                    isFeatured
+                      ? featured.card
+                      : isSecondaryWide
+                        ? "border-block-blue-line bg-block-blue/65 hover:border-brand-blue hover:shadow-md"
+                        : "border-border bg-surface hover:border-brand-blue hover:shadow-md",
                   ]}
                 >
+                  <div class="flex items-center justify-between gap-3">
+                    <p
+                      class:list={[
+                        "text-[0.7rem] font-bold uppercase tracking-[0.14em]",
+                        isFeatured ? featured.badge : "text-brand-deepblue",
+                      ]}
+                    >
+                      {item.category ?? ui.fallbackCategory}
+                    </p>
+                    <span
+                      aria-hidden="true"
+                      class:list={[
+                        "font-mono text-xs font-semibold opacity-65",
+                        isFeatured ? featured.badge : "text-ink-subtle",
+                      ]}
+                    >
+                      {String(itemIndex + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+
+                  <h3
+                    class:list={[
+                      "mt-3 font-semibold leading-snug tracking-tight transition-colors",
+                      isFeatured ? "text-xl sm:text-2xl" : "text-lg sm:text-xl",
+                      isFeatured ? featured.heading : "text-ink group-hover:text-brand-deepblue",
+                    ]}
+                  >
+                    <a
+                      href={item.href}
+                      class:list={[
+                        "rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2",
+                        isFeatured ? featured.focus : "focus-visible:outline-brand-blue",
+                      ]}
+                    >
+                      {item.title}
+                    </a>
+                  </h3>
+
+                  <p
+                    class:list={[
+                      "mt-3 text-sm leading-relaxed",
+                      isFeatured && "max-w-2xl sm:text-base",
+                      isFeatured ? featured.body : "text-ink-muted",
+                    ]}
+                  >
+                    {item.description}
+                  </p>
+
                   <a
                     href={item.href}
                     class:list={[
-                      "rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2",
-                      isFeatured ? featured.focus : "focus-visible:outline-brand-blue",
+                      "mt-auto inline-flex min-h-11 items-center gap-2 self-start pt-5 text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2",
+                      isFeatured ? [featured.cta, featured.focus] : "text-brand-deepblue hover:text-brand-blue focus-visible:outline-brand-blue",
                     ]}
                   >
-                    {item.title}
+                    <span>{ui.cta}</span>
+                    <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
                   </a>
-                </h3>
-
-                <p
-                  class:list={[
-                    "mt-3 text-sm leading-relaxed",
-                    isFeatured && "max-w-2xl sm:text-base",
-                    isFeatured ? featured.body : "text-ink-muted",
-                  ]}
-                >
-                  {item.description}
-                </p>
-
-                <a
-                  href={item.href}
-                  class:list={[
-                    "mt-auto inline-flex min-h-11 items-center gap-2 self-start pt-5 text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2",
-                    isFeatured ? [featured.cta, featured.focus] : "text-brand-deepblue hover:text-brand-blue focus-visible:outline-brand-blue",
-                  ]}
-                >
-                  <span>{ui.cta}</span>
-                  <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
-                </a>
-              </article>
-            );
-          })}
+                </article>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      </>
     );
   })}
 </div>

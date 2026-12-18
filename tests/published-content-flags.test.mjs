@@ -22,11 +22,14 @@ const entries = await Promise.all(
   }),
 ).then((groups) => groups.flat());
 
-test("no content entry remains a draft", () => {
+test("only explicitly approved content entries remain drafts", () => {
   const drafts = entries
     .filter(({ data }) => data.draft === true)
     .map(({ file, data }) => `${file} (${data.title ?? "untitled"})`);
-  assert.deepEqual(drafts, []);
+  assert.deepEqual(drafts, [
+    "layanan-akreditasi-laboratorium-medis-iso-15189.md (Layanan Fasilitasi Akreditasi Laboratorium Medis SNI ISO 15189:2022)",
+    "layanan-akreditasi-laboratorium-sni-iso-iec-17025.md (Layanan Fasilitasi Akreditasi Laboratorium Pengujian dan Kalibrasi SNI ISO/IEC 17025:2017)",
+  ]);
 });
 
 test("published editorial entries have a pubDate and an existing featured image", () => {

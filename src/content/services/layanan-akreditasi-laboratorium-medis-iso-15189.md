@@ -4,7 +4,7 @@ intro: "Layanan Fasilitasi Akreditasi Laboratorium Medis SNI ISO 15189:2022 adal
 metaDescription: "Pahami akreditasi laboratorium medis SNI ISO 15189:2022, ruang lingkup pemeriksaan, keselamatan pasien, mutu hasil, POCT, dan alur pengajuan melalui KAN."
 pubDate: "2026-11-30T00:00:22Z"
 updatedDate: "2026-11-30T00:00:26Z"
-draft: false
+draft: true
 id: 38
 featuredImage:
   src: "/images/illustrations/service-iso-15189.webp"

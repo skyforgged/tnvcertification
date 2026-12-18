@@ -346,6 +346,60 @@
     box-shadow: 0 -24px 54px -22px rgba(4, 50, 89, 0.34);
   }
 
+  .background-parallax-media {
+    transform: translate3d(0, var(--background-parallax-y, 0px), 0) scale(1.16);
+    will-change: transform;
+  }
+
+  .back-to-top {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(0.75rem);
+    transition:
+      opacity 200ms ease,
+      transform 200ms ease,
+      background-color 200ms ease;
+  }
+
+  .back-to-top[data-visible="true"] {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .service-group-heading {
+    padding: 1rem 1.25rem;
+    border-color: rgb(255 255 255 / 0.3);
+    background: #1c19197a;
+    color: #ffffff;
+    backdrop-filter: blur(3px);
+  }
+
+  html.motion-ready [data-reveal] .service-group-heading {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 460ms cubic-bezier(0.16, 1, 0.3, 1) 120ms,
+      transform 460ms cubic-bezier(0.16, 1, 0.3, 1) 120ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .back-to-top {
+      transition: none;
+    }
+  }
+
+  html.motion-ready [data-reveal="visible"] .service-group-heading {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (min-width: 640px) {
+    .service-group-heading {
+      padding: 1.25rem 1.5rem;
+    }
+  }
+
   @media (max-width: 767px) {
     .home-sticky-curtain {
       position: relative;
