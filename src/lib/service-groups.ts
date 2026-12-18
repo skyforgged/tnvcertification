@@ -37,6 +37,13 @@ export const serviceGroupDefinitions: readonly ServiceGroupDefinition[] = [
       "service-sertifikasi-iso-50001",
       "service-sa8000-2026",
     ],
+    panorama: {
+      src: "/images/services/sistem-manajemen-inti-tata-kelola.webp",
+      alt: {
+        id: "Sistem Manajemen Inti & Tata Kelola adalah kerangka kerja yang menyatukan pengelolaan operasional utama organisasi (kebijakan, SOP, struktur, dan koordinasi proses) dengan mekanisme pengawasan, akuntabilitas, serta kepatuhan agar tujuan organisasi tercapai secara terarah.",
+        en: "Core Management Systems & Governance is a framework that unifies an organization's core operations (policies, SOPs, structure, and process coordination) with oversight, accountability, and compliance mechanisms so organizational goals are achieved in a directed way.",
+      },
+    },
   },
   {
     id: "bento-k3-lingkungan-kontraktor",
@@ -80,6 +87,13 @@ export const serviceGroupDefinitions: readonly ServiceGroupDefinition[] = [
       "service-sertifikasi-iso-iec-20000-1",
       "service-sertifikasi-iso-iec-42001",
     ],
+    panorama: {
+      src: "/images/services/keamanan-informasi-layanan-ti-dan-ai.webp",
+      alt: {
+        id: "Keamanan Informasi, Layanan TI, dan AI adalah tiga pilar yang saling terhubung dalam pengelolaan teknologi modern: keamanan informasi menjaga kerahasiaan, integritas, dan ketersediaan data.",
+        en: "Information Security, IT Services, and AI are three interconnected pillars of modern technology management: information security protects the confidentiality, integrity, and availability of data.",
+      },
+    },
   },
   {
     id: "bento-pangan-industri-khusus",
@@ -99,6 +113,13 @@ export const serviceGroupDefinitions: readonly ServiceGroupDefinition[] = [
       "service-sertifikasi-iso-13485",
       "service-as9100-en9100",
     ],
+    panorama: {
+      src: "/images/services/keamanan-pangan-sektor-industri-khusus.webp",
+      alt: {
+        id: "Keamanan Pangan & Sektor Industri Khusus adalah kategori pengelompokan standar manajemen dan sertifikasi yang ditujukan untuk industri dengan regulasi ketat, risiko tinggi, serta persyaratan teknis yang spesifik—melampaui standar sistem manajemen umum (seperti ISO 9001).",
+        en: "Food Safety & Specialized Industry Sectors is a category of management standards and certifications for industries with strict regulations, high risks, and specific technical requirements—going beyond general management system standards such as ISO 9001.",
+      },
+    },
   },
   {
     id: "bento-akreditasi-laboratorium",
