@@ -4,8 +4,8 @@ programType: "lead-auditor"
 title: "Pelatihan Lead Auditor ISO 50001"
 intro: "Pelatihan Lead Auditor ISO 50001 adalah program pembelajaran untuk menafsirkan persyaratan ISO 50001:2018, merencanakan dan melaksanakan audit sistem manajemen, mengevaluasi bukti objektif, serta memimpin tim audit hingga pelaporan dan tindak lanjut."
 metaDescription: "Pelatihan lead auditor ISO 50001:2018 mencakup perencanaan audit, kepemimpinan tim, bukti teknis, temuan, pelaporan, dan tindak lanjut."
-pubDate: "2026-12-19T04:00:00Z"
-updatedDate: "2026-12-19T04:00:00Z"
+pubDate: "2026-12-18T19:06:00Z"
+updatedDate: "2026-12-18T20:33:00Z"
 draft: false
 featuredImage: { src: "/images/training/en-iso-50001.webp", alt: "Pelatihan Lead Auditor ISO 50001 adalah kegiatan memimpin audit sistem manajemen energi berbasis bukti." }
 slug: "pelatihan-lead-auditor-iso-50001"

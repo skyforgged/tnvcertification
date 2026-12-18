@@ -4,8 +4,8 @@ programType: "lead-auditor"
 title: "Pelatihan Lead Auditor ISO 14001:2026"
 intro: "Pelatihan Lead Auditor ISO 14001:2026 adalah program pembelajaran untuk menafsirkan persyaratan ISO 14001:2026, merencanakan dan melaksanakan audit sistem manajemen, mengevaluasi bukti objektif, serta memimpin tim audit hingga pelaporan dan tindak lanjut."
 metaDescription: "Pelatihan lead auditor ISO 14001:2026 mencakup perencanaan audit, kepemimpinan tim, bukti teknis, temuan, pelaporan, dan tindak lanjut."
-pubDate: "2026-12-19T02:00:00Z"
-updatedDate: "2026-12-19T02:00:00Z"
+pubDate: "2026-12-18T19:02:00Z"
+updatedDate: "2026-12-18T20:31:00Z"
 draft: false
 featuredImage: { src: "/images/training/en-iso-14001.webp", alt: "Pelatihan Lead Auditor ISO 14001:2026 adalah kegiatan memimpin audit sistem manajemen lingkungan berbasis bukti." }
 slug: "pelatihan-lead-auditor-iso-14001-2026"

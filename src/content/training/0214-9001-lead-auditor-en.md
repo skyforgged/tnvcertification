@@ -4,8 +4,8 @@ programType: "lead-auditor"
 title: "ISO 9001 Lead Auditor Training"
 intro: "ISO 9001 Lead Auditor Training is a learning programme focused on interpreting the requirements of ISO 9001:2026, planning and conducting management system audits, evaluating objective evidence, and leading audit teams through reporting and follow-up."
 metaDescription: "Develop lead auditor skills for ISO 9001:2026: audit planning, team leadership, technical evidence, findings, reporting, and follow-up."
-pubDate: "2026-12-19T01:20:00Z"
-updatedDate: "2026-12-19T01:20:00Z"
+pubDate: "2026-12-18T19:01:00Z"
+updatedDate: "2026-12-18T20:34:00Z"
 draft: false
 featuredImage: { src: "/images/training/iso-9001.webp", alt: "Photo of ISO 9001 Lead Auditor Training is shown in a quality management system audit setting." }
 slug: "pelatihan-lead-auditor-iso-9001"

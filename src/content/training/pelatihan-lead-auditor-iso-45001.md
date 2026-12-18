@@ -4,8 +4,8 @@ programType: "lead-auditor"
 title: "Pelatihan Lead Auditor ISO 45001"
 intro: "Pelatihan Lead Auditor ISO 45001 adalah program pembelajaran untuk menafsirkan persyaratan ISO 45001:2018/Amd 1:2024, merencanakan dan melaksanakan audit sistem manajemen, mengevaluasi bukti objektif, serta memimpin tim audit hingga pelaporan dan tindak lanjut."
 metaDescription: "Pelatihan lead auditor ISO 45001:2018/Amd 1:2024 mencakup perencanaan audit, kepemimpinan tim, bukti teknis, temuan, pelaporan, dan tindak lanjut."
-pubDate: "2026-12-19T03:00:00Z"
-updatedDate: "2026-12-19T03:00:00Z"
+pubDate: "2026-12-18T19:04:00Z"
+updatedDate: "2026-12-18T20:32:00Z"
 draft: false
 featuredImage: { src: "/images/training/en-iso-45001.webp", alt: "Pelatihan Lead Auditor ISO 45001 adalah kegiatan memimpin audit sistem manajemen kesehatan dan keselamatan kerja berbasis bukti." }
 slug: "pelatihan-lead-auditor-iso-45001"

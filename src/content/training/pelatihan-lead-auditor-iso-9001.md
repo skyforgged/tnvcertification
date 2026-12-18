@@ -4,8 +4,8 @@ programType: "lead-auditor"
 title: "Pelatihan Lead Auditor ISO 9001"
 intro: "Pelatihan Lead Auditor ISO 9001 adalah program pembelajaran untuk menafsirkan persyaratan ISO 9001:2026, merencanakan dan melaksanakan audit sistem manajemen, mengevaluasi bukti objektif, serta memimpin tim audit hingga pelaporan dan tindak lanjut."
 metaDescription: "Pelatihan lead auditor ISO 9001:2026 mencakup perencanaan audit, kepemimpinan tim, bukti teknis, temuan, pelaporan, dan tindak lanjut."
-pubDate: "2026-12-19T01:00:00Z"
-updatedDate: "2026-12-19T01:00:00Z"
+pubDate: "2026-12-18T19:00:00Z"
+updatedDate: "2026-12-18T20:30:00Z"
 draft: false
 featuredImage: { src: "/images/training/en-iso-9001.webp", alt: "Pelatihan Lead Auditor ISO 9001 adalah kegiatan memimpin audit sistem manajemen mutu berbasis bukti." }
 slug: "pelatihan-lead-auditor-iso-9001"
