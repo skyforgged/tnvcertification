@@ -1,6 +1,6 @@
 # Rencana Enrichment Konten Pelatihan
 
-**Status:** Direncanakan  
+**Status:** Berjalan; seluruh 27 program sudah memiliki halaman ID dan EN, sedangkan pengayaan editorial masih ditinjau per program
 **Cakupan:** Seluruh program pelatihan yang sudah terdaftar di repository  
 **Lokasi konten:** `src/content/training/`  
 **Sumber of truth:** Repository ini
@@ -111,6 +111,10 @@ Untuk setiap program pelatihan:
 
 ## Catatan awal
 
-Pelatihan Auditor Internal FSSC 22000 merupakan contoh awal pendekatan enrichment ini. Pengembangan konten untuk program lainnya **belum dianggap selesai** dan harus dilakukan melalui inventarisasi serta riset mandiri sesuai rencana di atas.
+Pelatihan Auditor Internal FSSC 22000 merupakan contoh awal pendekatan enrichment ini.
+Seluruh 27 program kini sudah memiliki halaman Indonesia dan English, tetapi keberadaan
+halaman tidak otomatis berarti pengayaan editorialnya selesai. Program lain tetap perlu
+ditinjau satu per satu melalui riset mandiri, pemeriksaan sumber primer, dan validasi
+substansi sesuai rencana di atas.
 
 Dokumen ini adalah rencana kerja internal. Isinya tidak boleh dipublikasikan sebagai konten website.
