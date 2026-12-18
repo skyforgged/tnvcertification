@@ -6,9 +6,10 @@ interface Props {
   block: ListingBlock;
   hasItems: boolean;
   fullBleedSurface?: "muted" | "white";
+  className?: string;
 }
 
-const { block, hasItems, fullBleedSurface } = Astro.props;
+const { block, hasItems, fullBleedSurface, className = "" } = Astro.props;
 const headingId = block.title && block.id ? `${block.id}-heading` : undefined;
 const EmptyHeading = block.title ? "h3" : "h2";
 const cleanActionLabel = block.actionLabel?.replace(/\s*→\s*$/, "");
@@ -22,6 +23,7 @@ const cleanActionLabel = block.actionLabel?.replace(/\s*→\s*$/, "");
     class:list={[
       "w-full py-16 sm:py-20 lg:py-24",
       fullBleedSurface === "muted" ? "border-t border-border bg-surface-muted" : "bg-page",
+      className,
     ]}
   >
     <div class="mx-auto max-w-[var(--content-wide)] px-[var(--page-gutter)]">
