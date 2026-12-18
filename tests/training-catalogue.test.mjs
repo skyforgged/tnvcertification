@@ -56,7 +56,7 @@ test("the lead auditor catalogue contains the first four approved programs", () 
 
 test("every training title is unique and starts with Pelatihan", () => {
   const titles = entries.map((entry) => entry.data.title);
-  assert.equal(new Set(titles).size, 14);
+  assert.equal(new Set(titles).size, entries.length);
   for (const title of titles) {
     assert.match(title, /^Pelatihan\b/);
   }
@@ -72,7 +72,7 @@ test("every training intro is one paragraph beginning with its title and adalah"
 
 test("every training has a unique metaDescription distinct from intro and image alt", () => {
   const descriptions = entries.map((entry) => entry.data.metaDescription);
-  assert.equal(new Set(descriptions).size, 14);
+  assert.equal(new Set(descriptions).size, entries.length);
   for (const { file, data } of entries) {
     assert.notEqual(data.metaDescription, data.intro, `${file}: metaDescription duplicates intro`);
     assert.notEqual(data.metaDescription, data.featuredImage?.alt, `${file}: metaDescription duplicates alt`);
