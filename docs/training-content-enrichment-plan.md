@@ -5,6 +5,18 @@
 **Lokasi konten:** `src/content/training/`  
 **Sumber of truth:** Repository ini
 
+## Prioritas pelaksanaan
+
+1. Buat konten untuk program pelatihan baru yang belum memiliki pasangan halaman
+   Indonesia dan English.
+2. Validasi metadata, relasi, gambar, dan build untuk setiap program baru.
+3. Setelah katalog baru selesai, lanjutkan pengayaan editorial pada 27 program yang
+   sudah tersedia.
+
+Dengan prioritas ini, pengayaan halaman lama tidak boleh menghambat penambahan
+program baru. Tracking kelengkapan jumlah program tetap berada di A5 pada spesifikasi
+jadwal pelatihan.
+
 ## Tujuan
 
 Meningkatkan kualitas setiap halaman pelatihan TNCVCertification melalui riset kompetitor dan sumber teknis yang relevan, kemudian mengolah hasil riset menjadi konten orisinal, akurat, komprehensif, dan bermanfaat bagi profesional yang mencari informasi maupun mempertimbangkan pendaftaran pelatihan.
