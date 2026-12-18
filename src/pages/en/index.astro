@@ -47,13 +47,13 @@ const structuredData = [tnvCertificationDefinedTerm(entry.data.metaDescription)]
     {linkGrids.map((block) => <HomeLinkGrid block={block} lang={entry.data.lang} />)}
     {serviceListings.map((block) => <HomeRandomServicesSlider block={block} services={services} lang="en" />)}
     {contentSections[0] && (
-      <HomeShowcaseSection block={contentSections[0]} lang={entry.data.lang} hideImage className="relative z-10" />
-    )}
-    {contentSections[0] && (
       <HomeFullWidthImageSection block={contentSections[0]} layerClass="z-10" />
     )}
+    {contentSections[0] && (
+      <HomeShowcaseSection block={contentSections[0]} lang={entry.data.lang} hideImage className="home-curtain-cover z-20" />
+    )}
     {contentSections[1] && (
-      <HomeFullWidthImageSection block={contentSections[1]} layerClass="z-20" elevatedCover />
+      <HomeFullWidthImageSection block={contentSections[1]} layerClass="z-20" />
     )}
     {contentSections[1] && (
       <HomeShowcaseSection block={contentSections[1]} lang={entry.data.lang} hideImage className="home-curtain-cover z-30" />
