@@ -3,12 +3,12 @@ title: "Sertifikasi Sistem Manajemen Anti-Penyuapan ISO 37001:2025"
 intro: "Sertifikasi Sistem Manajemen Anti-Penyuapan ISO 37001:2025 adalah penilaian kesesuaian sistem manajemen organisasi untuk mencegah, mendeteksi, dan merespons risiko penyuapan berdasarkan persyaratan standar yang berlaku."
 metaDescription: "Panduan ISO 37001:2025: kebijakan anti-penyuapan, penilaian risiko, uji tuntas, pengendalian keuangan dan nonkeuangan, konflik kepentingan, pelaporan, audit, dan sertifikasi."
 pubDate: "2026-11-30T00:00:32Z"
-updatedDate: "2026-11-30T00:00:37Z"
+updatedDate: "2026-12-16T08:45:08Z"
 draft: false
 id: 18
 featuredImage:
-  src: "/images/illustrations/service-iso-37001.svg"
-  alt: "Sertifikasi Sistem Manajemen Anti-Penyuapan ISO 37001:2025 adalah penilaian sistem untuk mencegah dan mengendalikan risiko penyuapan."
+  src: "/images/services/sertifikasi-iso-37001.webp"
+  alt: "Sertifikasi Sistem Manajemen Anti-Penyuapan ISO 37001:2025 adalah audit kepatuhan tata kelola dan pengendalian anti-penyuapan oleh auditor."
 slug: "sertifikasi-iso-37001"
 translationKey: "service-sertifikasi-iso-37001"
 lang: "id"

@@ -3,12 +3,12 @@ title: "Sertifikasi Sistem Manajemen Energi ISO 50001"
 intro: "Sertifikasi Sistem Manajemen Energi ISO 50001 adalah penilaian kesesuaian sistem manajemen energi organisasi terhadap ISO 50001:2018 dan amendemen yang berlaku."
 metaDescription: "Pelajari ISO 50001:2018, ruang lingkup EnMS, tinjauan energi, SEU, EnPI, EnB, pengumpulan data, audit, dan pemeliharaan sertifikasi."
 pubDate: "2026-11-23T00:00:06Z"
-updatedDate: "2026-11-30T00:00:39Z"
+updatedDate: "2026-12-16T06:14:19Z"
 draft: false
 id: 8
 featuredImage:
-  src: "/images/illustrations/service-iso-50001.webp"
-  alt: "Sertifikasi Sistem Manajemen Energi ISO 50001 adalah penilaian sistem energi organisasi."
+  src: "/images/services/sertifikasi-iso-50001.webp"
+  alt: "Sertifikasi Sistem Manajemen Energi ISO 50001 adalah peninjauan dokumen kinerja dan efisiensi energi oleh auditor di ruang teknik."
 slug: "sertifikasi-iso-50001"
 translationKey: "service-sertifikasi-iso-50001"
 lang: "id"

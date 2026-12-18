@@ -3,12 +3,12 @@ title: "Sertifikasi Sistem Manajemen Kesehatan dan Keselamatan Kerja ISO 45001"
 intro: "Sertifikasi Sistem Manajemen Kesehatan dan Keselamatan Kerja ISO 45001 adalah penilaian kesesuaian sistem manajemen K3 organisasi terhadap persyaratan ISO 45001:2018 dan amendemen yang berlaku."
 metaDescription: "Panduan ISO 45001:2018 dan Amd 1:2024, ruang lingkup SMK3, identifikasi bahaya, pengendalian risiko, partisipasi pekerja, audit, dan sertifikasi."
 pubDate: "2026-11-23T00:00:05Z"
-updatedDate: "2026-11-30T00:00:38Z"
+updatedDate: "2026-12-16T04:22:37Z"
 draft: false
 id: 6
 featuredImage:
-  src: "/images/illustrations/service-iso-45001.webp"
-  alt: "Sertifikasi Sistem Manajemen Kesehatan dan Keselamatan Kerja ISO 45001 adalah penilaian sistem K3 organisasi."
+  src: "/images/services/sertifikasi-iso-45001.webp"
+  alt: "Sertifikasi Sistem Manajemen Kesehatan dan Keselamatan Kerja ISO 45001 adalah inspeksi lapangan penerapan K3 oleh auditor di area fasilitas."
 slug: "sertifikasi-iso-45001"
 translationKey: "service-sertifikasi-iso-45001"
 lang: "id"

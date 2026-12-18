@@ -3,12 +3,12 @@ title: "Sertifikasi Sistem Manajemen Keamanan Pangan FSSC 22000"
 intro: "Sertifikasi Sistem Manajemen Keamanan Pangan FSSC 22000 adalah skema penilaian sistem keamanan pangan yang menggabungkan ISO 22000, program prasyarat (PRP) sesuai kategori rantai pangan, dan persyaratan tambahan skema."
 metaDescription: "Panduan FSSC 22000 Version 7: ISO 22000, PRP sektoral, HACCP, food defense, food fraud, audit tanpa pemberitahuan, desain kemasan, dan transisi."
 pubDate: "2026-11-23T00:00:04Z"
-updatedDate: "2026-11-30T00:00:32Z"
+updatedDate: "2026-12-17T03:49:33Z"
 draft: false
 id: 5
 featuredImage:
-  src: "/images/illustrations/service-fssc-22000.webp"
-  alt: "Sertifikasi Sistem Manajemen Keamanan Pangan FSSC 22000 adalah penilaian sistem keamanan pangan dalam rantai pangan."
+  src: "/images/services/sertifikasi-fssc-22000.webp"
+  alt: "Sertifikasi Sistem Manajemen Keamanan Pangan FSSC 22000 adalah verifikasi dokumen dan proses keamanan pangan oleh auditor di pabrik."
 slug: "sertifikasi-fssc-22000"
 translationKey: "service-sertifikasi-fssc-22000"
 lang: "id"
