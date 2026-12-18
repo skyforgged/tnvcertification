@@ -14,7 +14,11 @@ const entries = relativeFiles.map((file) => {
 
 const trainingSlugs = globSync("*.md", {
   cwd: new URL("../src/content/training/", import.meta.url),
-}).filter((file) => !file.endsWith("-en.md"));
+}).filter((file) => !file.endsWith("-en.md")).filter((file) => {
+  const raw = readFileSync(new URL(`../src/content/training/${file}`, import.meta.url), "utf8");
+  const data = parseYaml(raw.split("---")[1] ?? "");
+  return data.programType !== "lead-auditor";
+});
 const serviceSlugs = globSync("*.md", {
   cwd: new URL("../src/content/services/", import.meta.url),
 }).map((file) => {
