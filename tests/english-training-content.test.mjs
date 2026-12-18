@@ -24,6 +24,15 @@ const trainingMap = [
   { id: 215, slug: "pelatihan-lead-auditor-iso-14001-2026", file: "0215-14001-lead-auditor-en.md", title: "ISO 14001:2026 Lead Auditor Training", image: "../illustrations/training-en-iso-14001.webp", programType: "lead-auditor" },
   { id: 216, slug: "pelatihan-lead-auditor-iso-45001", file: "0216-45001-lead-auditor-en.md", title: "ISO 45001 Lead Auditor Training", image: "../illustrations/training-en-iso-45001.webp", programType: "lead-auditor" },
   { id: 217, slug: "pelatihan-lead-auditor-iso-50001", file: "0217-50001-lead-auditor-en.md", title: "ISO 50001 Lead Auditor Training", image: "../illustrations/training-en-iso-50001.webp", programType: "lead-auditor" },
+  { id: 218, slug: "pelatihan-lead-auditor-iso-iec-27001", file: "0218-27001-lead-auditor-en.md", title: "ISO/IEC 27001 Lead Auditor Training", image: "../illustrations/article-en-document-control.webp", programType: "lead-auditor" },
+  { id: 219, slug: "pelatihan-lead-auditor-iso-22000", file: "0219-22000-lead-auditor-en.md", title: "ISO 22000 Lead Auditor Training", image: "../illustrations/article-en-global-conformity.webp", programType: "lead-auditor" },
+  { id: 220, slug: "pelatihan-lead-auditor-iso-22301", file: "0220-22301-lead-auditor-en.md", title: "ISO 22301 Lead Auditor Training", image: "../illustrations/article-en-audit-process.webp", programType: "lead-auditor" },
+  { id: 221, slug: "pelatihan-lead-auditor-iatf-16949", file: "0221-iatf-lead-auditor-en.md", title: "IATF 16949 Lead Auditor Training", image: "../illustrations/service-en-iatf-16949.webp", programType: "lead-auditor" },
+  { id: 222, slug: "pelatihan-lead-auditor-iso-13485", file: "0222-13485-lead-auditor-en.md", title: "ISO 13485 Lead Auditor Training", image: "../illustrations/service-en-iso-13485.webp", programType: "lead-auditor" },
+  { id: 223, slug: "pelatihan-lead-auditor-iso-15189", file: "0223-15189-lead-auditor-en.md", title: "ISO 15189 Lead Auditor Training", image: "../illustrations/service-en-iso-15189.webp", programType: "lead-auditor" },
+  { id: 224, slug: "pelatihan-lead-auditor-iso-iec-17025", file: "0224-17025-lead-auditor-en.md", title: "ISO/IEC 17025 Lead Auditor Training", image: "../illustrations/service-en-iso-iec-17025.webp", programType: "lead-auditor" },
+  { id: 225, slug: "pelatihan-lead-auditor-fssc-22000", file: "0225-fssc-lead-auditor-en.md", title: "FSSC 22000 Lead Auditor Training", image: "../illustrations/article-en-iso9001-certification.webp", programType: "lead-auditor" },
+  { id: 226, slug: "pelatihan-lead-auditor-cgmp", file: "0226-cgmp-lead-auditor-en.md", title: "cGMP Lead Auditor Training", image: "../illustrations/article-en-factory-risk.webp", programType: "lead-auditor" },
 ];
 
 const trainingDir = new URL("../src/content/training/", import.meta.url);
@@ -73,7 +82,7 @@ function assertEnglishEntry(entry) {
 
 test("published English training entries pair with ID entries and satisfy editorial rules", async () => {
   const files = listEntries(trainingDir).filter((file) => file.endsWith("-en.md"));
-  assert.equal(files.length, 18, "expected 14 internal auditor and 4 lead auditor English training entries");
+  assert.equal(files.length, 27, "expected 14 internal auditor and 13 lead auditor English training entries");
 
   const idEntries = await Promise.all(
     listEntries(trainingDir)

@@ -42,7 +42,7 @@ test("Indonesian training collection contains exactly the 14 unique IAS internal
   assert.ok(!files.some((file) => file.startsWith("pelatihan-sertifikasi-")));
 });
 
-test("the lead auditor catalogue contains the first four approved programs", () => {
+test("the lead auditor catalogue contains all 13 approved programs", () => {
   assert.deepEqual(
     leadAuditorEntries.map((entry) => [entry.data.title, entry.data.slug]).sort(),
     [
@@ -50,6 +50,15 @@ test("the lead auditor catalogue contains the first four approved programs", () 
       ["Pelatihan Lead Auditor ISO 14001:2026", "pelatihan-lead-auditor-iso-14001-2026"],
       ["Pelatihan Lead Auditor ISO 45001", "pelatihan-lead-auditor-iso-45001"],
       ["Pelatihan Lead Auditor ISO 50001", "pelatihan-lead-auditor-iso-50001"],
+      ["Pelatihan Lead Auditor ISO/IEC 27001", "pelatihan-lead-auditor-iso-iec-27001"],
+      ["Pelatihan Lead Auditor ISO 22000", "pelatihan-lead-auditor-iso-22000"],
+      ["Pelatihan Lead Auditor ISO 22301", "pelatihan-lead-auditor-iso-22301"],
+      ["Pelatihan Lead Auditor IATF 16949", "pelatihan-lead-auditor-iatf-16949"],
+      ["Pelatihan Lead Auditor ISO 13485", "pelatihan-lead-auditor-iso-13485"],
+      ["Pelatihan Lead Auditor ISO 15189", "pelatihan-lead-auditor-iso-15189"],
+      ["Pelatihan Lead Auditor ISO/IEC 17025", "pelatihan-lead-auditor-iso-iec-17025"],
+      ["Pelatihan Lead Auditor FSSC 22000", "pelatihan-lead-auditor-fssc-22000"],
+      ["Pelatihan Lead Auditor cGMP", "pelatihan-lead-auditor-cgmp"],
     ].sort(),
   );
 });
