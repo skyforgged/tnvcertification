@@ -5,7 +5,7 @@ Build and maintain the PT. Inti Prima Sertifikasi website as a polished, content
 
 ## Work rules
 - Read relevant existing code and documentation before changing it. Follow the established patterns unless there is a concrete reason to improve them.
-- Check write access to the upstream repository before starting work. If upstream write access is available, make content changes directly on `tnvcertification/tnvcertification` `main` and push `main`; do not create a pull request for work already being made in upstream. If upstream write access is unavailable, create a branch from the latest `upstream/main` in the fork, push that branch to `origin`, and open the pull request from the fork against upstream `main`.
+- Check write access to the upstream repository before starting work. If upstream write access is available, create new content and make content changes directly on `tnvcertification/tnvcertification` `main`, validate, and push `main`; do not create a pull request for content creation or content changes made directly in upstream. If upstream write access is unavailable, create a branch from the latest `upstream/main` in the fork, push that branch to `origin`, and open the pull request from the fork against upstream `main`.
 - Keep changes focused. Do not rewrite unrelated files, introduce speculative abstractions, or add dependencies without a clear need.
 - Report what changed, validation performed, and any validation that could not be run. Never claim tests/builds succeeded without actually running them.
 - Before merge, release validation, push, or merged-branch deletion work, read `docs/agent-operational-memory.md`.
