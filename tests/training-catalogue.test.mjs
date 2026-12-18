@@ -104,6 +104,6 @@ test("each training uses a distinct primary image source", () => {
   const sources = entries.map((entry) => entry.data.featuredImage?.src);
   assert.equal(new Set(sources).size, sources.length, "training primary images must be unique");
   for (const source of sources) {
-    assert.match(String(source), /^\/images\/(?:training|illustrations)\/[\w-]+\.webp$/);
+    assert.match(String(source), /^\/images\/training\/[\w-]+\.webp$/);
   }
 });

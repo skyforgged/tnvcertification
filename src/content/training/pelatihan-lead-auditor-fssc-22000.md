@@ -4,10 +4,10 @@ programType: "lead-auditor"
 title: "Pelatihan Lead Auditor FSSC 22000"
 intro: "Pelatihan Lead Auditor FSSC 22000 adalah program pembelajaran profesional untuk menafsirkan persyaratan FSSC 22000 Version 7, merencanakan dan melaksanakan audit, mengevaluasi bukti objektif, serta memimpin tim audit hingga pelaporan dan tindak lanjut."
 metaDescription: "Kembangkan kepemimpinan audit skema sertifikasi sistem manajemen keamanan pangan: kriteria, koordinasi tim, bukti, temuan, pelaporan, dan tindak lanjut."
-pubDate: "2026-12-19T00:01:14Z"
-updatedDate: "2026-12-19T00:01:14Z"
+pubDate: "2026-12-19T00:10:28Z"
+updatedDate: "2026-12-19T00:10:29Z"
 draft: false
-featuredImage: { src: "/images/illustrations/service-fssc-22000.webp", alt: "Ilustrasi Pelatihan Lead Auditor FSSC 22000 adalah gambaran tim audit meninjau bukti teknis." }
+featuredImage: { src: "/images/training/lead-fssc-22000.webp", alt: "Pelatihan Lead Auditor FSSC 22000 adalah kegiatan audit tim untuk skema keamanan pangan." }
 slug: "pelatihan-lead-auditor-fssc-22000"
 translationKey: "training-pelatihan-lead-auditor-fssc-22000"
 lang: "id"

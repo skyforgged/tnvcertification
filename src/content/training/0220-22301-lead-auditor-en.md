@@ -4,10 +4,10 @@ programType: "lead-auditor"
 title: "ISO 22301 Lead Auditor Training"
 intro: "ISO 22301 Lead Auditor Training is a professional learning programme for interpreting ISO 22301:2019/Amd 1:2024, planning and conducting audits, evaluating objective evidence, and leading audit teams through reporting and follow-up."
 metaDescription: "Develop business continuity and organisational resilience audit leadership: criteria, team coordination, technical evidence, findings, reporting, and follow-up."
-pubDate: "2026-12-19T00:00:05Z"
-updatedDate: "2026-12-19T00:00:05Z"
+pubDate: "2026-12-19T00:10:10Z"
+updatedDate: "2026-12-19T00:10:11Z"
 draft: false
-featuredImage: { src: "/images/illustrations/article-en-audit-process.webp", alt: "Illustration of ISO 22301 Lead Auditor Training is a lead auditor team reviewing technical audit evidence." }
+featuredImage: { src: "/images/training/en-lead-iso-22301.webp", alt: "Photo of ISO 22301 Lead Auditor Training is an audit team reviewing business continuity evidence." }
 slug: "pelatihan-lead-auditor-iso-22301"
 translationKey: "training-pelatihan-lead-auditor-iso-22301"
 lang: "en"

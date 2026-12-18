@@ -7,7 +7,7 @@ metaDescription: "Pelatihan lead auditor ISO 9001:2026 mencakup perencanaan audi
 pubDate: "2026-12-18T19:00:00Z"
 updatedDate: "2026-12-18T20:30:00Z"
 draft: false
-featuredImage: { src: "/images/illustrations/training-iso9001-2026.webp", alt: "Ilustrasi Pelatihan Lead Auditor ISO 9001 adalah gambaran audit sistem manajemen mutu." }
+featuredImage: { src: "/images/training/lead-iso-9001.webp", alt: "Pelatihan Lead Auditor ISO 9001 adalah kegiatan audit tim untuk sistem manajemen mutu." }
 slug: "pelatihan-lead-auditor-iso-9001"
 translationKey: "training-pelatihan-lead-auditor-iso-9001"
 lang: "id"

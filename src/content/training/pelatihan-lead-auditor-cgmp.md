@@ -4,10 +4,10 @@ programType: "lead-auditor"
 title: "Pelatihan Lead Auditor cGMP"
 intro: "Pelatihan Lead Auditor cGMP adalah program pembelajaran profesional untuk menafsirkan persyaratan kerangka cGMP yang berlaku sesuai produk dan yurisdiksi, merencanakan dan melaksanakan audit, mengevaluasi bukti objektif, serta memimpin tim audit hingga pelaporan dan tindak lanjut."
 metaDescription: "Kembangkan kepemimpinan audit praktik manufaktur yang baik sesuai regulasi produk: kriteria, koordinasi tim, bukti, temuan, pelaporan, dan tindak lanjut."
-pubDate: "2026-12-19T00:01:16Z"
-updatedDate: "2026-12-19T00:01:16Z"
+pubDate: "2026-12-19T00:10:32Z"
+updatedDate: "2026-12-19T00:10:33Z"
 draft: false
-featuredImage: { src: "/images/illustrations/article-factory-risk.webp", alt: "Ilustrasi Pelatihan Lead Auditor cGMP adalah gambaran tim audit meninjau bukti teknis." }
+featuredImage: { src: "/images/training/lead-cgmp.webp", alt: "Pelatihan Lead Auditor cGMP adalah kegiatan audit tim untuk praktik manufaktur yang baik." }
 slug: "pelatihan-lead-auditor-cgmp"
 translationKey: "training-pelatihan-lead-auditor-cgmp"
 lang: "id"

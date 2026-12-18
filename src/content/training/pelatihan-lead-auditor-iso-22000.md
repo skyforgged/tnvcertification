@@ -4,10 +4,10 @@ programType: "lead-auditor"
 title: "Pelatihan Lead Auditor ISO 22000"
 intro: "Pelatihan Lead Auditor ISO 22000 adalah program pembelajaran profesional untuk menafsirkan persyaratan ISO 22000:2018/Amd 1:2024, merencanakan dan melaksanakan audit, mengevaluasi bukti objektif, serta memimpin tim audit hingga pelaporan dan tindak lanjut."
 metaDescription: "Kembangkan kepemimpinan audit keamanan pangan di seluruh rantai pangan: kriteria, koordinasi tim, bukti teknis, temuan, pelaporan, dan tindak lanjut."
-pubDate: "2026-12-19T00:00:02Z"
-updatedDate: "2026-12-19T00:00:02Z"
+pubDate: "2026-12-19T00:10:04Z"
+updatedDate: "2026-12-19T00:10:05Z"
 draft: false
-featuredImage: { src: "/images/illustrations/article-global-compliance.webp", alt: "Ilustrasi Pelatihan Lead Auditor ISO 22000 adalah gambaran tim audit meninjau bukti teknis." }
+featuredImage: { src: "/images/training/lead-iso-22000.webp", alt: "Pelatihan Lead Auditor ISO 22000 adalah kegiatan audit tim untuk keamanan pangan." }
 slug: "pelatihan-lead-auditor-iso-22000"
 translationKey: "training-pelatihan-lead-auditor-iso-22000"
 lang: "id"

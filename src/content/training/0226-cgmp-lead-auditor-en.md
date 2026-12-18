@@ -4,10 +4,10 @@ programType: "lead-auditor"
 title: "cGMP Lead Auditor Training"
 intro: "cGMP Lead Auditor Training is a professional learning programme for interpreting kerangka cGMP yang berlaku sesuai produk dan yurisdiksi, planning and conducting audits, evaluating objective evidence, and leading audit teams through reporting and follow-up."
 metaDescription: "Develop good manufacturing practice under applicable product regulations audit leadership: criteria, team coordination, evidence, findings, reporting, and follow-up."
-pubDate: "2026-12-19T00:01:17Z"
-updatedDate: "2026-12-19T00:01:17Z"
+pubDate: "2026-12-19T00:10:34Z"
+updatedDate: "2026-12-19T00:10:35Z"
 draft: false
-featuredImage: { src: "/images/illustrations/article-en-factory-risk.webp", alt: "Illustration of cGMP Lead Auditor Training is a lead auditor team reviewing technical audit evidence." }
+featuredImage: { src: "/images/training/en-lead-cgmp.webp", alt: "Photo of cGMP Lead Auditor Training is an audit team reviewing manufacturing evidence." }
 slug: "pelatihan-lead-auditor-cgmp"
 translationKey: "training-pelatihan-lead-auditor-cgmp"
 lang: "en"

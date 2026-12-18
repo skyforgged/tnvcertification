@@ -7,7 +7,7 @@ metaDescription: "Pelatihan lead auditor ISO 50001:2018 mencakup perencanaan aud
 pubDate: "2026-12-18T19:06:00Z"
 updatedDate: "2026-12-18T20:33:00Z"
 draft: false
-featuredImage: { src: "/images/illustrations/training-auditor-internal-iso-50001.webp", alt: "Ilustrasi Pelatihan Lead Auditor ISO 50001 adalah gambaran audit kinerja energi." }
+featuredImage: { src: "/images/training/lead-iso-50001.webp", alt: "Pelatihan Lead Auditor ISO 50001 adalah kegiatan audit tim untuk kinerja energi." }
 slug: "pelatihan-lead-auditor-iso-50001"
 translationKey: "training-pelatihan-lead-auditor-iso-50001"
 lang: "id"

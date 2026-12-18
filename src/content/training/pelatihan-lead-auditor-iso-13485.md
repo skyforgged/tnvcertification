@@ -4,10 +4,10 @@ programType: "lead-auditor"
 title: "Pelatihan Lead Auditor ISO 13485"
 intro: "Pelatihan Lead Auditor ISO 13485 adalah program pembelajaran profesional untuk menafsirkan persyaratan ISO 13485:2016, merencanakan dan melaksanakan audit, mengevaluasi bukti objektif, serta memimpin tim audit hingga pelaporan dan tindak lanjut."
 metaDescription: "Kembangkan kepemimpinan audit sistem mutu perangkat medis: kriteria, koordinasi tim, bukti teknis, temuan, pelaporan, dan tindak lanjut."
-pubDate: "2026-12-19T00:00:08Z"
-updatedDate: "2026-12-19T00:00:08Z"
+pubDate: "2026-12-19T00:10:16Z"
+updatedDate: "2026-12-19T00:10:17Z"
 draft: false
-featuredImage: { src: "/images/illustrations/service-iso-13485.webp", alt: "Ilustrasi Pelatihan Lead Auditor ISO 13485 adalah gambaran tim audit meninjau bukti teknis." }
+featuredImage: { src: "/images/training/lead-iso-13485.webp", alt: "Pelatihan Lead Auditor ISO 13485 adalah kegiatan audit tim untuk mutu perangkat medis." }
 slug: "pelatihan-lead-auditor-iso-13485"
 translationKey: "training-pelatihan-lead-auditor-iso-13485"
 lang: "id"

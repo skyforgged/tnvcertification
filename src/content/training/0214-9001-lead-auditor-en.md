@@ -7,7 +7,7 @@ metaDescription: "Develop lead auditor skills for ISO 9001:2026: audit planning,
 pubDate: "2026-12-18T19:01:00Z"
 updatedDate: "2026-12-18T20:34:00Z"
 draft: false
-featuredImage: { src: "/images/illustrations/training-en-iso-9001.webp", alt: "Illustration of ISO 9001 Lead Auditor Training is an audit team reviewing quality evidence." }
+featuredImage: { src: "/images/training/en-lead-iso-9001.webp", alt: "Photo of ISO 9001 Lead Auditor Training is an audit team reviewing quality evidence." }
 slug: "pelatihan-lead-auditor-iso-9001"
 translationKey: "training-pelatihan-lead-auditor-iso-9001"
 lang: "en"

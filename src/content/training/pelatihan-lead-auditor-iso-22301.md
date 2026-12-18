@@ -4,10 +4,10 @@ programType: "lead-auditor"
 title: "Pelatihan Lead Auditor ISO 22301"
 intro: "Pelatihan Lead Auditor ISO 22301 adalah program pembelajaran profesional untuk menafsirkan persyaratan ISO 22301:2019/Amd 1:2024, merencanakan dan melaksanakan audit, mengevaluasi bukti objektif, serta memimpin tim audit hingga pelaporan dan tindak lanjut."
 metaDescription: "Kembangkan kepemimpinan audit keberlangsungan bisnis dan ketahanan organisasi: kriteria, koordinasi tim, bukti teknis, temuan, pelaporan, dan tindak lanjut."
-pubDate: "2026-12-19T00:00:04Z"
-updatedDate: "2026-12-19T00:00:04Z"
+pubDate: "2026-12-19T00:10:08Z"
+updatedDate: "2026-12-19T00:10:09Z"
 draft: false
-featuredImage: { src: "/images/illustrations/article-audit-process.webp", alt: "Ilustrasi Pelatihan Lead Auditor ISO 22301 adalah gambaran tim audit meninjau bukti teknis." }
+featuredImage: { src: "/images/training/lead-iso-22301.webp", alt: "Pelatihan Lead Auditor ISO 22301 adalah kegiatan audit tim untuk keberlangsungan bisnis." }
 slug: "pelatihan-lead-auditor-iso-22301"
 translationKey: "training-pelatihan-lead-auditor-iso-22301"
 lang: "id"

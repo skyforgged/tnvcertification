@@ -7,7 +7,7 @@ metaDescription: "Pelatihan lead auditor ISO 14001:2026 mencakup perencanaan aud
 pubDate: "2026-12-18T19:02:00Z"
 updatedDate: "2026-12-18T20:31:00Z"
 draft: false
-featuredImage: { src: "/images/illustrations/article-iso14001-certification.webp", alt: "Ilustrasi Pelatihan Lead Auditor ISO 14001:2026 adalah gambaran audit pengelolaan lingkungan." }
+featuredImage: { src: "/images/training/lead-iso-14001.webp", alt: "Pelatihan Lead Auditor ISO 14001:2026 adalah kegiatan audit tim untuk pengelolaan lingkungan." }
 slug: "pelatihan-lead-auditor-iso-14001-2026"
 translationKey: "training-pelatihan-lead-auditor-iso-14001-2026"
 lang: "id"

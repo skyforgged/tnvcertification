@@ -4,10 +4,10 @@ programType: "lead-auditor"
 title: "Pelatihan Lead Auditor ISO 15189"
 intro: "Pelatihan Lead Auditor ISO 15189 adalah program pembelajaran profesional untuk menafsirkan persyaratan ISO 15189:2022, merencanakan dan melaksanakan audit, mengevaluasi bukti objektif, serta memimpin tim audit hingga pelaporan dan tindak lanjut."
 metaDescription: "Kembangkan kepemimpinan audit mutu dan kompetensi laboratorium medik: kriteria, koordinasi tim, bukti, temuan, pelaporan, dan tindak lanjut."
-pubDate: "2026-12-19T00:01:10Z"
-updatedDate: "2026-12-19T00:01:10Z"
+pubDate: "2026-12-19T00:10:20Z"
+updatedDate: "2026-12-19T00:10:21Z"
 draft: false
-featuredImage: { src: "/images/illustrations/article-iso-15189-laboratory.webp", alt: "Ilustrasi Pelatihan Lead Auditor ISO 15189 adalah gambaran tim audit meninjau bukti teknis." }
+featuredImage: { src: "/images/training/lead-iso-15189.webp", alt: "Pelatihan Lead Auditor ISO 15189 adalah kegiatan audit tim untuk mutu laboratorium medik." }
 slug: "pelatihan-lead-auditor-iso-15189"
 translationKey: "training-pelatihan-lead-auditor-iso-15189"
 lang: "id"
