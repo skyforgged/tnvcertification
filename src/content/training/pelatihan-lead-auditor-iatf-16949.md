@@ -1,5 +1,5 @@
 ---
-id: 118
+id: 121
 programType: "lead-auditor"
 title: "Pelatihan Lead Auditor IATF 16949"
 intro: "Pelatihan Lead Auditor IATF 16949 adalah program pembelajaran profesional untuk menafsirkan persyaratan IATF 16949:2016 dan Sanctioned Interpretations yang berlaku, merencanakan dan melaksanakan audit, mengevaluasi bukti objektif, serta memimpin tim audit hingga pelaporan dan tindak lanjut."

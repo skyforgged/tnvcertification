@@ -1,5 +1,5 @@
 ---
-id: 120
+id: 123
 programType: "lead-auditor"
 title: "Pelatihan Lead Auditor ISO 15189"
 intro: "Pelatihan Lead Auditor ISO 15189 adalah program pembelajaran profesional untuk menafsirkan persyaratan ISO 15189:2022, merencanakan dan melaksanakan audit, mengevaluasi bukti objektif, serta memimpin tim audit hingga pelaporan dan tindak lanjut."

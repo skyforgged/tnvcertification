@@ -1,5 +1,5 @@
 ---
-id: 123
+id: 126
 programType: "lead-auditor"
 title: "Pelatihan Lead Auditor cGMP"
 intro: "Pelatihan Lead Auditor cGMP adalah program pembelajaran profesional untuk menafsirkan persyaratan kerangka cGMP yang berlaku sesuai produk dan yurisdiksi, merencanakan dan melaksanakan audit, mengevaluasi bukti objektif, serta memimpin tim audit hingga pelaporan dan tindak lanjut."

@@ -1,5 +1,5 @@
 ---
-id: 115
+id: 118
 programType: "lead-auditor"
 title: "Pelatihan Lead Auditor ISO/IEC 27001"
 intro: "Pelatihan Lead Auditor ISO/IEC 27001 adalah program pembelajaran profesional untuk menafsirkan persyaratan ISO/IEC 27001:2022/Amd 1:2024, merencanakan dan melaksanakan audit, mengevaluasi bukti objektif, serta memimpin tim audit hingga pelaporan dan tindak lanjut."

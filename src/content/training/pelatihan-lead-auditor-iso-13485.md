@@ -1,5 +1,5 @@
 ---
-id: 119
+id: 122
 programType: "lead-auditor"
 title: "Pelatihan Lead Auditor ISO 13485"
 intro: "Pelatihan Lead Auditor ISO 13485 adalah program pembelajaran profesional untuk menafsirkan persyaratan ISO 13485:2016, merencanakan dan melaksanakan audit, mengevaluasi bukti objektif, serta memimpin tim audit hingga pelaporan dan tindak lanjut."

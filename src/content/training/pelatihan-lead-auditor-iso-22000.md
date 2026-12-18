@@ -1,5 +1,5 @@
 ---
-id: 116
+id: 119
 programType: "lead-auditor"
 title: "Pelatihan Lead Auditor ISO 22000"
 intro: "Pelatihan Lead Auditor ISO 22000 adalah program pembelajaran profesional untuk menafsirkan persyaratan ISO 22000:2018/Amd 1:2024, merencanakan dan melaksanakan audit, mengevaluasi bukti objektif, serta memimpin tim audit hingga pelaporan dan tindak lanjut."

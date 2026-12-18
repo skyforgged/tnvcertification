@@ -1,5 +1,5 @@
 ---
-id: 121
+id: 124
 programType: "lead-auditor"
 title: "Pelatihan Lead Auditor ISO/IEC 17025"
 intro: "Pelatihan Lead Auditor ISO/IEC 17025 adalah program pembelajaran profesional untuk menafsirkan persyaratan ISO/IEC 17025:2017, merencanakan dan melaksanakan audit, mengevaluasi bukti objektif, serta memimpin tim audit hingga pelaporan dan tindak lanjut."

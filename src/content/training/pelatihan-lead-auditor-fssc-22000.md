@@ -1,5 +1,5 @@
 ---
-id: 122
+id: 125
 programType: "lead-auditor"
 title: "Pelatihan Lead Auditor FSSC 22000"
 intro: "Pelatihan Lead Auditor FSSC 22000 adalah program pembelajaran profesional untuk menafsirkan persyaratan FSSC 22000 Version 7, merencanakan dan melaksanakan audit, mengevaluasi bukti objektif, serta memimpin tim audit hingga pelaporan dan tindak lanjut."

@@ -1,5 +1,5 @@
 ---
-id: 117
+id: 120
 programType: "lead-auditor"
 title: "Pelatihan Lead Auditor ISO 22301"
 intro: "Pelatihan Lead Auditor ISO 22301 adalah program pembelajaran profesional untuk menafsirkan persyaratan ISO 22301:2019/Amd 1:2024, merencanakan dan melaksanakan audit, mengevaluasi bukti objektif, serta memimpin tim audit hingga pelaporan dan tindak lanjut."
