@@ -304,6 +304,7 @@ const trainingHeroSchema = z.object({
 
 const trainingSchema = baseEntrySchema.extend({
   id: z.number().int().positive(),
+  programType: z.enum(["internal-auditor", "lead-auditor"]).optional().default("internal-auditor"),
   draft: z.boolean().optional(),
   categoryIds: z.array(z.string()).optional(),
   // Explicit links to published service entries; never infer from course title.

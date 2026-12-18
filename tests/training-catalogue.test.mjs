@@ -30,13 +30,28 @@ const expected = [
   ["Pelatihan Auditor Internal cGMP", "pelatihan-auditor-internal-cgmp"],
 ];
 
+const internalEntries = entries.filter((entry) => entry.data.programType !== "lead-auditor");
+const leadAuditorEntries = entries.filter((entry) => entry.data.programType === "lead-auditor");
+
 test("Indonesian training collection contains exactly the 14 unique IAS internal auditor programs", () => {
-  assert.equal(files.length, 14);
+  assert.equal(internalEntries.length, 14);
   assert.deepEqual(
-    entries.map((entry) => entry.data.slug).sort(),
+    internalEntries.map((entry) => entry.data.slug).sort(),
     expected.map(([, slug]) => slug).sort(),
   );
   assert.ok(!files.some((file) => file.startsWith("pelatihan-sertifikasi-")));
+});
+
+test("the lead auditor catalogue contains the first four approved programs", () => {
+  assert.deepEqual(
+    leadAuditorEntries.map((entry) => [entry.data.title, entry.data.slug]).sort(),
+    [
+      ["Pelatihan Lead Auditor ISO 9001", "pelatihan-lead-auditor-iso-9001"],
+      ["Pelatihan Lead Auditor ISO 14001:2026", "pelatihan-lead-auditor-iso-14001-2026"],
+      ["Pelatihan Lead Auditor ISO 45001", "pelatihan-lead-auditor-iso-45001"],
+      ["Pelatihan Lead Auditor ISO 50001", "pelatihan-lead-auditor-iso-50001"],
+    ].sort(),
+  );
 });
 
 test("every training title is unique and starts with Pelatihan", () => {
