@@ -10,6 +10,26 @@ Build and maintain the PT. Inti Prima Sertifikasi website as a polished, content
 - Report what changed, validation performed, and any validation that could not be run. Never claim tests/builds succeeded without actually running them.
 - Before merge, release validation, push, or merged-branch deletion work, read `docs/agent-operational-memory.md`.
 
+### Fork-to-upstream pull request workflow
+
+- `origin` is the fork (`skyforgged/tnvcertification`); `upstream` is `tnvcertification/tnvcertification`. Never push feature work directly to `upstream`.
+- Before starting fork work, fetch both remotes and branch from the latest upstream base:
+  ```bash
+  git fetch upstream origin
+  git switch -c feat/<short-name> upstream/main
+  ```
+- Commit the changes on that feature branch, then push the branch to the fork:
+  ```bash
+  git push -u origin feat/<short-name>
+  ```
+- Open the PR in the upstream repository with the fork branch as the head:
+  - repository: `tnvcertification/tnvcertification`
+  - base: `main`
+  - head: `skyforgged:feat/<short-name>`
+  - The PR must be created in upstream; a branch or PR within the fork is not the upstream contribution.
+- If the GitHub connector rejects cross-fork creation with a collaborator error, use the GitHub REST pull-request endpoint with the same `head` value (`skyforgged:feat/<short-name>`) and a secure PAT; do not change the target repository to the fork.
+- After opening the PR, verify its `head.label`, `base.label`, URL, and CI status before reporting completion.
+
 ## Source of truth and content
 - Treat `site.ts` as the single source of truth (SSOT) for company identity, contact details, addresses, shared site settings, and other company-wide information.
 - Do not hardcode company/site-wide information in components, pages, layouts, navigation, footer, SEO metadata, CTAs, or contact sections. Read it from the central configuration.
