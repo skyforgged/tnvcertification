@@ -55,7 +55,7 @@ const sliderLabels = lang === "en"
     : "border-border py-8 sm:py-12 lg:py-16",
   hasBreadcrumbOverlay && "pt-24 sm:pt-24 lg:pt-14",
 ]} aria-labelledby="main-menu-hero-title">
-  {isBackgroundHero && <img data-page-image data-parallax={isHome ? "0.16" : undefined} src={image} alt={imageAlt} width="1672" height="941" loading={imagePriority ? "eager" : "lazy"} decoding="async" fetchpriority={imagePriority ? "high" : "auto"} class="absolute inset-0 h-full w-full object-cover object-center" />}
+  {isBackgroundHero && <img data-page-image src={image} alt={imageAlt} width="1672" height="941" loading={imagePriority ? "eager" : "lazy"} decoding="async" fetchpriority={imagePriority ? "high" : "auto"} class="absolute inset-0 h-full w-full object-cover object-center" />}
   {isBackgroundHero && <div aria-hidden="true" class:list={["absolute inset-0", isHome ? "bg-gradient-to-r from-white/95 via-white/84 to-white/10 sm:via-white/78 sm:to-transparent" : hasSlides ? "bg-gradient-to-r from-white/75 via-white/45 to-transparent" : "bg-brand-deepblue/15"]}></div>}
   {isElevated && !isHome && <div aria-hidden="true" class="pointer-events-none absolute -left-28 -top-20 -z-10 h-96 w-96 rounded-full bg-brand-blue/25 blur-3xl"></div>}
   {isElevated && !isHome && <div aria-hidden="true" class="pointer-events-none absolute -bottom-40 right-[28%] -z-10 h-80 w-80 rounded-full bg-brand-red/10 blur-3xl"></div>}

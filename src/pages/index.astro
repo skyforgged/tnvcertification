@@ -5,6 +5,7 @@ import PageHero from "../components/page/PageHero.astro";
 import HomeLinkGrid from "../components/home/HomeLinkGrid.astro";
 import HomeRandomServicesSlider from "../components/home/HomeRandomServicesSlider.astro";
 import HomeShowcaseSection from "../components/home/HomeShowcaseSection.astro";
+import HomeFullWidthImageSection from "../components/home/HomeFullWidthImageSection.astro";
 import HomeListingSection from "../components/home/HomeListingSection.astro";
 import { getHomepageArticles, getPublishedArticles } from "../data/articles";
 import { getPublishedServices } from "../data/services";
@@ -37,7 +38,12 @@ const structuredData = [tnvCertificationDefinedTerm(entry.data.metaDescription)]
   <div slot="fullBleedSections" class="w-full">
     {linkGrids.map((block) => <HomeLinkGrid block={block} lang={entry.data.lang} />)}
     {serviceListings.map((block) => <HomeRandomServicesSlider block={block} services={services} lang="id" />)}
-    {contentSections.map((block) => <HomeShowcaseSection block={block} lang={entry.data.lang} />)}
+    {contentSections.map((block) => (
+      <Fragment>
+        <HomeShowcaseSection block={block} lang={entry.data.lang} />
+        <HomeFullWidthImageSection block={block} />
+      </Fragment>
+    ))}
     {articleListings.map((block) => (
       <HomeListingSection block={block} hasItems={articles.length > 0} fullBleedSurface="muted">
         <div class="grid gap-8 md:grid-cols-3">

@@ -71,6 +71,10 @@ blocks:
     eyebrow: "Proses yang jelas"
     title: "Dari kebutuhan ke bukti yang dapat dipercaya"
     description: "Sertifikasi yang baik dimulai dari ruang lingkup yang jelas dan berakhir pada keputusan yang dapat dipertanggungjawabkan."
+    fullWidth:
+      eyebrow: "Proses Sertifikasi"
+      title: "Tahapan yang jelas, keputusan yang dapat dipercaya"
+      description: "Mulai dari penetapan ruang lingkup hingga keputusan sertifikasi, setiap tahap dilakukan berdasarkan bukti objektif dan persyaratan yang berlaku."
     image:
       src: "/images/home/tnv-certification-assessment-roadmap.webp"
       alt: "TNV Certification adalah lembaga sertifikasi pihak ketiga dengan tahapan penilaian kesesuaian yang terstruktur mulai dari ruang lingkup hingga keputusan sertifikasi."
@@ -90,6 +94,10 @@ blocks:
     eyebrow: "Untuk organisasi dan tim Anda"
     title: "Informasi yang membantu Anda bersiap"
     description: "Gunakan layanan, pelatihan, jadwal, dan artikel sesuai tahap yang sedang Anda hadapi."
+    fullWidth:
+      eyebrow: "Wawasan Sertifikasi"
+      title: "Informasi untuk menentukan langkah"
+      description: "Temukan informasi layanan, audit, pelatihan, jadwal, dan artikel yang membantu organisasi memahami kebutuhan sertifikasinya."
     image:
       src: "/images/home/tnv-certification-insights.webp"
       alt: "TNV Certification mendukung kesiapan pimpinan dan penanggung jawab sistem manajemen melalui informasi standar ISO, audit, dan pelatihan yang kredibel."
