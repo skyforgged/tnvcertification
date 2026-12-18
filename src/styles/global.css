@@ -359,6 +359,19 @@
     backdrop-filter: blur(3px);
   }
 
+  html.motion-ready [data-reveal] .service-group-heading {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 460ms cubic-bezier(0.16, 1, 0.3, 1) 120ms,
+      transform 460ms cubic-bezier(0.16, 1, 0.3, 1) 120ms;
+  }
+
+  html.motion-ready [data-reveal="visible"] .service-group-heading {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
   @media (min-width: 640px) {
     .service-group-heading {
       padding: 1.25rem 1.5rem;

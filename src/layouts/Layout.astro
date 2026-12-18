@@ -109,7 +109,7 @@ const ui = uiLang(seo.lang);
           for (const section of sections) {
             const rect = section.getBoundingClientRect();
             const centerOffset = rect.top + rect.height / 2 - window.innerHeight / 2;
-            const offset = Math.max(-84, Math.min(84, centerOffset * -0.24));
+            const offset = Math.max(-132, Math.min(132, centerOffset * -0.34));
             section.style.setProperty("--background-parallax-y", `${offset.toFixed(2)}px`);
           }
         };
