@@ -9,6 +9,7 @@ import { getPublishedServices, servicePath } from "../../data/services";
 import { getPageBlocks, getPageEntry, getPageHero, type ListingBlock } from "../../data/pages";
 import { siteSettings } from "../../site";
 import { pageAlternates } from "../../lib/page-alternates";
+import { createPageGraph } from "../../lib/structured-data";
 
 const entry = await getPageEntry("services");
 const hero = getPageHero(entry);
@@ -16,6 +17,8 @@ const listings = getPageBlocks(entry).filter((block): block is ListingBlock => b
 const fallbackImage = { src: entry.data.featuredImage.src, alt: entry.data.featuredImage.alt };
 const services = await getPublishedServices("id");
 const articles = getServiceIndexArticles(getPublishedArticles());
+const canonical = new URL("/services/", siteSettings.url).href;
+const jsonLd = createPageGraph({ url: canonical, title: entry.data.title, description: entry.data.metaDescription, pageType: "CollectionPage" });
 ---
 
 <WidePageLayout
@@ -25,6 +28,7 @@ const articles = getServiceIndexArticles(getPublishedArticles());
   lang={entry.data.lang}
   ogImage={fallbackImage.src}
   alternates={pageAlternates("services")}
+  jsonLd={jsonLd}
 >
   {hero && <PageHero slot="fullBleed" block={hero} fallbackImage={fallbackImage} isServices />}
   <div class="w-full">

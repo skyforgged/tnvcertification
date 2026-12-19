@@ -5,6 +5,7 @@ import { getPublishedArticles } from "../../../data/articles";
 import { getPageEntry } from "../../../data/pages";
 import { getAdjacentPageHrefs, getPageLinks } from "../../../lib/pagination";
 import { siteSettings } from "../../../site";
+import { createPageGraph } from "../../../lib/structured-data";
 
 export function getStaticPaths() {
   const pageSize = 9;
@@ -20,6 +21,8 @@ const entry = await getPageEntry("articles");
 const { page, articles, pageCount: totalPages } = Astro.props;
 const pageLinks = getPageLinks(page, totalPages, "/articles/");
 const adjacent = getAdjacentPageHrefs(page, totalPages, "/articles/");
+const canonical = new URL(`/articles/page/${page}/`, siteSettings.url).href;
+const jsonLd = createPageGraph({ url: canonical, title: `${entry.data.title} — Halaman ${page}`, description: entry.data.metaDescription, pageType: "CollectionPage" });
 ---
 
 <Layout
@@ -27,6 +30,7 @@ const adjacent = getAdjacentPageHrefs(page, totalPages, "/articles/");
   title={`${entry.data.title} — Halaman ${page} | ${siteSettings.title}`}
   description={entry.data.metaDescription}
   ogImage="/images/illustrations/articles-archive-page-2.webp"
+  jsonLd={jsonLd}
 >
   <section class="w-full" aria-labelledby="article-archive">
     <header class="mb-8 grid items-center gap-8 md:grid-cols-[1fr_280px]">

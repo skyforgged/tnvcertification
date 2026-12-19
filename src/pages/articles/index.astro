@@ -9,6 +9,7 @@ import { getPageBlocks, getPageEntry, getPageHero, type ListingBlock } from "../
 import { getAdjacentPageHrefs, getPageLinks } from "../../lib/pagination";
 import { pageAlternates } from "../../lib/page-alternates";
 import { siteSettings } from "../../site";
+import { createPageGraph } from "../../lib/structured-data";
 
 const entry = await getPageEntry("articles");
 const hero = getPageHero(entry);
@@ -20,6 +21,8 @@ const pageCount = Math.max(1, Math.ceil(articles.length / pageSize));
 const pageArticles = articles.slice(0, pageSize);
 const pageLinks = getPageLinks(1, pageCount, "/articles/");
 const adjacent = getAdjacentPageHrefs(1, pageCount, "/articles/");
+const canonical = new URL("/articles/", siteSettings.url).href;
+const jsonLd = createPageGraph({ url: canonical, title: entry.data.title, description: entry.data.metaDescription, pageType: "CollectionPage" });
 ---
 
 <WidePageLayout
@@ -29,6 +32,7 @@ const adjacent = getAdjacentPageHrefs(1, pageCount, "/articles/");
   lang={entry.data.lang}
   alternates={pageAlternates("articles")}
   ogImage={fallbackImage.src}
+  jsonLd={jsonLd}
 >
   {hero && <PageHero slot="fullBleed" block={hero} fallbackImage={fallbackImage} isArticles />}
   <div class="w-full">

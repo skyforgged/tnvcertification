@@ -8,6 +8,7 @@ import { englishLabels } from "../../../../lib/english-labels";
 import { articlePageAlternates } from "../../../../lib/page-alternates";
 import { getAdjacentPageHrefs, getPageLinks } from "../../../../lib/pagination";
 import { siteSettings } from "../../../../site";
+import { createPageGraph } from "../../../../lib/structured-data";
 
 export function getStaticPaths() {
   const pageSize = 9;
@@ -25,6 +26,8 @@ const root = articleIndexPath("en");
 const pageLinks = getPageLinks(page, totalPages, root);
 const adjacent = getAdjacentPageHrefs(page, totalPages, root);
 const image = { src: entry.data.featuredImage.src, alt: entry.data.featuredImage.alt };
+const canonical = new URL(`${root}page/${page}/`, siteSettings.url).href;
+const jsonLd = createPageGraph({ url: canonical, title: `${entry.data.title} — Page ${page}`, description: entry.data.metaDescription, pageType: "CollectionPage" });
 ---
 
 <Layout
@@ -35,6 +38,7 @@ const image = { src: entry.data.featuredImage.src, alt: entry.data.featuredImage
   alternates={articlePageAlternates(page)}
   lang="en"
   ogImage={image.src}
+  jsonLd={jsonLd}
 >
   <section class="w-full" aria-labelledby="article-archive-en">
     <header class="mb-8 grid items-center gap-8 md:grid-cols-[1fr_280px]">

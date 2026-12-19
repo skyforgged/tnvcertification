@@ -11,10 +11,11 @@ interface Props {
   ogImage?: string;
   alternates?: SeoAlternate[];
   breadcrumbs?: Array<{ label: string; href?: string }>;
+  jsonLd?: Record<string, unknown>;
 }
-const { title, description, lang = "id", canonical, ogImage, alternates = [], breadcrumbs = [] } = Astro.props;
+const { title, description, lang = "id", canonical, ogImage, alternates = [], breadcrumbs = [], jsonLd } = Astro.props;
 ---
-<Layout title={title} description={description} lang={lang} canonical={canonical} ogImage={ogImage} alternates={alternates}>
+<Layout title={title} description={description} lang={lang} canonical={canonical} ogImage={ogImage} alternates={alternates} jsonLd={jsonLd}>
   <Fragment slot="fullBleed"><slot name="fullBleed" /></Fragment>
   <Container variant="landing" gutter={false}>
     {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} lang={lang === "en" ? "en" : "id"} />}

@@ -5,11 +5,14 @@ import PageBlockRenderer from "../../components/page/PageBlockRenderer.astro";
 import { getPageBlocks, getPageEntry, getPageHero } from "../../data/pages";
 import { pageAlternates } from "../../lib/page-alternates";
 import { siteSettings } from "../../site";
+import { createPageGraph } from "../../lib/structured-data";
 
 const entry = await getPageEntry("csms");
 const hero = getPageHero(entry);
 const blocks = getPageBlocks(entry).filter((block) => block.type !== "hero");
 const fallbackImage = { src: entry.data.featuredImage.src, alt: entry.data.featuredImage.alt };
+const canonical = new URL("/csms/", siteSettings.url).href;
+const jsonLd = createPageGraph({ url: canonical, title: entry.data.title, description: entry.data.metaDescription, pageType: "CollectionPage" });
 ---
 
 <WidePageLayout
@@ -19,6 +22,7 @@ const fallbackImage = { src: entry.data.featuredImage.src, alt: entry.data.featu
   lang={entry.data.lang}
   alternates={pageAlternates("csms")}
   ogImage={fallbackImage.src}
+  jsonLd={jsonLd}
 >
   {hero && <PageHero slot="fullBleed" block={hero} fallbackImage={fallbackImage} isCsms />}
   <article class="w-full">

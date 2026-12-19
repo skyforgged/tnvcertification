@@ -6,11 +6,14 @@ import Section from "../../../components/Section.astro";
 import { getPublishedServices, serviceIndexPath, servicePath } from "../../../data/services";
 import { siteSettings } from "../../../site";
 import { pageAlternates } from "../../../lib/page-alternates";
+import { createPageGraph } from "../../../lib/structured-data";
 const services = await getPublishedServices("en");
 const heroTitle = "ISO Certification";
 const heroDescription = "PT. Inti Prima Sertifikasi provides ISO certification through a structured, independent process aligned with the organization’s scope.";
+const canonical = new URL(serviceIndexPath("en"), siteSettings.url).href;
+const jsonLd = createPageGraph({ url: canonical, title: heroTitle, description: heroDescription, pageType: "CollectionPage" });
 ---
-<WidePageLayout title={`ISO Certification | ${siteSettings.title}`} description="PT. Inti Prima Sertifikasi provides ISO certification through a structured, independent process aligned with the organization’s scope." canonical={serviceIndexPath("en")} lang="en" ogImage="/images/iso-certification-02.webp" alternates={pageAlternates("services")}>
+<WidePageLayout title={`ISO Certification | ${siteSettings.title}`} description={heroDescription} canonical={serviceIndexPath("en")} lang="en" ogImage="/images/iso-certification-02.webp" alternates={pageAlternates("services")} jsonLd={jsonLd}>
   <div slot="fullBleed" class="w-full">
     <MainMenuHero
       eyebrow="Professional services"

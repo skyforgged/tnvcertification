@@ -7,6 +7,7 @@ import { getPublishedArticles, hreflangAlternates } from "../../../data/articles
 import { getPublishedServices } from "../../../data/services";
 import { articleIndexPath, articlePath } from "../../../lib/article-routing";
 import { siteSettings } from "../../../site";
+import { createArticleGraph } from "../../../lib/structured-data";
 
 export async function getStaticPaths() {
   const published = getPublishedArticles("en");
@@ -48,6 +49,17 @@ const footerDescription = matchedService
   ? siteSettings.footer.serviceDescription(matchedService.data.title, lang)
   : undefined;
 const indexCrumb = siteCrumb("/articles/", lang);
+const canonicalUrl = new URL(canonical, siteSettings.url).href;
+const jsonLd = createArticleGraph({
+  url: canonicalUrl,
+  title: entry.data.title,
+  description: entry.data.intro,
+  pubDate: pubDate.toISOString(),
+  updatedDate: (entry.data.updatedDate ?? pubDate).toISOString(),
+  author: siteSettings.title,
+  image: featuredImage.src,
+  definedTerm: { name: entry.data.title, description: entry.data.intro },
+});
 ---
 
 <ArticleLayout
@@ -63,4 +75,5 @@ const indexCrumb = siteCrumb("/articles/", lang);
   hero={hero}
   blocks={blocks}
   footerDescription={footerDescription}
+  jsonLd={jsonLd}
  />
