@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import Layout from "../../../layouts/Layout.astro";
 import { siteSettings } from "../../../site";
 import { scheduleDateLabel } from "../../../lib/schedule-display";
+import { trainingPath } from "../../../lib/training-routing";
 import scheduleManifest from "../../../data/schedule-manifest.json";
 
 const year = 2027;
@@ -32,7 +33,9 @@ const description = `Jadwal ${training.data.title} selama ${year}. Setiap sesi b
       <li aria-hidden="true">/</li>
       <li><a href="/schedules/" class="hover:text-brand-blue">Jadwal</a></li>
       <li aria-hidden="true">/</li>
-      <li aria-current="page" class="text-ink">{title}</li>
+      <li><a href={trainingPath(training.data)} class="hover:text-brand-blue">{training.data.title}</a></li>
+      <li aria-hidden="true">/</li>
+      <li aria-current="page" class="text-ink">{year}</li>
     </ol>
   </nav>
 
