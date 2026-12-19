@@ -33,6 +33,34 @@ const heroTerms = hero ? [{ title: hero.title, description: hero.description ?? 
     inDefinedTermSet: { "@id": definedTermSetId },
   })),
 });
+const serviceNodes = services.map((service) => {
+  const serviceUrl = new URL(servicePath(service.data), siteSettings.url).href;
+  return {
+    serviceUrl,
+    node: {
+      "@type": "Service",
+      "@id": `${serviceUrl}#service`,
+      name: service.data.title,
+      description: service.data.intro,
+      url: serviceUrl,
+      ...(service.data.category ? { category: service.data.category } : {}),
+      provider: { "@id": `${new URL("/", siteSettings.url).href}#organization` },
+    },
+  };
+});
+(jsonLd["@graph"] as Record<string, unknown>[]).push({
+  "@type": "ItemList",
+  "@id": `${canonical}#service-list`,
+  name: "Layanan sertifikasi",
+  numberOfItems: serviceNodes.length,
+  itemListOrder: "https://schema.org/ItemListOrderAscending",
+  itemListElement: serviceNodes.map(({ serviceUrl }, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: { "@id": `${serviceUrl}#service` },
+  })),
+});
+(jsonLd["@graph"] as Record<string, unknown>[]).push(...serviceNodes.map(({ node }) => node));
 ---
 
 <WidePageLayout
