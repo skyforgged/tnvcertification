@@ -1,0 +1,51 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../../layouts/Layout.astro";
+import { siteSettings } from "../../../site";
+
+const trainingId = 100;
+const trainings = await getCollection("training", ({ data }) => data.draft !== true && data.lang === "id");
+const training = trainings.find(({ data }) => data.id === trainingId);
+if (!training) throw new Error(`Published training not found: ${trainingId}`);
+
+const canonicalPath = "/schedules/jadwal-pelatihan-auditor-internal-cgmp/";
+const title = `Jadwal ${training.data.title}`;
+const description = `Pilih tahun jadwal ${training.data.title} untuk melihat seluruh sesi pelatihan yang tersedia.`;
+const years = [2027];
+---
+
+<Layout
+  title={`${title} | ${siteSettings.title}`}
+  description={description}
+  lang="id"
+  canonical={canonicalPath}
+  ogImage={training.data.featuredImage.src}
+>
+  <nav class="mb-8" aria-label="Breadcrumb">
+    <ol class="flex flex-wrap gap-2 text-sm text-ink-muted">
+      <li><a href="/" class="hover:text-brand-blue">Beranda</a></li>
+      <li aria-hidden="true">/</li>
+      <li><a href="/schedules/" class="hover:text-brand-blue">Jadwal</a></li>
+      <li aria-hidden="true">/</li>
+      <li aria-current="page" class="text-ink">{training.data.title}</li>
+    </ol>
+  </nav>
+
+  <article>
+    <h1 class="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{title}</h1>
+    <p class="mt-5 max-w-3xl text-lg leading-relaxed text-ink-muted">{description}</p>
+
+    <section class="mt-12" aria-labelledby="pilih-tahun">
+      <h2 id="pilih-tahun" class="text-2xl font-semibold tracking-tight text-ink">Jadwal berdasarkan tahun</h2>
+      <ul class="mt-5 divide-y divide-border border-y border-border">
+        {years.map((year) => (
+          <li class="py-5">
+            <a href={`/schedules/jadwal-pelatihan-auditor-internal-cgmp/${year}/`} class="text-lg font-semibold text-brand-blue hover:underline">
+              Jadwal {year}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </article>
+</Layout>

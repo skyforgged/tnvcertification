@@ -3,7 +3,6 @@ import { getCollection } from "astro:content";
 import Layout from "../../../layouts/Layout.astro";
 import { siteSettings } from "../../../site";
 import { scheduleDateLabel } from "../../../lib/schedule-display";
-import { trainingPath } from "../../../lib/training-routing";
 import scheduleManifest from "../../../data/schedule-manifest.json";
 
 const year = 2027;
@@ -16,6 +15,7 @@ const schedules = scheduleManifest
   .filter((schedule) => schedule.trainingId === trainingId && schedule.year === year)
   .sort((a, b) => a.startDate.localeCompare(b.startDate));
 const canonicalPath = `/schedules/jadwal-pelatihan-auditor-internal-cgmp/${year}/`;
+const programSchedulePath = "/schedules/jadwal-pelatihan-auditor-internal-cgmp/";
 const title = `${training.data.title} — Jadwal ${year}`;
 const description = `Jadwal ${training.data.title} selama ${year}. Setiap sesi berlangsung selama empat hari dan seluruh tanggal tersedia di halaman ini.`;
 ---
@@ -33,7 +33,7 @@ const description = `Jadwal ${training.data.title} selama ${year}. Setiap sesi b
       <li aria-hidden="true">/</li>
       <li><a href="/schedules/" class="hover:text-brand-blue">Jadwal</a></li>
       <li aria-hidden="true">/</li>
-      <li><a href={trainingPath(training.data)} class="hover:text-brand-blue">{training.data.title}</a></li>
+      <li><a href={programSchedulePath} class="hover:text-brand-blue">{training.data.title}</a></li>
       <li aria-hidden="true">/</li>
       <li aria-current="page" class="text-ink">{year}</li>
     </ol>
