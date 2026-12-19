@@ -1,0 +1,60 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../../layouts/Layout.astro";
+import { siteSettings } from "../../../site";
+import { scheduleDateLabel } from "../../../lib/schedule-display";
+import scheduleManifest from "../../../data/schedule-manifest.json";
+
+const year = 2027;
+const trainingId = 100;
+const trainings = await getCollection("training", ({ data }) => data.draft !== true && data.lang === "id");
+const training = trainings.find(({ data }) => data.id === trainingId);
+if (!training) throw new Error(`Published training not found: ${trainingId}`);
+
+const schedules = scheduleManifest
+  .filter((schedule) => schedule.trainingId === trainingId && schedule.year === year)
+  .sort((a, b) => a.startDate.localeCompare(b.startDate));
+const canonicalPath = `/schedules/jadwal-pelatihan-auditor-internal-cgmp/${year}/`;
+const title = `${training.data.title} — Jadwal ${year}`;
+const description = `Jadwal ${training.data.title} selama ${year}. Setiap sesi berlangsung selama empat hari dan seluruh tanggal tersedia di halaman ini.`;
+---
+
+<Layout
+  title={`${title} | ${siteSettings.title}`}
+  description={description}
+  lang="id"
+  canonical={canonicalPath}
+  ogImage={training.data.featuredImage.src}
+>
+  <nav class="mb-8" aria-label="Breadcrumb">
+    <ol class="flex flex-wrap gap-2 text-sm text-ink-muted">
+      <li><a href="/" class="hover:text-brand-blue">Beranda</a></li>
+      <li aria-hidden="true">/</li>
+      <li><a href="/schedules/" class="hover:text-brand-blue">Jadwal</a></li>
+      <li aria-hidden="true">/</li>
+      <li aria-current="page" class="text-ink">{title}</li>
+    </ol>
+  </nav>
+
+  <article>
+    <h1 class="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{title}</h1>
+    <p class="mt-5 max-w-3xl text-lg leading-relaxed text-ink-muted">{description}</p>
+
+    <section class="mt-12" aria-labelledby="daftar-jadwal">
+      <h2 id="daftar-jadwal" class="text-2xl font-semibold tracking-tight text-ink">Daftar jadwal {year}</h2>
+      <div class="mt-5 divide-y divide-border border-y border-border">
+        {schedules.map((schedule) => (
+          <article class="grid gap-2 py-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+            <div>
+              <time class="text-lg font-semibold text-ink" datetime={schedule.startDate}>
+                {scheduleDateLabel(schedule.startDate, schedule.endDate, { locale: "id-ID" })}
+              </time>
+              <p class="mt-2 text-sm text-ink-muted">Durasi: 4 hari · Zona waktu: {schedule.timezone}</p>
+            </div>
+            <p class="text-sm font-medium text-ink-muted">ID event: {schedule.id}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  </article>
+</Layout>
