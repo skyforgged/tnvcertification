@@ -71,6 +71,7 @@ test("real English pages keep every main-menu link inside /en/", () => {
     const header = section(html, "header");
     const mainNav = header.match(/<nav aria-label="Main navigation">[\s\S]*?<\/nav>/)?.[0] ?? "";
     const headerLinks = anchors(mainNav);
+    const logoLink = anchors(header)[0];
     const footerLinks = anchors(section(html, "footer"));
 
     for (const menuLink of headerLinks) {
@@ -78,9 +79,15 @@ test("real English pages keep every main-menu link inside /en/", () => {
     }
 
     for (const [label, href] of Object.entries(expected)) {
-      const headerLink = headerLinks.find((link) => link.text === label);
-      assert.ok(headerLink, `${file}: missing header link ${label}`);
-      assert.equal(headerLink.href, href, `${file}: header ${label}`);
+      if (label === "Home") {
+        assert.ok(logoLink, `${file}: missing header logo link`);
+        assert.equal(logoLink.href, href, `${file}: header logo ${label}`);
+        assert.equal(headerLinks.some((link) => link.text === label), false, `${file}: duplicate header link ${label}`);
+      } else {
+        const headerLink = headerLinks.find((link) => link.text === label);
+        assert.ok(headerLink, `${file}: missing header link ${label}`);
+        assert.equal(headerLink.href, href, `${file}: header ${label}`);
+      }
 
       const footerLabel = footerLabels[label] ?? label;
       const footerLink = footerLinks.find((link) => link.text === footerLabel);

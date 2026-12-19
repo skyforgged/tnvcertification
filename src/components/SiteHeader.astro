@@ -10,6 +10,7 @@ interface Props {
 const { lang } = Astro.props;
 const ui = uiLang(lang);
 const currentPath = Astro.url.pathname;
+const headerNavigation = primaryNavigation.filter((item) => item.href !== "/");
 const isCurrent = (href: string) => {
   if (href === "/" || href === "/en/") return currentPath === href;
   if (href === "/services/" || href === "/en/services/") {
@@ -27,7 +28,7 @@ const isCurrent = (href: string) => {
     <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-end md:gap-4">
       <nav aria-label={siteSettings.ui.mainNavigation[ui]}>
         <ul class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold">
-          {primaryNavigation.map((item) => {
+          {headerNavigation.map((item) => {
             const href = navigationHref(item, lang);
             return (
               <li>
