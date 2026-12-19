@@ -762,7 +762,7 @@ export function createArticleGraph(input: {
       mainEntityOfPage: { "@id": `${url}#webpage` },
       datePublished: input.pubDate,
       dateModified: input.updatedDate,
-      author: { "@type": "Person", name: input.author },
+      author: { "@id": ORGANIZATION_ID },
       publisher: { "@id": ORGANIZATION_ID },
       inLanguage: "id-ID",
       about: { "@id": termId },
