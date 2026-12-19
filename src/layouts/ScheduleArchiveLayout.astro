@@ -15,6 +15,7 @@ interface Props {
   imageAlt: string;
   eyebrow?: string;
   lang?: string;
+  jsonLd?: Record<string, unknown>;
 }
 
 const {
@@ -27,6 +28,7 @@ const {
   imageAlt,
   eyebrow = "Training Schedule",
   lang = "id",
+  jsonLd,
 } = Astro.props;
 ---
 
@@ -37,6 +39,7 @@ const {
   alternates={alternates}
   lang={lang}
   ogImage={image}
+  jsonLd={jsonLd}
 >
   <Fragment slot="fullBleed">
     <MainMenuHero

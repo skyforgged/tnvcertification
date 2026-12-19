@@ -8,8 +8,9 @@ import { getPublishedArticles, getServiceIndexArticles } from "../../data/articl
 import { getPublishedServices, servicePath } from "../../data/services";
 import { getPageBlocks, getPageEntry, getPageHero, type ListingBlock } from "../../data/pages";
 import { siteSettings } from "../../site";
-import { serviceIndexJsonLd } from "../../lib/structured-data";
 import { pageAlternates } from "../../lib/page-alternates";
+import { createPageGraph } from "../../lib/structured-data";
+import { articlePath } from "../../lib/article-routing";
 
 const entry = await getPageEntry("services");
 const hero = getPageHero(entry);
@@ -17,14 +18,67 @@ const listings = getPageBlocks(entry).filter((block): block is ListingBlock => b
 const fallbackImage = { src: entry.data.featuredImage.src, alt: entry.data.featuredImage.alt };
 const services = await getPublishedServices("id");
 const articles = getServiceIndexArticles(getPublishedArticles());
-const structuredData = serviceIndexJsonLd(
-  services.map((service) => ({
-    name: service.data.title,
-    description: service.data.intro,
-    path: servicePath(service.data),
+const canonical = new URL("/services/", siteSettings.url).href;
+const jsonLd = createPageGraph({ url: canonical, title: entry.data.title, description: entry.data.metaDescription, pageType: "CollectionPage" });
+const definedTermSetId = `${canonical}#service-index-defined-terms`;
+const heroTerms = hero ? [{ title: hero.title, description: hero.description ?? entry.data.intro }, ...(hero.slides ?? [])] : [];
+(jsonLd["@graph"] as Record<string, unknown>[]).push({
+  "@type": "DefinedTermSet",
+  "@id": definedTermSetId,
+  name: entry.data.title,
+  hasDefinedTerm: heroTerms.map((term, index) => ({
+    "@type": "DefinedTerm",
+    "@id": `${canonical}#defined-term-${index + 1}`,
+    name: term.title,
+    description: term.description,
+    inDefinedTermSet: { "@id": definedTermSetId },
   })),
-  { name: hero?.title, description: hero?.description, lang: entry.data.lang },
-);
+});
+const serviceNodes = services.map((service) => {
+  const serviceUrl = new URL(servicePath(service.data), siteSettings.url).href;
+  return {
+    serviceUrl,
+    node: {
+      "@type": "Service",
+      "@id": `${serviceUrl}#service`,
+      name: service.data.title,
+      description: service.data.intro,
+      url: serviceUrl,
+      ...(service.data.category ? { category: service.data.category } : {}),
+      provider: { "@id": `${new URL("/", siteSettings.url).href}#organization` },
+    },
+  };
+});
+(jsonLd["@graph"] as Record<string, unknown>[]).push({
+  "@type": "ItemList",
+  "@id": `${canonical}#service-list`,
+  name: "Layanan sertifikasi",
+  numberOfItems: serviceNodes.length,
+  itemListOrder: "https://schema.org/ItemListOrderAscending",
+  itemListElement: serviceNodes.map(({ serviceUrl }, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: { "@id": `${serviceUrl}#service` },
+  })),
+});
+(jsonLd["@graph"] as Record<string, unknown>[]).push(...serviceNodes.map(({ node }) => node));
+(jsonLd["@graph"] as Record<string, unknown>[]).push(...articles.map((article) => {
+  const articleUrl = new URL(articlePath(article), siteSettings.url).href;
+  return {
+    "@type": "Article",
+    "@id": `${articleUrl}#article`,
+    headline: article.title,
+    description: article.intro,
+    url: articleUrl,
+    mainEntityOfPage: { "@id": articleUrl },
+    datePublished: article.pubDate.toISOString(),
+    dateModified: (article.updatedDate ?? article.pubDate).toISOString(),
+    author: { "@type": "Person", name: siteSettings.title },
+    publisher: { "@id": `${new URL("/", siteSettings.url).href}#organization` },
+    image: new URL(article.featuredImage.src, siteSettings.url).href,
+    inLanguage: "id-ID",
+  };
+}));
 ---
 
 <WidePageLayout
@@ -34,7 +88,7 @@ const structuredData = serviceIndexJsonLd(
   lang={entry.data.lang}
   ogImage={fallbackImage.src}
   alternates={pageAlternates("services")}
-  structuredData={structuredData}
+  jsonLd={jsonLd}
 >
   {hero && <PageHero slot="fullBleed" block={hero} fallbackImage={fallbackImage} isServices />}
   <div class="w-full">

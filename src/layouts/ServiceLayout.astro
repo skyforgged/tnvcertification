@@ -17,6 +17,7 @@ interface Props {
   imageAlt: string;
   footerDescription?: string;
   structuredData?: unknown[];
+  jsonLd?: Record<string, unknown>;
   alternates?: SeoAlternate[];
   breadcrumbs?: Array<{ label: string; href?: string }>;
   hero: HeroBlock;
@@ -34,6 +35,7 @@ const {
   imageAlt,
   footerDescription,
   structuredData = [],
+  jsonLd,
   alternates = [],
   breadcrumbs = [],
   hero,
@@ -45,7 +47,7 @@ const fallbackImage = { src: ogImage ?? "", alt: imageAlt };
 const contactHref = `https://wa.me/${organization.contact.whatsapp.replace(/[^0-9]/g, "")}`;
 ---
 
-<Layout title={title} description={description} lang={lang} canonical={canonical} ogImage={ogImage} footerDescription={footerDescription} alternates={alternates} structuredData={structuredData}>
+<Layout title={title} description={description} lang={lang} canonical={canonical} ogImage={ogImage} footerDescription={footerDescription} alternates={alternates} structuredData={structuredData} jsonLd={jsonLd}>
   <Container as="article" variant="wide" gutter={false}>
     <Breadcrumbs items={breadcrumbs} lang={lang === "en" ? "en" : "id"} />
     {hero && <PageHero block={{ ...hero, image: fallbackImage.src, imageAlt }} fallbackImage={fallbackImage} />}

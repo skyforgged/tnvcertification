@@ -2,14 +2,46 @@
 import WidePageLayout from "../../../layouts/WidePageLayout.astro";
 import PageHero from "../../../components/page/PageHero.astro";
 import PageBlockRenderer from "../../../components/page/PageBlockRenderer.astro";
-import { getPageBlocks, getPageEntry, getPageHero } from "../../../data/pages";
+import { getPageBlocks, getPageEntry, getPageHero, type LinkGridBlock } from "../../../data/pages";
 import { pageAlternates } from "../../../lib/page-alternates";
 import { siteSettings } from "../../../site";
+import { createPageGraph } from "../../../lib/structured-data";
 
 const entry = await getPageEntry("csms", "en");
 const hero = getPageHero(entry);
 const blocks = getPageBlocks(entry).filter((block) => block.type !== "hero");
 const fallbackImage = { src: entry.data.featuredImage.src, alt: entry.data.featuredImage.alt };
+const canonical = new URL("/en/csms/", siteSettings.url).href;
+const jsonLd = createPageGraph({ url: canonical, title: entry.data.title, description: entry.data.metaDescription, pageType: "CollectionPage" });
+const elementBlock = blocks.find((block): block is LinkGridBlock => block.type === "link-grid" && block.id === "sembilan-elemen");
+if (elementBlock) {
+  const elementSetId = `${canonical}#csms-elements`;
+  (jsonLd["@graph"] as Record<string, unknown>[]).push({
+    "@type": "DefinedTermSet",
+    "@id": elementSetId,
+    name: elementBlock.title,
+    hasDefinedTerm: elementBlock.items.map((item, index) => ({
+      "@type": "DefinedTerm",
+      "@id": `${canonical}#csms-element-${index + 1}`,
+      name: item.title,
+      description: item.description,
+      url: new URL(item.href, siteSettings.url).href,
+      inDefinedTermSet: { "@id": elementSetId },
+    })),
+  });
+}
+const faqItems = blocks.filter((block) => block.type === "faq").flatMap((block) => block.items);
+if (faqItems.length) {
+  (jsonLd["@graph"] as Record<string, unknown>[]).push({
+    "@type": "FAQPage",
+    "@id": `${canonical}#faq`,
+    mainEntity: faqItems.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  });
+}
 ---
 
 <WidePageLayout
@@ -19,6 +51,7 @@ const fallbackImage = { src: entry.data.featuredImage.src, alt: entry.data.featu
   lang={entry.data.lang}
   alternates={pageAlternates("csms")}
   ogImage={fallbackImage.src}
+  jsonLd={jsonLd}
 >
   {hero && <PageHero slot="fullBleed" block={hero} fallbackImage={fallbackImage} lang={entry.data.lang} isCsms />}
   <article class="w-full">

@@ -704,3 +704,203 @@ export function scheduleCollectionPageJsonLd(input: ScheduleCollectionStructured
 
   return entities;
 }
+
+// Compatibility builders retained for pages from the JSON-LD research branch.
+// New routes should prefer the typed *PageJsonLd helpers above.
+export function createPageGraph(input: {
+  url: string;
+  title: string;
+  description: string;
+  pageType?: string;
+  primaryEntity?: Record<string, unknown>;
+}): Record<string, unknown> {
+  const url = new URL(input.url, siteSettings.url).toString();
+  const organizationNode: Record<string, unknown> = { ...organizationJsonLd() };
+  delete organizationNode["@context"];
+  const pageType = input.pageType && input.pageType !== "WebPage"
+    ? [input.pageType, "WebPage"]
+    : "WebPage";
+  const graph: Record<string, unknown>[] = [
+    organizationNode,
+    {
+      "@type": pageType,
+      "@id": `${url}#webpage`,
+      url,
+      name: input.title,
+      description: input.description,
+      publisher: { "@id": ORGANIZATION_ID },
+      ...(input.primaryEntity ? { mainEntity: { "@id": input.primaryEntity["@id"] } } : {}),
+    },
+  ];
+  if (input.primaryEntity) graph.push(input.primaryEntity);
+  return { "@context": "https://schema.org", "@graph": graph };
+}
+
+export function createArticleGraph(input: {
+  url: string;
+  title: string;
+  description: string;
+  pubDate: string;
+  updatedDate: string;
+  author: string;
+  image?: string;
+  definedTerm: { name: string; description: string };
+}): Record<string, unknown> {
+  const url = new URL(input.url, siteSettings.url).toString();
+  const articleId = `${url}#article`;
+  const termId = `${url}#defined-term`;
+  const graph = createPageGraph({
+    url,
+    title: input.title,
+    description: input.description,
+    primaryEntity: {
+      "@type": "Article",
+      "@id": articleId,
+      headline: input.title,
+      description: input.description,
+      url,
+      mainEntityOfPage: { "@id": `${url}#webpage` },
+      datePublished: input.pubDate,
+      dateModified: input.updatedDate,
+      author: { "@type": "Person", name: input.author },
+      publisher: { "@id": ORGANIZATION_ID },
+      inLanguage: "id-ID",
+      about: { "@id": termId },
+      ...(input.image ? { image: new URL(input.image, siteSettings.url).href } : {}),
+    },
+  });
+  (graph["@graph"] as Record<string, unknown>[]).push({
+    "@type": "DefinedTerm",
+    "@id": termId,
+    name: input.definedTerm.name,
+    description: input.definedTerm.description,
+    inDefinedTermSet: { "@id": `${new URL("/", siteSettings.url).href}#article-defined-terms` },
+  });
+  return graph;
+}
+
+export function createServiceGraph(input: {
+  url: string;
+  title: string;
+  description: string;
+  service: { id?: string; name: string; description: string; url: string };
+}): Record<string, unknown> {
+  return createPageGraph({
+    url: input.url,
+    title: input.title,
+    description: input.description,
+    primaryEntity: {
+      "@type": "Service",
+      "@id": input.service.id ?? `${input.url}#service`,
+      name: input.service.name,
+      description: input.service.description,
+      url: input.service.url,
+      provider: { "@id": ORGANIZATION_ID },
+    },
+  });
+}
+
+export function createCourseGraph(input: {
+  url: string;
+  title: string;
+  description: string;
+  course: {
+    name: string;
+    description: string;
+    url: string;
+    image?: string;
+    instances?: Array<{ startDate: string; endDate: string; mode?: string; venue?: { name: string; address: string } }>;
+    faqs?: Array<{ question: string; answer: string }>;
+  };
+  howTo?: { name: string; description: string; steps: Array<{ name: string; text: string }> };
+  scheduleItems?: Array<{
+    name: string;
+    description: string;
+    url: string;
+    startDate: string;
+    endDate: string;
+    image?: string;
+    venue?: { name: string; address: string };
+  }>;
+}): Record<string, unknown> {
+  const courseId = `${input.url}#course`;
+  const graph = createPageGraph({
+    url: input.url,
+    title: input.title,
+    description: input.description,
+    primaryEntity: {
+      "@type": "Course",
+      "@id": courseId,
+      name: input.course.name,
+      description: input.course.description,
+      url: input.course.url,
+      ...(input.course.image ? { image: new URL(input.course.image, siteSettings.url).href } : {}),
+      provider: { "@id": ORGANIZATION_ID },
+      inLanguage: "id-ID",
+      ...(input.course.instances?.length
+        ? {
+            hasCourseInstance: input.course.instances.map((instance) => ({
+              "@type": "CourseInstance",
+              ...(instance.mode ? { courseMode: instance.mode } : {}),
+              startDate: instance.startDate,
+              endDate: instance.endDate,
+              ...(instance.venue
+                ? { location: { "@type": "Place", name: instance.venue.name, address: { "@type": "PostalAddress", streetAddress: instance.venue.address, addressCountry: "ID" } } }
+                : {}),
+            })),
+          }
+        : {}),
+    },
+  });
+  if (input.course.faqs?.length) {
+    (graph["@graph"] as Record<string, unknown>[]).push({
+      "@type": "FAQPage",
+      "@id": `${input.url}#faq`,
+      mainEntity: input.course.faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    });
+  }
+  if (input.howTo?.steps.length) {
+    (graph["@graph"] as Record<string, unknown>[]).push({
+      "@type": "HowTo",
+      "@id": `${input.url}#howto-registration`,
+      name: input.howTo.name,
+      description: input.howTo.description,
+      step: input.howTo.steps.map((step, index) => ({
+        "@type": "HowToStep",
+        position: index + 1,
+        name: step.name,
+        text: step.text,
+      })),
+    });
+  }
+  if (input.scheduleItems?.length) {
+    (graph["@graph"] as Record<string, unknown>[]).push({
+      "@type": "ItemList",
+      "@id": `${input.url}#schedule-list`,
+      name: "Training schedule",
+      numberOfItems: input.scheduleItems.length,
+      itemListElement: input.scheduleItems.map((schedule, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "Event",
+          "@id": `${new URL(schedule.url, siteSettings.url).toString()}#event-${index + 1}`,
+          name: schedule.name,
+          description: schedule.description,
+          url: new URL(schedule.url, siteSettings.url).toString(),
+          startDate: schedule.startDate,
+          endDate: schedule.endDate,
+          eventStatus: "https://schema.org/EventScheduled",
+          organizer: { "@id": ORGANIZATION_ID },
+          ...(schedule.image ? { image: new URL(schedule.image, siteSettings.url).toString() } : {}),
+          ...(schedule.venue ? { location: { "@type": "Place", name: schedule.venue.name, address: { "@type": "PostalAddress", streetAddress: schedule.venue.address, addressCountry: "ID" } } } : {}),
+        },
+      })),
+    });
+  }
+  return graph;
+}
