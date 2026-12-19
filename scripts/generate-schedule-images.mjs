@@ -77,7 +77,7 @@ function wrapText(text, maxChars) {
   return lines.slice(0, 4);
 }
 
-function makeSvg({ title, startDate, endDate, slug }) {
+function makeSvg({ title, startDate, endDate }) {
   const start = new Date(`${startDate}T00:00:00Z`);
   const day = String(start.getUTCDate());
   const month = monthNameId(start.getUTCMonth() + 1);
@@ -165,7 +165,9 @@ async function main() {
   for (const file of scheduleFiles) {
     const fm = parseFrontmatter(await readFile(file, "utf8"));
     if (!fm.slug) continue;
-    try { await unlink(path.join(outDir, `${fm.slug}.svg`)); } catch {}
+    try { await unlink(path.join(outDir, `${fm.slug}.svg`)); } catch {
+      // Ignore missing temporary SVG source.
+    }
   }
   console.log(`Converted ${count} schedule image(s) to WebP in ${path.relative(root, outDir)}`);
 }
