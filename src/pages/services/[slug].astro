@@ -3,7 +3,7 @@ import ServiceLayout from "../../layouts/ServiceLayout.astro";
 import ArticleCard from "../../components/ArticleCard.astro";
 import { getPublishedArticles, getRelatedArticles } from "../../data/articles";
 import { getPublishedServices, serviceAlternates, servicePath } from "../../data/services";
-import type { HeroBlock } from "../../data/pages";
+import type { HeroBlock, PageBlock } from "../../data/pages";
 import { siteCrumb } from "../../data/breadcrumbs";
 import { siteSettings } from "../../site";
 import { createServiceGraph } from "../../lib/structured-data";
@@ -37,6 +37,7 @@ const blocks = allBlocks.filter((block) => block.type !== "hero");
 const footerDescription = siteSettings.footer.serviceDescription(service.data.title, lang);
 const canonical = new URL(servicePath(service.data), siteSettings.url).href;
 const howToBlock = blocks.find((block) => block.type === "howto");
+const processBlock = blocks.find((block): block is Extract<PageBlock, { type: "content-section" }> => block.type === "content-section" && block.id === "iso22301-proses-sertifikasi");
 const faqItems = blocks.filter((block) => block.type === "faq").flatMap((block) => block.items ?? []);
 const jsonLd = createServiceGraph({
   url: canonical,
@@ -54,6 +55,7 @@ const jsonLd = createServiceGraph({
   },
 });
 if (howToBlock) (jsonLd["@graph"] as Record<string, unknown>[]).push({ "@type": "HowTo", "@id": `${canonical}#howto`, name: howToBlock.title ?? service.data.title, description: service.data.intro, step: howToBlock.steps.map((step, index) => ({ "@type": "HowToStep", position: index + 1, name: step.title, text: step.description })) });
+if (processBlock?.items?.length) (jsonLd["@graph"] as Record<string, unknown>[]).push({ "@type": "HowTo", "@id": `${canonical}#howto`, name: processBlock.title ?? service.data.title, description: processBlock.description ?? service.data.intro, step: processBlock.items.map((item, index) => ({ "@type": "HowToStep", position: index + 1, name: item.title, text: item.description })) });
 if (faqItems.length) (jsonLd["@graph"] as Record<string, unknown>[]).push({ "@type": "FAQPage", "@id": `${canonical}#faq`, mainEntity: faqItems.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) });
 ---
 

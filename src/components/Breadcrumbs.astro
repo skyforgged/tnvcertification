@@ -11,8 +11,20 @@ interface Props {
 const { items, lang = "id", variant = "default" } = Astro.props;
 const navigationLabel = lang === "en" ? "Breadcrumb" : "Navigasi lokasi";
 const isOverlay = variant === "overlay";
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: items.map((item, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: item.label,
+    item: new URL(item.href ?? Astro.url.pathname, Astro.site ?? Astro.url).toString(),
+  })),
+};
 ---
 {items.length > 0 && (
+  <>
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   <nav aria-label={navigationLabel} class={isOverlay ? "" : "mb-6"}>
       <ol class:list={[
         "flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-muted",
@@ -29,4 +41,5 @@ const isOverlay = variant === "overlay";
         ))}
       </ol>
   </nav>
+  </>
 )}
