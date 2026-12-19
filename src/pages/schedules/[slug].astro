@@ -42,6 +42,7 @@ const registrationLabelMap: Record<string, string> = { open: labels.registration
 const registrationStatus = registrationLabelMap[data.registrationStatus ?? ""] ?? labels.informationPending;
 const structuredData = schedulePageJsonLd({
   name: title,
+  pageName: `${title} | ${siteSettings.title}`,
   description,
   metaDescription: description,
   path: schedulePath(data, "id"),

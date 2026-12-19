@@ -380,6 +380,7 @@ export function trainingPageJsonLd(input: TrainingStructuredDataInput) {
 
 export interface ScheduleStructuredDataInput {
   name: string;
+  pageName?: string;
   description: string;
   metaDescription?: string;
   path: string;
@@ -412,23 +413,18 @@ export function schedulePageJsonLd(input: ScheduleStructuredDataInput) {
   const url = new URL(input.path, siteSettings.url).toString();
   const pageId = `${url}#webpage`;
   const eventId = `${url}#event`;
-  const breadcrumbId = `${url}#breadcrumb`;
-  const lang = input.lang === "en" ? "en" : "id";
-  const pageDescription = input.metaDescription ?? input.description;
 
   const event: Record<string, unknown> = {
     "@type": "Event",
     "@id": eventId,
     name: input.name,
     description: input.description,
-    url,
     eventStatus: scheduleEventStatus(input.registrationStatus),
     eventAttendanceMode: scheduleAttendanceMode(input.locationType),
     organizer: { "@id": ORGANIZATION_ID },
   };
   if (input.startDate) event.startDate = input.startDate;
   if (input.endDate) event.endDate = input.endDate;
-  if (input.image) event.image = new URL(input.image, siteSettings.url).toString();
 
   const locationType = input.locationType ?? "offline";
   if (locationType !== "online") {
@@ -439,9 +435,6 @@ export function schedulePageJsonLd(input: ScheduleStructuredDataInput) {
       address: {
         "@type": "PostalAddress",
         streetAddress: venue.address.street,
-        addressLocality: venue.address.city,
-        addressRegion: venue.address.province,
-        postalCode: venue.address.postalCode,
         addressCountry: venue.address.countryCode,
       },
     };
@@ -451,47 +444,21 @@ export function schedulePageJsonLd(input: ScheduleStructuredDataInput) {
     event.performer = {
       "@type": "Course",
       name: input.training.name,
-      description: input.training.description,
       url: new URL(input.training.path, siteSettings.url).toString(),
-      provider: { "@id": ORGANIZATION_ID },
     };
   }
-
-  if (input.registrationUrl || (input.price !== undefined && input.currency)) {
-    const offer: Record<string, unknown> = { "@type": "Offer", url: input.registrationUrl ?? url };
-    if (input.price !== undefined) offer.price = input.price;
-    if (input.currency) offer.priceCurrency = input.currency;
-    if (input.registrationStatus === "open") offer.availability = "https://schema.org/InStock";
-    if (input.registrationStatus === "full" || input.registrationStatus === "closed") offer.availability = "https://schema.org/SoldOut";
-    event.offers = offer;
-  }
-
-  const homeLabel = lang === "en" ? "Home" : "Beranda";
-  const schedulesLabel = lang === "en" ? "Schedules" : "Jadwal";
-  const homeUrl = new URL(lang === "en" ? "/en/" : "/", siteSettings.url).toString();
-  const schedulesUrl = new URL(lang === "en" ? "/en/schedules/" : "/schedules/", siteSettings.url).toString();
 
   return [
     {
       "@type": "WebPage",
       "@id": pageId,
       url,
-      name: input.name,
-      description: pageDescription,
-      inLanguage: lang,
+      name: input.pageName ?? input.name,
+      description: input.description,
+      publisher: { "@id": ORGANIZATION_ID },
       mainEntity: { "@id": eventId },
-      breadcrumb: { "@id": breadcrumbId },
     },
     event,
-    {
-      "@type": "BreadcrumbList",
-      "@id": breadcrumbId,
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: homeLabel, item: homeUrl },
-        { "@type": "ListItem", position: 2, name: schedulesLabel, item: schedulesUrl },
-        { "@type": "ListItem", position: 3, name: input.name, item: url },
-      ],
-    },
   ];
 }
 
