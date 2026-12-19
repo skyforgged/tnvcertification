@@ -69,7 +69,7 @@ test("real English pages keep every main-menu link inside /en/", () => {
     assert.match(html, /<html lang="en">/, file);
 
     const header = section(html, "header");
-    const mainNav = header.match(/<nav aria-label="Main navigation">[\s\S]*?<\/nav>/)?.[0] ?? "";
+    const mainNav = header.match(/<nav\b[^>]*aria-label="Main navigation"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
     const headerLinks = anchors(mainNav);
     const logoLink = anchors(header)[0];
     const footerLinks = anchors(section(html, "footer"));

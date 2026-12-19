@@ -18,29 +18,56 @@ const isCurrent = (href: string) => {
   }
   return currentPath === href || currentPath.startsWith(href);
 };
+
+const navIcons: Record<string, string> = {
+  "/services/": '<circle cx="12" cy="8" r="5"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
+  "/csms/": '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+  "/trainings/": '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  "/schedules/": '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  "/articles/": '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/>',
+  "/about-us/": '<rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01"/>',
+};
 ---
 <header class="border-b border-brand-deepblue/80 bg-brand-deepblue">
-  <div class="mx-auto flex max-w-[var(--content-wide)] flex-col gap-4 px-[var(--page-gutter)] py-4 md:flex-row md:items-center md:justify-between">
+  <div class="mx-auto flex max-w-[var(--content-wide)] flex-row items-center justify-between gap-3 px-[var(--page-gutter)] py-3 md:gap-4 md:py-4">
     <a href={navigationHref(primaryNavigation[0], lang)} class="group flex items-center gap-3 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" aria-label={`${organization.name} — ${siteSettings.ui.logoHome[ui]}`}>
-      <img src={organization.logo.url} width="240" height="64" alt={`${organization.groupName} — ${organization.name}`} class="h-12 w-auto max-w-[min(72vw,240px)] rounded bg-white p-1 object-contain object-left" />
+      <img src={organization.logo.url} width="240" height="64" alt={`${organization.groupName} — ${organization.name}`} class="h-10 w-auto max-w-[min(58vw,200px)] rounded bg-white p-1 object-contain object-left md:h-12 md:max-w-[240px]" />
       <span class="sr-only">{siteSettings.title}</span>
     </a>
-    <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-end md:gap-4">
-      <nav aria-label={siteSettings.ui.mainNavigation[ui]}>
-        <ul class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold">
+    <div class="flex items-center justify-end md:gap-4">
+      <nav
+        aria-label={siteSettings.ui.mainNavigation[ui]}
+        class="fixed inset-x-0 bottom-0 z-50 border-t border-white/15 bg-brand-deepblue/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_24px_-12px_rgba(4,50,89,0.55)] backdrop-blur-md md:static md:inset-auto md:z-auto md:border-0 md:bg-transparent md:pb-0 md:shadow-none md:backdrop-blur-none"
+      >
+        <ul class="grid grid-cols-6 items-stretch md:flex md:flex-wrap md:items-center md:gap-x-2 md:gap-y-1 md:text-sm md:font-semibold">
           {headerNavigation.map((item) => {
             const href = navigationHref(item, lang);
+            const active = isCurrent(href);
+            const icon = navIcons[item.href] ?? navIcons["/about-us/"];
             return (
-              <li>
+              <li class="flex">
                 <a
                   href={href}
-                  aria-current={isCurrent(href) ? "page" : undefined}
+                  aria-current={active ? "page" : undefined}
                   class:list={[
-                    "inline-flex border-b-2 px-3 py-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
-                    isCurrent(href) ? "border-brand-red text-white" : "border-transparent text-blue-100 hover:border-white/60 hover:text-white",
+                    "flex min-h-14 w-full flex-col items-center justify-center gap-1 border-t-2 px-1 py-1.5 text-[0.65rem] font-semibold leading-none transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white md:min-h-0 md:w-auto md:flex-row md:gap-0 md:border-t-0 md:border-b-2 md:bg-transparent md:px-3 md:py-2 md:text-sm md:leading-normal md:focus-visible:outline-offset-2",
+                    active
+                      ? "border-brand-red bg-brand-navy/60 text-white md:bg-transparent"
+                      : "border-transparent text-blue-100 hover:text-white md:hover:border-white/60",
                   ]}
                 >
-                  {navigationLabel(item, lang)}
+                  <svg
+                    class="h-5 w-5 shrink-0 md:hidden"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    set:html={icon}
+                  />
+                  <span class="max-w-full truncate">{navigationLabel(item, lang)}</span>
                 </a>
               </li>
             );
