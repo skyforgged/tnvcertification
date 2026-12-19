@@ -3,7 +3,7 @@ title: "Sertifikasi Sistem Manajemen Lingkungan ISO 14001:2026"
 intro: "Sertifikasi Sistem Manajemen Lingkungan ISO 14001:2026 adalah penilaian kesesuaian independen terhadap sistem manajemen lingkungan organisasi berdasarkan persyaratan edisi terbaru ISO 14001."
 metaDescription: "Pelajari ISO 14001:2026, ruang lingkup EMS, aspek dan dampak lingkungan, kewajiban kepatuhan, perubahan edisi 2026, audit, dan tenggat transisi."
 pubDate: "2026-11-21T00:00:02Z"
-updatedDate: "2026-12-16T03:08:24Z"
+updatedDate: "2026-12-17T12:00:36Z"
 draft: false
 id: 3
 featuredImage:

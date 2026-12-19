@@ -3,7 +3,7 @@ title: "Sertifikasi Sistem Manajemen Kelangsungan Bisnis ISO 22301:2019"
 intro: "Sertifikasi Sistem Manajemen Kelangsungan Bisnis ISO 22301:2019 adalah penilaian kesesuaian sistem organisasi untuk mempersiapkan, merespons, dan memulihkan kegiatan prioritas ketika terjadi gangguan."
 metaDescription: "Panduan ISO 22301:2019 dan Amd 1:2024: business impact analysis, penilaian risiko, strategi kelangsungan bisnis, BCP, latihan, pemulihan, audit, dan sertifikasi."
 pubDate: "2026-11-30T00:00:31Z"
-updatedDate: "2026-12-16T07:31:42Z"
+updatedDate: "2026-12-17T12:00:38Z"
 draft: false
 id: 20
 featuredImage:

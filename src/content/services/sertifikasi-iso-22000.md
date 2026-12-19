@@ -3,7 +3,7 @@ title: "Sertifikasi Sistem Manajemen Keamanan Pangan ISO 22000"
 intro: "Sertifikasi Sistem Manajemen Keamanan Pangan ISO 22000 adalah penilaian sistem organisasi berdasarkan ISO 22000:2018 beserta amendemen yang berlaku untuk mengendalikan bahaya keamanan pangan di seluruh proses dalam ruang lingkup yang ditetapkan."
 metaDescription: "Panduan sertifikasi ISO 22000:2018: HACCP, PRP, analisis bahaya, OPRP dan CCP, ketertelusuran, kesiapsiagaan darurat, audit, serta perbedaannya dari FSSC 22000."
 pubDate: "2026-11-30T00:00:30Z"
-updatedDate: "2026-12-17T02:27:14Z"
+updatedDate: "2026-12-17T12:00:37Z"
 draft: false
 id: 14
 featuredImage:

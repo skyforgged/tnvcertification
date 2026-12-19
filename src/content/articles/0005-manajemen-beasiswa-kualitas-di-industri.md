@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-11-10T00:00:05Z"
+updatedDate: "2026-12-16T12:00:04Z"
 id: 5
 title: "Manajemen Beasiswa Kualitas di Industri"
 intro: "Manajemen Beasiswa Kualitas di Industri adalah strategi mengembangkan talenta mutu melalui dukungan pendidikan, pelatihan, dan jalur karier yang jelas."

@@ -528,7 +528,7 @@ blocks:
           pekerjaan.
 id: 20
 pubDate: "2026-12-15T00:00:08Z"
-updatedDate: "2026-12-15T00:00:09Z"
+updatedDate: "2026-12-16T12:00:19Z"
 draft: false
 categoryIds:
   - occupational-health-safety

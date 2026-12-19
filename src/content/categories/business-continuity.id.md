@@ -1,6 +1,6 @@
 ---
 pubDate: "2026-12-15T00:30:13Z"
-updatedDate: "2026-12-15T00:30:14Z"
+updatedDate: "2026-12-16T12:00:35Z"
 title: "Kelangsungan Bisnis"
 slug: "business-continuity"
 description: "Kelompok topik kesiapan dan ketahanan organisasi menghadapi gangguan, dengan ISO 22301 sebagai referensi perencanaan."

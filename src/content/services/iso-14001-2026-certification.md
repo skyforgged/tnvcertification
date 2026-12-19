@@ -3,7 +3,7 @@ title: "ISO 14001:2026 Environmental Management System Certification"
 intro: "ISO 14001:2026 Environmental Management System Certification is an independent conformity assessment of an organization's environmental management system against the requirements of the latest ISO 14001 edition."
 metaDescription: "Understand ISO 14001:2026 certification, EMS scope, environmental aspects, compliance obligations, audit evidence, and the transition from the 2015 edition."
 pubDate: "2026-11-21T00:00:00Z"
-updatedDate: "2026-11-29T00:00:00Z"
+updatedDate: "2026-12-17T12:00:15Z"
 draft: false
 id: 4
 featuredImage:

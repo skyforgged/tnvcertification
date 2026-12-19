@@ -4,7 +4,7 @@ title: "Pelatihan Internal Auditor Migrasi ISO 14001"
 intro: "Pelatihan Internal Auditor Migrasi ISO 14001 adalah program auditor internal yang membahas ruang lingkup audit, tahapan pemeriksaan, dan administrasi sertifikasi untuk migrasi sistem manajemen lingkungan ISO 14001."
 metaDescription: "Auditor internal migrasi sistem manajemen lingkungan ISO 14001: ruang lingkup audit, tahapan pemeriksaan, dan administrasi sertifikasi organisasi."
 pubDate: "2026-11-23T00:00:35Z"
-updatedDate: "2026-12-18T23:02:11Z"
+updatedDate: "2026-12-17T12:01:16Z"
 draft: false
 featuredImage:
   src: "/images/training/iso-14001-migration.webp"

@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-12-15T00:00:08Z"
+updatedDate: "2026-12-16T12:00:18Z"
 slug: what-is-a-csms-audit
 lang: en
 translationKey: article.what-is-a-csms-audit

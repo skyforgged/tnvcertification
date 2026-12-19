@@ -3,7 +3,7 @@ title: "Layanan Fasilitasi Akreditasi Laboratorium Pengujian dan Kalibrasi SNI I
 intro: "Layanan Fasilitasi Akreditasi Laboratorium Pengujian dan Kalibrasi SNI ISO/IEC 17025:2017 adalah layanan informasi dan koordinasi administratif bagi laboratorium yang menyiapkan pengajuan akreditasi kompetensi pengujian atau kalibrasi. Penilaian teknis dan keputusan akreditasi dilakukan secara independen oleh Komite Akreditasi Nasional (KAN) atau badan akreditasi lain yang berwenang."
 metaDescription: "Pelajari akreditasi laboratorium pengujian dan kalibrasi SNI ISO/IEC 17025:2017, ruang lingkup, kompetensi teknis, ketertelusuran, dan tahapan pengajuan KAN."
 pubDate: "2026-11-30T00:00:23Z"
-updatedDate: "2026-11-30T00:00:27Z"
+updatedDate: "2026-12-17T12:00:28Z"
 draft: true
 id: 40
 featuredImage:

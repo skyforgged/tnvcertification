@@ -3,7 +3,7 @@ title: "AS9100 / EN9100 Aerospace Quality Management System Certification Servic
 intro: "AS9100 / EN9100 Aerospace Quality Management System Certification Services is an information and application facilitation service for aviation, space, and defense organizations seeking certification through a certification body recognized under the IAQG scheme."
 metaDescription: "Explore AS9100 Rev D and EN9100:2018, aerospace quality requirements, organizational eligibility, ICOP audit processes, OASIS, and certification facilitation by PT. Inti Prima Sertifikasi."
 pubDate: "2026-11-30T00:00:11Z"
-updatedDate: "2026-11-30T00:00:12Z"
+updatedDate: "2026-12-17T12:00:09Z"
 draft: false
 id: 35
 featuredImage:

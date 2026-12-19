@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-12-15T00:00:05Z"
+updatedDate: "2026-12-16T12:00:15Z"
 slug: membangun-dan-mengembangkan-laboratorium-iso-15189
 lang: id
 translationKey: article.building-and-scaling-iso-15189-laboratories

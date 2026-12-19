@@ -4,7 +4,7 @@ title: "CSMS Leadership and Commitment"
 intro: "CSMS Leadership and Commitment is the management role in setting direction, demonstrating visible leadership, and allocating resources for contractor occupational health and safety management."
 metaDescription: "Understand management involvement, visible leadership, safety objectives, and resource allocation in contractor safety management."
 pubDate: "2026-11-30T00:00:02Z"
-updatedDate: "2026-11-30T00:00:03Z"
+updatedDate: "2026-12-17T12:00:00Z"
 draft: false
 featuredImage:
   src: "/images/illustrations/csms-kepemimpinan-komitmen-en.webp"

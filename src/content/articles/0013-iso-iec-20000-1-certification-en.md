@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-12-15T00:00:02Z"
+updatedDate: "2026-12-16T12:00:12Z"
 id: 13
 title: ISO/IEC 20000-1 Certification
 intro: ISO/IEC 20000-1 certification is an independent conformity assessment of

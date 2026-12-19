@@ -3,7 +3,7 @@ title: "ISO 9001:2026 Quality Management System Certification"
 intro: "ISO 9001:2026 Quality Management System Certification is an independent conformity assessment of an organization's quality management system to determine whether its processes and controls meet the requirements of the latest edition."
 metaDescription: "Explore ISO 9001:2026 certification, QMS scope, the 2026 edition changes, clause areas, audit preparation, certification stages, and transition deadlines."
 pubDate: "2026-11-21T00:00:01Z"
-updatedDate: "2026-11-29T00:00:01Z"
+updatedDate: "2026-12-17T12:00:22Z"
 draft: false
 id: 9
 featuredImage:

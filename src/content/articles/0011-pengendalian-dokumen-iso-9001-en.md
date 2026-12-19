@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-11-30T00:00:02Z"
+updatedDate: "2026-12-16T12:00:10Z"
 id: 11
 title: Document Control Procedure ISO 9001
 intro: Document Control Procedure ISO 9001 is a systematic approach to ensuring

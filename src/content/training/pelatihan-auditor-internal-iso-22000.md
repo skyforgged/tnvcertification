@@ -4,7 +4,7 @@ title: "Pelatihan Auditor Internal ISO 22000"
 intro: "Pelatihan Auditor Internal ISO 22000 adalah program pembelajaran praktis untuk merencanakan, melaksanakan, mendokumentasikan, dan menindaklanjuti audit internal sistem manajemen keamanan pangan organisasi berdasarkan persyaratan yang berlaku."
 metaDescription: "Bangun kompetensi audit internal ISO 22000 melalui pemahaman kriteria, sampling berbasis proses, bukti objektif, temuan, pelaporan, dan tindak lanjut."
 pubDate: "2026-11-23T00:00:29Z"
-updatedDate: "2026-12-18T23:01:09Z"
+updatedDate: "2026-12-17T12:01:10Z"
 draft: false
 featuredImage: { src: "/images/training/iso-22000.webp", alt: "Pelatihan Auditor Internal ISO 22000 adalah program pembelajaran profesional untuk audit internal sistem manajemen keamanan pangan." }
 slug: "pelatihan-auditor-internal-iso-22000"

@@ -4,7 +4,7 @@ title: "CSMS (Contractor Safety Management System)"
 intro: "CSMS (Contractor Safety Management System) adalah sistem manajemen keselamatan dan kesehatan kerja (K3) yang dipakai perusahaan pemberi kerja untuk menyeleksi, mengawasi, dan mengevaluasi kontraktor, vendor, atau pemasok sejak tahap perencanaan hingga proyek selesai. Di Indonesia, sistem ini paling umum diterapkan di sektor berisiko tinggi seperti migas, pertambangan, konstruksi, dan manufaktur."
 metaDescription: "Pelajari CSMS (Contractor Safety Management System) dan Jasa Pembuatan CSMS dari PT. Inti Prima Sertifikasi untuk kesiapan prakualifikasi dan penilaian K3L kontraktor."
 pubDate: "2026-11-04T00:00:00Z"
-updatedDate: "2026-12-17T23:10:03Z"
+updatedDate: "2026-12-16T12:00:59Z"
 draft: false
 featuredImage:
   src: "/images/jasa-pembuatan-csms.webp"

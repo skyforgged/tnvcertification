@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-12-15T08:49:39Z"
+updatedDate: "2026-12-16T12:01:16Z"
 id: 39
 title: "ISO Training Schedule"
 intro: "ISO Training Schedule is a page listing class dates, delivery methods, locations, and registration status for ISO training programmes."

@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-11-10T00:00:10Z"
+updatedDate: "2026-12-16T12:00:21Z"
 id: 300
 title: "Quality as a Competitive Talent"
 intro: "Quality as a Competitive Talent is a strategic role in building trust and competitiveness through consistent quality practice."

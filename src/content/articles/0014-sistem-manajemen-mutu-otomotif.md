@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-12-15T00:00:03Z"
+updatedDate: "2026-12-16T12:00:13Z"
 id: 14
 title: Sistem Manajemen Mutu Otomotif
 intro: Sistem Manajemen Mutu Otomotif adalah kerangka pengelolaan mutu yang

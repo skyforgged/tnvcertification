@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-12-15T08:09:04Z"
+updatedDate: "2026-12-16T12:01:15Z"
 id: 38
 title: "ISO Training"
 intro: "ISO Training is a learning programme for understanding, implementing, and auditing international management-system standards."

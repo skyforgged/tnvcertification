@@ -3,7 +3,7 @@ title: "ISO/IEC 20000-1 IT Service Management System Certification"
 intro: "ISO/IEC 20000-1 IT Service Management System Certification is an assessment of an organization's service management system (SMS) against ISO/IEC 20000-1:2018 together with Amendment 1:2024. The assessment covers the planning, design, transition, delivery, evaluation, and improvement of IT services within the defined scope."
 metaDescription: "ISO/IEC 20000-1:2018 and Amendment 1:2024 certification guide for IT services: SMS scope, service catalogue, SLAs, incidents, changes, suppliers, audits, and continual improvement."
 pubDate: "2026-11-30T00:00:19Z"
-updatedDate: "2026-11-30T00:00:22Z"
+updatedDate: "2026-12-17T12:00:23Z"
 draft: false
 id: 25
 featuredImage:

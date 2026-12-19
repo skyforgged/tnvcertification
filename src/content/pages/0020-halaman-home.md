@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-12-18T05:26:16Z"
+updatedDate: "2026-12-16T12:00:57Z"
 id: 20
 title: "TNV Certification"
 intro: "TNV Certification adalah lembaga sertifikasi pihak ketiga (Transparent Neutral Veritas) yang menyediakan layanan audit dan sertifikasi sistem manajemen, kompetensi personel, serta kesesuaian produk berdasarkan standar internasional."

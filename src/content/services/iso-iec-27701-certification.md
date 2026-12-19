@@ -3,7 +3,7 @@ title: "ISO/IEC 27701 Privacy Information Management System Certification"
 intro: "ISO/IEC 27701 Privacy Information Management System Certification is an independent assessment of an organization's privacy information management system against ISO/IEC 27701:2025 requirements for responsible processing of personally identifiable information."
 metaDescription: "Explore ISO/IEC 27701:2025 certification, PIMS, PII controller and processor roles, privacy risk assessment, controls, audits, and certificate maintenance."
 pubDate: "2026-11-30T00:00:20Z"
-updatedDate: "2026-11-30T00:00:24Z"
+updatedDate: "2026-12-17T12:00:25Z"
 draft: false
 id: 27
 featuredImage:
