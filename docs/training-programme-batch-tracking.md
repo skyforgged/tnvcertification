@@ -17,7 +17,7 @@ Dokumen ini menjadi sumber tracking status substansi konten program pelatihan. K
 |---|---:|---|---|---|
 | 1 | 1–9 | 9 Internal Auditor | Selesai | Lulus — Quality gates run #977 (PR #117, batch 1 saja) |
 | 2 | 10–18 | 5 Internal Auditor + 4 Lead Auditor | Selesai | Lulus — Quality gates run #981 (PR #118, gabungan batch 1–2) |
-| 3 | 19–27 | 9 Lead Auditor | Selesai — 9 pasangan ID/EN diperkaya dengan materi teknis spesifik, 6 area pembelajaran, alur kerja, FAQ, dan CTA | Menunggu Quality gates |
+| 3 | 19–27 | 9 Lead Auditor | Selesai — 9 program Lead Auditor baru disusun dalam 18 halaman ID/EN dengan kurikulum dan latihan khusus tiap program | Menunggu Quality gates |
 
 **Aturan urutan:** batch berikutnya hanya dimulai setelah CI batch sebelumnya lulus. Pengayaan tambahan pada halaman yang sudah selesai tidak boleh menggantikan pembuatan konten program yang belum dikerjakan.
 
@@ -53,20 +53,20 @@ Dokumen ini menjadi sumber tracking status substansi konten program pelatihan. K
 
 | No. | Program | Halaman ID | Halaman EN | Konten |
 |---:|---|---|---|---|
-| 19 | Lead Auditor ISO/IEC 27001 | `pelatihan-lead-auditor-iso-iec-27001.md` | `0218-27001-lead-auditor-en.md` | Selesai; materi ISMS, risiko, SoA, dan Annex A |
-| 20 | Lead Auditor ISO 22000 | `pelatihan-lead-auditor-iso-22000.md` | `0219-22000-lead-auditor-en.md` | Selesai; PRP, analisis bahaya, CCP/OPRP, dan ketertelusuran |
-| 21 | Lead Auditor ISO 22301 | `pelatihan-lead-auditor-iso-22301.md` | `0220-22301-lead-auditor-en.md` | Selesai; BIA, strategi, dependensi, latihan, dan pemulihan |
-| 22 | Lead Auditor IATF 16949 | `pelatihan-lead-auditor-iatf-16949.md` | `0221-iatf-lead-auditor-en.md` | Selesai; CSR, core tools, keselamatan produk, dan pemasok |
-| 23 | Lead Auditor ISO 13485 | `pelatihan-lead-auditor-iso-13485.md` | `0222-13485-lead-auditor-en.md` | Selesai; regulasi, lifecycle risk, desain, validasi, dan CAPA |
-| 24 | Lead Auditor ISO 15189 | `pelatihan-lead-auditor-iso-15189.md` | `0223-15189-lead-auditor-en.md` | Selesai; proses laboratorium medis dan validitas hasil |
-| 25 | Lead Auditor ISO/IEC 17025 | `pelatihan-lead-auditor-iso-iec-17025.md` | `0224-17025-lead-auditor-en.md` | Selesai; kompetensi teknis, ketertelusuran, ketidakpastian, dan validitas hasil |
-| 26 | Lead Auditor FSSC 22000 | `pelatihan-lead-auditor-fssc-22000.md` | `0225-fssc-lead-auditor-en.md` | Selesai; PRP sektoral, persyaratan tambahan, food defense/fraud, dan alergen |
-| 27 | Lead Auditor cGMP | `pelatihan-lead-auditor-cgmp.md` | `0226-cgmp-lead-auditor-en.md` | Selesai; sistem mutu, integritas data, validasi, deviasi, dan CAPA |
+| 19 | Lead Auditor ISO/IEC 27001 | `pelatihan-lead-auditor-iso-iec-27001.md` | `0218-27001-lead-auditor-en.md` | Kurikulum dan latihan program disusun khusus |
+| 20 | Lead Auditor ISO 22000 | `pelatihan-lead-auditor-iso-22000.md` | `0219-22000-lead-auditor-en.md` | Kurikulum dan latihan program disusun khusus |
+| 21 | Lead Auditor ISO 22301 | `pelatihan-lead-auditor-iso-22301.md` | `0220-22301-lead-auditor-en.md` | Kurikulum dan latihan program disusun khusus |
+| 22 | Lead Auditor IATF 16949 | `pelatihan-lead-auditor-iatf-16949.md` | `0221-iatf-lead-auditor-en.md` | Kurikulum dan latihan program disusun khusus |
+| 23 | Lead Auditor ISO 13485 | `pelatihan-lead-auditor-iso-13485.md` | `0222-13485-lead-auditor-en.md` | Kurikulum dan latihan program disusun khusus |
+| 24 | Lead Auditor ISO 15189 | `pelatihan-lead-auditor-iso-15189.md` | `0223-15189-lead-auditor-en.md` | Kurikulum dan latihan program disusun khusus |
+| 25 | Lead Auditor ISO/IEC 17025 | `pelatihan-lead-auditor-iso-iec-17025.md` | `0224-17025-lead-auditor-en.md` | Kurikulum dan latihan program disusun khusus |
+| 26 | Lead Auditor FSSC 22000 | `pelatihan-lead-auditor-fssc-22000.md` | `0225-fssc-lead-auditor-en.md` | Kurikulum dan latihan program disusun khusus |
+| 27 | Lead Auditor cGMP | `pelatihan-lead-auditor-cgmp.md` | `0226-cgmp-lead-auditor-en.md` | Kurikulum dan latihan program disusun khusus |
 
 ## Catatan validasi
 
 - Batch 1 lulus seluruh pemeriksaan Quality gates pada run #977: Type/Astro, lint, production build, tests, page-image uniqueness, SEO/link audit, dan block-section audit.
 - Batch 2 telah ditulis dan diperiksa untuk placeholder serta struktur blok. Quality gates gabungan batch 1–2 lulus pada run #981 di PR #118.
 - PR #118 mencakup perubahan batch 1 dan batch 2 agar workflow yang dibatasi ke pull request menuju `main` dapat menjalankan Quality gates pada gabungan perubahan.
-- Batch 3: sembilan pasangan halaman ID/EN telah diperbarui dengan enam area pembelajaran yang berbeda, alur kerja lead auditor, FAQ teknis, dan CTA. Materi teknis dibedakan menurut ISO/IEC 27001, ISO 22000, ISO 22301, IATF 16949, ISO 13485, ISO 15189, ISO/IEC 17025, FSSC 22000, dan cGMP.
-- Pemeriksaan Quality gates batch 3 belum selesai; jangan menandai batch 3 lulus CI sampai workflow pada commit terakhir berstatus sukses.
+- Batch 3 disusun sebagai sembilan kurikulum program Lead Auditor baru, masing-masing dalam bahasa Indonesia dan Inggris. Setiap program memuat hasil pembelajaran, silabus teknis khusus, studi kasus/simulasi, metode pembelajaran, dan evaluasi.
+- Quality gates untuk perubahan batch 3 belum diverifikasi; status CI menunggu hasil workflow.
