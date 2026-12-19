@@ -1,6 +1,6 @@
 # Riset: Pola JSON-LD di `../adyuta-academy` (konten yang relevan dengan repo ini)
 
-Tanggal riset: 2026-12-19  
+Tanggal riset: 2026-12-19 (diverifikasi ulang terhadap `../adyuta-academy` commit `e605c86`)
 Ruang lingkup: cara pembuatan/penyisipan JSON-LD pada proyek Astro `../adyuta-academy` untuk konten yang juga relevan dengan repo `tnvcertification` (jadwal, pelatihan, layanan, artikel, halaman/page, beranda, kontak).
 
 ## 1. Sumber yang diperiksa
@@ -41,21 +41,30 @@ Perbedaan: repo ini punya koleksi `categories`; adyuta-academy tidak punya folde
 
 ### 3.1 Layout pusat (`src/layouts/SiteLayout.astro`)
 
-Layout menerima prop `jsonLd?: Record<string, unknown>` dan merender:
+Layout menerima prop `jsonLd?: Record<string, unknown>` dan merendernya langsung:
 
 ```astro
 {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 ```
 
-Pola: halaman membangun objek JSON-LD lalu meneruskannya ke `SiteLayout`.
+Pola pembuatannya:
+
+1. Route mengambil data koleksi dan menyiapkan URL kanonik, deskripsi, gambar, venue, dan relasi konten.
+2. Route memanggil builder dari `src/lib/structured-data.ts`.
+3. Builder mengembalikan satu objek dengan `@context` dan `@graph`.
+4. Route dapat menambahkan node lanjutan langsung ke `jsonLd['@graph']`—contohnya `Course` dan `FAQPage` pada jadwal detail.
+5. Objek tersebut diteruskan ke `SiteLayout` melalui prop `jsonLd`.
+6. `SiteLayout` menghasilkan satu script `application/ld+json` dengan `JSON.stringify`.
+
+Dengan demikian, `SiteLayout` tidak membangun entity; ia hanya menyisipkan graph yang sudah disiapkan route.
 
 ### 3.2 Breadcrumb JSON-LD terpisah (`src/components/Breadcrumb.astro`)
 
 Komponen Breadcrumb selalu merender script JSON-LD `BreadcrumbList` sendiri (dari item breadcrumb visual), terpisah dari prop `jsonLd` layout. Akibatnya halaman yang memakai Breadcrumb + graph layout dapat memiliki lebih dari satu script `application/ld+json`.
 
-### 3.3 Script manual di slot head
+### 3.3 Script JSON-LD manual
 
-Beberapa halaman menambah JSON-LD manual lewat `<Fragment slot="head">` (mis. FAQPage/HowTo hardcoded) tanpa lewat builder graph.
+Beberapa halaman menambah JSON-LD manual lewat `<Fragment slot="head">` (mis. FAQPage/HowTo hardcoded) tanpa lewat builder graph. Pada halaman jadwal detail, FAQ tidak dibuat sebagai script terpisah: node `FAQPage` ditambahkan ke `jsonLd['@graph']` sebelum objek dikirim ke `SiteLayout`.
 
 ## 4. Builder JSON-LD (`src/lib/structured-data.ts`)
 
@@ -68,7 +77,7 @@ Membuat `@context: https://schema.org` + `@graph`:
 4. `ItemList` (`#schedule-list`, "Jadwal pelatihan terdekat") jika `scheduleItems` ada. Tiap item: `ListItem` berisi `Event` (`#event` per URL jadwal, name/description/url/startDate/endDate, `eventStatus: EventScheduled`, organizer Organization, image opsional, location Place+PostalAddress).
 5. `HowTo` (`#howto-registration`) jika `howTo.steps` ada.
 
-Catatan bukti: parameter `breadcrumbs` diterima tetapi tidak digunakan untuk membuat node `BreadcrumbList`. Komentar fungsi menyebut "Organization, WebPage, BreadcrumbList", namun implementasi graph saat ini tidak menambah BreadcrumbList.
+Catatan bukti: parameter `breadcrumbs` diterima tetapi tidak digunakan untuk membuat node `BreadcrumbList`. Komentar fungsi menyebut "Organization, WebPage, BreadcrumbList", namun implementasi graph saat ini tidak menambah BreadcrumbList. Breadcrumb JSON-LD dibuat oleh `Breadcrumb.astro` sebagai script terpisah.
 
 ### 4.2 `createCourseGraph(...)`
 
@@ -145,7 +154,18 @@ Catatan: jadwal direpresentasikan ganda (CourseInstance di Course dan Event di I
 - Venue dinormalisasi (`resolveScheduleVenue`, fallback nama/alamat organisasi).
 - FAQ dari block `training-faq`; HowTo dari block `id: cara-mendaftar`.
 
-Builder: `createPageGraph` dengan primaryEntity `Event`:
+#### Cara pembuatan graph jadwal detail
+
+Route terlebih dahulu menyiapkan data dari schedule dan training:
+
+- `canonical` dibentuk dari `Astro.url.pathname` dan `siteUrl`.
+- `trainingUrl` dibentuk dari slug training jika training ditemukan.
+- `eventImage` dibentuk menjadi URL absolut dari `training.featuredImage.src` jika tersedia.
+- `venue` dinormalisasi melalui `resolveScheduleVenue(schedule.venue)`.
+- block `training-faq` dipetakan menjadi pasangan `question`/`answer`.
+- block dengan `id === 'cara-mendaftar'` dipetakan menjadi langkah `{ name, text }`.
+
+Kemudian route memanggil `createPageGraph` dengan `primaryEntity` berupa `Event`:
 
 ```js
 primaryEntity: {
@@ -155,18 +175,38 @@ primaryEntity: {
   description: schedule.description,
   startDate: schedule.startDate,
   endDate: schedule.endDate,
-  eventStatus: schedule.status === 'cancelled' ? 'https://schema.org/EventCancelled'
-    : schedule.status === 'postponed' ? 'https://schema.org/EventPostponed'
-    : 'https://schema.org/EventScheduled',
+  ...(eventImage ? { image: eventImage } : {}),
+  eventStatus: schedule.status === 'cancelled'
+    ? 'https://schema.org/EventCancelled'
+    : schedule.status === 'postponed'
+      ? 'https://schema.org/EventPostponed'
+      : 'https://schema.org/EventScheduled',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   location: { '@type': 'Place', name: venue.name, address: { '@type': 'PostalAddress', streetAddress: venue.address, addressCountry: 'ID' } },
   organizer: { '@id': new URL('/', siteUrl).href + '#organization' },
-  performer: training ? { '@type': 'Course', name: training.title, url: new URL('/pelatihan/' + training.trainingSlug + '/', siteUrl).href } : undefined,
+  about: trainingUrl ? { '@id': trainingUrl + '#course' } : undefined,
 }
 ```
 
-- FAQPage ditambah manual ke `jsonLd['@graph']` jika ada.
-- Graph efektif: Organization + WebPage(mainEntity Event) + Event + HowTo opsional + FAQPage opsional + BreadcrumbList terpisah.
+Jika training dan `trainingUrl` tersedia, route menambahkan node `Course` langsung ke graph:
+
+```js
+(jsonLd['@graph'] as Record<string, unknown>[]).push({
+  '@type': 'Course',
+  '@id': trainingUrl + '#course',
+  name: training.title,
+  description: training.description,
+  url: trainingUrl,
+  provider: { '@id': new URL('/', siteUrl).href + '#organization' },
+  inLanguage: 'id-ID',
+});
+```
+
+`Event.about` menunjuk ke `Course.@id`; kode aktual tidak memakai `performer` untuk relasi ini.
+
+Jika langkah pendaftaran ditemukan, `createPageGraph` menambahkan `HowTo` ke graph. Jika FAQ ditemukan, route menambahkan `FAQPage` langsung ke `jsonLd['@graph']`. Setelah semua node selesai, graph diteruskan ke `SiteLayout`. Breadcrumb visual dan `BreadcrumbList` dibuat terpisah oleh `Breadcrumb.astro`.
+
+Graph efektif: Organization + WebPage(mainEntity Event) + Event + Course opsional + HowTo opsional + FAQPage opsional, ditambah BreadcrumbList pada script terpisah.
 
 Pemetaan status aktual: `cancelled`->EventCancelled, `postponed`->EventPostponed, lainnya (`scheduled`/`ongoing`/`completed`) -> EventScheduled.
 
@@ -262,7 +302,9 @@ Graph efektif: Organization + WebPage(mainEntity #article) + Article(#article) +
 6. **Normalisasi data**: `resolveScheduleVenue()` fallback ke organisasi; `resolveTrainingFeaturedImage()` fallback gambar/alt; `schedulePath()` membentuk URL jadwal kanonik.
 7. **Filter data JSON-LD**: jadwal hanya draft false; jadwal mendatang/aktif untuk training/home disaring by tanggal/status.
 8. **Status event**: detail jadwal memetakan `cancelled/postponed` eksplisit, sisanya ke `EventScheduled`.
-9. **Keterbatasan implementasi saat ini (fakta kode)**: tidak semua halaman index punya graph builder; service graph minimal; article graph mewajibkan `definedTerm` sesuai schema konten; breadcrumbs graph belum dipakai.
+9. **Relasi Event–Course**: detail jadwal memakai `Event.about` ke `Course.@id`, lalu menambahkan node `Course` terpisah dengan `provider`; bukan `Event.performer`.
+10. **Gambar event**: detail jadwal memasukkan gambar featured training sebagai `Event.image` bila tersedia.
+11. **Keterbatasan implementasi saat ini (fakta kode)**: tidak semua halaman index punya graph builder; service graph minimal; article graph mewajibkan `definedTerm` sesuai schema konten; breadcrumbs graph belum dipakai; detail jadwal tidak memancarkan `Offer`, harga, mata uang, atau URL pendaftaran.
 
 ## 8. Implikasi praktis untuk adopsi ke repo ini
 
@@ -271,7 +313,7 @@ Saat mengadopsi pola ke repo `tnvcertification`, pertahankan batasan repo ini (l
 Pola adyuta-academy yang bisa diadopsi secara selektif:
 - **Service detail**: builder graph Service + WebPage + BreadcrumbList; tambahkan field faktual yang didukung (mis. `provider` @id Organization, `serviceType`, `areaServed`) hanya jika datanya nyata/terkonfigurasi.
 - **Training/Course detail**: Course + CourseInstance/ItemList Event untuk jadwal terkait; pastikan jadwal yang dipakai nyata dan status/tanggal akurat.
-- **Schedule/Event detail**: Event primary entity dengan start/end/status/location/organizer/performer yang sesuai data.
+- **Schedule/Event detail**: Event primary entity dengan start/end/status/location/organizer/image dan relasi `about` ke Course yang sesuai data. Jangan mengganti relasi tersebut menjadi `performer` tanpa bukti dari implementasi sumber.
 - **Article**: Article + metadata publikasi/update/author/image/DefinedTerm hanya jika field tersebut memang ada di konten.
 - **Index pages**: FAQ/HowTo hanya jika FAQ/langkah benar-benar dirender dan valid; jangan tambahkan schema "demi SEO".
 - **Breadcrumb**: pilih satu strategi konsisten (BreadcrumbList di graph atau script terpisah) agar tidak duplikatif/kontradiktif.
