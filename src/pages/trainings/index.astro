@@ -16,7 +16,6 @@ import { shouldShowTrainingVenue, trainingVenueLabel } from "../../data/training
 import { scheduleDateLabel, selectUpcomingSchedules } from "../../lib/schedule-display";
 import { pageAlternates } from "../../lib/page-alternates";
 import { siteSettings } from "../../site";
-import { getPublishedScheduleRecords } from "../../data/schedules";
 
 const entry = await getPageEntry("trainings");
 const hero = getPageHero(entry);
@@ -30,7 +29,7 @@ const upcomingBlocks = getPageBlocks(entry).filter(
   (block): block is UpcomingSchedulesBlock => block.type === "upcoming-schedules",
 );
 const trainingBySlug = new Map(trainings.map((training) => [training.data.slug, training]));
-const datedSchedules = getPublishedScheduleRecords().filter((schedule) =>
+const datedSchedules = (await getCollection("trainingSchedules")).filter((schedule) =>
   trainingBySlug.has(schedule.data.trainingSlug),
 );
 const upcomingItems: UpcomingScheduleItem[] = selectUpcomingSchedules(
@@ -41,9 +40,11 @@ const upcomingItems: UpcomingScheduleItem[] = selectUpcomingSchedules(
   const training = trainingBySlug.get(schedule.data.trainingSlug);
   if (!training) return [];
 
-  const locationType = schedule.data.locationType ?? "offline";
-  const methodLabel = { offline: "Tatap muka", online: "Online", hybrid: "Hybrid" }[locationType];
-  const place = shouldShowTrainingVenue(locationType) ? trainingVenueLabel(schedule.data.venueId) : "";
+  const locationType = schedule.data.locationType;
+  const methodLabel = locationType
+    ? { offline: "Tatap muka", online: "Online", hybrid: "Hybrid" }[locationType]
+    : "Detail pelaksanaan menyusul";
+  const place = locationType && shouldShowTrainingVenue(locationType) ? trainingVenueLabel(schedule.data.venueId) : "";
   const registrationStatus = schedule.data.registrationStatus;
   const statusLabel = registrationStatus
     ? {
@@ -52,7 +53,7 @@ const upcomingItems: UpcomingScheduleItem[] = selectUpcomingSchedules(
         full: "Kuota penuh",
         cancelled: "Pendaftaran dibatalkan",
       }[registrationStatus]
-    : "Informasi pendaftaran menyusul";
+    : "Jadwal tersedia";
 
   return [{
     key: schedule.data.slug,

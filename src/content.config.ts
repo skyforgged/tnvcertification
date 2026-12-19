@@ -338,6 +338,10 @@ const calendarDateSchema = z
   }, "date must be a valid calendar date");
 
 const trainingScheduleSchema = z.object({
+  id: z.number().int().positive().optional(),
+  ulid: z.string().min(1).optional(),
+  trainingId: z.number().int().positive().optional(),
+  year: z.number().int().positive().optional(),
   trainingSlug: z.string().min(1, "trainingSlug is required"),
   serviceSlug: z.string().optional(),
   startDate: calendarDateSchema.optional(),

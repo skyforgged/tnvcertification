@@ -4,7 +4,6 @@ import Layout from "../../../layouts/Layout.astro";
 import FeaturedImage from "../../../components/FeaturedImage.astro";
 import { siteSettings } from "../../../site";
 import { scheduleDateLabel } from "../../../lib/schedule-display";
-import scheduleManifest from "../../../data/schedule-manifest.json";
 
 const year = 2027;
 const trainingId = 100;
@@ -12,9 +11,11 @@ const trainings = await getCollection("training", ({ data }) => data.draft !== t
 const training = trainings.find(({ data }) => data.id === trainingId);
 if (!training) throw new Error(`Published training not found: ${trainingId}`);
 
-const schedules = scheduleManifest
-  .filter((schedule) => schedule.trainingId === trainingId && schedule.year === year)
-  .sort((a, b) => a.startDate.localeCompare(b.startDate));
+const schedules = (await getCollection(
+  "trainingSchedules",
+  ({ data }) => data.trainingSlug === training.data.slug && data.startDate?.startsWith(`${year}-`),
+))
+  .sort((a, b) => a.data.startDate!.localeCompare(b.data.startDate!));
 const canonicalPath = `/schedules/jadwal-pelatihan-auditor-internal-cgmp/${year}/`;
 const programSchedulePath = "/schedules/jadwal-pelatihan-auditor-internal-cgmp/";
 const featuredImage = "/images/schedules/jadwal-pelatihan-auditor-internal-cgmp-2027-01-13.webp";
@@ -53,12 +54,12 @@ const description = `Jadwal ${training.data.title} selama ${year}. Setiap sesi b
         {schedules.map((schedule) => (
           <article class="grid gap-2 py-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
             <div>
-              <time class="text-lg font-semibold text-ink" datetime={schedule.startDate}>
-                {scheduleDateLabel(schedule.startDate, schedule.endDate, { locale: "id-ID" })}
+              <time class="text-lg font-semibold text-ink" datetime={schedule.data.startDate}>
+                {scheduleDateLabel(schedule.data.startDate, schedule.data.endDate, { locale: "id-ID" })}
               </time>
-              <p class="mt-2 text-sm text-ink-muted">Durasi: 4 hari · Zona waktu: {schedule.timezone}</p>
+              <p class="mt-2 text-sm text-ink-muted">Durasi: 4 hari · Zona waktu: {schedule.data.timezone}</p>
             </div>
-            <p class="text-sm font-medium text-ink-muted">ID event: {schedule.id}</p>
+            <p class="text-sm font-medium text-ink-muted">ID event: {schedule.data.id ?? schedule.id}</p>
           </article>
         ))}
       </div>

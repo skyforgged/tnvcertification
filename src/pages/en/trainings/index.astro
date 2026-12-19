@@ -18,7 +18,6 @@ import { pageAlternates } from "../../../lib/page-alternates";
 import { scheduleDateLabel, selectUpcomingSchedules } from "../../../lib/schedule-display";
 import { trainingIndexPath, trainingPath } from "../../../lib/training-routing";
 import { siteSettings } from "../../../site";
-import { getPublishedScheduleRecords } from "../../../data/schedules";
 
 const entry = await getPageEntry("trainings", "en");
 const hero = getPageHero(entry);
@@ -32,7 +31,7 @@ const upcomingBlocks = getPageBlocks(entry).filter(
   (block): block is UpcomingSchedulesBlock => block.type === "upcoming-schedules",
 );
 const trainingBySlug = new Map(trainings.map((training) => [training.data.slug, training]));
-const datedSchedules = getPublishedScheduleRecords().filter((schedule) =>
+const datedSchedules = (await getCollection("trainingSchedules")).filter((schedule) =>
   trainingBySlug.has(schedule.data.trainingSlug),
 );
 const upcomingItems: UpcomingScheduleItem[] = selectUpcomingSchedules(
@@ -43,13 +42,15 @@ const upcomingItems: UpcomingScheduleItem[] = selectUpcomingSchedules(
   const training = trainingBySlug.get(schedule.data.trainingSlug);
   if (!training) return [];
 
-  const locationType = schedule.data.locationType ?? "offline";
-  const methodLabel = {
-    offline: englishLabels.schedule.onSite,
-    online: englishLabels.schedule.online,
-    hybrid: englishLabels.schedule.hybrid,
-  }[locationType];
-  const place = shouldShowTrainingVenue(locationType) ? trainingVenueLabel(schedule.data.venueId) : "";
+  const locationType = schedule.data.locationType;
+  const methodLabel = locationType
+    ? {
+        offline: englishLabels.schedule.onSite,
+        online: englishLabels.schedule.online,
+        hybrid: englishLabels.schedule.hybrid,
+      }[locationType]
+    : "Delivery details to follow";
+  const place = locationType && shouldShowTrainingVenue(locationType) ? trainingVenueLabel(schedule.data.venueId) : "";
   const registrationStatus = schedule.data.registrationStatus;
   const statusLabel = registrationStatus
     ? {
@@ -58,7 +59,7 @@ const upcomingItems: UpcomingScheduleItem[] = selectUpcomingSchedules(
         full: englishLabels.trainingIndex.quotaFull,
         cancelled: englishLabels.trainingIndex.registrationCancelled,
       }[registrationStatus]
-    : englishLabels.trainingIndex.informationPending;
+    : "Schedule published";
 
   return [{
     key: schedule.data.slug,
