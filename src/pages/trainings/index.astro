@@ -65,6 +65,20 @@ const upcomingItems: UpcomingScheduleItem[] = selectUpcomingSchedules(
 });
 const canonical = new URL("/trainings/", siteSettings.url).href;
 const jsonLd = createPageGraph({ url: canonical, title: entry.data.title, description: entry.data.metaDescription, pageType: "CollectionPage" });
+const definedTermSetId = `${canonical}#training-defined-terms`;
+const heroTerms = hero ? [{ title: hero.title, description: hero.description ?? entry.data.intro }, ...(hero.slides ?? [])] : [];
+(jsonLd["@graph"] as Record<string, unknown>[]).push({
+  "@type": "DefinedTermSet",
+  "@id": definedTermSetId,
+  name: entry.data.title,
+  hasDefinedTerm: heroTerms.map((term, index) => ({
+    "@type": "DefinedTerm",
+    "@id": `${canonical}#defined-term-${index + 1}`,
+    name: term.title,
+    description: term.description,
+    inDefinedTermSet: { "@id": definedTermSetId },
+  })),
+});
 ---
 
 <WidePageLayout
