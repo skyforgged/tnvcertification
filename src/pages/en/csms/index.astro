@@ -30,6 +30,18 @@ if (elementBlock) {
     })),
   });
 }
+const faqItems = blocks.filter((block) => block.type === "faq").flatMap((block) => block.items);
+if (faqItems.length) {
+  (jsonLd["@graph"] as Record<string, unknown>[]).push({
+    "@type": "FAQPage",
+    "@id": `${canonical}#faq`,
+    mainEntity: faqItems.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  });
+}
 ---
 
 <WidePageLayout
