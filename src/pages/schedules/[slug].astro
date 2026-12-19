@@ -4,7 +4,7 @@ import ScheduleLayout from "../../layouts/ScheduleLayout.astro";
 import ButtonLink from "../../components/ButtonLink.astro";
 import { scheduleAlternates, schedulePath } from "../../lib/schedule-routing";
 import { trainingPath } from "../../lib/training-routing";
-import { shouldShowTrainingVenue, trainingVenueLabel } from "../../data/training-venues.ts";
+import { resolveTrainingVenue, shouldShowTrainingVenue, trainingVenueLabel } from "../../data/training-venues.ts";
 import { scheduleDateLabel } from "../../lib/schedule-display";
 import { indonesianScheduleLabels } from "../../lib/schedule-archive-labels";
 import { siteSettings } from "../../site";
@@ -42,11 +42,16 @@ const registrationLabelMap: Record<string, string> = { open: labels.registration
 const registrationStatus = registrationLabelMap[data.registrationStatus ?? ""] ?? labels.informationPending;
 const canonical = new URL(schedulePath(data, "id"), siteSettings.url).href;
 const trainingUrl = new URL(trainingPath(training.data), siteSettings.url).href;
-const venue = shouldShowTrainingVenue(data.locationType) ? trainingVenueLabel(data.venueId) : undefined;
+const venue = shouldShowTrainingVenue(data.locationType) ? resolveTrainingVenue(data.venueId) : undefined;
 const jsonLd = createPageGraph({
   url: canonical,
   title,
   description,
+  breadcrumbs: [
+    { name: "Beranda", item: new URL("/", siteSettings.url).href },
+    { name: "Jadwal", item: new URL("/schedules/", siteSettings.url).href },
+    { name: title, item: canonical },
+  ],
   primaryEntity: {
     "@type": "Event",
     "@id": `${canonical}#event`,
@@ -57,7 +62,7 @@ const jsonLd = createPageGraph({
     ...(image ? { image: new URL(image, siteSettings.url).href } : {}),
     eventStatus: data.registrationStatus === "cancelled" ? "https://schema.org/EventCancelled" : "https://schema.org/EventScheduled",
     eventAttendanceMode: data.locationType === "online" ? "https://schema.org/OnlineEventAttendanceMode" : data.locationType === "hybrid" ? "https://schema.org/MixedEventAttendanceMode" : "https://schema.org/OfflineEventAttendanceMode",
-    ...(venue ? { location: { "@type": "Place", name: venue, address: { "@type": "PostalAddress", streetAddress: venue, addressCountry: "ID" } } } : {}),
+    ...(venue ? { location: { "@type": "Place", name: venue.name, address: { "@type": "PostalAddress", streetAddress: venue.address.street, addressCountry: venue.address.countryCode } } } : {}),
     organizer: { "@id": `${new URL("/", siteSettings.url).href}#organization` },
     about: { "@id": `${trainingUrl}#course` },
   },
@@ -79,6 +84,7 @@ const jsonLd = createPageGraph({
   registrationUrl={data.registrationStatus === "open" ? data.registrationUrl : undefined}
   registerLabel={labels.register}
   jsonLd={jsonLd}
+  breadcrumbs={[{ label: "Beranda", href: "/" }, { label: "Jadwal", href: "/schedules/" }, { label: title }]}
 >
   <div class="flex flex-wrap gap-3">
     <ButtonLink href={trainingPath(training.data)} variant="secondary">{labels.programDetail}</ButtonLink>
