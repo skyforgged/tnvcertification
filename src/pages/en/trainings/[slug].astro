@@ -9,8 +9,6 @@ import { sortSchedulesByStartDate } from "../../../lib/schedule-display";
 import { englishLabels } from "../../../lib/english-labels";
 import { trainingAlternates, trainingPath } from "../../../lib/training-routing";
 import { siteSettings } from "../../../site";
-import { getPublishedServices, servicePath } from "../../../data/services";
-import { trainingPageJsonLd } from "../../../lib/structured-data";
 
 export async function getStaticPaths() {
   const trainings = await getCollection(
@@ -38,34 +36,6 @@ const schedules = sortSchedulesByStartDate(
       data.registrationStatus !== "cancelled",
   ),
 );
-const publishedServices = await getPublishedServices("en");
-const idServices = await getCollection(
-  "services",
-  ({ data }) => data.lang === "id",
-);
-const idServicesBySlug = new Map(idServices.map((item) => [item.data.slug, item]));
-const enServicesByTranslationKey = new Map(publishedServices.map((item) => [item.data.translationKey, item]));
-const relatedServiceSlugs = [...new Set([
-  ...(training.data.relatedServiceSlugs ?? []),
-  ...schedules.map(({ data }) => data.serviceSlug).filter((slug): slug is string => Boolean(slug)),
-])];
-const relatedServices = relatedServiceSlugs.flatMap((slug) => {
-  const idService = idServicesBySlug.get(slug);
-  const service = idService ? enServicesByTranslationKey.get(idService.data.translationKey) : undefined;
-  if (!service) return [];
-  return [{ name: service.data.title, description: service.data.intro, path: servicePath(service.data) }];
-});
-const structuredData = trainingPageJsonLd({
-  name: training.data.title,
-  description: training.data.intro,
-  metaDescription: training.data.metaDescription,
-  path: trainingPath(training.data),
-  image: training.data.featuredImage.src,
-  lang: "en",
-  blocks,
-  relatedServices,
-  schedules: schedules.map(({ data }) => data),
-});
 const detail = englishLabels.trainingDetail;
 const status = englishLabels.schedule;
 const labels = {
@@ -107,7 +77,6 @@ const todayKey = new Intl.DateTimeFormat("en-CA", {
   footerDescription={footerDescription}
   hero={hero}
   blocks={blocks}
-  structuredData={structuredData}
 >
   <div class="w-full">
     <Section spacing="spacious" aria-labelledby="training-schedule">

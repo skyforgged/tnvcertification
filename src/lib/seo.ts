@@ -20,8 +20,7 @@ export interface LayoutProps {
   alternates?: SeoAlternate[];
   /** Optional page-specific description for the footer identity block. */
   footerDescription?: string;
-  /** Additional page-specific JSON-LD entities; organization is injected centrally. */
-  structuredData?: unknown[];
+  jsonLd?: Record<string, unknown>;
 }
 
 export interface SeoMeta {

@@ -4,11 +4,11 @@ import ScheduleLayout from "../../../layouts/ScheduleLayout.astro";
 import ButtonLink from "../../../components/ButtonLink.astro";
 import { scheduleAlternates, schedulePath } from "../../../lib/schedule-routing";
 import { trainingPath } from "../../../lib/training-routing";
-import { shouldShowTrainingVenue, trainingVenueLabel } from "../../../data/training-venues.ts";
+import { resolveTrainingVenue, shouldShowTrainingVenue, trainingVenueLabel } from "../../../data/training-venues.ts";
 import { scheduleDateLabel } from "../../../lib/schedule-display";
-import { schedulePageJsonLd } from "../../../lib/structured-data";
 import { englishLabels } from "../../../lib/english-labels";
 import { siteSettings } from "../../../site";
+import { createPageGraph } from "../../../lib/structured-data";
 
 export async function getStaticPaths() {
   const [schedules, trainings] = await Promise.all([
@@ -40,24 +40,47 @@ const imageAlt = `Calendar image for ${training.data.title} schedule on ${dateLa
 const location = shouldShowTrainingVenue(data.locationType) ? trainingVenueLabel(data.venueId) : (data.locationType === "online" ? labels.online : undefined);
 const registrationLabelMap: Record<string, string> = { open: labels.registrationOpen, closed: labels.registrationClosed, full: labels.quotaFull };
 const registrationStatus = registrationLabelMap[data.registrationStatus ?? ""] ?? labels.informationPending;
-const structuredData = schedulePageJsonLd({
-  name: title,
-  pageName: `${title} | ${siteSettings.title}`,
+const canonical = new URL(schedulePath(data, "en"), siteSettings.url).href;
+const trainingUrl = new URL(trainingPath(training.data), siteSettings.url).href;
+const venue = shouldShowTrainingVenue(data.locationType) ? resolveTrainingVenue(data.venueId) : undefined;
+const trainingBlocks = training.data.blocks ?? [];
+const howToBlock = trainingBlocks.find((block) => block.type === "howto");
+const faqItems = trainingBlocks
+  .filter((block) => block.type === "faq")
+  .flatMap((block) => block.items ?? []);
+const jsonLd = createPageGraph({
+  url: canonical,
+  title,
   description,
-  metaDescription: description,
-  path: schedulePath(data, "en"),
-  image,
-  lang,
-  startDate: data.startDate,
-  endDate: data.endDate,
-  locationType: data.locationType,
-  venueId: data.venueId,
-  registrationStatus: data.registrationStatus,
-  registrationUrl: data.registrationUrl,
-  price: data.price,
-  currency: data.currency,
-  training: { name: training.data.title, description: training.data.intro, path: trainingPath(training.data) },
+  breadcrumbs: [
+    { name: "Home", item: new URL("/en/", siteSettings.url).href },
+    { name: "Schedules", item: new URL("/en/schedules/", siteSettings.url).href },
+    { name: title, item: canonical },
+  ],
+  primaryEntity: {
+    "@type": "Event",
+    "@id": `${canonical}#event`,
+    name: title,
+    description,
+    ...(data.startDate ? { startDate: data.startDate } : {}),
+    ...(data.endDate ? { endDate: data.endDate } : {}),
+    ...(image ? { image: new URL(image, siteSettings.url).href } : {}),
+    eventStatus: data.registrationStatus === "cancelled" ? "https://schema.org/EventCancelled" : "https://schema.org/EventScheduled",
+    eventAttendanceMode: data.locationType === "online" ? "https://schema.org/OnlineEventAttendanceMode" : data.locationType === "hybrid" ? "https://schema.org/MixedEventAttendanceMode" : "https://schema.org/OfflineEventAttendanceMode",
+    ...(venue ? { location: { "@type": "Place", name: venue.name, address: { "@type": "PostalAddress", streetAddress: venue.address.street, addressCountry: venue.address.countryCode } } } : {}),
+    organizer: { "@id": `${new URL("/", siteSettings.url).href}#organization` },
+    about: { "@id": `${trainingUrl}#course` },
+  },
+  howTo: howToBlock
+    ? {
+        name: howToBlock.title ?? title,
+        description,
+        steps: howToBlock.steps.map((step) => ({ name: step.title, text: step.description })),
+      }
+    : undefined,
 });
+(jsonLd["@graph"] as Record<string, unknown>[]).push({ "@type": "Course", "@id": `${trainingUrl}#course`, name: training.data.title, description: training.data.intro, url: trainingUrl, provider: { "@id": `${new URL("/", siteSettings.url).href}#organization` }, inLanguage: "en-US" });
+if (faqItems.length) (jsonLd["@graph"] as Record<string, unknown>[]).push({ "@type": "FAQPage", "@id": `${canonical}#faq`, mainEntity: faqItems.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) });
 ---
 <ScheduleLayout
   title={`${title} | ${siteSettings.title}`}
@@ -73,7 +96,8 @@ const structuredData = schedulePageJsonLd({
   registrationStatus={registrationStatus}
   registrationUrl={data.registrationStatus === "open" ? data.registrationUrl : undefined}
   registerLabel={labels.register}
-  structuredData={structuredData}
+  jsonLd={jsonLd}
+  breadcrumbs={[{ label: "Home", href: "/en/" }, { label: "Schedules", href: "/en/schedules/" }, { label: title }]}
 >
   <div class="flex flex-wrap gap-3">
     <ButtonLink href={trainingPath(training.data)} variant="secondary">{labels.programDetail}</ButtonLink>

@@ -18,15 +18,15 @@ interface Props {
   alternates?: SeoAlternate[];
   hero: HeroBlock;
   blocks: PageBlock[];
-  structuredData?: unknown[];
+  jsonLd?: Record<string, unknown>;
 }
-const { title, description, lang = "id", canonical, ogImage, imageAlt, footerDescription, alternates = [], hero, blocks, structuredData = [] } = Astro.props;
+const { title, description, lang = "id", canonical, ogImage, imageAlt, footerDescription, alternates = [], hero, blocks, jsonLd } = Astro.props;
 const uiLang = lang === "en" ? "en" : "id";
 const homeCrumb = siteCrumb("/", uiLang);
 const trainingCrumb = siteCrumb("/trainings/", uiLang);
 const fallbackImage = { src: ogImage ?? "", alt: imageAlt };
 ---
-<Layout title={title} description={description} lang={lang} canonical={canonical} ogImage={ogImage} footerDescription={footerDescription} alternates={alternates} structuredData={structuredData}>
+<Layout title={title} description={description} lang={lang} canonical={canonical} ogImage={ogImage} footerDescription={footerDescription} alternates={alternates} jsonLd={jsonLd}>
   <Fragment slot="fullBleed">
     <div class="mx-auto w-full max-w-[var(--container-landing)] px-[var(--page-gutter)] pt-8 sm:pt-10 lg:pt-12">
       <div class="mx-auto w-full max-w-[var(--container-wide)]">
