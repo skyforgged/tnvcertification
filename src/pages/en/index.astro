@@ -38,6 +38,20 @@ const jsonLd = createPageGraph({
   description: entry.data.metaDescription,
   primaryEntity: { "@type": "WebSite", "@id": `${canonical}#website`, name: siteSettings.title, url: canonical, inLanguage: "en-US" },
 });
+const definedTermSetId = `${canonical}#homepage-defined-terms`;
+const heroTerms = hero ? [{ title: hero.title, description: hero.description ?? entry.data.intro }, ...(hero.slides ?? [])] : [];
+(jsonLd["@graph"] as Record<string, unknown>[]).push({
+  "@type": "DefinedTermSet",
+  "@id": definedTermSetId,
+  name: entry.data.title,
+  hasDefinedTerm: heroTerms.map((term, index) => ({
+    "@type": "DefinedTerm",
+    "@id": `${canonical}#defined-term-${index + 1}`,
+    name: term.title,
+    description: term.description,
+    inDefinedTermSet: { "@id": definedTermSetId },
+  })),
+});
 ---
 
 <Layout
