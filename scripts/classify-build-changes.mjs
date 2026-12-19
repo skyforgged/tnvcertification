@@ -12,7 +12,6 @@ const CONTENT = "content-only";
 const EDITORIAL_DIRS = [
   "src/content/articles/",
   "src/content/services/",
-  "src/content/certifications/",
   "src/content/training/",
   "src/content/pages/",
 ];

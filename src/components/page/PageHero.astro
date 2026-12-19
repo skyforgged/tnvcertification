@@ -4,8 +4,8 @@ import ButtonLink from "../ButtonLink.astro";
 import { organization, primaryNavigation, siteSettings } from "../../site";
 import { navigationHref, uiLang } from "../../lib/navigation";
 import type { HeroBlock } from "../../data/pages";
-interface Props { block: HeroBlock; fallbackImage: { src: string; alt: string }; lang?: string; brandTitle?: string; brandDescription?: string; isHomepage?: boolean; isServices?: boolean; isCsms?: boolean; isTrainings?: boolean; isArticles?: boolean; isAbout?: boolean; hasBreadcrumbOverlay?: boolean; }
-const { block, fallbackImage, lang = "id", brandTitle, brandDescription, isHomepage = false, isServices = false, isCsms = false, isTrainings = false, isArticles = false, isAbout = false, hasBreadcrumbOverlay = false } = Astro.props;
+interface Props { block: HeroBlock; fallbackImage: { src: string; alt: string }; lang?: string; brandTitle?: string; brandDescription?: string; isHomepage?: boolean; isServices?: boolean; isCsms?: boolean; isTrainings?: boolean; isSchedules?: boolean; isArticles?: boolean; isAbout?: boolean; hasBreadcrumbOverlay?: boolean; }
+const { block, fallbackImage, lang = "id", brandTitle, brandDescription, isHomepage = false, isServices = false, isCsms = false, isTrainings = false, isSchedules = false, isArticles = false, isAbout = false, hasBreadcrumbOverlay = false } = Astro.props;
 const ui = uiLang(lang);
 const hasSlides = Boolean(block.slides && block.slides.length > 0);
 const actions = siteSettings.ui.heroActions;
@@ -15,7 +15,7 @@ const servicesEntry = primaryNavigation.find((item) => item.href === "/services/
 const servicesHref = servicesEntry ? navigationHref(servicesEntry, lang) : "/";
 ---
 <div id={block.id}>
-  <MainMenuHero eyebrow={block.eyebrow} title={block.title} description={block.description ?? ""} slides={block.slides} image={block.image ?? fallbackImage.src} imageAlt={block.imageAlt ?? fallbackImage.alt} brandTitle={hasSlides ? undefined : brandTitle} brandDescription={hasSlides ? undefined : brandDescription} lang={lang as "id" | "en"} imagePriority headingLevel={isHomepage && !hasSlides ? 2 : 1} variant={isHomepage ? "home" : isServices ? "services" : isCsms ? "csms" : isTrainings ? "trainings" : isArticles ? "articles" : isAbout ? "about" : "default"} hasBreadcrumbOverlay={hasBreadcrumbOverlay}>
+  <MainMenuHero eyebrow={block.eyebrow} title={block.title} description={block.description ?? ""} slides={block.slides} image={block.image ?? fallbackImage.src} imageAlt={block.imageAlt ?? fallbackImage.alt} brandTitle={hasSlides ? undefined : brandTitle} brandDescription={hasSlides ? undefined : brandDescription} lang={lang as "id" | "en"} imagePriority headingLevel={isHomepage && !hasSlides ? 2 : 1} variant={isHomepage ? "home" : isServices ? "services" : isCsms ? "csms" : isTrainings ? "trainings" : isSchedules ? "schedules" : isArticles ? "articles" : isAbout ? "about" : "default"} hasBreadcrumbOverlay={hasBreadcrumbOverlay}>
     {isHomepage && <ButtonLink slot="actions" href={whatsappHref}>{actions.whatsapp[ui]} <span aria-hidden="true">↗</span></ButtonLink>}
     {isHomepage && <ButtonLink slot="actions" href={servicesHref} variant="secondary" class="bg-white/90 hover:bg-brand-deepblue hover:text-white">{actions.exploreServices[ui]}</ButtonLink>}
     {isServices && <ButtonLink slot="actions" href="#daftar-layanan">{actions.viewServiceList[ui]} <span aria-hidden="true">↓</span></ButtonLink>}
