@@ -18,7 +18,6 @@ import {
   type ListingBlock,
 } from "../../data/pages";
 import { pageAlternates } from "../../lib/page-alternates";
-import { tnvCertificationDefinedTerm } from "../../lib/structured-data";
 
 const entry = await getPageEntry("home", "en");
 const hero = getPageHero(entry);
@@ -30,7 +29,6 @@ const linkGrids = blocks.filter((block): block is LinkGridBlock => block.type ==
 const serviceListings = blocks.filter((block): block is ListingBlock => block.type === "listing" && block.source === "services");
 const contentSections = blocks.filter((block): block is ContentSectionBlock => block.type === "content-section");
 const articleListings = blocks.filter((block): block is ListingBlock => block.type === "listing" && block.source === "articles");
-const structuredData = [tnvCertificationDefinedTerm(entry.data.metaDescription)];
 ---
 
 <Layout
@@ -40,7 +38,6 @@ const structuredData = [tnvCertificationDefinedTerm(entry.data.metaDescription)]
   canonical="/en/"
   alternates={pageAlternates("home")}
   ogImage={fallbackImage.src}
-  structuredData={structuredData}
 >
   {hero && <PageHero slot="fullBleed" block={hero} fallbackImage={fallbackImage} lang={entry.data.lang} isHomepage />}
   <div slot="fullBleedSections" class="home-parallax-deck w-full">

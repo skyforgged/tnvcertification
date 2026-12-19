@@ -6,7 +6,6 @@ import { scheduleAlternates, schedulePath } from "../../lib/schedule-routing";
 import { trainingPath } from "../../lib/training-routing";
 import { shouldShowTrainingVenue, trainingVenueLabel } from "../../data/training-venues.ts";
 import { scheduleDateLabel } from "../../lib/schedule-display";
-import { schedulePageJsonLd } from "../../lib/structured-data";
 import { indonesianScheduleLabels } from "../../lib/schedule-archive-labels";
 import { siteSettings } from "../../site";
 
@@ -40,24 +39,6 @@ const imageAlt = `Gambar kalender jadwal ${training.data.title} pada ${dateLabel
 const location = shouldShowTrainingVenue(data.locationType) ? trainingVenueLabel(data.venueId) : (data.locationType === "online" ? labels.online : undefined);
 const registrationLabelMap: Record<string, string> = { open: labels.registrationOpen, closed: labels.registrationClosed, full: labels.quotaFull };
 const registrationStatus = registrationLabelMap[data.registrationStatus ?? ""] ?? labels.informationPending;
-const structuredData = schedulePageJsonLd({
-  name: title,
-  pageName: `${title} | ${siteSettings.title}`,
-  description,
-  metaDescription: description,
-  path: schedulePath(data, "id"),
-  image,
-  lang,
-  startDate: data.startDate,
-  endDate: data.endDate,
-  locationType: data.locationType,
-  venueId: data.venueId,
-  registrationStatus: data.registrationStatus,
-  registrationUrl: data.registrationUrl,
-  price: data.price,
-  currency: data.currency,
-  training: { name: training.data.title, description: training.data.intro, path: trainingPath(training.data) },
-});
 ---
 <ScheduleLayout
   title={`${title} | ${siteSettings.title}`}
@@ -73,7 +54,6 @@ const structuredData = schedulePageJsonLd({
   registrationStatus={registrationStatus}
   registrationUrl={data.registrationStatus === "open" ? data.registrationUrl : undefined}
   registerLabel={labels.register}
-  structuredData={structuredData}
 >
   <div class="flex flex-wrap gap-3">
     <ButtonLink href={trainingPath(training.data)} variant="secondary">{labels.programDetail}</ButtonLink>

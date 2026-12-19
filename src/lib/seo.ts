@@ -21,7 +21,6 @@ export interface LayoutProps {
   /** Optional page-specific description for the footer identity block. */
   footerDescription?: string;
   /** Additional page-specific JSON-LD entities; organization is injected centrally. */
-  structuredData?: unknown[];
 }
 
 export interface SeoMeta {
