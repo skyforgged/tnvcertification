@@ -28,10 +28,15 @@ export function isHeroRequiredRoute(route) {
 /**
  * Pagination continuations reuse their archive hero, so uniqueness is checked
  * against the archive group instead of against every other canonical URL.
+ * Schedule detail pages are language alternates of the same schedule record, so
+ * the Indonesian and English detail routes may share the same schedule image.
  */
 export function archiveImageGroup(route) {
-  const match = route.match(/^(\/(?:en\/)?(?:articles|schedules)\/)(?:page\/\d+\/)?$/);
-  return match ? match[1] : "";
+  const archive = route.match(/^(\/(?:en\/)?(?:articles|schedules)\/)(?:page\/\d+\/)?$/);
+  if (archive) return archive[1];
+  const scheduleDetail = route.match(/^\/(?:en\/)?schedules\/([^/]+)\/$/);
+  if (scheduleDetail) return `/schedules/${scheduleDetail[1]}/`;
+  return "";
 }
 
 function walk(dir) {

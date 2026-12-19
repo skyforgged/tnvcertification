@@ -6,6 +6,7 @@ import { englishLabels } from "../../lib/english-labels";
 import { indonesianScheduleLabels } from "../../lib/schedule-archive-labels";
 import { scheduleDateLabel } from "../../lib/schedule-display";
 import { trainingPath } from "../../lib/training-routing";
+import { schedulePath } from "../../lib/schedule-routing";
 import { shouldShowTrainingVenue, trainingVenueLabel } from "../../data/training-venues.ts";
 
 interface Props {
@@ -44,7 +45,8 @@ const programHref = (training: CollectionEntry<"training">): string =>
   {items.map(({ schedule, training }) => {
     const data = schedule.data;
     const place = shouldShowTrainingVenue(data.locationType) ? trainingVenueLabel(data.venueId) : "";
-    const href = programHref(training);
+    const href = schedulePath(schedule.data, lang);
+    const trainingHref = programHref(training);
     return (
       <article class="grid gap-4 py-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
         <div>
@@ -69,6 +71,9 @@ const programHref = (training: CollectionEntry<"training">): string =>
         </div>
         <div class="flex flex-wrap gap-3 md:justify-end">
           <ButtonLink href={href} variant="secondary" class="px-4 py-2">
+            {lang === "en" ? "Schedule detail" : "Detail jadwal"}
+          </ButtonLink>
+          <ButtonLink href={trainingHref} variant="secondary" class="px-4 py-2">
             {labels.programDetail}
           </ButtonLink>
           {data.registrationUrl && data.registrationStatus === "open" && (

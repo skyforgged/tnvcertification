@@ -2,6 +2,9 @@
 import Layout from "./Layout.astro";
 import Container from "../components/Container.astro";
 import ButtonLink from "../components/ButtonLink.astro";
+import FeaturedImage from "../components/FeaturedImage.astro";
+import type { SeoAlternate } from "../lib/seo";
+
 interface Props {
   title: string;
   description: string;
@@ -10,27 +13,52 @@ interface Props {
   location?: string;
   lang?: string;
   canonical?: string;
+  alternates?: SeoAlternate[];
   ogImage?: string;
+  imageAlt?: string;
   registrationStatus?: string;
   registrationUrl?: string;
+  registerLabel?: string;
+  structuredData?: unknown[];
 }
-const { title, description, startDate, endDate, location, lang, canonical, ogImage, registrationStatus, registrationUrl } = Astro.props;
+const {
+  title,
+  description,
+  startDate,
+  endDate,
+  location,
+  lang = "id",
+  canonical,
+  alternates,
+  ogImage,
+  imageAlt = title,
+  registrationStatus,
+  registrationUrl,
+  registerLabel = lang === "en" ? "Register" : "Daftar",
+  structuredData = [],
+} = Astro.props;
+const labels = lang === "en"
+  ? { start: "Start", end: "End", location: "Location", status: "Status" }
+  : { start: "Mulai", end: "Selesai", location: "Lokasi", status: "Status" };
 function formatDate(value: Date | string): string {
   const date = value instanceof Date ? value : new Date(`${value}T00:00:00Z`);
-  return new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(date);
+  return new Intl.DateTimeFormat(lang === "en" ? "en-US" : "id-ID", {
+    day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+  }).format(date);
 }
 ---
-<Layout title={title} description={description} lang={lang} canonical={canonical} ogImage={ogImage}>
+<Layout title={title} description={description} lang={lang} canonical={canonical} alternates={alternates} ogImage={ogImage} structuredData={structuredData}>
   <Container as="article" variant="standard" gutter={false}>
     <h1 class="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{title}</h1>
+    {ogImage && <FeaturedImage src={ogImage} alt={imageAlt} class="mt-8" priority />}
     <dl class="mt-8 grid gap-6 border-y border-border py-6 sm:grid-cols-2">
-      <div><dt class="text-xs font-semibold uppercase tracking-widest text-ink-subtle">Mulai</dt><dd class="mt-1 text-ink"><time datetime={String(startDate).slice(0, 10)}>{formatDate(startDate)}</time></dd></div>
-      {endDate && <div><dt class="text-xs font-semibold uppercase tracking-widest text-ink-subtle">Selesai</dt><dd class="mt-1 text-ink"><time datetime={String(endDate).slice(0, 10)}>{formatDate(endDate)}</time></dd></div>}
-      {location && <div><dt class="text-xs font-semibold uppercase tracking-widest text-ink-subtle">Lokasi</dt><dd class="mt-1 text-ink">{location}</dd></div>}
-      {registrationStatus && <div><dt class="text-xs font-semibold uppercase tracking-widest text-ink-subtle">Status</dt><dd class="mt-1 text-ink">{registrationStatus}</dd></div>}
+      <div><dt class="text-xs font-semibold uppercase tracking-widest text-ink-subtle">{labels.start}</dt><dd class="mt-1 text-ink"><time datetime={String(startDate).slice(0, 10)}>{formatDate(startDate)}</time></dd></div>
+      {endDate && <div><dt class="text-xs font-semibold uppercase tracking-widest text-ink-subtle">{labels.end}</dt><dd class="mt-1 text-ink"><time datetime={String(endDate).slice(0, 10)}>{formatDate(endDate)}</time></dd></div>}
+      {location && <div><dt class="text-xs font-semibold uppercase tracking-widest text-ink-subtle">{labels.location}</dt><dd class="mt-1 text-ink">{location}</dd></div>}
+      {registrationStatus && <div><dt class="text-xs font-semibold uppercase tracking-widest text-ink-subtle">{labels.status}</dt><dd class="mt-1 text-ink">{registrationStatus}</dd></div>}
     </dl>
     <p class="mt-8 max-w-3xl text-lg leading-relaxed text-ink-muted">{description}</p>
     <div class="mt-8"><slot /></div>
-    {registrationUrl && <ButtonLink href={registrationUrl} class="mt-8">Daftar</ButtonLink>}
+    {registrationUrl && <ButtonLink href={registrationUrl} class="mt-8">{registerLabel}</ButtonLink>}
   </Container>
 </Layout>
