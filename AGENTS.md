@@ -30,6 +30,7 @@ Build and maintain the PT. Inti Prima Sertifikasi website as a polished, content
   - The PR must be created in upstream; a branch or PR within the fork is not the upstream contribution.
 - If the GitHub connector rejects cross-fork creation with a collaborator error, use the GitHub REST pull-request endpoint with the same `head` value (`skyforgged:feat/<short-name>`) and a secure PAT; do not change the target repository to the fork.
 - After opening the PR, verify its `head.label`, `base.label`, URL, and CI status before reporting completion.
+- After the upstream maintainer has merged the PR, fetch `upstream/main`, fast-forward or merge local `main` to that upstream commit, verify the merged commit, then delete the temporary branch from both the fork and the local repository. Do not delete the branch before confirming that the PR state is `merged` and that the upstream `main` contains the change.
 
 ### Content date uniqueness
 
