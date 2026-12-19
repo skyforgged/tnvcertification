@@ -282,11 +282,6 @@ const serviceSchema = baseEntrySchema.extend({
   }).optional(),
 });
 
-// --- Certifications ---
-const certificationSchema = baseEntrySchema.extend({
-  categoryIds: z.array(z.string()).optional(),
-});
-
 // --- Training (program/course page) ---
 const trainingHeroSchema = z.object({
   headline: z.string().min(1, "hero headline is required"),
@@ -508,7 +503,6 @@ export const collections = {
   categories: collection("categories", categorySchema, {
     generateId: ({ data }) => categoryEntryId(data),
   }),
-  certifications: collection("certifications", certificationSchema),
   training: collection("training", trainingSchema, {
     generateId: ({ data }) => numericEntryId(data),
   }),
