@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "../../../layouts/Layout.astro";
+import FeaturedImage from "../../../components/FeaturedImage.astro";
 import { siteSettings } from "../../../site";
 import { scheduleDateLabel } from "../../../lib/schedule-display";
 import scheduleManifest from "../../../data/schedule-manifest.json";
@@ -16,6 +17,8 @@ const schedules = scheduleManifest
   .sort((a, b) => a.startDate.localeCompare(b.startDate));
 const canonicalPath = `/schedules/jadwal-pelatihan-auditor-internal-cgmp/${year}/`;
 const programSchedulePath = "/schedules/jadwal-pelatihan-auditor-internal-cgmp/";
+const featuredImage = "/images/schedules/jadwal-pelatihan-auditor-internal-cgmp-2027-01-13.webp";
+const featuredImageAlt = `Jadwal Pelatihan Auditor Internal cGMP adalah agenda sesi pelatihan tahun ${year}.`;
 const title = `${training.data.title} — Jadwal ${year}`;
 const description = `Jadwal ${training.data.title} selama ${year}. Setiap sesi berlangsung selama empat hari dan seluruh tanggal tersedia di halaman ini.`;
 ---
@@ -25,7 +28,7 @@ const description = `Jadwal ${training.data.title} selama ${year}. Setiap sesi b
   description={description}
   lang="id"
   canonical={canonicalPath}
-  ogImage={training.data.featuredImage.src}
+  ogImage={featuredImage}
 >
   <nav class="mb-8" aria-label="Breadcrumb">
     <ol class="flex flex-wrap gap-2 text-sm text-ink-muted">
@@ -41,6 +44,7 @@ const description = `Jadwal ${training.data.title} selama ${year}. Setiap sesi b
 
   <article>
     <h1 class="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{title}</h1>
+    <FeaturedImage src={featuredImage} alt={featuredImageAlt} class="mt-8" priority />
     <p class="mt-5 max-w-3xl text-lg leading-relaxed text-ink-muted">{description}</p>
 
     <section class="mt-12" aria-labelledby="daftar-jadwal">

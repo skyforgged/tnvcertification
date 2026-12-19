@@ -27,6 +27,7 @@ export const routeOwnedPageSlugs: readonly string[] = [
   "trainings",
   "schedules",
   "articles",
+  "schedule-jadwal-pelatihan-auditor-internal-cgmp",
 ];
 
 export async function getPageEntry(slug: string, lang = "id"): Promise<PageEntry> {
