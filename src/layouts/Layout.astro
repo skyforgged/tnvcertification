@@ -6,12 +6,10 @@ import Container from "../components/Container.astro";
 import { siteSettings } from "../site";
 import { buildSeo, type LayoutProps } from "../lib/seo";
 import { uiLang } from "../lib/navigation";
-import { pageJsonLdGraph, serializeJsonLd } from "../lib/structured-data";
 
 export type Props = LayoutProps;
-const { structuredData = [], footerDescription } = Astro.props;
+const { footerDescription, jsonLd } = Astro.props;
 const seo = buildSeo(Astro.props);
-const jsonLd = serializeJsonLd(pageJsonLdGraph(structuredData));
 const ui = uiLang(seo.lang);
 ---
 <!doctype html>
@@ -40,7 +38,7 @@ const ui = uiLang(seo.lang);
     <meta name="twitter:description" content={seo.twitter.description} />
     {seo.twitter.images.map((image) => <meta name="twitter:image" content={image} />)}
     {seo.hreflang.map((alternate) => <link rel="alternate" hreflang={alternate.lang} href={alternate.href} />)}
-    <script type="application/ld+json" set:html={jsonLd} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body id="top" class="flex min-h-screen flex-col bg-page text-ink">
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-brand-deepblue focus:shadow-lg">

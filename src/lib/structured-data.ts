@@ -1,562 +1,318 @@
-/**
- * Canonical JSON-LD entities. Organization is defined once from site.ts and
- * referenced by @id from other entity graphs (for example service pages).
- */
-import { organization, siteSettings } from "../site.ts";
-import { siteCrumb } from "../data/breadcrumbs.ts";
-import { resolveTrainingVenue } from "../data/training-venues.ts";
-import type { PageBlock } from "../data/pages";
-import { blockAnchorId } from "../lib/block-ids.ts";
+import { organization } from './organization.ts';
 
-export const ORGANIZATION_ID = `${siteSettings.url}/#organization`;
-
-export function tnvCertificationDefinedTerm(description: string) {
-  return {
-    "@type": "DefinedTerm",
-    "@id": `${siteSettings.url}/#tnv-certification`,
-    name: siteSettings.brandName,
-    description,
-    url: siteSettings.url,
-  };
-}
-
-export function organizationJsonLd() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": ORGANIZATION_ID,
-    name: organization.name,
-    alternateName: organization.shortName,
-    url: organization.url,
-    description: organization.description,
-    logo: {
-      "@type": "ImageObject",
-      url: new URL(organization.logo.url, siteSettings.url).toString(),
-      width: organization.logo.width,
-      height: organization.logo.height,
-    },
-    image: new URL(organization.logo.url, siteSettings.url).toString(),
-    email: organization.contact.email,
-    telephone: organization.contact.phone,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: organization.contact.address.street,
-      addressLocality: organization.contact.address.city,
-      addressRegion: organization.contact.address.province,
-      postalCode: organization.contact.address.postalCode,
-      addressCountry: organization.contact.address.countryCode,
-    },
-    sameAs: [...organization.sameAs],
-  };
-}
-
-/** Escape `<` so a JSON-LD script block cannot be closed by injected data. */
-export function serializeJsonLd(value: unknown): string {
-  return JSON.stringify(value).replace(/</g, "\\u003c");
-}
-
-export interface ServiceStructuredDataInput {
+export interface StructuredDataBreadcrumb {
   name: string;
-  /** Intro paragraph — the on-page description that explains the service. */
+  item: string;
+}
+
+export type StructuredDataPageType = 'WebPage' | 'CollectionPage' | 'AboutPage' | 'ContactPage';
+
+export interface CreatePageGraphOptions {
+  url: string;
+  title: string;
   description: string;
-  /** SEO meta description for the WebPage node; falls back to description. */
-  metaDescription?: string;
-  path: string;
-  image?: string;
-  serviceType?: string;
-  category?: string;
-  lang?: string;
-  /** Visible page blocks; only FAQ/HowTo/content-section nodes with real content are emitted. */
-  blocks?: PageBlock[];
+  breadcrumbs?: StructuredDataBreadcrumb[];
+  pageType?: StructuredDataPageType;
+  primaryEntity?: Record<string, unknown>;
+  scheduleItems?: StructuredDataScheduleItem[];
+  howTo?: StructuredDataHowTo;
 }
 
-/**
- * JSON-LD graph for a visible, published service page.
- * Service is the primary entity; WebPage/BreadcrumbList and supported block nodes
- * (FAQPage, HowTo, WebPageElement) are included only when backed by rendered content.
- */
-export function servicePageJsonLd(input: ServiceStructuredDataInput) {
-  const url = new URL(input.path, siteSettings.url).toString();
-  const serviceId = `${url}#service`;
-  const breadcrumbId = `${url}#breadcrumb`;
-  const pageId = `${url}#webpage`;
-  const homeCrumb = siteCrumb("/", input.lang);
-  const servicesCrumb = siteCrumb("/services/", input.lang);
-  const { entities: blockEntities, pageParts } = blockGraphNodes(input.blocks ?? [], url, input.name);
-  const pageDescription = input.metaDescription ?? input.description;
-
-  const service: Record<string, unknown> = {
-    "@type": "Service",
-    "@id": serviceId,
-    name: input.name,
-    description: input.description,
-    url,
-    provider: { "@id": ORGANIZATION_ID },
+export interface CreateServiceGraphOptions extends CreatePageGraphOptions {
+  service: {
+    id?: string;
+    name: string;
+    description: string;
+    url: string;
   };
-  if (input.image) service.image = new URL(input.image, siteSettings.url).toString();
-  if (input.serviceType) service.serviceType = input.serviceType;
-  if (input.category) service.category = input.category;
-
-  return [
-    {
-      "@type": "WebPage",
-      "@id": pageId,
-      url,
-      name: input.name,
-      description: pageDescription,
-      mainEntity: { "@id": serviceId },
-      breadcrumb: { "@id": breadcrumbId },
-      ...(pageParts.length ? { hasPart: pageParts } : {}),
-    },
-    service,
-    ...blockEntities,
-    {
-      "@type": "BreadcrumbList",
-      "@id": breadcrumbId,
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: homeCrumb.label, item: homeCrumb.href === "/" ? siteSettings.url : new URL(homeCrumb.href, siteSettings.url).toString() },
-        { "@type": "ListItem", position: 2, name: servicesCrumb.label, item: new URL(servicesCrumb.href, siteSettings.url).toString() },
-        { "@type": "ListItem", position: 3, name: input.name, item: url },
-      ],
-    },
-  ];
 }
 
-/** CollectionPage graph for the service directory, using only visible entries. */
-export function serviceIndexJsonLd(
-  services: Array<{ name: string; path: string; description: string }>,
-  page?: { name?: string; description?: string; lang?: string },
-) {
-  const lang = page?.lang === "en" ? "en" : "id";
-  const url = new URL(lang === "en" ? "/en/services/" : "/services/", siteSettings.url).toString();
-  return [
-    {
-      "@type": "CollectionPage",
-      "@id": `${url}#webpage`,
-      url,
-      name: page?.name ?? (lang === "en" ? "Services" : "Layanan"),
-      description: page?.description ?? (lang === "en"
-        ? "Certification and assessment services."
-        : "Daftar layanan yang tersedia."),
-      mainEntity: { "@id": `${url}#itemlist` },
+export interface StructuredDataCourseInstance {
+  startDate: string;
+  endDate: string;
+  mode?: string;
+  venue?: {
+    name: string;
+    address: string;
+  };
+}
+
+export interface StructuredDataScheduleItem {
+  name: string;
+  description: string;
+  url: string;
+  startDate: string;
+  endDate: string;
+  image?: string;
+  venue: {
+    name: string;
+    address: string;
+  };
+}
+
+export interface StructuredDataHowTo {
+  name: string;
+  description: string;
+  steps: { name: string; text: string }[];
+}
+
+export interface CreateCourseGraphOptions extends CreatePageGraphOptions {
+  course: {
+    name: string;
+    description: string;
+    url: string;
+    image?: string;
+    instances?: StructuredDataCourseInstance[];
+    faqs?: { question: string; answer: string }[];
+  };
+}
+
+export interface CreateArticleGraphOptions {
+  url: string;
+  title: string;
+  description: string;
+  pubDate: string;
+  updatedDate: string;
+  author: string;
+  image?: string;
+  definedTerm: {
+    name: string;
+    description: string;
+  };
+}
+
+function organizationNode(url: string): Record<string, unknown> {
+  const siteUrl = new URL('/', url).href;
+  return {
+    '@type': 'Organization',
+    '@id': `${siteUrl}#organization`,
+    name: organization.legalName,
+    alternateName: organization.academyName,
+    legalName: organization.legalName,
+    url: siteUrl,
+    logo: new URL(organization.logoMark, siteUrl).href,
+    image: new URL(organization.logoMark, siteUrl).href,
+    email: organization.email,
+    telephone: organization.whatsappDisplay,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: organization.address,
+      addressLocality: 'Cilegon',
+      addressRegion: 'Banten',
+      postalCode: organization.postalCode,
+      addressCountry: 'ID',
     },
-    {
-      "@type": "ItemList",
-      "@id": `${url}#itemlist`,
-      itemListElement: services.map((service, index) => ({
-        "@type": "ListItem",
+  };
+}
+
+/** Membuat grafik JSON-LD (Organization, WebPage, BreadcrumbList) tanpa Event/CourseInstance. */
+export function createPageGraph({
+  url,
+  title,
+  description,
+  breadcrumbs = [],
+  pageType = 'WebPage',
+  primaryEntity,
+  scheduleItems = [],
+  howTo,
+}: CreatePageGraphOptions): Record<string, unknown> {
+  const graph: Record<string, unknown>[] = [organizationNode(url)];
+
+  const webPageType = pageType === 'WebPage' ? 'WebPage' : [pageType, 'WebPage'];
+  graph.push({
+    '@type': webPageType,
+    '@id': `${url}#webpage`,
+    url,
+    name: title,
+    description,
+    publisher: { '@id': `${new URL('/', url).href}#organization` },
+    ...(primaryEntity ? { mainEntity: { '@id': primaryEntity['@id'] } } : {}),
+  });
+
+  if (primaryEntity) graph.push(primaryEntity);
+
+  if (scheduleItems.length) {
+    graph.push({
+      '@type': 'ItemList',
+      '@id': `${url}#schedule-list`,
+      name: 'Jadwal pelatihan terdekat',
+      numberOfItems: scheduleItems.length,
+      itemListElement: scheduleItems.map((schedule, index) => ({
+        '@type': 'ListItem',
         position: index + 1,
         item: {
-          "@type": "Service",
-          name: service.name,
-          description: service.description,
-          url: new URL(service.path, siteSettings.url).toString(),
-          provider: { "@id": ORGANIZATION_ID },
+          '@type': 'Event',
+          '@id': `${schedule.url}#event`,
+          name: schedule.name,
+          description: schedule.description,
+          url: schedule.url,
+          startDate: schedule.startDate,
+          endDate: schedule.endDate,
+          eventStatus: 'https://schema.org/EventScheduled',
+          organizer: { '@id': `${new URL('/', url).href}#organization` },
+          ...(schedule.image ? { image: schedule.image } : {}),
+          location: {
+            '@type': 'Place',
+            name: schedule.venue.name,
+            address: {
+              '@type': 'PostalAddress',
+              streetAddress: schedule.venue.address,
+              addressCountry: 'ID',
+            },
+          },
         },
       })),
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": `${url}#breadcrumb`,
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: lang === "en" ? "Home" : "Beranda",
-          item: new URL(lang === "en" ? "/en/" : "/", siteSettings.url).toString(),
-        },
-        { "@type": "ListItem", position: 2, name: lang === "en" ? "Services" : "Layanan", item: url },
-      ],
-    },
-  ];
+    });
+  }
+
+  if (howTo?.steps.length) {
+    graph.push({
+      '@type': 'HowTo',
+      '@id': `${url}#howto-registration`,
+      name: howTo.name,
+      description: howTo.description,
+      step: howTo.steps.map((step, index) => ({
+        '@type': 'HowToStep',
+        position: index + 1,
+        name: step.name,
+        text: step.text,
+      })),
+    });
+  }
+
+  return { '@context': 'https://schema.org', '@graph': graph };
 }
 
-/** One valid JSON-LD document containing the canonical organization and page graph. */
-export function pageJsonLdGraph(additionalEntities: unknown[] = []) {
-  return {
-    "@context": "https://schema.org",
-    "@graph": [organizationJsonLd(), ...additionalEntities],
-  };
-}
-
-/** Section-level entities whose @id matches the rendered section anchor. */
-function blockGraphNodes(
-  blocks: PageBlock[],
-  url: string,
-  fallbackName: string,
-): { entities: Array<Record<string, unknown>>; pageParts: Array<{ "@id": string }> } {
-  const entities: Array<Record<string, unknown>> = [];
-  const pageParts: Array<{ "@id": string }> = [];
-
-  blocks.forEach((block, index) => {
-    const id = `${url}#${blockAnchorId(block, index)}`;
-
-    if (block.type === "content-section") {
-      const items = block.items?.length
-        ? block.schema === "ItemList"
-          ? {
-              "@type": "ItemList",
-              itemListElement: block.items.map((item, itemIndex) => ({
-                "@type": "ListItem",
-                position: itemIndex + 1,
-                name: item.title,
-                description: item.description,
-              })),
-            }
-          : block.items.map((item) => ({
-              "@type": "CreativeWork",
-              name: item.title,
-              description: item.description,
-            }))
-        : undefined;
-      entities.push({
-        "@type": "WebPageElement",
-        "@id": id,
-        name: block.title ?? block.eyebrow ?? fallbackName,
-        ...(block.description ? { description: block.description } : {}),
-        ...(items
-          ? block.schema === "ItemList"
-            ? { mainEntity: items }
-            : { hasPart: items }
-          : {}),
-      });
-    } else if (block.type === "faq" && Array.isArray(block.items) && block.items.length) {
-      entities.push({
-        "@type": "FAQPage",
-        "@id": id,
-        mainEntity: block.items.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-          acceptedAnswer: { "@type": "Answer", text: item.answer },
-        })),
-      });
-    } else if (block.type === "howto" && Array.isArray(block.steps) && block.steps.length) {
-      entities.push({
-        "@type": "HowTo",
-        "@id": id,
-        name: block.title ?? fallbackName,
-        step: block.steps.map((step, stepIndex) => ({
-          "@type": "HowToStep",
-          position: stepIndex + 1,
-          name: step.title,
-          text: step.description,
-          ...(step.image?.src ? { image: new URL(step.image.src, siteSettings.url).toString() } : {}),
-        })),
-      });
-    } else {
-      return;
-    }
-
-    pageParts.push({ "@id": id });
-  });
-
-  return { entities, pageParts };
-}
-
-export interface TrainingStructuredDataInput {
-  name: string;
-  /** Intro paragraph — the on-page description that explains the training. */
-  description: string;
-  /** SEO meta description for the WebPage node; falls back to description. */
-  metaDescription?: string;
-  path: string;
-  image?: string;
-  lang?: string;
-  blocks: PageBlock[];
-  relatedServices?: Array<{ name: string; description: string; path: string }>;
-  schedules?: Array<{
-    slug: string;
-    startDate?: string;
-    endDate?: string;
-    locationType?: "offline" | "online" | "hybrid";
-    venueId?: string;
-    price?: number;
-    currency?: string;
-  }>;
-}
-
-/** Connected JSON-LD graph generated from published training content and schedules. */
-export function trainingPageJsonLd(input: TrainingStructuredDataInput) {
-  const url = new URL(input.path, siteSettings.url).toString();
+/** Membuat grafik JSON-LD untuk program pelatihan dan jadwal yang tersedia. */
+export function createCourseGraph({
+  url,
+  title,
+  description,
+  breadcrumbs = [],
+  scheduleItems = [],
+  howTo,
+  course,
+}: CreateCourseGraphOptions): Record<string, unknown> {
   const courseId = `${url}#course`;
-  const breadcrumbId = `${url}#breadcrumb`;
-  const entities: Array<Record<string, unknown>> = [];
-  const pageParts: Array<{ "@id": string }> = [];
-  const pageDescription = input.metaDescription ?? input.description;
-
-  const relatedServices = (input.relatedServices ?? []).map((service) => {
-    const serviceUrl = new URL(service.path, siteSettings.url).toString();
-    const id = `${serviceUrl}#service`;
-    entities.push({
-      "@type": "Service",
-      "@id": id,
-      name: service.name,
-      description: service.description,
-      url: serviceUrl,
-      provider: { "@id": ORGANIZATION_ID },
-    });
-    return { "@id": id };
-  });
-
-  const instances = (input.schedules ?? [])
-    .filter((schedule) => Boolean(schedule.startDate && schedule.endDate))
-    .map((schedule) => {
-      const id = `${url}#course-instance-${schedule.slug}`;
-      const instance: Record<string, unknown> = {
-        "@type": "CourseInstance",
-        "@id": id,
-        name: input.name,
-        startDate: schedule.startDate,
-        endDate: schedule.endDate,
-        url,
-      };
-      const locationType = schedule.locationType ?? "offline";
-      instance.courseMode = locationType === "offline" ? "inPerson" : locationType === "online" ? "online" : "blended";
-      if (locationType !== "online") {
-        const venue = resolveTrainingVenue(schedule.venueId);
-        instance.location = {
-          "@type": "Place",
-          name: venue.name,
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: venue.address.street,
-            addressLocality: venue.address.city,
-            addressRegion: venue.address.province,
-            postalCode: venue.address.postalCode,
-            addressCountry: venue.address.countryCode,
-          },
-        };
-      }
-      if (schedule.price !== undefined && schedule.currency) {
-        instance.offers = { "@type": "Offer", price: schedule.price, priceCurrency: schedule.currency, url };
-      }
-      entities.push(instance);
-      return { "@id": id };
-    });
-
-  entities.push({
-    "@type": "Course",
-    "@id": courseId,
-    name: input.name,
-    description: input.description,
+  const graph = createPageGraph({
     url,
-    provider: { "@id": ORGANIZATION_ID },
-    inLanguage: input.lang ?? "id",
-    ...(input.image ? { image: new URL(input.image, siteSettings.url).toString() } : {}),
-    ...(relatedServices.length ? { about: relatedServices } : {}),
-    ...(instances.length ? { hasCourseInstance: instances } : {}),
-  });
-
-  const { entities: blockEntities, pageParts: blockParts } = blockGraphNodes(input.blocks, url, input.name);
-  entities.push(...blockEntities);
-  pageParts.push(...blockParts);
-
-  entities.push(
-    {
-      "@type": "WebPage",
-      "@id": `${url}#webpage`,
-      url,
-      name: input.name,
-      description: pageDescription,
-      inLanguage: input.lang ?? "id",
-      mainEntity: { "@id": courseId },
-      breadcrumb: { "@id": breadcrumbId },
-      ...(pageParts.length ? { hasPart: pageParts } : {}),
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": breadcrumbId,
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: input.lang === "en" ? "Home" : "Beranda", item: siteSettings.url },
-        { "@type": "ListItem", position: 2, name: input.lang === "en" ? "Training" : "Pelatihan", item: new URL("/trainings/", siteSettings.url).toString() },
-        { "@type": "ListItem", position: 3, name: input.name, item: url },
-      ],
-    },
-  );
-  return entities;
-}
-
-
-
-export interface ScheduleStructuredDataInput {
-  name: string;
-  pageName?: string;
-  description: string;
-  metaDescription?: string;
-  path: string;
-  image?: string;
-  lang?: string;
-  startDate?: string;
-  endDate?: string;
-  locationType?: "offline" | "online" | "hybrid";
-  venueId?: string;
-  registrationStatus?: "open" | "closed" | "full" | "cancelled";
-  registrationUrl?: string;
-  price?: number;
-  currency?: string;
-  training?: { name: string; description: string; path: string };
-}
-
-function scheduleEventStatus(status?: string): string {
-  if (status === "cancelled") return "https://schema.org/EventCancelled";
-  return "https://schema.org/EventScheduled";
-}
-
-function scheduleAttendanceMode(locationType?: string): string {
-  if (locationType === "online") return "https://schema.org/OnlineEventAttendanceMode";
-  if (locationType === "hybrid") return "https://schema.org/MixedEventAttendanceMode";
-  return "https://schema.org/OfflineEventAttendanceMode";
-}
-
-/** Event graph for a single published training schedule (detail page). */
-export function schedulePageJsonLd(input: ScheduleStructuredDataInput) {
-  const url = new URL(input.path, siteSettings.url).toString();
-  const pageId = `${url}#webpage`;
-  const eventId = `${url}#event`;
-
-  const event: Record<string, unknown> = {
-    "@type": "Event",
-    "@id": eventId,
-    name: input.name,
-    description: input.description,
-    eventStatus: scheduleEventStatus(input.registrationStatus),
-    eventAttendanceMode: scheduleAttendanceMode(input.locationType),
-    organizer: { "@id": ORGANIZATION_ID },
-  };
-  if (input.startDate) event.startDate = input.startDate;
-  if (input.endDate) event.endDate = input.endDate;
-
-  const locationType = input.locationType ?? "offline";
-  if (locationType !== "online") {
-    const venue = resolveTrainingVenue(input.venueId);
-    event.location = {
-      "@type": "Place",
-      name: venue.name,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: venue.address.street,
-        addressCountry: venue.address.countryCode,
-      },
-    };
-  }
-
-  if (input.training) {
-    event.performer = {
-      "@type": "Course",
-      name: input.training.name,
-      url: new URL(input.training.path, siteSettings.url).toString(),
-    };
-  }
-
-  return [
-    {
-      "@type": "WebPage",
-      "@id": pageId,
-      url,
-      name: input.pageName ?? input.name,
-      description: input.description,
-      publisher: { "@id": ORGANIZATION_ID },
-      mainEntity: { "@id": eventId },
-    },
-    event,
-  ];
-}
-
-export interface ArticleStructuredDataInput {
-  name: string;
-  /** Intro paragraph — the on-page description that explains the article. */
-  description: string;
-  /** SEO meta description for the WebPage node; falls back to description. */
-  metaDescription?: string;
-  path: string;
-  image: string;
-  lang: string;
-  datePublished: string;
-  dateModified: string;
-  blocks: PageBlock[];
-  relatedServices?: Array<{ name: string; description: string; path: string }>;
-  relatedCourses?: Array<{ name: string; description: string; path: string }>;
-}
-
-/** Article graph with explicit links to the service/course entities it discusses. */
-export function articlePageJsonLd(input: ArticleStructuredDataInput) {
-  const url = new URL(input.path, siteSettings.url).toString();
-  const articleId = `${url}#article`;
-  const pageId = `${url}#webpage`;
-  const breadcrumbId = `${url}#breadcrumb`;
-  const about: Array<{ "@id": string }> = [];
-  const entities: Array<Record<string, unknown>> = [];
-  const pageParts: Array<{ "@id": string }> = [];
-  const pageDescription = input.metaDescription ?? input.description;
-
-  for (const service of input.relatedServices ?? []) {
-    const serviceUrl = new URL(service.path, siteSettings.url).toString();
-    const id = `${serviceUrl}#service`;
-    entities.push({
-      "@type": "Service",
-      "@id": id,
-      name: service.name,
-      description: service.description,
-      url: serviceUrl,
-      provider: { "@id": ORGANIZATION_ID },
-    });
-    about.push({ "@id": id });
-  }
-  for (const course of input.relatedCourses ?? []) {
-    const courseUrl = new URL(course.path, siteSettings.url).toString();
-    const id = `${courseUrl}#course`;
-    entities.push({
-      "@type": "Course",
-      "@id": id,
+    title,
+    description,
+    breadcrumbs,
+    scheduleItems,
+    howTo,
+    primaryEntity: {
+      '@type': 'Course',
+      '@id': courseId,
       name: course.name,
       description: course.description,
-      url: courseUrl,
-      provider: { "@id": ORGANIZATION_ID },
-    });
-    about.push({ "@id": id });
-  }
-
-  entities.push({
-    "@type": "Article",
-    "@id": articleId,
-    headline: input.name,
-    name: input.name,
-    description: input.description,
-    url,
-    image: new URL(input.image, siteSettings.url).toString(),
-    datePublished: input.datePublished,
-    dateModified: input.dateModified,
-    inLanguage: input.lang,
-    publisher: { "@id": ORGANIZATION_ID },
-    mainEntityOfPage: { "@id": pageId },
-    ...(about.length ? { about } : {}),
+      url: course.url,
+      ...(course.image ? { image: course.image } : {}),
+      provider: { '@id': `${new URL('/', url).href}#organization` },
+      inLanguage: 'id-ID',
+      ...(course.instances?.length
+        ? {
+            hasCourseInstance: course.instances.map((instance) => ({
+              '@type': 'CourseInstance',
+              ...(instance.mode ? { courseMode: instance.mode } : {}),
+              startDate: instance.startDate,
+              endDate: instance.endDate,
+              ...(instance.venue
+                ? {
+                    location: {
+                      '@type': 'Place',
+                      name: instance.venue.name,
+                      address: {
+                        '@type': 'PostalAddress',
+                        streetAddress: instance.venue.address,
+                        addressCountry: 'ID',
+                      },
+                    },
+                  }
+                : {}),
+            })),
+          }
+        : {}),
+    },
   });
 
-  const { entities: blockEntities, pageParts: blockParts } = blockGraphNodes(input.blocks, url, input.name);
-  entities.push(...blockEntities);
-  pageParts.push(...blockParts);
+  if (course.faqs?.length) {
+    (graph['@graph'] as Record<string, unknown>[]).push({
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      mainEntity: course.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+      })),
+    });
+  }
 
-  entities.push(
-    {
-      "@type": "WebPage",
-      "@id": pageId,
-      url,
-      name: input.name,
-      description: pageDescription,
-      inLanguage: input.lang,
-      mainEntity: { "@id": articleId },
-      breadcrumb: { "@id": breadcrumbId },
-      ...(pageParts.length ? { hasPart: pageParts } : {}),
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": breadcrumbId,
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: input.lang === "en" ? "Home" : "Beranda", item: siteSettings.url },
-        { "@type": "ListItem", position: 2, name: input.lang === "en" ? "Articles" : "Artikel", item: new URL("/articles/", siteSettings.url).toString() },
-        { "@type": "ListItem", position: 3, name: input.name, item: url },
-      ],
-    },
-  );
-  return entities;
+  return graph;
+}
+
+/** Membuat grafik JSON-LD untuk layanan (node Service, tanpa Event). */
+export function createServiceGraph({
+  url,
+  title,
+  description,
+  breadcrumbs = [],
+  service,
+}: CreateServiceGraphOptions): Record<string, unknown> {
+  const serviceId = service.id ?? `${url}#service`;
+  const serviceNode: Record<string, unknown> = {
+    '@type': 'Service',
+    '@id': serviceId,
+    name: service.name,
+    description: service.description,
+    url: service.url,
+  };
+  return createPageGraph({
+    url,
+    title,
+    description,
+    breadcrumbs,
+    primaryEntity: serviceNode,
+  });
+}
+
+/** Membuat grafik JSON-LD artikel dari metadata dan DefinedTerm pada frontmatter. */
+export function createArticleGraph({
+  url,
+  title,
+  description,
+  pubDate,
+  updatedDate,
+  author,
+  image,
+  definedTerm,
+}: CreateArticleGraphOptions): Record<string, unknown> {
+  const siteUrl = new URL('/', url).href;
+  const articleId = `${url}#article`;
+  const termId = `${url}#defined-term`;
+  const article: Record<string, unknown> = {
+    '@type': 'Article',
+    '@id': articleId,
+    headline: title,
+    description,
+    url,
+    mainEntityOfPage: { '@id': `${url}#webpage` },
+    datePublished: pubDate,
+    dateModified: updatedDate,
+    author: { '@type': 'Person', name: author },
+    publisher: { '@id': `${siteUrl}#organization` },
+    inLanguage: 'id-ID',
+    about: { '@id': termId },
+    ...(image ? { image: new URL(image, siteUrl).href } : {}),
+  };
+
+  const graph = createPageGraph({ url, title, description, primaryEntity: article });
+  (graph['@graph'] as Record<string, unknown>[]).push({
+    '@type': 'DefinedTerm',
+    '@id': termId,
+    name: definedTerm.name,
+    description: definedTerm.description,
+    inDefinedTermSet: { '@id': `${siteUrl}#article-defined-terms` },
+  });
+  return graph;
 }

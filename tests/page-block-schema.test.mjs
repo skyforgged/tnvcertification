@@ -30,29 +30,6 @@ test("generic slug route skips route-owned slugs", () => {
   assert.match(slugRoute, /!routeOwnedPageSlugs\.includes\(/);
 });
 
-test("content-section schema accepts declared JSON-LD representations", () => {
-  const base = {
-    id: 99,
-    title: "Halaman",
-    intro: "Halaman adalah contoh pengujian skema.",
-    slug: "halaman-contoh",
-    metaDescription: "Deskripsi meta untuk pengujian skema.",
-    pubDate: "2026-11-25T00:00:00Z",
-    updatedDate: "2026-11-25T00:00:01Z",
-    featuredImage: { src: "/images/example.webp", alt: "Halaman adalah contoh ilustrasi." },
-    lang: "id",
-    translationKey: "page-halaman-contoh",
-  };
-  const section = (schema) => ({
-    blocks: [{ type: "content-section", title: "Bagian", schema, items: [{ title: "Butir", description: "Teks." }] }],
-  });
-  const valid = collections.pages.schema.safeParse({ ...base, ...section("ItemList") });
-  assert.equal(valid.success, true, valid.success ? "" : JSON.stringify(valid.error.issues));
-
-  const invalid = collections.pages.schema.safeParse({ ...base, ...section("Product") });
-  assert.equal(invalid.success, false);
-});
-
 test("FAQ blocks require an explicit anchor id", () => {
   const base = {
     id: 100,

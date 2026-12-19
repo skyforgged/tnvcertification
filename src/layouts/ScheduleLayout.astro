@@ -19,7 +19,7 @@ interface Props {
   registrationStatus?: string;
   registrationUrl?: string;
   registerLabel?: string;
-  structuredData?: unknown[];
+  jsonLd?: Record<string, unknown>;
 }
 const {
   title,
@@ -35,7 +35,7 @@ const {
   registrationStatus,
   registrationUrl,
   registerLabel = lang === "en" ? "Register" : "Daftar",
-  structuredData = [],
+  jsonLd,
 } = Astro.props;
 const labels = lang === "en"
   ? { start: "Start", end: "End", location: "Location", status: "Status" }
@@ -47,7 +47,7 @@ function formatDate(value: Date | string): string {
   }).format(date);
 }
 ---
-<Layout title={title} description={description} lang={lang} canonical={canonical} alternates={alternates} ogImage={ogImage} structuredData={structuredData}>
+<Layout title={title} description={description} lang={lang} canonical={canonical} alternates={alternates} ogImage={ogImage} jsonLd={jsonLd}>
   <Container as="article" variant="standard" gutter={false}>
     <h1 class="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{title}</h1>
     {ogImage && <FeaturedImage src={ogImage} alt={imageAlt} class="mt-8" priority />}

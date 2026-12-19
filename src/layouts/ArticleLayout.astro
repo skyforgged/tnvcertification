@@ -18,7 +18,6 @@ interface Props {
   breadcrumbs?: Array<{ label: string; href?: string }>;
   hero: HeroBlock;
   blocks: PageBlock[];
-  structuredData?: unknown[];
   footerDescription?: string;
 }
 const {
@@ -33,13 +32,12 @@ const {
   breadcrumbs = [],
   hero,
   blocks,
-  structuredData = [],
   footerDescription,
 } = Astro.props;
 const fallbackImage = { src: ogImage ?? "", alt: imageAlt };
 const dateFormatter = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 ---
-<Layout title={title} description={description} lang={lang} canonical={canonical} ogImage={ogImage} alternates={alternates} structuredData={structuredData} footerDescription={footerDescription}>
+<Layout title={title} description={description} lang={lang} canonical={canonical} ogImage={ogImage} alternates={alternates} footerDescription={footerDescription}>
   <Fragment slot="fullBleed">
     <div class="relative">
       <div class="pointer-events-none absolute inset-x-0 top-0 z-20 mx-auto w-full max-w-[var(--content-wide)] px-[var(--page-gutter)] pt-4 sm:pt-6 lg:pt-8">
