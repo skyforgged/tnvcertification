@@ -33,7 +33,10 @@ const data = schedule.data;
 const lang = "id" as const;
 const labels = indonesianScheduleLabels;
 const title = `${training.data.title} — ${scheduleDateLabel(data.startDate, data.endDate, { locale: "id-ID" })}`;
-const description = `Jadwal ${training.data.title} pada ${scheduleDateLabel(data.startDate, data.endDate, { locale: "id-ID" })}. Lihat tanggal, lokasi, status pendaftaran, dan detail program pelatihan.`;
+const dateLabel = scheduleDateLabel(data.startDate, data.endDate, { locale: "id-ID" });
+const description = `Jadwal ${training.data.title} pada ${dateLabel}. Lihat tanggal, lokasi, status pendaftaran, dan detail program pelatihan.`;
+const image = `/images/schedules/${data.slug}.webp`;
+const imageAlt = `Gambar kalender jadwal ${training.data.title} pada ${dateLabel}.`;
 const location = shouldShowTrainingVenue(data.locationType) ? trainingVenueLabel(data.venueId) : (data.locationType === "online" ? labels.online : undefined);
 const registrationLabelMap: Record<string, string> = { open: labels.registrationOpen, closed: labels.registrationClosed, full: labels.quotaFull };
 const registrationStatus = registrationLabelMap[data.registrationStatus ?? ""] ?? labels.informationPending;
@@ -42,7 +45,7 @@ const structuredData = schedulePageJsonLd({
   description,
   metaDescription: description,
   path: schedulePath(data, "id"),
-  image: training.data.featuredImage.src,
+  image,
   lang,
   startDate: data.startDate,
   endDate: data.endDate,
@@ -64,7 +67,8 @@ const structuredData = schedulePageJsonLd({
   lang={lang}
   canonical={schedulePath(data, "id")}
   alternates={scheduleAlternates(data.slug)}
-  ogImage={training.data.featuredImage.src}
+  ogImage={image}
+  imageAlt={imageAlt}
   registrationStatus={registrationStatus}
   registrationUrl={data.registrationStatus === "open" ? data.registrationUrl : undefined}
   registerLabel={labels.register}

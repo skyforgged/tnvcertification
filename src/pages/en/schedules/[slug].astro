@@ -35,6 +35,8 @@ const labels = englishLabels.schedule;
 const dateLabel = scheduleDateLabel(data.startDate, data.endDate, { locale: "en-US" });
 const title = `${training.data.title} — ${dateLabel}`;
 const description = `${training.data.title} schedule on ${dateLabel}. View dates, location, registration status, and program details.`;
+const image = `/images/schedules/${data.slug}.webp`;
+const imageAlt = `Calendar image for ${training.data.title} schedule on ${dateLabel}.`;
 const location = shouldShowTrainingVenue(data.locationType) ? trainingVenueLabel(data.venueId) : (data.locationType === "online" ? labels.online : undefined);
 const registrationLabelMap: Record<string, string> = { open: labels.registrationOpen, closed: labels.registrationClosed, full: labels.quotaFull };
 const registrationStatus = registrationLabelMap[data.registrationStatus ?? ""] ?? labels.informationPending;
@@ -43,7 +45,7 @@ const structuredData = schedulePageJsonLd({
   description,
   metaDescription: description,
   path: schedulePath(data, "en"),
-  image: training.data.featuredImage.src,
+  image,
   lang,
   startDate: data.startDate,
   endDate: data.endDate,
@@ -65,7 +67,8 @@ const structuredData = schedulePageJsonLd({
   lang={lang}
   canonical={schedulePath(data, "en")}
   alternates={scheduleAlternates(data.slug)}
-  ogImage={training.data.featuredImage.src}
+  ogImage={image}
+  imageAlt={imageAlt}
   registrationStatus={registrationStatus}
   registrationUrl={data.registrationStatus === "open" ? data.registrationUrl : undefined}
   registerLabel={labels.register}
