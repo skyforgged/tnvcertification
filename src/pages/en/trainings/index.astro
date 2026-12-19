@@ -18,6 +18,7 @@ import { pageAlternates } from "../../../lib/page-alternates";
 import { scheduleDateLabel, selectUpcomingSchedules } from "../../../lib/schedule-display";
 import { trainingIndexPath, trainingPath } from "../../../lib/training-routing";
 import { siteSettings } from "../../../site";
+import { getPublishedScheduleRecords } from "../../../data/schedules";
 
 const entry = await getPageEntry("trainings", "en");
 const hero = getPageHero(entry);
@@ -31,7 +32,7 @@ const upcomingBlocks = getPageBlocks(entry).filter(
   (block): block is UpcomingSchedulesBlock => block.type === "upcoming-schedules",
 );
 const trainingBySlug = new Map(trainings.map((training) => [training.data.slug, training]));
-const datedSchedules = (await getCollection("trainingSchedules")).filter((schedule) =>
+const datedSchedules = getPublishedScheduleRecords().filter((schedule) =>
   trainingBySlug.has(schedule.data.trainingSlug),
 );
 const upcomingItems: UpcomingScheduleItem[] = selectUpcomingSchedules(

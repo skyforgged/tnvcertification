@@ -1,6 +1,6 @@
 ---
-import type { CollectionEntry } from "astro:content";
 import ButtonLink from "../ButtonLink.astro";
+import type { ScheduleRecord } from "../../data/schedules";
 import { shouldShowTrainingVenue, trainingVenueLabel } from "../../data/training-venues.ts";
 import {
   monthKeyFromStartDate,
@@ -15,7 +15,7 @@ export interface ScheduleMonthLabels {
   monthPickerLabel: string; monthButtonLabel: string;
 }
 interface Props {
-  schedules: CollectionEntry<"trainingSchedules">[];
+  schedules: ScheduleRecord[];
   labels: ScheduleMonthLabels;
   locale: string;
   todayKey: string;
@@ -41,7 +41,7 @@ const groups = [...new Set(ordered.map((item) => monthKeyFromStartDate(item.data
     items: ordered.filter((item) => monthKeyFromStartDate(item.data.startDate) === key),
   }));
 const registrationLabels: Record<string, string> = { open: labels.open, closed: labels.closed, full: labels.full };
-const statusLabel = (data: CollectionEntry<"trainingSchedules">["data"]): string => {
+const statusLabel = (data: ScheduleRecord["data"]): string => {
   if (data.endDate && data.endDate < todayKey) return labels.past;
   if (data.startDate && data.startDate <= todayKey) return labels.ongoing;
   return registrationLabels[data.registrationStatus ?? ""] ?? labels.pending;

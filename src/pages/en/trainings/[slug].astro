@@ -11,6 +11,7 @@ import { trainingAlternates, trainingPath } from "../../../lib/training-routing"
 import { siteSettings } from "../../../site";
 import { getPublishedServices, servicePath } from "../../../data/services";
 import { trainingPageJsonLd } from "../../../lib/structured-data";
+import { getPublishedScheduleRecords } from "../../../data/schedules";
 
 export async function getStaticPaths() {
   const trainings = await getCollection(
@@ -30,12 +31,10 @@ const { hero, blocks } = getTrainingView({
 });
 const footerDescription = siteSettings.footer.trainingDescription(training.data.title, "en");
 const schedules = sortSchedulesByStartDate(
-  await getCollection(
-    "trainingSchedules",
-    ({ data }) =>
-      data.trainingSlug === training.data.slug &&
-      Boolean(data.startDate) &&
-      data.registrationStatus !== "cancelled",
+  getPublishedScheduleRecords().filter((schedule) =>
+    schedule.data.trainingSlug === training.data.slug &&
+    Boolean(schedule.data.startDate) &&
+    schedule.data.registrationStatus !== "cancelled",
   ),
 );
 const publishedServices = await getPublishedServices("en");

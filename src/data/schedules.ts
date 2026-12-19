@@ -5,13 +5,55 @@
  */
 import { getCollection, type CollectionEntry } from "astro:content";
 import { sortSchedulesByStartDate } from "../lib/schedule-display";
+import scheduleManifest from "./schedule-manifest.json";
 
 export const SCHEDULE_PAGE_SIZE = 24;
 
 export type ScheduleArchiveLang = "id" | "en";
 
+export interface ScheduleRecordData {
+  trainingId: number;
+  trainingSlug: string;
+  year: number;
+  startDate: string;
+  endDate: string;
+  timezone: string;
+  slug: string;
+  registrationStatus?: "open" | "closed" | "full" | "cancelled";
+  locationType?: "offline" | "online" | "hybrid";
+  venueId?: string;
+  price?: number;
+  currency?: string;
+  quota?: number;
+  registrationUrl?: string;
+  serviceSlug?: string;
+}
+
+export interface ScheduleRecord {
+  id: string;
+  data: ScheduleRecordData;
+}
+
+const scheduleRecords: ScheduleRecord[] = scheduleManifest.map((schedule) => ({
+  id: String(schedule.id),
+  data: {
+    trainingId: schedule.trainingId,
+    trainingSlug: schedule.trainingSlug,
+    year: schedule.year,
+    startDate: schedule.startDate,
+    endDate: schedule.endDate,
+    timezone: schedule.timezone,
+    slug: `jadwal-${schedule.trainingSlug}-${schedule.year}-${schedule.startDate}`,
+  },
+}));
+
+/** Published schedule records are generated from the annual manifest. */
+export function getPublishedScheduleRecords(): ScheduleRecord[] {
+  return scheduleRecords;
+}
+
 export interface ScheduleArchiveItem {
-  schedule: CollectionEntry<"trainingSchedules">;
+  schedule: ScheduleRecord;
   training: CollectionEntry<"training">;
 }
 
@@ -26,7 +68,7 @@ export async function getScheduleArchivePage(
   page: number,
 ): Promise<ScheduleArchivePage> {
   const [schedules, trainings] = await Promise.all([
-    getCollection("trainingSchedules"),
+    Promise.resolve(getPublishedScheduleRecords()),
     getCollection(
       "training",
       ({ data }) => data.draft !== true && data.lang === lang,
