@@ -2,7 +2,7 @@
 import WidePageLayout from "../../layouts/WidePageLayout.astro";
 import PageHero from "../../components/page/PageHero.astro";
 import PageBlockRenderer from "../../components/page/PageBlockRenderer.astro";
-import { getPageBlocks, getPageEntry, getPageHero } from "../../data/pages";
+import { getPageBlocks, getPageEntry, getPageHero, type LinkGridBlock } from "../../data/pages";
 import { pageAlternates } from "../../lib/page-alternates";
 import { siteSettings } from "../../site";
 import { createPageGraph } from "../../lib/structured-data";
@@ -27,14 +27,13 @@ const heroTerms = hero ? [{ title: hero.title, description: hero.description ?? 
     inDefinedTermSet: { "@id": definedTermSetId },
   })),
 });
-const elementBlock = blocks.find((block) => block.type === "link-grid" && block.id === "sembilan-elemen");
+const elementBlock = blocks.find((block): block is LinkGridBlock => block.type === "link-grid" && block.id === "sembilan-elemen");
 if (elementBlock) {
   const elementSetId = `${canonical}#csms-elements`;
   (jsonLd["@graph"] as Record<string, unknown>[]).push({
     "@type": "DefinedTermSet",
     "@id": elementSetId,
     name: elementBlock.title,
-    description: elementBlock.description,
     hasDefinedTerm: elementBlock.items.map((item, index) => ({
       "@type": "DefinedTerm",
       "@id": `${canonical}#csms-element-${index + 1}`,
