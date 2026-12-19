@@ -188,12 +188,12 @@ test("built article pages are real, localized, and reciprocally linked", () => {
   const enIndex = readFileSync(new URL("../dist/en/articles/index.html", import.meta.url), "utf8");
   assert.match(enIndex, /<html lang="en">/);
   assert.match(enIndex, /<link rel="canonical" href="[^"]*\/en\/articles\/"/);
-  assert.match(enIndex, /href="\/en\/articles\/building-and-scaling-iso-15189-laboratories\/"/);
+  assert.doesNotMatch(enIndex, /href="\/en\/articles\/building-and-scaling-iso-15189-laboratories\/"/);
   assert.doesNotMatch(enIndex, /href="\/articles\/membangun-dan-mengembangkan-laboratorium-iso-15189\/"/);
   assert.doesNotMatch(enIndex, /Sebelumnya|Berikutnya/);
 
   assert.ok(existsSync(new URL("../dist/en/articles/page/2/index.html", import.meta.url)));
   const enPage2 = readFileSync(new URL("../dist/en/articles/page/2/index.html", import.meta.url), "utf8");
   assert.match(enPage2, /<link rel="canonical" href="[^"]*\/en\/articles\/page\/2\/"/);
-  assert.match(enPage2, /href="\/en\/articles\/manajemen-kualitas-nononkonformitas\/"/);
+  assert.match(enPage2, /href="\/en\/articles\/building-and-scaling-iso-15189-laboratories\/"/);
 });
