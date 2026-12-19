@@ -5,6 +5,7 @@ import { getPublishedArticles, getRelatedArticles } from "../../../data/articles
 import { getPublishedServices, serviceAlternates, servicePath } from "../../../data/services";
 import type { HeroBlock } from "../../../data/pages";
 import { siteCrumb } from "../../../data/breadcrumbs";
+import { servicePageJsonLd } from "../../../lib/structured-data";
 import { siteSettings } from "../../../site";
 
 export async function getStaticPaths() {
@@ -34,6 +35,17 @@ const allBlocks = service.data.blocks ?? [];
 const hero = allBlocks.find((block): block is HeroBlock => block.type === "hero");
 if (!hero) throw new Error(`Service "${serviceId}" is missing a hero block.`);
 const blocks = allBlocks.filter((block) => block.type !== "hero");
+const structuredData = servicePageJsonLd({
+  name: service.data.title,
+  description: service.data.intro,
+  metaDescription: service.data.metaDescription,
+  path: servicePath(service.data),
+  image: service.data.featuredImage.src,
+  serviceType: service.data.serviceType,
+  category: service.data.category,
+  lang,
+  blocks,
+});
 ---
 
 <ServiceLayout
@@ -50,6 +62,7 @@ const blocks = allBlocks.filter((block) => block.type !== "hero");
   blocks={blocks}
   currentServiceId={serviceId}
   otherServices={otherServices}
+  structuredData={structuredData}
 >
   {relatedArticles.length > 0 && service.data.relatedArticles && (
     <section class="mt-16" aria-labelledby="artikel-terkait">

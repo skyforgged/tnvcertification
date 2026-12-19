@@ -11,6 +11,7 @@ import { getPageBlocks, getPageEntry, getPageHero, type ListingBlock } from "../
 import { siteCrumb } from "../../../data/breadcrumbs";
 import { shouldShowTrainingVenue, trainingVenueLabel } from "../../../data/training-venues.ts";
 import { scheduleDateLabel } from "../../../lib/schedule-display";
+import { scheduleCollectionPageJsonLd } from "../../../lib/structured-data";
 import { organization, siteSettings } from "../../../site";
 
 const year = 2027;
@@ -36,6 +37,24 @@ const programSchedulePath = "/schedules/jadwal-pelatihan-auditor-internal-cgmp/"
 const trainingHref = `/trainings/${training.data.slug}/`;
 const fallbackImage = { src: entry.data.featuredImage.src, alt: entry.data.featuredImage.alt };
 const footerDescription = siteSettings.footer.trainingDescription(training.data.title, "id");
+const breadcrumbs = [
+  siteCrumb("/", "id"),
+  siteCrumb("/schedules/", "id"),
+  { label: "Jadwal Pelatihan Auditor Internal cGMP", href: programSchedulePath },
+  { label: String(year) },
+];
+const structuredData = scheduleCollectionPageJsonLd({
+  name: entry.data.title,
+  description: entry.data.intro,
+  metaDescription: entry.data.metaDescription,
+  path: canonicalPath,
+  image: fallbackImage.src,
+  lang: "id",
+  breadcrumbs,
+  training: { name: training.data.title, path: trainingHref },
+  blocks: remainingBlocks,
+  schedules: schedules.map(({ data }) => data),
+});
 
 const whatsappNumber = organization.contact.whatsapp.replace(/\D/g, "");
 const whatsappForSession = (dateLabel: string, eventId: string | number) => {
@@ -62,18 +81,11 @@ const registrationLabels: Record<string, string> = {
   canonical={canonicalPath}
   ogImage={fallbackImage.src}
   footerDescription={footerDescription}
+  structuredData={structuredData}
 >
   <Fragment slot="fullBleed">
     <div class="mx-auto w-full max-w-[var(--content-wide)] px-[var(--page-gutter)] pt-6 pb-4 sm:pt-8">
-      <Breadcrumbs
-        items={[
-          siteCrumb("/", "id"),
-          siteCrumb("/schedules/", "id"),
-          { label: "Jadwal Pelatihan Auditor Internal cGMP", href: programSchedulePath },
-          { label: String(year) },
-        ]}
-        lang="id"
-      />
+      <Breadcrumbs items={breadcrumbs} lang="id" />
     </div>
     <PageHero block={hero} fallbackImage={fallbackImage} lang="id" isSchedules />
   </Fragment>

@@ -9,6 +9,7 @@ import PageBlockRenderer from "../../../components/page/PageBlockRenderer.astro"
 import { getPageBlocks, getPageEntry, getPageHero } from "../../../data/pages";
 import { siteCrumb } from "../../../data/breadcrumbs";
 import { scheduleDateLabel } from "../../../lib/schedule-display";
+import { scheduleCollectionPageJsonLd } from "../../../lib/structured-data";
 import { siteSettings } from "../../../site";
 
 const trainingId = 100;
@@ -43,6 +44,23 @@ const canonicalPath = "/schedules/jadwal-pelatihan-auditor-internal-cgmp/";
 const trainingHref = `/trainings/${training.data.slug}/`;
 const fallbackImage = { src: entry.data.featuredImage.src, alt: entry.data.featuredImage.alt };
 const footerDescription = siteSettings.footer.trainingDescription(training.data.title, "id");
+const breadcrumbs = [siteCrumb("/", "id"), siteCrumb("/schedules/", "id"), { label: training.data.title }];
+const structuredData = scheduleCollectionPageJsonLd({
+  name: entry.data.title,
+  description: entry.data.intro,
+  metaDescription: entry.data.metaDescription,
+  path: canonicalPath,
+  image: fallbackImage.src,
+  lang: "id",
+  breadcrumbs,
+  training: { name: training.data.title, path: trainingHref },
+  blocks,
+  yearLinks: yearSummaries.map((summary) => ({
+    name: `Jadwal ${summary.year}`,
+    path: summary.href,
+    description: `${summary.count} sesi · 4 hari (${summary.datePreview})`,
+  })),
+});
 ---
 
 <Layout
@@ -52,13 +70,11 @@ const footerDescription = siteSettings.footer.trainingDescription(training.data.
   canonical={canonicalPath}
   ogImage={fallbackImage.src}
   footerDescription={footerDescription}
+  structuredData={structuredData}
 >
   <Fragment slot="fullBleed">
     <div class="mx-auto w-full max-w-[var(--content-wide)] px-[var(--page-gutter)] pt-6 pb-4 sm:pt-8">
-      <Breadcrumbs
-        items={[siteCrumb("/", "id"), siteCrumb("/schedules/", "id"), { label: training.data.title }]}
-        lang="id"
-      />
+      <Breadcrumbs items={breadcrumbs} lang="id" />
     </div>
     <PageHero block={hero} fallbackImage={fallbackImage} lang="id" isSchedules />
   </Fragment>

@@ -3,7 +3,6 @@ import Layout from "./Layout.astro";
 import Container from "../components/Container.astro";
 import ButtonLink from "../components/ButtonLink.astro";
 import FeaturedImage from "../components/FeaturedImage.astro";
-import Breadcrumb from "../components/Breadcrumb.astro";
 import type { SeoAlternate } from "../lib/seo";
 
 interface Props {
@@ -20,8 +19,7 @@ interface Props {
   registrationStatus?: string;
   registrationUrl?: string;
   registerLabel?: string;
-  jsonLd?: Record<string, unknown>;
-  breadcrumbs?: { label: string; href?: string }[];
+  structuredData?: unknown[];
 }
 const {
   title,
@@ -37,8 +35,7 @@ const {
   registrationStatus,
   registrationUrl,
   registerLabel = lang === "en" ? "Register" : "Daftar",
-  jsonLd,
-  breadcrumbs = [],
+  structuredData = [],
 } = Astro.props;
 const labels = lang === "en"
   ? { start: "Start", end: "End", location: "Location", status: "Status" }
@@ -50,8 +47,7 @@ function formatDate(value: Date | string): string {
   }).format(date);
 }
 ---
-<Layout title={title} description={description} lang={lang} canonical={canonical} alternates={alternates} ogImage={ogImage} jsonLd={jsonLd}>
-  {breadcrumbs.length > 0 && <Breadcrumb items={breadcrumbs} />}
+<Layout title={title} description={description} lang={lang} canonical={canonical} alternates={alternates} ogImage={ogImage} structuredData={structuredData}>
   <Container as="article" variant="standard" gutter={false}>
     <h1 class="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{title}</h1>
     {ogImage && <FeaturedImage src={ogImage} alt={imageAlt} class="mt-8" priority />}
