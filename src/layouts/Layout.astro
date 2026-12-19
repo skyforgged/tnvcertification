@@ -8,10 +8,10 @@ import { buildSeo, type LayoutProps } from "../lib/seo";
 import { uiLang } from "../lib/navigation";
 import { pageJsonLdGraph, serializeJsonLd } from "../lib/structured-data";
 
-export type Props = LayoutProps;
-const { structuredData = [], footerDescription } = Astro.props;
+export type Props = LayoutProps & { structuredData?: unknown[]; jsonLd?: Record<string, unknown> };
+const { structuredData = [], footerDescription, jsonLd: suppliedJsonLd } = Astro.props;
 const seo = buildSeo(Astro.props);
-const jsonLd = serializeJsonLd(pageJsonLdGraph(structuredData));
+const jsonLd = serializeJsonLd(suppliedJsonLd ?? pageJsonLdGraph(structuredData));
 const ui = uiLang(seo.lang);
 ---
 <!doctype html>

@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-12-15T00:00:06Z"
+updatedDate: "2026-12-16T12:00:16Z"
 slug: building-and-scaling-iso-15189-laboratories
 lang: en
 translationKey: article.building-and-scaling-iso-15189-laboratories

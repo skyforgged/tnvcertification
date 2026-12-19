@@ -4,7 +4,7 @@ title: "Pelatihan Auditor Internal IATF 16949"
 intro: "Pelatihan Auditor Internal IATF 16949 adalah program pembelajaran praktis untuk merencanakan, melaksanakan, mendokumentasikan, dan menindaklanjuti audit internal sistem manajemen mutu otomotif organisasi berdasarkan persyaratan yang berlaku."
 metaDescription: "Bangun kompetensi audit internal IATF 16949 melalui pemahaman kriteria, sampling berbasis proses, bukti objektif, temuan, pelaporan, dan tindak lanjut."
 pubDate: "2026-11-23T00:00:24Z"
-updatedDate: "2026-12-18T23:01:05Z"
+updatedDate: "2026-12-17T12:01:05Z"
 draft: false
 featuredImage: { src: "/images/training/iatf-16949.webp", alt: "Pelatihan Auditor Internal IATF 16949 adalah program pembelajaran profesional untuk audit internal sistem manajemen mutu otomotif." }
 slug: "pelatihan-auditor-internal-iatf-16949"

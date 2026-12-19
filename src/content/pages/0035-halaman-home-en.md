@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-12-17T23:10:07Z"
+updatedDate: "2026-12-16T12:01:12Z"
 id: 35
 title: "TNV Certification"
 intro: "TNV Certification is a third-party certification body (Transparent Neutral Veritas) providing management system audits and certification, personnel competence programs, and product conformity services to international standards."

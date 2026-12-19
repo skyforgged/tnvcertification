@@ -11,12 +11,16 @@ import {
   type ListingBlock,
 } from "../../../data/pages";
 import { pageAlternates } from "../../../lib/page-alternates";
+import { createPageGraph } from "../../../lib/structured-data";
+import { siteSettings } from "../../../site";
 
 const entry = await getPageEntry("schedules", "en");
 const hero = getPageHero(entry);
 const listings = getPageBlocks(entry).filter((block): block is ListingBlock => block.type === "listing");
 const fallbackImage = { src: entry.data.featuredImage.src, alt: entry.data.featuredImage.alt };
 const { items, pageCount } = await getScheduleArchivePage("en", 1);
+const canonical = new URL("/en/schedules/", siteSettings.url).href;
+const jsonLd = createPageGraph({ url: canonical, title: hero?.title ?? entry.data.title, description: hero?.description ?? entry.data.intro, pageType: "CollectionPage" });
 ---
 
 <ScheduleArchiveLayout
@@ -28,6 +32,7 @@ const { items, pageCount } = await getScheduleArchivePage("en", 1);
   image={hero?.image ?? fallbackImage.src}
   imageAlt={hero?.imageAlt ?? fallbackImage.alt}
   eyebrow={hero?.eyebrow}
+  jsonLd={jsonLd}
 >
   {listings.map((block) => (
     <ListingSection block={block} hasItems={items.length > 0}>

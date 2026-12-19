@@ -11,6 +11,10 @@ import {
   type ListingBlock,
 } from "../../../../data/pages";
 import { schedulePageAlternates } from "../../../../lib/page-alternates";
+import { createPageGraph } from "../../../../lib/structured-data";
+import { siteSettings } from "../../../../site";
+import { schedulePath } from "../../../../lib/schedule-routing";
+import { trainingPath } from "../../../../lib/training-routing";
 
 export async function getStaticPaths() {
   const { pageCount } = await getScheduleArchivePage("en", 1);
@@ -27,6 +31,17 @@ const fallbackImage = { src: entry.data.featuredImage.src, alt: entry.data.featu
 const { page } = Astro.props;
 const { items, pageCount } = await getScheduleArchivePage("en", page);
 const title = `${hero?.title ?? entry.data.title} — Page ${page}`;
+const canonical = new URL(`/en/schedules/page/${page}/`, siteSettings.url).href;
+const jsonLd = createPageGraph({ url: canonical, title, description: hero?.description ?? entry.data.intro, pageType: "CollectionPage" });
+const definedTermSetId = `${canonical}#schedule-defined-terms`;
+const heroTerms = hero ? [{ title: hero.title, description: hero.description ?? entry.data.intro }, ...(hero.slides ?? [])] : [];
+(jsonLd["@graph"] as Record<string, unknown>[]).push({ "@type": "DefinedTermSet", "@id": definedTermSetId, name: entry.data.title, hasDefinedTerm: heroTerms.map((term, index) => ({ "@type": "DefinedTerm", "@id": `${canonical}#defined-term-${index + 1}`, name: term.title, description: term.description, inDefinedTermSet: { "@id": definedTermSetId } })) });
+const eventNodes = items.map(({ schedule, training }) => {
+  const eventUrl = new URL(schedulePath(schedule.data, "en"), siteSettings.url).href;
+  return { eventUrl, node: { "@type": "Event", "@id": `${eventUrl}#event`, name: `${training.data.title} — ${schedule.data.startDate ?? "Schedule"}`, description: `Schedule for ${training.data.title} on ${schedule.data.startDate ?? "the scheduled date"}.`, url: eventUrl, ...(schedule.data.startDate ? { startDate: schedule.data.startDate } : {}), ...(schedule.data.endDate ? { endDate: schedule.data.endDate } : {}), eventStatus: "https://schema.org/EventScheduled", organizer: { "@id": `${new URL("/", siteSettings.url).href}#organization` }, about: { "@id": `${new URL(trainingPath(training.data), siteSettings.url).href}#course` } } };
+});
+(jsonLd["@graph"] as Record<string, unknown>[]).push({ "@type": "ItemList", "@id": `${canonical}#schedule-list`, name: `Training schedule — page ${page}`, numberOfItems: eventNodes.length, itemListElement: eventNodes.map(({ eventUrl }, index) => ({ "@type": "ListItem", position: index + 1, item: { "@id": `${eventUrl}#event` } })) });
+(jsonLd["@graph"] as Record<string, unknown>[]).push(...eventNodes.map(({ node }) => node));
 ---
 
 <ScheduleArchiveLayout
@@ -38,6 +53,7 @@ const title = `${hero?.title ?? entry.data.title} — Page ${page}`;
   image={hero?.image ?? fallbackImage.src}
   imageAlt={hero?.imageAlt ?? fallbackImage.alt}
   eyebrow={hero?.eyebrow}
+  jsonLd={jsonLd}
 >
   {listings.map((block) => (
     <ListingSection block={block} hasItems={items.length > 0}>

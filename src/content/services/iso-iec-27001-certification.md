@@ -3,7 +3,7 @@ title: "ISO/IEC 27001 Information Security Management System Certification"
 intro: "ISO/IEC 27001 Information Security Management System Certification is an independent assessment of the management system an organization uses to manage information security risks against ISO/IEC 27001:2022."
 metaDescription: "Learn about ISO/IEC 27001:2022, ISMS scope, risk assessment, Statement of Applicability, Annex A controls, audit stages, and certificate maintenance."
 pubDate: "2026-11-23T00:00:03Z"
-updatedDate: "2026-11-30T00:00:23Z"
+updatedDate: "2026-12-17T12:00:24Z"
 draft: false
 id: 12
 featuredImage:

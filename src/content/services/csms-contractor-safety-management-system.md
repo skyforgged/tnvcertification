@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-11-20T00:00:01Z"
+updatedDate: "2026-12-17T12:00:11Z"
 title: "Penilaian Contractor Safety Management System (CSMS)"
 intro: "Penilaian Contractor Safety Management System (CSMS) adalah rencana layanan peninjauan kesiapan kontraktor dalam memenuhi persyaratan keselamatan dan kesehatan kerja yang ditetapkan pemberi kerja atau pemilik proyek."
 metaDescription: "Informasi penilaian Contractor Safety Management System (CSMS) untuk kontraktor, area peninjauan, dan hubungannya dengan ISO 45001."

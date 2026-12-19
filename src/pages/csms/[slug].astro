@@ -10,6 +10,8 @@ import {
   getPageHero,
 } from "../../data/pages";
 import { siteCrumb } from "../../data/breadcrumbs";
+import { siteSettings } from "../../site";
+import { createPageGraph } from "../../lib/structured-data";
 
 export async function getStaticPaths() {
   const entries = await getCsmsTopicEntries();
@@ -25,6 +27,8 @@ const canonical = `/csms/${slug}/`;
 const hero = getPageHero(entry);
 const blocks = getPageBlocks(entry).filter((block) => block.type !== "hero");
 const fallbackImage = { src: entry.data.featuredImage.src, alt: entry.data.featuredImage.alt };
+const canonicalUrl = new URL(canonical, siteSettings.url).href;
+const jsonLd = createPageGraph({ url: canonicalUrl, title: entry.data.title, description: entry.data.intro, pageType: "WebPage" });
 ---
 
 <WidePageLayout
@@ -33,6 +37,7 @@ const fallbackImage = { src: entry.data.featuredImage.src, alt: entry.data.featu
   canonical={canonical}
   lang={entry.data.lang}
   ogImage={fallbackImage.src}
+  jsonLd={jsonLd}
 >
   <Fragment slot="fullBleed">
     <div class="mx-auto w-full max-w-[var(--container-landing)] px-[var(--page-gutter)] pt-8 sm:pt-10 lg:pt-12">

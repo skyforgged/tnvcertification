@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-12-15T00:00:04Z"
+updatedDate: "2026-12-16T12:00:14Z"
 id: 15
 title: Automotive Quality Management System
 intro: Automotive Quality Management System is a quality management framework

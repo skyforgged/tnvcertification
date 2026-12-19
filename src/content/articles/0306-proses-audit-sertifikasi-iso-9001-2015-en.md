@@ -4,7 +4,7 @@ title: "ISO 9001:2026 Certification Audit Process"
 intro: "ISO 9001:2026 Certification Audit Process is an evidence-based assessment of a quality management system to determine its conformity with standard requirements in the submitted scope."
 metaDescription: "Learn the purpose of stage 1 and stage 2 audits, evidence collection, nonconformity handling, and the ISO 9001:2026 certification decision process."
 pubDate: "2026-11-10T00:00:15Z"
-updatedDate: "2026-11-21T00:00:04Z"
+updatedDate: "2026-12-16T12:00:27Z"
 draft: false
 categoryIds:
   - "quality-management"

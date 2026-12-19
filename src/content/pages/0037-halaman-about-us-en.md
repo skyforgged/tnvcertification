@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-12-15T14:24:46Z"
+updatedDate: "2026-12-16T12:01:14Z"
 id: 37
 title: "About Inti Prima Sertifikasi"
 intro: "About Inti Prima Sertifikasi is the English overview of an organization focused on certification information, training, and conformity assessment. Clear process information, accurate descriptions, and responsible communication guide how the organization presents its work."

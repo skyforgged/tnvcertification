@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-11-10T00:00:15Z"
+updatedDate: "2026-12-16T12:00:26Z"
 id: 305
 title: "Assessing Conformity with Global Standards"
 intro: "Assessing Conformity with Global Standards is the process of mapping requirements, testing evidence, and confirming that field practice matches the applicable standard."

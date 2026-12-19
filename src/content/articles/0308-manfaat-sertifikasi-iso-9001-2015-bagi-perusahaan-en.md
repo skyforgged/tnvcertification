@@ -4,7 +4,7 @@ title: "Benefits of ISO 9001:2026 Certification for Companies"
 intro: "Benefits of ISO 9001:2026 Certification for Companies is the value an organisation gains when a quality management system is applied consistently, evaluated, and improved."
 metaDescription: "Understand the benefits of ISO 9001:2026 for process consistency, customer experience, risk control, and organisational performance."
 pubDate: "2026-11-10T00:00:17Z"
-updatedDate: "2026-11-21T00:00:05Z"
+updatedDate: "2026-12-16T12:00:29Z"
 draft: false
 categoryIds:
   - "quality-management"

@@ -1,6 +1,6 @@
 ---
 pubDate: "2026-12-15T00:30:30Z"
-updatedDate: "2026-12-15T00:30:31Z"
+updatedDate: "2026-12-16T12:00:52Z"
 title: "Privacy Information Management"
 slug: "privacy-information-management"
 description: "A grouping for privacy information management and data protection topics, with ISO/IEC 27701 as a research reference."

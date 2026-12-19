@@ -3,7 +3,7 @@ title: "Contractor Safety Management System (CSMS) Readiness Assessment"
 intro: "Contractor Safety Management System (CSMS) Readiness Assessment is a planned review of a contractor's readiness to meet occupational health and safety requirements established by an employer or project owner."
 metaDescription: "Learn about the planned CSMS readiness assessment, its review areas, assessment stages, and the relationship between contractor safety requirements and ISO 45001."
 pubDate: "2026-11-30T00:00:12Z"
-updatedDate: "2026-11-30T00:00:13Z"
+updatedDate: "2026-12-17T12:00:10Z"
 draft: false
 id: 90
 featuredImage:

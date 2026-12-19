@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-12-17T23:10:05Z"
+updatedDate: "2026-12-16T12:01:01Z"
 id: 24
 title: "Jadwal Pelatihan ISO"
 intro: "Jadwal Pelatihan ISO adalah agenda atau daftar waktu pelaksanaan program edukasi dan sertifikasi kompetensi terkait standar internasional ISO—baik untuk awareness, implementasi, audit internal, maupun lead auditor—yang disusun oleh lembaga pelatihan dan sertifikasi."

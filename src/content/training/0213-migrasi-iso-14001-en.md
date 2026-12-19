@@ -4,7 +4,7 @@ title: "ISO 14001 Migration Internal Auditor Training"
 intro: "ISO 14001 Migration Internal Auditor Training is an internal auditor program covering audit scope, examination stages, and certification administration for the migration of the ISO 14001 environmental management system."
 metaDescription: "Internal auditor for the migration of the ISO 14001 environmental management system: audit scope, examination stages, and certification administration."
 pubDate: "2026-11-23T00:00:21Z"
-updatedDate: "2026-12-18T23:04:02Z"
+updatedDate: "2026-12-17T12:01:02Z"
 draft: false
 featuredImage:
   src: "/images/training/en-iso-14001-migration.webp"

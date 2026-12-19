@@ -5,21 +5,43 @@ import ServiceBentoCatalog from "../../../components/ServiceBentoCatalog.astro";
 import Section from "../../../components/Section.astro";
 import { getPublishedServices, serviceIndexPath, servicePath } from "../../../data/services";
 import { siteSettings } from "../../../site";
-import { serviceIndexJsonLd } from "../../../lib/structured-data";
 import { pageAlternates } from "../../../lib/page-alternates";
+import { createPageGraph } from "../../../lib/structured-data";
 const services = await getPublishedServices("en");
 const heroTitle = "ISO Certification";
 const heroDescription = "PT. Inti Prima Sertifikasi provides ISO certification through a structured, independent process aligned with the organization’s scope.";
-const structuredData = serviceIndexJsonLd(
-  services.map((service) => ({
-    name: service.data.title,
-    description: service.data.intro,
-    path: servicePath(service.data),
+const canonical = new URL(serviceIndexPath("en"), siteSettings.url).href;
+const jsonLd = createPageGraph({ url: canonical, title: heroTitle, description: heroDescription, pageType: "CollectionPage" });
+const serviceNodes = services.map((service) => {
+  const serviceUrl = new URL(servicePath(service.data), siteSettings.url).href;
+  return {
+    serviceUrl,
+    node: {
+      "@type": "Service",
+      "@id": `${serviceUrl}#service`,
+      name: service.data.title,
+      description: service.data.intro,
+      url: serviceUrl,
+      ...(service.data.category ? { category: service.data.category } : {}),
+      provider: { "@id": `${new URL("/", siteSettings.url).href}#organization` },
+    },
+  };
+});
+(jsonLd["@graph"] as Record<string, unknown>[]).push({
+  "@type": "ItemList",
+  "@id": `${canonical}#service-list`,
+  name: "Certification services",
+  numberOfItems: serviceNodes.length,
+  itemListOrder: "https://schema.org/ItemListOrderAscending",
+  itemListElement: serviceNodes.map(({ serviceUrl }, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: { "@id": `${serviceUrl}#service` },
   })),
-  { name: heroTitle, description: heroDescription, lang: "en" },
-);
+});
+(jsonLd["@graph"] as Record<string, unknown>[]).push(...serviceNodes.map(({ node }) => node));
 ---
-<WidePageLayout title={`ISO Certification | ${siteSettings.title}`} description="PT. Inti Prima Sertifikasi provides ISO certification through a structured, independent process aligned with the organization’s scope." canonical={serviceIndexPath("en")} lang="en" ogImage="/images/iso-certification-02.webp" alternates={pageAlternates("services")} structuredData={structuredData}>
+<WidePageLayout title={`ISO Certification | ${siteSettings.title}`} description={heroDescription} canonical={serviceIndexPath("en")} lang="en" ogImage="/images/iso-certification-02.webp" alternates={pageAlternates("services")} jsonLd={jsonLd}>
   <div slot="fullBleed" class="w-full">
     <MainMenuHero
       eyebrow="Professional services"

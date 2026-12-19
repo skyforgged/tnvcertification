@@ -3,7 +3,7 @@ title: "Sertifikasi Sistem Manajemen Informasi Privasi ISO/IEC 27701"
 intro: "Sertifikasi Sistem Manajemen Informasi Privasi ISO/IEC 27701 adalah penilaian independen terhadap sistem manajemen informasi privasi organisasi berdasarkan persyaratan ISO/IEC 27701:2025 untuk mengelola pemrosesan informasi pribadi secara bertanggung jawab."
 metaDescription: "Pelajari sertifikasi ISO/IEC 27701:2025, PIMS, peran pengendali dan pemroses PII, penilaian risiko privasi, pengendalian, audit, dan pemeliharaan sertifikat."
 pubDate: "2026-11-30T00:00:34Z"
-updatedDate: "2026-11-30T00:00:42Z"
+updatedDate: "2026-12-17T12:00:45Z"
 draft: false
 id: 26
 featuredImage:

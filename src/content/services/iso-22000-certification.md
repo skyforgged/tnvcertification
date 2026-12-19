@@ -3,7 +3,7 @@ title: "ISO 22000 Food Safety Management System Certification"
 intro: "ISO 22000 Food Safety Management System Certification is an assessment of an organization's food safety management system against ISO 22000:2018 and applicable amendments, with a focus on controlling hazards throughout the defined scope."
 metaDescription: "ISO 22000:2018 certification guide covering HACCP, prerequisite programmes, hazard analysis, OPRPs and CCPs, traceability, emergency preparedness, audits, and the difference from FSSC 22000."
 pubDate: "2026-11-30T00:00:16Z"
-updatedDate: "2026-11-30T00:00:17Z"
+updatedDate: "2026-12-17T12:00:17Z"
 draft: false
 id: 15
 featuredImage:

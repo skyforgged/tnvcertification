@@ -3,7 +3,7 @@ title: "Layanan Sertifikasi SA8000:2026 untuk Pekerjaan Layak"
 intro: "Layanan Sertifikasi SA8000:2026 untuk Pekerjaan Layak adalah layanan informasi dan fasilitasi administratif bagi organisasi yang ingin memperoleh sertifikasi tanggung jawab sosial melalui lembaga penilaian kesesuaian yang diakreditasi SAAS."
 metaDescription: "Pahami SA8000:2026, prinsip pekerjaan layak, hak pekerja, sistem manajemen, bukti penerapan, transisi SA8000:2014, dan jalur sertifikasi melalui CAB terakreditasi SAAS."
 pubDate: "2026-11-30T00:00:25Z"
-updatedDate: "2026-11-30T00:00:29Z"
+updatedDate: "2026-12-17T12:00:30Z"
 draft: false
 id: 36
 featuredImage:

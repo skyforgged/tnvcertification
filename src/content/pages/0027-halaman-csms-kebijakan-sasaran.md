@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-11-24T00:00:02Z"
+updatedDate: "2026-12-16T12:01:04Z"
 id: 27
 title: "Kebijakan dan Sasaran Strategis CSMS"
 intro: "Kebijakan dan Sasaran Strategis CSMS adalah arah tertulis organisasi kontraktor yang mengaitkan komitmen keselamatan dan kesehatan kerja dengan kegiatan operasional yang terukur."

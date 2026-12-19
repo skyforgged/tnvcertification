@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-11-10T00:00:17Z"
+updatedDate: "2026-12-16T12:00:28Z"
 id: 307
 title: "Nonconformity Quality Management"
 intro: "Nonconformity Quality Management is the process of controlling quality deviations, addressing root causes, and preventing recurrence."

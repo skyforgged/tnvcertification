@@ -3,7 +3,7 @@ title: "SMK3 Implementation Assessment under Government Regulation No. 50 of 201
 intro: "SMK3 Implementation Assessment under Government Regulation No. 50 of 2012 is an evaluation of a company's occupational safety and health management system against the applicable Indonesian government regulation and assessment criteria."
 metaDescription: "Guide to SMK3 assessment under Indonesian Government Regulation 50/2012 and Ministerial Regulation 26/2014: employer duties, five implementation stages, 12 audit elements, 64/122/166 criteria, and external audit arrangements."
 pubDate: "2026-11-30T00:00:36Z"
-updatedDate: "2026-11-30T00:00:44Z"
+updatedDate: "2026-12-17T12:00:47Z"
 draft: false
 id: 17
 featuredImage:

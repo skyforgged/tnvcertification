@@ -3,7 +3,7 @@ title: "Sertifikasi Sistem Manajemen Kecerdasan Artifisial ISO/IEC 42001"
 intro: "Sertifikasi Sistem Manajemen Kecerdasan Artifisial ISO/IEC 42001 adalah penilaian independen terhadap sistem manajemen kecerdasan artifisial (Artificial Intelligence Management System/AIMS) organisasi berdasarkan persyaratan ISO/IEC 42001:2023."
 metaDescription: "Pelajari sertifikasi ISO/IEC 42001:2023 untuk tata kelola AI, penilaian risiko dan dampak, pengendalian siklus hidup, audit AIMS, serta peningkatan berkelanjutan."
 pubDate: "2026-11-30T00:00:35Z"
-updatedDate: "2026-11-30T00:00:43Z"
+updatedDate: "2026-12-17T12:00:46Z"
 draft: false
 id: 28
 featuredImage:

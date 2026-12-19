@@ -1,6 +1,6 @@
 ---
 pubDate: "2026-12-15T00:30:17Z"
-updatedDate: "2026-12-15T00:30:18Z"
+updatedDate: "2026-12-16T12:00:39Z"
 title: "Manajemen Energi"
 slug: "energy-management"
 description: "Kelompok topik pengelolaan dan peningkatan kinerja energi organisasi, dengan ISO 50001 sebagai referensi perencanaan."

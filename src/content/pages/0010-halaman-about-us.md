@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-12-15T14:24:45Z"
+updatedDate: "2026-12-16T12:00:56Z"
 id: 10
 title: "Tentang Inti Prima Sertifikasi"
 intro: "Tentang Inti Prima Sertifikasi adalah halaman yang memperkenalkan fokus organisasi dalam informasi sertifikasi, pelatihan, dan penilaian kepatuhan. Kami menempatkan kejelasan proses, ketepatan informasi, dan tanggung jawab sebagai landasan dalam membangun kepercayaan."

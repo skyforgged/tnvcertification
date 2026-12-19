@@ -10,18 +10,27 @@ Build and maintain the PT. Inti Prima Sertifikasi website as a polished, content
 - Report what changed, validation performed, and any validation that could not be run. Never claim tests/builds succeeded without actually running them.
 - Before merge, release validation, push, or merged-branch deletion work, read `docs/agent-operational-memory.md`.
 
+### Main-first branch policy
+
+- All feature implementation, content editing, fixes, validation, and commits must be performed on the local `main` branch.
+- Do not develop or edit files while checked out to a feature branch in the fork.
+- Local branches may be created only as a backup snapshot of `main` or as a temporary branch prepared for a pull request to upstream.
+- When upstream is not writable, finish and validate the work on local `main` first. Then create or push a branch from that validated `main` commit to the fork and open the pull request against upstream `main`.
+- Never treat a fork feature branch as the working source of truth. Local `main` remains the canonical working branch.
+
 ### Fork-to-upstream pull request workflow (only when upstream is not writable)
 
 - `origin` is the fork (`skyforgged/tnvcertification`); `upstream` is `tnvcertification/tnvcertification`. Verify repository permissions and remotes before deciding whether this workflow applies.
 - If upstream is writable, follow the upstream `main` workflow instead: update `main`, validate, and push directly to upstream. Do not open a fork PR for that work.
-- Before starting fork work, fetch both remotes and branch from the latest upstream base:
+- Before preparing a pull-request branch, fetch both remotes and verify that local `main` is based on the latest appropriate upstream commit. Do not switch development work to the PR branch:
   ```bash
   git fetch upstream origin
-  git switch -c feat/<short-name> upstream/main
+  git switch main
+  git branch backup/<short-name> main
   ```
-- Commit the changes on that feature branch, then push the branch to the fork:
+- After implementation and validation on `main`, push a PR branch pointing at the validated `main` commit:
   ```bash
-  git push -u origin feat/<short-name>
+  git push origin main:feat/<short-name>
   ```
 - Open the PR in the upstream repository with the fork branch as the head:
   - repository: `tnvcertification/tnvcertification`

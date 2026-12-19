@@ -1,6 +1,6 @@
 ---
 pubDate: "2026-12-15T00:30:25Z"
-updatedDate: "2026-12-15T00:30:26Z"
+updatedDate: "2026-12-16T12:00:47Z"
 title: "Keamanan Informasi dan Layanan TI"
 slug: "information-security-and-it"
 description: "Kelompok topik keamanan informasi dan manajemen layanan TI, dengan ISO/IEC 27001 dan ISO/IEC 20000-1 sebagai referensi perencanaan."

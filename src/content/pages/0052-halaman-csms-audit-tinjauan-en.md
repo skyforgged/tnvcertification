@@ -4,7 +4,7 @@ title: "CSMS Audit and Review"
 intro: "CSMS Audit and Review is the periodic examination of contractor safety management to evaluate conformity, effectiveness, and the need for improvement."
 metaDescription: "Learn about internal audits, management reviews, and corrective action as part of evaluating contractor safety management."
 pubDate: "2026-11-30T00:00:08Z"
-updatedDate: "2026-11-30T00:00:09Z"
+updatedDate: "2026-12-17T12:00:06Z"
 draft: false
 featuredImage:
   src: "/images/illustrations/csms-audit-tinjauan-en.webp"

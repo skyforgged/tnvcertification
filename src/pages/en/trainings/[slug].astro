@@ -9,8 +9,9 @@ import { sortSchedulesByStartDate } from "../../../lib/schedule-display";
 import { englishLabels } from "../../../lib/english-labels";
 import { trainingAlternates, trainingPath } from "../../../lib/training-routing";
 import { siteSettings } from "../../../site";
-import { getPublishedServices, servicePath } from "../../../data/services";
-import { trainingPageJsonLd } from "../../../lib/structured-data";
+import { schedulePath } from "../../../lib/schedule-routing";
+import { resolveTrainingVenue } from "../../../data/training-venues";
+import { createCourseGraph } from "../../../lib/structured-data";
 
 export async function getStaticPaths() {
   const trainings = await getCollection(
@@ -30,40 +31,14 @@ const { hero, blocks } = getTrainingView({
 });
 const footerDescription = siteSettings.footer.trainingDescription(training.data.title, "en");
 const schedules = sortSchedulesByStartDate(
-  await getCollection("trainingSchedules", ({ data }) =>
-    data.trainingSlug === training.data.slug &&
-    Boolean(data.startDate) &&
-    data.registrationStatus !== "cancelled",
+  await getCollection(
+    "trainingSchedules",
+    ({ data }) =>
+      data.trainingSlug === training.data.slug &&
+      Boolean(data.startDate) &&
+      data.registrationStatus !== "cancelled",
   ),
 );
-const publishedServices = await getPublishedServices("en");
-const idServices = await getCollection(
-  "services",
-  ({ data }) => data.lang === "id",
-);
-const idServicesBySlug = new Map(idServices.map((item) => [item.data.slug, item]));
-const enServicesByTranslationKey = new Map(publishedServices.map((item) => [item.data.translationKey, item]));
-const relatedServiceSlugs = [...new Set([
-  ...(training.data.relatedServiceSlugs ?? []),
-  ...schedules.map(({ data }) => data.serviceSlug).filter((slug): slug is string => Boolean(slug)),
-])];
-const relatedServices = relatedServiceSlugs.flatMap((slug) => {
-  const idService = idServicesBySlug.get(slug);
-  const service = idService ? enServicesByTranslationKey.get(idService.data.translationKey) : undefined;
-  if (!service) return [];
-  return [{ name: service.data.title, description: service.data.intro, path: servicePath(service.data) }];
-});
-const structuredData = trainingPageJsonLd({
-  name: training.data.title,
-  description: training.data.intro,
-  metaDescription: training.data.metaDescription,
-  path: trainingPath(training.data),
-  image: training.data.featuredImage.src,
-  lang: "en",
-  blocks,
-  relatedServices,
-  schedules: schedules.map(({ data }) => data),
-});
 const detail = englishLabels.trainingDetail;
 const status = englishLabels.schedule;
 const labels = {
@@ -83,17 +58,49 @@ const labels = {
   showPast: detail.showPast,
   summaryActive: detail.activeSummary,
   summaryAll: detail.allSummary,
-  available: "Schedule published",
   emptyMonth: detail.noMonth,
   note: detail.scheduleMayChange,
   past: detail.past,
   ongoing: detail.ongoing,
   monthPickerLabel: detail.selectMonth,
   monthButtonLabel: detail.monthCount,
+  available: "Schedule published",
 };
 const todayKey = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit",
 }).format(new Date());
+const canonical = new URL(trainingPath(training.data), siteSettings.url).href;
+const trainingBlocks = training.data.blocks ?? [];
+const howToBlock = trainingBlocks.find((block) => block.type === "howto");
+const faqItems = trainingBlocks.filter((block) => block.type === "faq").flatMap((block) => block.items ?? []);
+const jsonLd = createCourseGraph({
+  url: canonical,
+  title: training.data.title,
+  description: training.data.intro,
+  course: {
+    name: training.data.title,
+    description: training.data.intro,
+    url: canonical,
+    image: training.data.featuredImage.src,
+    instances: schedules.map(({ data }) => ({
+      startDate: data.startDate!,
+      endDate: data.endDate ?? data.startDate!,
+      mode: data.locationType === "online" ? "online" : data.locationType === "hybrid" ? "blended" : "offline",
+      venue: data.locationType === "online" ? undefined : (() => { const venue = resolveTrainingVenue(data.venueId); return { name: venue.name, address: venue.address.street }; })(),
+    })),
+    faqs: faqItems,
+  },
+  howTo: howToBlock ? { name: howToBlock.title ?? training.data.title, description: training.data.intro, steps: howToBlock.steps.map((step) => ({ name: step.title, text: step.description })) } : undefined,
+  scheduleItems: schedules.map(({ data }) => ({
+    name: `${training.data.title} — ${data.startDate}`,
+    description: `Schedule for ${training.data.title} on ${data.startDate}.`,
+    url: new URL(schedulePath(data, "en"), siteSettings.url).href,
+    startDate: data.startDate!,
+    endDate: data.endDate ?? data.startDate!,
+    image: `/images/schedules/${data.slug}.webp`,
+    venue: data.locationType === "online" ? { name: "Online", address: "Online" } : (() => { const venue = resolveTrainingVenue(data.venueId); return { name: venue.name, address: venue.address.street }; })(),
+  })),
+});
 ---
 <TrainingLayout
   title={`${training.data.title} | Trainings | ${siteSettings.title}`}
@@ -106,7 +113,7 @@ const todayKey = new Intl.DateTimeFormat("en-CA", {
   footerDescription={footerDescription}
   hero={hero}
   blocks={blocks}
-  structuredData={structuredData}
+  jsonLd={jsonLd}
 >
   <div class="w-full">
     <Section spacing="spacious" aria-labelledby="training-schedule">

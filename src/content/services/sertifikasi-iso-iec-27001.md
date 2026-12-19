@@ -3,7 +3,7 @@ title: "Sertifikasi Sistem Manajemen Keamanan Informasi ISO/IEC 27001"
 intro: "Sertifikasi Sistem Manajemen Keamanan Informasi ISO/IEC 27001 adalah penilaian independen terhadap sistem manajemen yang digunakan organisasi untuk mengelola risiko keamanan informasi berdasarkan persyaratan ISO/IEC 27001:2022."
 metaDescription: "Pelajari ISO/IEC 27001:2022, ruang lingkup ISMS, penilaian risiko, Statement of Applicability, kontrol Annex A, tahapan audit, dan pemeliharaan sertifikat."
 pubDate: "2026-11-23T00:00:07Z"
-updatedDate: "2026-11-30T00:00:41Z"
+updatedDate: "2026-12-17T12:00:44Z"
 draft: false
 id: 7
 featuredImage:

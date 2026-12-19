@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-11-24T00:00:08Z"
+updatedDate: "2026-12-16T12:01:10Z"
 id: 33
 title: "Pencapaian Kinerja K3LL dalam CSMS"
 intro: "Pencapaian Kinerja K3LL dalam CSMS adalah gambaran hasil pengelolaan keselamatan kontraktor yang dinyatakan melalui data, tren, dan tindak lanjut perbaikan yang dapat ditelusuri."

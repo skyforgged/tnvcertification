@@ -3,7 +3,7 @@ title: "Penilaian Penerapan Sistem Manajemen K3 (SMK3) berdasarkan PP 50 Tahun 2
 intro: "Penilaian Penerapan Sistem Manajemen K3 (SMK3) berdasarkan PP 50 Tahun 2012 adalah evaluasi penerapan sistem manajemen keselamatan dan kesehatan kerja perusahaan terhadap ketentuan peraturan pemerintah dan kriteria audit yang berlaku."
 metaDescription: "Panduan penilaian SMK3 berdasarkan PP 50/2012 dan Permenaker 26/2014: kewajiban perusahaan, lima tahapan penerapan, 12 elemen, 64/122/166 kriteria audit, serta mekanisme penilaian."
 pubDate: "2026-11-30T00:00:26Z"
-updatedDate: "2026-11-30T00:00:30Z"
+updatedDate: "2026-12-17T12:00:31Z"
 draft: false
 id: 16
 featuredImage:

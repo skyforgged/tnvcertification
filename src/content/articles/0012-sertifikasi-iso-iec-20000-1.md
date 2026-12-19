@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-12-15T00:00:01Z"
+updatedDate: "2026-12-16T12:00:11Z"
 id: 12
 title: Sertifikasi ISO/IEC 20000-1
 intro: Sertifikasi ISO/IEC 20000-1 adalah penilaian kesesuaian independen

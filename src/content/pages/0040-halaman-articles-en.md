@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-12-15T10:40:58Z"
+updatedDate: "2026-12-16T12:01:17Z"
 id: 40
 title: "ISO Certification Articles"
 intro: "ISO Certification Articles is an archive of insights, guides, and discussions about management-system standards, auditing, quality, and organisational compliance."

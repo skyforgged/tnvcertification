@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-12-17T23:10:04Z"
+updatedDate: "2026-12-16T12:01:00Z"
 id: 23
 title: "Pelatihan ISO"
 intro: "Pelatihan ISO adalah program edukasi atau pembekalan yang mengajarkan konsep, persyaratan, cara penerapan, dan evaluasi standar dari Organisasi Internasional untuk Standardisasi (ISO) kepada individu maupun tim perusahaan."

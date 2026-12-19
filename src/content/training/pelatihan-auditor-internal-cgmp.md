@@ -4,7 +4,7 @@ title: "Pelatihan Auditor Internal cGMP"
 intro: "Pelatihan Auditor Internal cGMP adalah program yang membekali peserta dengan pemahaman prinsip current Good Manufacturing Practice, kemampuan menilai pengendalian proses produksi, serta keterampilan merencanakan, melaksanakan, dan melaporkan audit internal berbasis bukti."
 metaDescription: "Pelatihan Auditor Internal cGMP membahas prinsip GMP, area audit produksi, dokumentasi, integritas data, teknik pemeriksaan, temuan, dan tindak lanjut."
 pubDate: "2026-11-23T00:00:22Z"
-updatedDate: "2026-11-29T00:00:06Z"
+updatedDate: "2026-12-17T12:01:03Z"
 draft: false
 featuredImage:
   src: "/images/training/cgmp.webp"
