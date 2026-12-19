@@ -27,6 +27,24 @@ const heroTerms = hero ? [{ title: hero.title, description: hero.description ?? 
     inDefinedTermSet: { "@id": definedTermSetId },
   })),
 });
+const elementBlock = blocks.find((block) => block.type === "link-grid" && block.id === "sembilan-elemen");
+if (elementBlock) {
+  const elementSetId = `${canonical}#csms-elements`;
+  (jsonLd["@graph"] as Record<string, unknown>[]).push({
+    "@type": "DefinedTermSet",
+    "@id": elementSetId,
+    name: elementBlock.title,
+    description: elementBlock.description,
+    hasDefinedTerm: elementBlock.items.map((item, index) => ({
+      "@type": "DefinedTerm",
+      "@id": `${canonical}#csms-element-${index + 1}`,
+      name: item.title,
+      description: item.description,
+      url: new URL(item.href, siteSettings.url).href,
+      inDefinedTermSet: { "@id": elementSetId },
+    })),
+  });
+}
 ---
 
 <WidePageLayout
