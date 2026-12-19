@@ -18,7 +18,7 @@ import {
   type ListingBlock,
 } from "../../data/pages";
 import { pageAlternates } from "../../lib/page-alternates";
-import { createPageGraph } from "../../lib/structured-data";
+import { createPageGraph, ORGANIZATION_ID } from "../../lib/structured-data";
 import { articlePath } from "../../lib/article-routing";
 import { siteSettings } from "../../site";
 
@@ -64,8 +64,8 @@ const heroTerms = hero ? [{ title: hero.title, description: hero.description ?? 
     mainEntityOfPage: { "@id": articleUrl },
     datePublished: article.pubDate.toISOString(),
     dateModified: (article.updatedDate ?? article.pubDate).toISOString(),
-    author: { "@type": "Person", name: siteSettings.title },
-    publisher: { "@id": `${new URL("/", siteSettings.url).href}#organization` },
+    author: { "@id": ORGANIZATION_ID },
+    publisher: { "@id": ORGANIZATION_ID },
     image: new URL(article.featuredImage.src, siteSettings.url).href,
     inLanguage: "en-US",
   };
