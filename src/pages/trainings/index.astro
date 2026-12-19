@@ -40,9 +40,11 @@ const upcomingItems: UpcomingScheduleItem[] = selectUpcomingSchedules(
   const training = trainingBySlug.get(schedule.data.trainingSlug);
   if (!training) return [];
 
-  const locationType = schedule.data.locationType ?? "offline";
-  const methodLabel = { offline: "Tatap muka", online: "Online", hybrid: "Hybrid" }[locationType];
-  const place = shouldShowTrainingVenue(locationType) ? trainingVenueLabel(schedule.data.venueId) : "";
+  const locationType = schedule.data.locationType;
+  const methodLabel = locationType
+    ? { offline: "Tatap muka", online: "Online", hybrid: "Hybrid" }[locationType]
+    : "Detail pelaksanaan menyusul";
+  const place = locationType && shouldShowTrainingVenue(locationType) ? trainingVenueLabel(schedule.data.venueId) : "";
   const registrationStatus = schedule.data.registrationStatus;
   const statusLabel = registrationStatus
     ? {
@@ -51,7 +53,7 @@ const upcomingItems: UpcomingScheduleItem[] = selectUpcomingSchedules(
         full: "Kuota penuh",
         cancelled: "Pendaftaran dibatalkan",
       }[registrationStatus]
-    : "Informasi pendaftaran menyusul";
+    : "Jadwal tersedia";
 
   return [{
     key: schedule.data.slug,

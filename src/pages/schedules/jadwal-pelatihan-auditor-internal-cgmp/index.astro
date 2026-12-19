@@ -1,0 +1,129 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../../layouts/Layout.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import ButtonLink from "../../../components/ButtonLink.astro";
+import Container from "../../../components/Container.astro";
+import PageHero from "../../../components/page/PageHero.astro";
+import PageBlockRenderer from "../../../components/page/PageBlockRenderer.astro";
+import { getPageBlocks, getPageEntry, getPageHero } from "../../../data/pages";
+import { siteCrumb } from "../../../data/breadcrumbs";
+import { scheduleDateLabel } from "../../../lib/schedule-display";
+import { siteSettings } from "../../../site";
+
+const trainingId = 100;
+const trainings = await getCollection("training", ({ data }) => data.draft !== true && data.lang === "id");
+const training = trainings.find(({ data }) => data.id === trainingId);
+if (!training) throw new Error(`Published training not found: ${trainingId}`);
+
+const entry = await getPageEntry("schedules/jadwal-pelatihan-auditor-internal-cgmp");
+const hero = getPageHero(entry);
+if (!hero) throw new Error("Schedule page hero is required.");
+const blocks = getPageBlocks(entry).filter((block) => block.type !== "hero");
+
+const allSchedules = (await getCollection(
+  "trainingSchedules",
+  ({ data }) => data.trainingSlug === training.data.slug && Boolean(data.startDate) && data.registrationStatus !== "cancelled",
+)).sort((a, b) => a.data.startDate!.localeCompare(b.data.startDate!));
+
+const years = [...new Set(allSchedules.map((item) => item.data.startDate!.slice(0, 4)))].sort();
+const yearSummaries = years.map((year) => {
+  const sessions = allSchedules.filter((item) => item.data.startDate?.startsWith(`${year}-`));
+  return {
+    year,
+    count: sessions.length,
+    href: `/schedules/jadwal-pelatihan-auditor-internal-cgmp/${year}/`,
+    datePreview: sessions
+      .map((item) => scheduleDateLabel(item.data.startDate, item.data.endDate, { locale: "id-ID" }))
+      .join(" · "),
+  };
+});
+
+const canonicalPath = "/schedules/jadwal-pelatihan-auditor-internal-cgmp/";
+const trainingHref = `/trainings/${training.data.slug}/`;
+const fallbackImage = { src: entry.data.featuredImage.src, alt: entry.data.featuredImage.alt };
+const footerDescription = siteSettings.footer.trainingDescription(training.data.title, "id");
+---
+
+<Layout
+  title={`${entry.data.title} | ${siteSettings.title}`}
+  description={entry.data.metaDescription}
+  lang="id"
+  canonical={canonicalPath}
+  ogImage={fallbackImage.src}
+  footerDescription={footerDescription}
+>
+  <Fragment slot="fullBleed">
+    <div class="mx-auto w-full max-w-[var(--content-wide)] px-[var(--page-gutter)] pt-6 pb-4 sm:pt-8">
+      <Breadcrumbs
+        items={[siteCrumb("/", "id"), siteCrumb("/schedules/", "id"), { label: training.data.title }]}
+        lang="id"
+      />
+    </div>
+    <PageHero block={hero} fallbackImage={fallbackImage} lang="id" isSchedules />
+  </Fragment>
+
+  <Container as="article" variant="wide" gutter={false}>
+    <section
+      class="mb-10 border-y border-border bg-surface-muted/70 px-5 py-7 sm:mb-14 sm:px-8 sm:py-8"
+      aria-labelledby="pilih-tahun"
+    >
+      <div class="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-deepblue">
+            <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-brand-red"></span>
+            Kalender pelaksanaan
+          </p>
+          <h2 id="pilih-tahun" class="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+            Pilih tahun jadwal
+          </h2>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
+            Pilih tahun pelaksanaan untuk meninjau tanggal sesi empat hari, ID event, dan panduan pemilihan batch.
+          </p>
+        </div>
+        <a
+          href={trainingHref}
+          class="inline-flex min-h-11 shrink-0 items-center text-sm font-semibold text-brand-deepblue underline underline-offset-4 hover:text-brand-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+        >
+          Pelajari materi &amp; silabus program <span class="ml-1.5" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      {yearSummaries.length > 0 ? (
+        <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {yearSummaries.map((summary) => (
+            <li class="flex flex-col justify-between rounded-[var(--radius-panel)] border border-border bg-surface p-6">
+              <div>
+                <div class="flex items-center justify-between gap-3">
+                  <span class="font-mono text-xs font-bold uppercase tracking-wider text-brand-deepblue">
+                    {summary.year}
+                  </span>
+                  <span class="rounded bg-surface-inset px-2.5 py-1 text-xs font-semibold text-ink-muted">
+                    {summary.count} sesi · 4 hari
+                  </span>
+                </div>
+                <h3 class="mt-3 text-xl font-semibold tracking-tight text-ink">
+                  Jadwal {summary.year}
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+                  {summary.datePreview}
+                </p>
+              </div>
+              <div class="mt-5">
+                <ButtonLink href={summary.href} class="w-full justify-center">
+                  Lihat jadwal {summary.year} <span class="ml-2" aria-hidden="true">→</span>
+                </ButtonLink>
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="mt-6 text-sm leading-relaxed text-ink-muted">
+          Belum ada tahun jadwal yang dipublikasikan untuk program ini.
+        </p>
+      )}
+    </section>
+
+    <PageBlockRenderer blocks={blocks} fallbackImage={fallbackImage} lang="id" />
+  </Container>
+</Layout>

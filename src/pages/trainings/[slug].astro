@@ -31,12 +31,10 @@ const { hero, blocks } = getTrainingView({
 const lang = training.data.lang;
 const footerDescription = siteSettings.footer.trainingDescription(training.data.title, lang);
 const schedules = sortSchedulesByStartDate(
-  await getCollection(
-    "trainingSchedules",
-    ({ data }) =>
-      data.trainingSlug === training.data.slug &&
-      Boolean(data.startDate) &&
-      data.registrationStatus !== "cancelled",
+  await getCollection("trainingSchedules", ({ data }) =>
+    data.trainingSlug === training.data.slug &&
+    Boolean(data.startDate) &&
+    data.registrationStatus !== "cancelled",
   ),
 );
 const isEnglish = training.data.lang === "en";
@@ -52,6 +50,7 @@ const labels = isEnglish
       showPast: "Show past sessions",
       summaryActive: "Showing {count} upcoming sessions.",
       summaryAll: "Showing {count} sessions.",
+      available: "Schedule published",
       emptyMonth: "No sessions for the selected month.",
       note: "Schedules may change. Confirm the details before registering.",
       past: "Already passed",
@@ -69,6 +68,7 @@ const labels = isEnglish
       showPast: "Tampilkan jadwal yang sudah lewat",
       summaryActive: "Menampilkan {count} jadwal aktif dan mendatang.",
       summaryAll: "Menampilkan {count} jadwal.",
+      available: "Jadwal tersedia",
       emptyMonth: "Tidak ada jadwal untuk bulan yang dipilih.",
       note: "Jadwal dapat berubah. Konfirmasikan kembali informasi pelaksanaan sebelum mendaftar.",
       past: "Sudah terlewati",

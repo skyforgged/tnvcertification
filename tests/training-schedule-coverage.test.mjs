@@ -8,17 +8,21 @@ const scheduleRoot = new URL("../src/content/training-schedules/2027/", import.m
 const relativeFiles = globSync("**/*.md", { cwd: scheduleRoot }).sort();
 const entries = relativeFiles.map((file) => {
   const raw = readFileSync(new URL(file, scheduleRoot), "utf8");
-  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
+  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
   return { file, raw, data: match ? parseYaml(match[1]) : {} };
 });
 
 const trainingSlugs = globSync("*.md", {
   cwd: new URL("../src/content/training/", import.meta.url),
-}).filter((file) => !file.endsWith("-en.md")).filter((file) => {
-  const raw = readFileSync(new URL(`../src/content/training/${file}`, import.meta.url), "utf8");
-  const data = parseYaml(raw.split("---")[1] ?? "");
-  return data.programType !== "lead-auditor";
-});
+})
+  .filter((file) => !file.endsWith("-en.md"))
+  .map((file) => {
+    const raw = readFileSync(new URL(`../src/content/training/${file}`, import.meta.url), "utf8");
+    const data = parseYaml(raw.split("---")[1] ?? "");
+    return data.draft !== true && typeof data.slug === "string" ? data.slug : null;
+  })
+  .filter(Boolean);
+
 const serviceSlugs = globSync("*.md", {
   cwd: new URL("../src/content/services/", import.meta.url),
 }).map((file) => {
@@ -29,43 +33,33 @@ const serviceSlugs = globSync("*.md", {
   return raw.match(/^slug:\s*"([^"]+)"/m)?.[1];
 }).filter(Boolean);
 
-const dates = [
-  "2027-01-13", "2027-01-27",
-  "2027-02-10", "2027-02-24",
-  "2027-03-10", "2027-03-24",
-  "2027-04-14", "2027-04-28",
-  "2027-05-12", "2027-05-26",
-  "2027-06-09", "2027-06-23",
-  "2027-07-14", "2027-07-28",
-  "2027-08-11", "2027-08-25",
-  "2027-09-08", "2027-09-22",
-  "2027-10-13", "2027-10-27",
-  "2027-11-10", "2027-11-24",
-  "2027-12-08", "2027-12-22",
-];
-
-test("2027 schedule archive has exactly 336 date-only entries", () => {
-  assert.equal(entries.length, 336);
+test("2027 schedule archive has exactly 48 dated entries", () => {
+  assert.equal(entries.length, 48);
 });
 
-test("each of the 14 canonical Indonesian training slugs has 24 files in its own directory", () => {
-  for (const file of trainingSlugs) {
-    const slug = file.replace(/\.md$/, "");
-    const count = entries.filter((entry) => entry.file.startsWith(`${slug}/`)).length;
-    assert.equal(count, 24, `${slug}: expected 24 schedule files, found ${count}`);
+test("every published Indonesian training has at least one 2027 schedule entry", () => {
+  const counts = new Map();
+  for (const { data } of entries) {
+    counts.set(data.trainingSlug, (counts.get(data.trainingSlug) ?? 0) + 1);
   }
-  const directories = new Set(entries.map((entry) => entry.file.split("/")[0]));
-  assert.deepEqual([...directories].sort(), trainingSlugs.map((file) => file.replace(/\.md$/, "")).sort());
+  for (const slug of trainingSlugs) {
+    const count = counts.get(slug) ?? 0;
+    assert.ok(count >= 1, `${slug}: expected at least 1 schedule entry, found ${count}`);
+  }
+  assert.equal(counts.size, trainingSlugs.length);
 });
 
-test("every schedule uses a listed 2nd/4th Wednesday with a same-day range", () => {
+test("every schedule uses a valid 2027 four-day range in Asia/Jakarta", () => {
   for (const { file, data } of entries) {
-    assert.ok(dates.includes(data.startDate), `${file}: unexpected startDate ${data.startDate}`);
-    assert.equal(data.endDate, data.startDate, `${file}: endDate must equal startDate`);
+    assert.match(String(data.startDate), /^2027-\d{2}-\d{2}$/, `${file}: unexpected startDate ${data.startDate}`);
+    assert.match(String(data.endDate), /^2027-\d{2}-\d{2}$/, `${file}: unexpected endDate ${data.endDate}`);
+    const days = Math.round((new Date(`${data.endDate}T00:00:00Z`) - new Date(`${data.startDate}T00:00:00Z`)) / 86400000) + 1;
+    assert.equal(days, 4, `${file}: expected 4-day range, got ${days} day(s)`);
+    assert.equal(data.timezone, "Asia/Jakarta", `${file}: expected Asia/Jakarta timezone`);
     assert.equal(
       data.slug,
-      `jadwal-${data.trainingSlug}-${data.startDate}`,
-      `${file}: slug must encode training and date`,
+      `jadwal-${data.trainingSlug}-2027-${data.startDate}`,
+      `${file}: slug must encode training, year, and start date`,
     );
   }
 });
@@ -77,7 +71,7 @@ test("schedule slugs are unique", () => {
 
 test("every schedule references a published training", () => {
   for (const { file, data } of entries) {
-    assert.ok(trainingSlugs.includes(`${data.trainingSlug}.md`), `${file}: unknown trainingSlug ${data.trainingSlug}`);
+    assert.ok(trainingSlugs.includes(data.trainingSlug), `${file}: unknown trainingSlug ${data.trainingSlug}`);
   }
 });
 

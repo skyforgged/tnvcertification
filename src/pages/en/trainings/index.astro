@@ -42,13 +42,15 @@ const upcomingItems: UpcomingScheduleItem[] = selectUpcomingSchedules(
   const training = trainingBySlug.get(schedule.data.trainingSlug);
   if (!training) return [];
 
-  const locationType = schedule.data.locationType ?? "offline";
-  const methodLabel = {
-    offline: englishLabels.schedule.onSite,
-    online: englishLabels.schedule.online,
-    hybrid: englishLabels.schedule.hybrid,
-  }[locationType];
-  const place = shouldShowTrainingVenue(locationType) ? trainingVenueLabel(schedule.data.venueId) : "";
+  const locationType = schedule.data.locationType;
+  const methodLabel = locationType
+    ? {
+        offline: englishLabels.schedule.onSite,
+        online: englishLabels.schedule.online,
+        hybrid: englishLabels.schedule.hybrid,
+      }[locationType]
+    : "Delivery details to follow";
+  const place = locationType && shouldShowTrainingVenue(locationType) ? trainingVenueLabel(schedule.data.venueId) : "";
   const registrationStatus = schedule.data.registrationStatus;
   const statusLabel = registrationStatus
     ? {
@@ -57,7 +59,7 @@ const upcomingItems: UpcomingScheduleItem[] = selectUpcomingSchedules(
         full: englishLabels.trainingIndex.quotaFull,
         cancelled: englishLabels.trainingIndex.registrationCancelled,
       }[registrationStatus]
-    : englishLabels.trainingIndex.informationPending;
+    : "Schedule published";
 
   return [{
     key: schedule.data.slug,

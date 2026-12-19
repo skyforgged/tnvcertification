@@ -103,7 +103,7 @@ test("built English schedules page is real, localized, and links to English trai
   assert.match(html, /<link rel="canonical" href="[^"]*\/en\/schedules\/"/);
   assert.match(html, /rel="alternate" hreflang="id"/);
   assert.match(html, /rel="alternate" hreflang="en"/);
-  assert.match(html, /Registration open|Registration closed|Quota full|Registration information pending/);
+  assert.match(html, /Registration open|Registration closed|Quota full|Schedule published|Registration information pending/);
   assert.match(html, /href="\/en\/trainings\//);
   assert.doesNotMatch(html, /href="\/trainings\//);
   assert.doesNotMatch(html, /Pendaftaran dibuka|Pendaftaran ditutup|Kuota terpenuhi|Tatap muka/);

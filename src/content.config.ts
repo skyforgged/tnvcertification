@@ -282,11 +282,6 @@ const serviceSchema = baseEntrySchema.extend({
   }).optional(),
 });
 
-// --- Certifications ---
-const certificationSchema = baseEntrySchema.extend({
-  categoryIds: z.array(z.string()).optional(),
-});
-
 // --- Training (program/course page) ---
 const trainingHeroSchema = z.object({
   headline: z.string().min(1, "hero headline is required"),
@@ -337,6 +332,10 @@ const calendarDateSchema = z
   }, "date must be a valid calendar date");
 
 const trainingScheduleSchema = z.object({
+  id: z.number().int().positive().optional(),
+  ulid: z.string().min(1).optional(),
+  trainingId: z.number().int().positive().optional(),
+  year: z.number().int().positive().optional(),
   trainingSlug: z.string().min(1, "trainingSlug is required"),
   serviceSlug: z.string().optional(),
   startDate: calendarDateSchema.optional(),
@@ -354,6 +353,7 @@ const trainingScheduleSchema = z.object({
   currency: z.string().length(3).optional(),
   quota: z.number().int().positive().optional(),
   registrationUrl: z.string().url().optional(),
+  schedulePagePath: z.string().startsWith("/").optional(),
   notes: z.string().optional(),
   slug: z.string().min(1),
   pubDate: z.coerce.date(),
@@ -508,7 +508,6 @@ export const collections = {
   categories: collection("categories", categorySchema, {
     generateId: ({ data }) => categoryEntryId(data),
   }),
-  certifications: collection("certifications", certificationSchema),
   training: collection("training", trainingSchema, {
     generateId: ({ data }) => numericEntryId(data),
   }),

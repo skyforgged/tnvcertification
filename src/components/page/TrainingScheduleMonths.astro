@@ -1,6 +1,6 @@
 ---
-import type { CollectionEntry } from "astro:content";
 import ButtonLink from "../ButtonLink.astro";
+import type { CollectionEntry } from "astro:content";
 import { shouldShowTrainingVenue, trainingVenueLabel } from "../../data/training-venues.ts";
 import {
   monthKeyFromStartDate,
@@ -12,7 +12,7 @@ export interface ScheduleMonthLabels {
   showPast: string; summaryActive: string; summaryAll: string; emptyMonth: string; note: string;
   past: string; ongoing: string; open: string; closed: string; full: string; pending: string;
   online: string; hybrid: string; offline: string; register: string;
-  monthPickerLabel: string; monthButtonLabel: string;
+  monthPickerLabel: string; monthButtonLabel: string; available: string;
 }
 interface Props {
   schedules: CollectionEntry<"trainingSchedules">[];
@@ -44,7 +44,7 @@ const registrationLabels: Record<string, string> = { open: labels.open, closed: 
 const statusLabel = (data: CollectionEntry<"trainingSchedules">["data"]): string => {
   if (data.endDate && data.endDate < todayKey) return labels.past;
   if (data.startDate && data.startDate <= todayKey) return labels.ongoing;
-  return registrationLabels[data.registrationStatus ?? ""] ?? labels.pending;
+  return registrationLabels[data.registrationStatus ?? ""] ?? labels.available;
 };
 const locationLabel = (type?: string): string =>
   ({ online: labels.online, hybrid: labels.hybrid, offline: labels.offline }[type ?? "offline"] ?? labels.offline);
@@ -122,8 +122,8 @@ const summaryTemplate = labels.summaryActive.replace("{count}", String(activeCou
                   </p>
                 </div>
                 <div class="training-schedule-details min-w-0">
-                  <p class="training-schedule-location text-sm text-ink-muted">{locationLabel(data.locationType)}</p>
-                  {shouldShowTrainingVenue(data.locationType) && (
+                  {data.locationType && <p class="training-schedule-location text-sm text-ink-muted">{locationLabel(data.locationType)}</p>}
+                  {data.locationType && shouldShowTrainingVenue(data.locationType) && (
                     <p class="training-schedule-venue mt-1 text-sm text-ink-muted">{trainingVenueLabel(data.venueId)}</p>
                   )}
                   <p data-status-label class="training-schedule-status mt-2 text-sm font-medium text-ink">{status}</p>

@@ -21,11 +21,6 @@ export const collectionRegistry = {
     dir: "src/content/categories",
     editorial: false,
   },
-  certifications: {
-    name: "certifications",
-    dir: "src/content/certifications",
-    editorial: true,
-  },
   training: {
     name: "training",
     dir: "src/content/training",

@@ -28,12 +28,10 @@ const { hero, blocks } = getTrainingView({
 });
 const footerDescription = siteSettings.footer.trainingDescription(training.data.title, "en");
 const schedules = sortSchedulesByStartDate(
-  await getCollection(
-    "trainingSchedules",
-    ({ data }) =>
-      data.trainingSlug === training.data.slug &&
-      Boolean(data.startDate) &&
-      data.registrationStatus !== "cancelled",
+  await getCollection("trainingSchedules", ({ data }) =>
+    data.trainingSlug === training.data.slug &&
+    Boolean(data.startDate) &&
+    data.registrationStatus !== "cancelled",
   ),
 );
 const detail = englishLabels.trainingDetail;
@@ -55,6 +53,7 @@ const labels = {
   showPast: detail.showPast,
   summaryActive: detail.activeSummary,
   summaryAll: detail.allSummary,
+  available: "Schedule published",
   emptyMonth: detail.noMonth,
   note: detail.scheduleMayChange,
   past: detail.past,
