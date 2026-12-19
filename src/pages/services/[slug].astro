@@ -3,10 +3,10 @@ import ServiceLayout from "../../layouts/ServiceLayout.astro";
 import ArticleCard from "../../components/ArticleCard.astro";
 import { getPublishedArticles, getRelatedArticles } from "../../data/articles";
 import { getPublishedServices, serviceAlternates, servicePath } from "../../data/services";
-import type { HeroBlock, PageBlock } from "../../data/pages";
+import type { HeroBlock } from "../../data/pages";
 import { siteCrumb } from "../../data/breadcrumbs";
+import { servicePageJsonLd } from "../../lib/structured-data";
 import { siteSettings } from "../../site";
-import { createServiceGraph } from "../../lib/structured-data";
 
 export async function getStaticPaths() {
   const services = await getPublishedServices("id");
@@ -34,29 +34,18 @@ const allBlocks = service.data.blocks ?? [];
 const hero = allBlocks.find((block): block is HeroBlock => block.type === "hero");
 if (!hero) throw new Error(`Service "${serviceId}" is missing a hero block.`);
 const blocks = allBlocks.filter((block) => block.type !== "hero");
-const footerDescription = siteSettings.footer.serviceDescription(service.data.title, lang);
-const canonical = new URL(servicePath(service.data), siteSettings.url).href;
-const howToBlock = blocks.find((block) => block.type === "howto");
-const processBlock = blocks.find((block): block is Extract<PageBlock, { type: "content-section" }> => block.type === "content-section" && block.id === "iso22301-proses-sertifikasi");
-const faqItems = blocks.filter((block) => block.type === "faq").flatMap((block) => block.items ?? []);
-const jsonLd = createServiceGraph({
-  url: canonical,
-  title: service.data.title,
+const structuredData = servicePageJsonLd({
+  name: service.data.title,
   description: service.data.intro,
-  breadcrumbs: [
-    { name: "Beranda", item: new URL("/", siteSettings.url).href },
-    { name: "Layanan", item: new URL("/services/", siteSettings.url).href },
-    { name: service.data.title, item: canonical },
-  ],
-  service: {
-    name: service.data.title,
-    description: service.data.intro,
-    url: canonical,
-  },
+  metaDescription: service.data.metaDescription,
+  path: servicePath(service.data),
+  image: service.data.featuredImage.src,
+  serviceType: service.data.serviceType,
+  category: service.data.category,
+  lang,
+  blocks,
 });
-if (howToBlock) (jsonLd["@graph"] as Record<string, unknown>[]).push({ "@type": "HowTo", "@id": `${canonical}#howto`, name: howToBlock.title ?? service.data.title, description: service.data.intro, step: howToBlock.steps.map((step, index) => ({ "@type": "HowToStep", position: index + 1, name: step.title, text: step.description })) });
-if (processBlock?.items?.length) (jsonLd["@graph"] as Record<string, unknown>[]).push({ "@type": "HowTo", "@id": `${canonical}#howto`, name: processBlock.title ?? service.data.title, description: processBlock.description ?? service.data.intro, step: processBlock.items.map((item, index) => ({ "@type": "HowToStep", position: index + 1, name: item.title, text: item.description })) });
-if (faqItems.length) (jsonLd["@graph"] as Record<string, unknown>[]).push({ "@type": "FAQPage", "@id": `${canonical}#faq`, mainEntity: faqItems.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) });
+const footerDescription = siteSettings.footer.serviceDescription(service.data.title, lang);
 ---
 
 <ServiceLayout
@@ -73,7 +62,7 @@ if (faqItems.length) (jsonLd["@graph"] as Record<string, unknown>[]).push({ "@ty
   blocks={blocks}
   currentServiceId={serviceId}
   otherServices={otherServices}
-  jsonLd={jsonLd}
+  structuredData={structuredData}
 >
   {relatedArticles.length > 0 && service.data.relatedArticles && (
     <section class="mt-16" aria-labelledby="artikel-terkait">
