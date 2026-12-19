@@ -43,6 +43,11 @@ const registrationStatus = registrationLabelMap[data.registrationStatus ?? ""] ?
 const canonical = new URL(schedulePath(data, "en"), siteSettings.url).href;
 const trainingUrl = new URL(trainingPath(training.data), siteSettings.url).href;
 const venue = shouldShowTrainingVenue(data.locationType) ? resolveTrainingVenue(data.venueId) : undefined;
+const trainingBlocks = training.data.blocks ?? [];
+const howToBlock = trainingBlocks.find((block) => block.type === "howto");
+const faqItems = trainingBlocks
+  .filter((block) => block.type === "faq")
+  .flatMap((block) => block.items ?? []);
 const jsonLd = createPageGraph({
   url: canonical,
   title,
@@ -66,8 +71,16 @@ const jsonLd = createPageGraph({
     organizer: { "@id": `${new URL("/", siteSettings.url).href}#organization` },
     about: { "@id": `${trainingUrl}#course` },
   },
+  howTo: howToBlock
+    ? {
+        name: howToBlock.title ?? title,
+        description,
+        steps: howToBlock.steps.map((step) => ({ name: step.title, text: step.description })),
+      }
+    : undefined,
 });
 (jsonLd["@graph"] as Record<string, unknown>[]).push({ "@type": "Course", "@id": `${trainingUrl}#course`, name: training.data.title, description: training.data.intro, url: trainingUrl, provider: { "@id": `${new URL("/", siteSettings.url).href}#organization` }, inLanguage: "en-US" });
+if (faqItems.length) (jsonLd["@graph"] as Record<string, unknown>[]).push({ "@type": "FAQPage", "@id": `${canonical}#faq`, mainEntity: faqItems.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) });
 ---
 <ScheduleLayout
   title={`${title} | ${siteSettings.title}`}

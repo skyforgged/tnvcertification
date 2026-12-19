@@ -6,6 +6,7 @@ import { getPublishedServices, serviceAlternates, servicePath } from "../../data
 import type { HeroBlock } from "../../data/pages";
 import { siteCrumb } from "../../data/breadcrumbs";
 import { siteSettings } from "../../site";
+import { createServiceGraph } from "../../lib/structured-data";
 
 export async function getStaticPaths() {
   const services = await getPublishedServices("id");
@@ -34,6 +35,26 @@ const hero = allBlocks.find((block): block is HeroBlock => block.type === "hero"
 if (!hero) throw new Error(`Service "${serviceId}" is missing a hero block.`);
 const blocks = allBlocks.filter((block) => block.type !== "hero");
 const footerDescription = siteSettings.footer.serviceDescription(service.data.title, lang);
+const canonical = new URL(servicePath(service.data), siteSettings.url).href;
+const howToBlock = blocks.find((block) => block.type === "howto");
+const faqItems = blocks.filter((block) => block.type === "faq").flatMap((block) => block.items ?? []);
+const jsonLd = createServiceGraph({
+  url: canonical,
+  title: service.data.title,
+  description: service.data.intro,
+  breadcrumbs: [
+    { name: "Beranda", item: new URL("/", siteSettings.url).href },
+    { name: "Layanan", item: new URL("/services/", siteSettings.url).href },
+    { name: service.data.title, item: canonical },
+  ],
+  service: {
+    name: service.data.title,
+    description: service.data.intro,
+    url: canonical,
+  },
+});
+if (howToBlock) (jsonLd["@graph"] as Record<string, unknown>[]).push({ "@type": "HowTo", "@id": `${canonical}#howto`, name: howToBlock.title ?? service.data.title, description: service.data.intro, step: howToBlock.steps.map((step, index) => ({ "@type": "HowToStep", position: index + 1, name: step.title, text: step.description })) });
+if (faqItems.length) (jsonLd["@graph"] as Record<string, unknown>[]).push({ "@type": "FAQPage", "@id": `${canonical}#faq`, mainEntity: faqItems.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) });
 ---
 
 <ServiceLayout
@@ -50,6 +71,7 @@ const footerDescription = siteSettings.footer.serviceDescription(service.data.ti
   blocks={blocks}
   currentServiceId={serviceId}
   otherServices={otherServices}
+  jsonLd={jsonLd}
 >
   {relatedArticles.length > 0 && service.data.relatedArticles && (
     <section class="mt-16" aria-labelledby="artikel-terkait">

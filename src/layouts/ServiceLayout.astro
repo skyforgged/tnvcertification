@@ -22,6 +22,7 @@ interface Props {
   blocks: PageBlock[];
   currentServiceId: number;
   otherServices: Array<{ id: number; title: string; href: string; category?: string }>;
+  jsonLd?: Record<string, unknown>;
 }
 
 const {
@@ -38,12 +39,13 @@ const {
   blocks,
   currentServiceId,
   otherServices,
+  jsonLd,
 } = Astro.props;
 const fallbackImage = { src: ogImage ?? "", alt: imageAlt };
 const contactHref = `https://wa.me/${organization.contact.whatsapp.replace(/[^0-9]/g, "")}`;
 ---
 
-<Layout title={title} description={description} lang={lang} canonical={canonical} ogImage={ogImage} footerDescription={footerDescription} alternates={alternates}>
+<Layout title={title} description={description} lang={lang} canonical={canonical} ogImage={ogImage} footerDescription={footerDescription} alternates={alternates} jsonLd={jsonLd}>
   <Container as="article" variant="wide" gutter={false}>
     <Breadcrumbs items={breadcrumbs} lang={lang === "en" ? "en" : "id"} />
     {hero && <PageHero block={{ ...hero, image: fallbackImage.src, imageAlt }} fallbackImage={fallbackImage} />}
