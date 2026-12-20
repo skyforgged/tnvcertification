@@ -16,9 +16,8 @@ import { shouldShowTrainingVenue, trainingVenueLabel } from "../../data/training
 import { scheduleDateLabel, selectUpcomingSchedules } from "../../lib/schedule-display";
 import { pageAlternates } from "../../lib/page-alternates";
 import { siteSettings } from "../../site";
-import { createPageGraph } from "../../lib/structured-data";
+import { pageJsonLdGraph, trainingIndexPageJsonLd } from "../../lib/structured-data";
 import { trainingPath } from "../../lib/training-routing";
-import { schedulePath } from "../../lib/schedule-routing";
 
 const entry = await getPageEntry("trainings");
 const hero = getPageHero(entry);
@@ -68,78 +67,23 @@ const upcomingItems: UpcomingScheduleItem[] = selectedUpcomingSchedules.flatMap(
     statusLabel,
   }];
 });
-const canonical = new URL("/trainings/", siteSettings.url).href;
-const jsonLd = createPageGraph({ url: canonical, title: entry.data.title, description: entry.data.metaDescription, pageType: "CollectionPage" });
-const definedTermSetId = `${canonical}#training-defined-terms`;
 const heroTerms = hero ? [{ title: hero.title, description: hero.description ?? entry.data.intro }, ...(hero.slides ?? [])] : [];
-(jsonLd["@graph"] as Record<string, unknown>[]).push({
-  "@type": "DefinedTermSet",
-  "@id": definedTermSetId,
+const jsonLd = pageJsonLdGraph(trainingIndexPageJsonLd({
   name: entry.data.title,
-  hasDefinedTerm: heroTerms.map((term, index) => ({
-    "@type": "DefinedTerm",
-    "@id": `${canonical}#defined-term-${index + 1}`,
-    name: term.title,
-    description: term.description,
-    inDefinedTermSet: { "@id": definedTermSetId },
+  description: entry.data.intro,
+  metaDescription: entry.data.metaDescription,
+  path: "/trainings/",
+  image: hero?.image ?? fallbackImage.src,
+  lang: "id",
+  definedTerms: heroTerms,
+  definedTermsName: entry.data.title,
+  trainings: trainings.map((training) => ({
+    name: training.data.title,
+    description: training.data.intro,
+    path: trainingPath(training.data),
+    image: training.data.featuredImage.src,
   })),
-});
-const courseNodes = trainings.map((training) => {
-  const courseUrl = new URL(trainingPath(training.data), siteSettings.url).href;
-  return {
-    courseUrl,
-    node: {
-      "@type": "Course",
-      "@id": `${courseUrl}#course`,
-      name: training.data.title,
-      description: training.data.intro,
-      url: courseUrl,
-      image: new URL(training.data.featuredImage.src, siteSettings.url).href,
-      provider: { "@id": `${new URL("/", siteSettings.url).href}#organization` },
-      inLanguage: "id-ID",
-    },
-  };
-});
-(jsonLd["@graph"] as Record<string, unknown>[]).push({
-  "@type": "ItemList",
-  "@id": `${canonical}#training-list`,
-  name: "Program pelatihan",
-  numberOfItems: courseNodes.length,
-  itemListOrder: "https://schema.org/ItemListOrderAscending",
-  itemListElement: courseNodes.map(({ courseUrl }, index) => ({ "@type": "ListItem", position: index + 1, item: { "@id": `${courseUrl}#course` } })),
-});
-(jsonLd["@graph"] as Record<string, unknown>[]).push(...courseNodes.map(({ node }) => node));
-const eventNodes = selectedUpcomingSchedules.flatMap((schedule) => {
-  const training = trainingBySlug.get(schedule.data.trainingSlug);
-  if (!training || !schedule.data.startDate) return [];
-  const eventUrl = new URL(schedulePath(schedule.data, "id"), siteSettings.url).href;
-  const venue = shouldShowTrainingVenue(schedule.data.locationType ?? "offline") ? trainingVenueLabel(schedule.data.venueId) : undefined;
-  return [{
-    eventUrl,
-    node: {
-      "@type": "Event",
-      "@id": `${eventUrl}#event`,
-      name: `${training.data.title} — ${schedule.data.startDate}`,
-      description: `Jadwal ${training.data.title} pada ${schedule.data.startDate}.`,
-      url: eventUrl,
-      startDate: schedule.data.startDate,
-      ...(schedule.data.endDate ? { endDate: schedule.data.endDate } : {}),
-      eventStatus: schedule.data.registrationStatus === "cancelled" ? "https://schema.org/EventCancelled" : "https://schema.org/EventScheduled",
-      organizer: { "@id": `${new URL("/", siteSettings.url).href}#organization` },
-      about: { "@id": `${new URL(trainingPath(training.data), siteSettings.url).href}#course` },
-      ...(venue ? { location: { "@type": "Place", name: venue } } : {}),
-    },
-  }];
-});
-(jsonLd["@graph"] as Record<string, unknown>[]).push({
-  "@type": "ItemList",
-  "@id": `${canonical}#schedule-list`,
-  name: "Jadwal pelatihan terdekat",
-  numberOfItems: eventNodes.length,
-  itemListOrder: "https://schema.org/ItemListOrderDescending",
-  itemListElement: eventNodes.map(({ eventUrl }, index) => ({ "@type": "ListItem", position: index + 1, item: { "@id": `${eventUrl}#event` } })),
-});
-(jsonLd["@graph"] as Record<string, unknown>[]).push(...eventNodes.map(({ node }) => node));
+}));
 ---
 
 <WidePageLayout

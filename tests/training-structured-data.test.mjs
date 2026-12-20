@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
-import { pageJsonLdGraph, trainingPageJsonLd } from "../src/lib/structured-data.ts";
+import { pageJsonLdGraph, trainingIndexPageJsonLd, trainingPageJsonLd } from "../src/lib/structured-data.ts";
 import { siteSettings } from "../src/site.ts";
 
 const path = "/trainings/pelatihan-auditor-internal-fssc-22000/";
@@ -201,4 +202,189 @@ test("online CourseInstance omits the physical venue even when venueId is presen
   const instance = findInstance(entities, "online");
   assert.equal(instance.courseMode, "online");
   assert.equal("location" in instance, false);
+});
+
+test("trainingIndexPageJsonLd emits a single ItemList of Course nodes without Events, offers, or ratings", () => {
+  for (const config of [
+    { lang: "id", path: "/trainings/", homeName: "Beranda", trainingsName: "Pelatihan", name: "Pelatihan ISO" },
+    { lang: "en", path: "/en/trainings/", homeName: "Home", trainingsName: "Trainings", name: "ISO Training" },
+  ]) {
+    const pageUrl = new URL(config.path, siteSettings.url).toString();
+    const coursePath = config.lang === "en"
+      ? "/en/trainings/pelatihan-auditor-internal-cgmp/"
+      : "/trainings/pelatihan-auditor-internal-cgmp/";
+    const graph = pageJsonLdGraph(trainingIndexPageJsonLd({
+      name: config.name,
+      description: `${config.name} description.`,
+      metaDescription: `${config.name} meta.`,
+      path: config.path,
+      image: "/images/training-index.webp",
+      lang: config.lang,
+      definedTerms: [{ title: config.name, description: "Summary." }],
+      definedTermsName: config.name,
+      trainings: [
+        {
+          name: "cGMP Training",
+          description: "cGMP course description.",
+          path: coursePath,
+          image: "/images/training/cgmp.webp",
+        },
+      ],
+    }));
+
+    const nodes = graph["@graph"];
+    assert.ok(nodes.some((node) => node["@type"] === "Organization"));
+
+    const itemLists = nodes.filter((node) => node["@type"] === "ItemList");
+    assert.equal(itemLists.length, 1);
+    assert.equal(itemLists[0]["@id"], `${pageUrl}#training-list`);
+    assert.equal(itemLists[0].numberOfItems, 1);
+    assert.equal(nodes.some((node) => node["@type"] === "Event"), false);
+
+    const collection = nodes.find((node) => node["@type"] === "CollectionPage");
+    assert.equal(collection.inLanguage, config.lang);
+    assert.deepEqual(collection.mainEntity, { "@id": `${pageUrl}#training-list` });
+    assert.deepEqual(collection.breadcrumb, { "@id": `${pageUrl}#breadcrumb` });
+
+    const course = nodes.find((node) => node["@type"] === "Course");
+    assert.equal(course.image, new URL("/images/training/cgmp.webp", siteSettings.url).toString());
+    assert.equal("offers" in course, false);
+    assert.equal("aggregateRating" in course, false);
+
+    const breadcrumb = nodes.find((node) => node["@type"] === "BreadcrumbList");
+    assert.equal(breadcrumb.itemListElement.length, 2);
+    assert.equal(breadcrumb.itemListElement[0].name, config.homeName);
+    assert.equal(breadcrumb.itemListElement[1].name, config.trainingsName);
+  }
+});
+
+test("built training index pages emit a single Course ItemList and no Event nodes", () => {
+  for (const file of ["dist/trainings/index.html", "dist/en/trainings/index.html"]) {
+    const html = readFileSync(file, "utf8");
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    assert.ok(canonical, `${file}: missing canonical`);
+
+    const ldRaw = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+    assert.ok(ldRaw, `${file}: missing JSON-LD`);
+    const nodes = JSON.parse(ldRaw)["@graph"];
+
+    const itemLists = nodes.filter((node) => node["@type"] === "ItemList");
+    assert.equal(itemLists.length, 1, `${file}: expected exactly 1 ItemList`);
+    assert.equal(itemLists[0]["@id"], `${canonical}#training-list`, `${file}: ItemList @id`);
+    assert.equal(itemLists[0].numberOfItems, 27, `${file}: ItemList numberOfItems`);
+    assert.equal(itemLists[0].itemListElement.length, 27, `${file}: ItemList length`);
+    assert.equal(nodes.some((node) => node["@type"] === "Event"), false, `${file}: must not emit Event nodes`);
+    assert.equal(nodes.some((node) => String(node["@id"]).endsWith("#schedule-list")), false, `${file}: must not emit #schedule-list`);
+
+    const collection = nodes.find((node) => node["@type"] === "CollectionPage");
+    assert.deepEqual(collection.mainEntity, { "@id": `${canonical}#training-list` }, `${file}: CollectionPage mainEntity`);
+
+    const courses = nodes.filter((node) => node["@type"] === "Course");
+    assert.equal(courses.length, 27, `${file}: Course count`);
+    for (const course of courses) {
+      assert.ok(typeof course.image === "string" && course.image.startsWith("https://"), `${file}: Course image`);
+      const coursePath = new URL(course.url).pathname;
+      assert.ok(existsSync(`dist${coursePath}index.html`), `${file}: Course URL missing in dist: ${course.url}`);
+      assert.equal("offers" in course, false, `${file}: must not fabricate offers`);
+      assert.equal("aggregateRating" in course, false, `${file}: must not fabricate aggregateRating`);
+    }
+
+    const breadcrumb = nodes.find((node) => node["@type"] === "BreadcrumbList");
+    assert.equal(breadcrumb.itemListElement.length, 2, `${file}: BreadcrumbList length`);
+  }
+});
+
+test("trainingPageJsonLd emits DefinedTerm from title/intro and localizes EN breadcrumbs", () => {
+  const enPath = "/en/trainings/pelatihan-auditor-internal-cgmp/";
+  const enUrl = new URL(enPath, siteSettings.url).toString();
+  const enEntities = trainingPageJsonLd({
+    name: "cGMP Internal Auditor Training",
+    description: "cGMP Internal Auditor Training is a learning program.",
+    metaDescription: "Learn cGMP internal auditing.",
+    path: enPath,
+    lang: "en",
+    blocks: [],
+  });
+
+  const term = enEntities.find((node) => node["@type"] === "DefinedTerm");
+  assert.ok(term);
+  assert.equal(term["@id"], `${enUrl}#defined-term`);
+  assert.equal(term.name, "cGMP Internal Auditor Training");
+  assert.equal(term.description, "cGMP Internal Auditor Training is a learning program.");
+  assert.equal(term.url, enUrl);
+  assert.deepEqual(term.inDefinedTermSet, {
+    "@id": `${new URL("/en/trainings/", siteSettings.url).toString()}#training-defined-terms`,
+  });
+
+  const page = enEntities.find((node) => node["@type"] === "WebPage");
+  assert.equal(page.inLanguage, "en");
+  assert.deepEqual(page.mainEntity, { "@id": `${enUrl}#course` });
+  assert.deepEqual(page.about, { "@id": `${enUrl}#defined-term` });
+
+  const breadcrumb = enEntities.find((node) => node["@type"] === "BreadcrumbList");
+  assert.equal(breadcrumb.itemListElement[0].name, "Home");
+  assert.equal(breadcrumb.itemListElement[0].item, new URL("/en/", siteSettings.url).toString());
+  assert.equal(breadcrumb.itemListElement[1].name, "Trainings");
+  assert.equal(breadcrumb.itemListElement[1].item, new URL("/en/trainings/", siteSettings.url).toString());
+  assert.equal(breadcrumb.itemListElement[2].item, enUrl);
+
+  const idEntities = trainingPageJsonLd({
+    name: "Pelatihan Auditor Internal cGMP",
+    description: "Pelatihan Auditor Internal cGMP adalah program pelatihan.",
+    path: "/trainings/pelatihan-auditor-internal-cgmp/",
+    lang: "id",
+    blocks: [],
+  });
+  const idTerm = idEntities.find((node) => node["@type"] === "DefinedTerm");
+  assert.deepEqual(idTerm.inDefinedTermSet, {
+    "@id": `${new URL("/trainings/", siteSettings.url).toString()}#training-defined-terms`,
+  });
+});
+
+test("built cGMP training pages emit DefinedTerm, Course, FAQPage, HowTo, CourseInstance, and localized BreadcrumbList", () => {
+  const cases = [
+    { file: "dist/trainings/pelatihan-auditor-internal-cgmp/index.html", lang: "id", trainingsCrumb: "Pelatihan" },
+    { file: "dist/en/trainings/pelatihan-auditor-internal-cgmp/index.html", lang: "en", trainingsCrumb: "Trainings" },
+  ];
+
+  for (const { file, lang, trainingsCrumb } of cases) {
+    const html = readFileSync(file, "utf8");
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    assert.ok(canonical, `${file}: missing canonical`);
+
+    const ldRaw = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+    assert.ok(ldRaw, `${file}: missing JSON-LD`);
+    const nodes = JSON.parse(ldRaw)["@graph"];
+
+    const course = nodes.find((node) => node["@type"] === "Course");
+    assert.ok(course, `${file}: missing Course`);
+    assert.equal(course.inLanguage, lang, `${file}: Course inLanguage`);
+
+    const term = nodes.find((node) => node["@type"] === "DefinedTerm");
+    assert.ok(term, `${file}: missing DefinedTerm`);
+    assert.equal(term["@id"], `${canonical}#defined-term`, `${file}: DefinedTerm @id`);
+    assert.ok(term.name && term.description, `${file}: DefinedTerm name/description`);
+    assert.ok(term.inDefinedTermSet?.["@id"]?.endsWith("#training-defined-terms"), `${file}: DefinedTerm inDefinedTermSet`);
+
+    const page = nodes.find((node) => node["@type"] === "WebPage");
+    assert.deepEqual(page.mainEntity, { "@id": `${canonical}#course` }, `${file}: WebPage mainEntity`);
+    assert.deepEqual(page.about, { "@id": `${canonical}#defined-term` }, `${file}: WebPage about`);
+
+    assert.ok(nodes.some((node) => node["@type"] === "FAQPage"), `${file}: missing FAQPage`);
+    const howTo = nodes.find((node) => node["@type"] === "HowTo");
+    assert.ok(howTo, `${file}: missing HowTo`);
+    assert.equal(howTo.step.length, 6, `${file}: HowTo step count`);
+
+    const instances = nodes.filter((node) => node["@type"] === "CourseInstance");
+    assert.equal(instances.length, 2, `${file}: CourseInstance count`);
+    for (const instance of instances) {
+      assert.equal(instance.location?.name, "IPSI Training Center 2", `${file}: CourseInstance venue`);
+    }
+
+    assert.equal(nodes.some((node) => node["@type"] === "Event"), false, `${file}: must not emit 404 Event nodes`);
+
+    const breadcrumb = nodes.find((node) => node["@type"] === "BreadcrumbList");
+    assert.equal(breadcrumb.itemListElement.length, 3, `${file}: BreadcrumbList length`);
+    assert.equal(breadcrumb.itemListElement[1].name, trainingsCrumb, `${file}: trainings breadcrumb label`);
+  }
 });

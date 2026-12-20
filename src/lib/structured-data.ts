@@ -278,7 +278,10 @@ export interface TrainingStructuredDataInput {
 /** Connected JSON-LD graph generated from published training content and schedules. */
 export function trainingPageJsonLd(input: TrainingStructuredDataInput) {
   const url = new URL(input.path, siteSettings.url).toString();
+  const lang = input.lang === "en" ? "en" : "id";
   const courseId = `${url}#course`;
+  const termId = `${url}#defined-term`;
+  const termSetUrl = new URL(lang === "en" ? "/en/trainings/" : "/trainings/", siteSettings.url).toString();
   const breadcrumbId = `${url}#breadcrumb`;
   const entities: Array<Record<string, unknown>> = [];
   const pageParts: Array<{ "@id": string }> = [];
@@ -347,9 +350,21 @@ export function trainingPageJsonLd(input: TrainingStructuredDataInput) {
     ...(instances.length ? { hasCourseInstance: instances } : {}),
   });
 
+  entities.push({
+    "@type": "DefinedTerm",
+    "@id": termId,
+    name: input.name,
+    description: input.description,
+    url,
+    inDefinedTermSet: { "@id": `${termSetUrl}#training-defined-terms` },
+  });
+
   const { entities: blockEntities, pageParts: blockParts } = blockGraphNodes(input.blocks, url, input.name);
   entities.push(...blockEntities);
   pageParts.push(...blockParts);
+
+  const homeCrumb = siteCrumb("/", lang);
+  const trainingsCrumb = siteCrumb("/trainings/", lang);
 
   entities.push(
     {
@@ -358,8 +373,9 @@ export function trainingPageJsonLd(input: TrainingStructuredDataInput) {
       url,
       name: input.name,
       description: pageDescription,
-      inLanguage: input.lang ?? "id",
+      inLanguage: lang,
       mainEntity: { "@id": courseId },
+      about: { "@id": termId },
       breadcrumb: { "@id": breadcrumbId },
       ...(pageParts.length ? { hasPart: pageParts } : {}),
     },
@@ -367,12 +383,123 @@ export function trainingPageJsonLd(input: TrainingStructuredDataInput) {
       "@type": "BreadcrumbList",
       "@id": breadcrumbId,
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: input.lang === "en" ? "Home" : "Beranda", item: siteSettings.url },
-        { "@type": "ListItem", position: 2, name: input.lang === "en" ? "Training" : "Pelatihan", item: new URL("/trainings/", siteSettings.url).toString() },
+        { "@type": "ListItem", position: 1, name: homeCrumb.label, item: homeCrumb.href === "/" ? siteSettings.url : new URL(homeCrumb.href, siteSettings.url).toString() },
+        { "@type": "ListItem", position: 2, name: trainingsCrumb.label, item: new URL(trainingsCrumb.href, siteSettings.url).toString() },
         { "@type": "ListItem", position: 3, name: input.name, item: url },
       ],
     },
   );
+  return entities;
+}
+
+export interface TrainingIndexStructuredDataInput {
+  name: string;
+  description: string;
+  metaDescription?: string;
+  path: string;
+  image?: string;
+  lang: "id" | "en";
+  definedTerms?: Array<{ title: string; description: string }>;
+  definedTermsName?: string;
+  trainings: Array<{ name: string; description: string; path: string; image?: string }>;
+}
+
+/**
+ * CollectionPage graph for the training catalogue index (/trainings/ and
+ * /en/trainings/). Emits a single ItemList of Course nodes; dated schedule
+ * Events live on the canonical /schedules/ archive pages to avoid competing
+ * ItemList nodes on the same URL.
+ */
+export function trainingIndexPageJsonLd(input: TrainingIndexStructuredDataInput) {
+  const url = new URL(input.path, siteSettings.url).toString();
+  const pageId = `${url}#webpage`;
+  const breadcrumbId = `${url}#breadcrumb`;
+  const itemListId = `${url}#training-list`;
+  const entities: Array<Record<string, unknown>> = [];
+  const courseListItems: Array<Record<string, unknown>> = [];
+
+  for (const training of input.trainings) {
+    const courseUrl = new URL(training.path, siteSettings.url).toString();
+    const courseId = `${courseUrl}#course`;
+    entities.push({
+      "@type": "Course",
+      "@id": courseId,
+      name: training.name,
+      description: training.description,
+      url: courseUrl,
+      ...(training.image ? { image: new URL(training.image, siteSettings.url).toString() } : {}),
+      provider: { "@id": ORGANIZATION_ID },
+      inLanguage: input.lang,
+    });
+    courseListItems.push({
+      "@type": "ListItem",
+      position: courseListItems.length + 1,
+      item: { "@id": courseId },
+    });
+  }
+
+  if (courseListItems.length > 0) {
+    entities.push({
+      "@type": "ItemList",
+      "@id": itemListId,
+      name: input.name,
+      numberOfItems: courseListItems.length,
+      itemListOrder: "https://schema.org/ItemListOrderAscending",
+      itemListElement: courseListItems,
+    });
+  }
+
+  if (input.definedTerms && input.definedTerms.length > 0) {
+    const definedTermSetId = `${url}#training-defined-terms`;
+    entities.push({
+      "@type": "DefinedTermSet",
+      "@id": definedTermSetId,
+      name: input.definedTermsName ?? input.name,
+      hasDefinedTerm: input.definedTerms.map((term, index) => ({
+        "@type": "DefinedTerm",
+        "@id": `${url}#defined-term-${index + 1}`,
+        name: term.title,
+        description: term.description,
+        inDefinedTermSet: { "@id": definedTermSetId },
+      })),
+    });
+  }
+
+  const homeCrumb = siteCrumb("/", input.lang);
+  const trainingsCrumb = siteCrumb("/trainings/", input.lang);
+  const collectionPage: Record<string, unknown> = {
+    "@type": "CollectionPage",
+    "@id": pageId,
+    url,
+    name: input.name,
+    description: input.metaDescription ?? input.description,
+    inLanguage: input.lang,
+    publisher: { "@id": ORGANIZATION_ID },
+    breadcrumb: { "@id": breadcrumbId },
+    ...(input.image ? { image: new URL(input.image, siteSettings.url).toString() } : {}),
+    ...(courseListItems.length > 0 ? { mainEntity: { "@id": itemListId } } : {}),
+  };
+
+  entities.unshift(collectionPage);
+  entities.push({
+    "@type": "BreadcrumbList",
+    "@id": breadcrumbId,
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: homeCrumb.label,
+        item: new URL(homeCrumb.href, siteSettings.url).toString(),
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: trainingsCrumb.label,
+        item: new URL(trainingsCrumb.href, siteSettings.url).toString(),
+      },
+    ],
+  });
+
   return entities;
 }
 
