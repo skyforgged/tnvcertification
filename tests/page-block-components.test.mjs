@@ -26,7 +26,13 @@ for (const [name, source] of Object.entries(files)) {
 test("ContactPanel reads contact values from site.ts", () => {
   const source = files.ContactPanel;
   assert.match(source, /from "\.\.\/\.\.\/site"/);
-  for (const literal of ["tnvcertification25@gmail.com", "+62 822-2721-7776", "WTC 3"]) {
+  for (const literal of [
+    "tnvcertification25@gmail.com",
+    "+62 822-2721-7776",
+    "WTC 3",
+    "Taman Semanan",
+    "IPSI Training Center",
+  ]) {
     assert.ok(!source.includes(literal), `contact value must not be hardcoded: ${literal}`);
   }
 });

@@ -223,6 +223,8 @@ const contactBlock = z.object({
     phone: z.string().optional(),
     address: z.string().optional(),
   }).optional(),
+  showTrainingVenues: z.boolean().optional(),
+  trainingVenuesTitle: z.string().min(1).optional(),
 });
 
 const pageBlockSchema = z.discriminatedUnion("type", [

@@ -2,7 +2,7 @@
  * Canonical JSON-LD entities. Organization is defined once from site.ts and
  * referenced by @id from other entity graphs (for example service pages).
  */
-import { organization, siteSettings } from "../site.ts";
+import { organization, siteSettings, trainingVenueIds, trainingVenues } from "../site.ts";
 import { siteCrumb } from "../data/breadcrumbs.ts";
 import { resolveTrainingVenue } from "../data/training-venues.ts";
 import type { PageBlock } from "../data/pages";
@@ -1000,6 +1000,26 @@ export function scheduleArchivePageJsonLd(input: ScheduleArchiveStructuredDataIn
   return entities;
 }
 
+export function trainingVenuePlacesJsonLd(pageUrl: string): Record<string, unknown>[] {
+  const url = new URL(pageUrl, siteSettings.url).toString();
+  return trainingVenueIds.map((id) => {
+    const venue = trainingVenues[id];
+    return {
+      "@type": "Place",
+      "@id": `${url}#venue-${venue.id}`,
+      name: venue.name,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: venue.address.street,
+        addressLocality: venue.address.city,
+        addressRegion: venue.address.province,
+        postalCode: venue.address.postalCode,
+        addressCountry: venue.address.countryCode,
+      },
+    };
+  });
+}
+
 // Compatibility builders retained for pages from the JSON-LD research branch.
 // New routes should prefer the typed *PageJsonLd helpers above.
 export function createPageGraph(input: {
@@ -1008,6 +1028,7 @@ export function createPageGraph(input: {
   description: string;
   pageType?: string;
   primaryEntity?: Record<string, unknown>;
+  extraEntities?: Record<string, unknown>[];
 }): Record<string, unknown> {
   const url = new URL(input.url, siteSettings.url).toString();
   const organizationNode: Record<string, unknown> = { ...organizationJsonLd() };
@@ -1027,6 +1048,7 @@ export function createPageGraph(input: {
     },
   ];
   if (input.primaryEntity) graph.push(input.primaryEntity);
+  if (input.extraEntities?.length) graph.push(...input.extraEntities);
   return { "@context": "https://schema.org", "@graph": graph };
 }
 
