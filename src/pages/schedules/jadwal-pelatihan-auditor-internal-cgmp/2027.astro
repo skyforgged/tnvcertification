@@ -51,7 +51,12 @@ const structuredData = scheduleCollectionPageJsonLd({
   image: fallbackImage.src,
   lang: "id",
   breadcrumbs,
-  training: { name: training.data.title, path: trainingHref, image: training.data.featuredImage.src },
+  training: {
+    name: training.data.title,
+    description: training.data.intro,
+    path: trainingHref,
+    image: training.data.featuredImage.src,
+  },
   blocks: remainingBlocks,
   schedules: schedules.map(({ data }) => data),
 });
@@ -146,7 +151,7 @@ const registrationLabels: Record<string, string> = {
               ? registrationLabels[data.registrationStatus] ?? "Jadwal tersedia"
               : "Jadwal tersedia";
             return (
-              <article class="grid gap-5 py-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+              <article id={`event-${eventId}`} class="grid gap-5 py-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
                 <div>
                   <div class="flex flex-wrap items-center gap-2.5">
                     <span class="rounded bg-block-blue px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-brand-deepblue">
@@ -179,8 +184,8 @@ const registrationLabels: Record<string, string> = {
                   <ButtonLink href={whatsappForSession(dateLabel, eventId)} class="justify-center px-5 py-2.5">
                     Konfirmasi Sesi via WhatsApp <span class="ml-1.5" aria-hidden="true">↗</span>
                   </ButtonLink>
-                  <ButtonLink href="#kontak-jadwal-cgmp-2027" variant="secondary" class="justify-center px-5 py-2.5">
-                    Kontak &amp; Administrasi
+                  <ButtonLink href={trainingHref} variant="secondary" class="justify-center px-5 py-2.5">
+                    Detail Program Pelatihan
                   </ButtonLink>
                 </div>
               </article>

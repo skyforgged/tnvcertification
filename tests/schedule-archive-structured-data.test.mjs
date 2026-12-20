@@ -6,7 +6,7 @@ import { siteSettings } from "../src/site.ts";
 const cgmpYearPath = "/schedules/jadwal-pelatihan-auditor-internal-cgmp/2027/";
 const cgmpYearUrl = new URL(cgmpYearPath, siteSettings.url).toString();
 
-test("ID schedule archive page 1 emits CollectionPage, ItemList, Event, DefinedTermSet, and 2-item BreadcrumbList", () => {
+test("ID schedule archive page 1 emits top-level CollectionPage, Event, DefinedTermSet, and 2-item BreadcrumbList", () => {
   const pageUrl = new URL("/schedules/", siteSettings.url).toString();
   const graph = pageJsonLdGraph(scheduleArchivePageJsonLd({
     name: "Jadwal Pelatihan ISO",
@@ -58,18 +58,11 @@ test("ID schedule archive page 1 emits CollectionPage, ItemList, Event, DefinedT
   assert.equal(page.url, pageUrl);
   assert.equal(page.description, "Telusuri jadwal pelatihan ISO terbaru.");
   assert.equal(page.inLanguage, "id");
-  assert.deepEqual(page.mainEntity, { "@id": `${pageUrl}#itemlist` });
-  assert.deepEqual(page.breadcrumb, { "@id": `${pageUrl}#breadcrumb` });
+  assert.equal("mainEntity" in page, false);
+  assert.equal("breadcrumb" in page, false);
   assert.equal(page.image, new URL("/images/jadwal-pelatihan-iso.webp", siteSettings.url).toString());
 
-  const list = nodes.find((node) => node["@type"] === "ItemList");
-  assert.equal(list["@id"], `${pageUrl}#itemlist`);
-  assert.equal(list.numberOfItems, 2);
-  assert.equal(list.itemListOrder, "https://schema.org/ItemListOrderAscending");
-  assert.deepEqual(list.itemListElement, [
-    { "@type": "ListItem", position: 1, item: { "@id": `${cgmpYearUrl}#event-2027001` } },
-    { "@type": "ListItem", position: 2, item: { "@id": `${pageUrl}#event-2027002` } },
-  ]);
+  assert.equal(nodes.some((node) => node["@type"] === "ItemList"), false);
 
   const cgmpEvent = nodes.find((node) => node["@id"] === `${cgmpYearUrl}#event-2027001`);
   assert.equal(cgmpEvent.url, cgmpYearUrl);
@@ -77,9 +70,7 @@ test("ID schedule archive page 1 emits CollectionPage, ItemList, Event, DefinedT
   assert.equal(cgmpEvent.description, "Jadwal Pelatihan Auditor Internal cGMP pada 2027-01-04 hingga 2027-01-07.");
   assert.deepEqual(cgmpEvent.performer, { "@id": `${siteSettings.url}/#organization` });
   assert.equal(cgmpEvent.image, new URL("/images/trainings/cgmp.webp", siteSettings.url).toString());
-  assert.deepEqual(cgmpEvent.about, {
-    "@id": `${new URL("/trainings/pelatihan-auditor-internal-cgmp/", siteSettings.url).toString()}#course`,
-  });
+  assert.equal("about" in cgmpEvent, false);
 
   const archiveEvent = nodes.find((node) => node["@id"] === `${pageUrl}#event-2027002`);
   assert.equal(archiveEvent.url, pageUrl);
@@ -124,7 +115,9 @@ test("ID schedule archive page 2 uses self-canonical URL, 3-item breadcrumb, and
 
   const page = entities.find((node) => node["@type"] === "CollectionPage");
   assert.equal(page.url, pageUrl);
-  assert.deepEqual(page.mainEntity, { "@id": `${pageUrl}#itemlist` });
+  assert.equal("mainEntity" in page, false);
+  assert.equal("breadcrumb" in page, false);
+  assert.equal(entities.some((node) => node["@type"] === "ItemList"), false);
 
   const event = entities.find((node) => node["@type"] === "Event");
   assert.equal(event["@id"], `${pageUrl}#event-2027025`);
@@ -168,9 +161,7 @@ test("EN schedule archive localizes breadcrumbs/descriptions and ignores Indones
   assert.equal(event.url, page1Url);
   assert.equal(event.inLanguage, "en");
   assert.equal(event.description, "Schedule for cGMP Internal Auditor Training from 2027-01-04 to 2027-01-07.");
-  assert.deepEqual(event.about, {
-    "@id": `${new URL("/en/trainings/pelatihan-auditor-internal-cgmp/", siteSettings.url).toString()}#course`,
-  });
+  assert.equal("about" in event, false);
 
   const crumb1 = page1.find((node) => node["@type"] === "BreadcrumbList");
   assert.equal(crumb1.itemListElement.length, 2);

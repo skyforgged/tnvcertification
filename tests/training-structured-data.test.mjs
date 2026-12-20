@@ -105,7 +105,7 @@ test("section nodes omit absent optional fields and survive graph assembly", () 
     entity.hasPart?.some((part) => part["@id"] === section["@id"])));
 });
 
-test("content-section with schema ItemList emits a nested ItemList with numbered ListItems", () => {
+test("content-section with schema ItemList emits a top-level ItemList with numbered ListItems", () => {
   const entities = trainingPageJsonLd({
     name: "Pelatihan",
     description: "Deskripsi pelatihan.",
@@ -123,25 +123,32 @@ test("content-section with schema ItemList emits a nested ItemList with numbered
     }],
   });
 
-  const section = entities.find((entity) => entity["@type"] === "WebPageElement");
-  assert.equal(section["@id"], `${url}#tujuan-dan-kompetensi-peserta`);
-  assert.equal("hasPart" in section, false, "hasPart only accepts CreativeWork values");
-  assert.equal(section.mainEntity["@type"], "ItemList");
-  assert.deepEqual(section.mainEntity.itemListElement, [
+  const itemList = entities.find((entity) => entity["@type"] === "ItemList");
+  assert.ok(itemList);
+  assert.equal(itemList["@id"], `${url}#tujuan-dan-kompetensi-peserta`);
+  assert.equal(itemList.name, "Tujuan dan kompetensi yang dikembangkan");
+  assert.equal(itemList.description, "Paragraf pembuka.");
+  assert.equal(itemList.numberOfItems, 2);
+  assert.deepEqual(itemList.itemListElement, [
     { "@type": "ListItem", position: 1, name: "Memahami kriteria audit", description: "Mengenali kriteria." },
     { "@type": "ListItem", position: 2, name: "Merencanakan kegiatan audit", description: "Menentukan tujuan." },
   ]);
+  assert.equal(entities.some((entity) => entity["@type"] === "WebPageElement"), false);
+  const page = entities.find((entity) => entity["@type"] === "WebPage");
+  assert.equal("hasPart" in page, false, "ItemList must stay top-level, not inside WebPage.hasPart");
 });
 
-test("schema ItemList without items omits hasPart", () => {
+test("schema ItemList without items omits ItemList, WebPageElement, and hasPart", () => {
   const entities = trainingPageJsonLd({
     name: "Pelatihan",
     description: "Deskripsi pelatihan.",
     path,
     blocks: [{ type: "content-section", id: "kosong", schema: "ItemList", title: "Kosong" }],
   });
-  const section = entities.find((entity) => entity["@type"] === "WebPageElement");
-  assert.equal("hasPart" in section, false);
+  assert.equal(entities.some((entity) => entity["@type"] === "ItemList"), false);
+  assert.equal(entities.some((entity) => entity["@type"] === "WebPageElement"), false);
+  const page = entities.find((entity) => entity["@type"] === "WebPage");
+  assert.equal("hasPart" in page, false);
 });
 
 test("content-section without schema keeps the CreativeWork array", () => {
@@ -247,8 +254,8 @@ test("trainingIndexPageJsonLd emits a single ItemList of Course nodes without Ev
 
     const collection = nodes.find((node) => node["@type"] === "CollectionPage");
     assert.equal(collection.inLanguage, config.lang);
-    assert.deepEqual(collection.mainEntity, { "@id": `${pageUrl}#training-list` });
-    assert.deepEqual(collection.breadcrumb, { "@id": `${pageUrl}#breadcrumb` });
+    assert.equal("mainEntity" in collection, false);
+    assert.equal("breadcrumb" in collection, false);
 
     const course = nodes.find((node) => node["@type"] === "Course");
     assert.equal(course.image, new URL("/images/training/cgmp.webp", siteSettings.url).toString());
@@ -281,7 +288,8 @@ test("built training index pages emit a single Course ItemList and no Event node
     assert.equal(nodes.some((node) => String(node["@id"]).endsWith("#schedule-list")), false, `${file}: must not emit #schedule-list`);
 
     const collection = nodes.find((node) => node["@type"] === "CollectionPage");
-    assert.deepEqual(collection.mainEntity, { "@id": `${canonical}#training-list` }, `${file}: CollectionPage mainEntity`);
+    assert.equal("mainEntity" in collection, false, `${file}: CollectionPage must not fold ItemList under mainEntity`);
+    assert.equal("breadcrumb" in collection, false, `${file}: CollectionPage must not fold BreadcrumbList under breadcrumb`);
 
     const courses = nodes.filter((node) => node["@type"] === "Course");
     assert.equal(courses.length, 27, `${file}: Course count`);
@@ -320,8 +328,9 @@ test("trainingPageJsonLd emits DefinedTerm from title/intro and localizes EN bre
 
   const page = enEntities.find((node) => node["@type"] === "WebPage");
   assert.equal(page.inLanguage, "en");
-  assert.deepEqual(page.mainEntity, { "@id": `${enUrl}#course` });
+  assert.equal("mainEntity" in page, false);
   assert.equal("about" in page, false);
+  assert.equal("breadcrumb" in page, false);
 
   const breadcrumb = enEntities.find((node) => node["@type"] === "BreadcrumbList");
   assert.equal(breadcrumb.itemListElement[0].name, "Home");
@@ -368,8 +377,9 @@ test("built cGMP training pages emit DefinedTerm, Course, FAQPage, HowTo, Course
     assert.equal(nodes.some((node) => node["@type"] === "DefinedTermSet"), false, `${file}: must not emit DefinedTermSet`);
 
     const page = nodes.find((node) => node["@type"] === "WebPage");
-    assert.deepEqual(page.mainEntity, { "@id": `${canonical}#course` }, `${file}: WebPage mainEntity`);
+    assert.equal("mainEntity" in page, false, `${file}: WebPage must not fold Course under mainEntity`);
     assert.equal("about" in page, false, `${file}: WebPage must not nest DefinedTerm under about`);
+    assert.equal("breadcrumb" in page, false, `${file}: WebPage must not nest BreadcrumbList under breadcrumb`);
 
     assert.equal(nodes.some((node) => "@context" in node), false, `${file}: nested @context inside @graph`);
 

@@ -51,15 +51,15 @@ test("English schedule pagination is localized and canonical", () => {
   assert.doesNotMatch(html, /Detail program|Pendaftaran dibuka|Pendaftaran ditutup|Kuota terpenuhi|Tatap muka/);
 });
 
-test("built schedule archive pages emit valid CollectionPage, ItemList, Event, and BreadcrumbList JSON-LD", () => {
+test("built schedule archive pages emit valid top-level CollectionPage, Event, and BreadcrumbList JSON-LD", () => {
   const cases = [
-    { file: "dist/schedules/index.html", lang: "id", page: 1, trainingPrefix: "/trainings/" },
-    { file: "dist/schedules/page/2/index.html", lang: "id", page: 2, trainingPrefix: "/trainings/" },
-    { file: "dist/en/schedules/index.html", lang: "en", page: 1, trainingPrefix: "/en/trainings/" },
-    { file: "dist/en/schedules/page/2/index.html", lang: "en", page: 2, trainingPrefix: "/en/trainings/" },
+    { file: "dist/schedules/index.html", lang: "id", page: 1 },
+    { file: "dist/schedules/page/2/index.html", lang: "id", page: 2 },
+    { file: "dist/en/schedules/index.html", lang: "en", page: 1 },
+    { file: "dist/en/schedules/page/2/index.html", lang: "en", page: 2 },
   ];
 
-  for (const { file, lang, page, trainingPrefix } of cases) {
+  for (const { file, lang, page } of cases) {
     const html = readFileSync(file, "utf8");
     const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
     assert.ok(canonical, `${file}: missing canonical`);
@@ -74,13 +74,9 @@ test("built schedule archive pages emit valid CollectionPage, ItemList, Event, a
     const collection = graph.find((node) => node["@type"] === "CollectionPage");
     assert.ok(collection, `${file}: missing CollectionPage`);
     assert.equal(collection.inLanguage, lang, `${file}: CollectionPage inLanguage`);
-    assert.deepEqual(collection.mainEntity, { "@id": `${canonical}#itemlist` }, `${file}: CollectionPage mainEntity`);
-    assert.deepEqual(collection.breadcrumb, { "@id": `${canonical}#breadcrumb` }, `${file}: CollectionPage breadcrumb`);
-
-    const list = graph.find((node) => node["@type"] === "ItemList");
-    assert.ok(list, `${file}: missing ItemList`);
-    assert.equal(list.numberOfItems, 24, `${file}: ItemList numberOfItems`);
-    assert.equal(list.itemListElement.length, 24, `${file}: ItemList element count`);
+    assert.equal("mainEntity" in collection, false, `${file}: CollectionPage must not swallow ItemList`);
+    assert.equal("breadcrumb" in collection, false, `${file}: CollectionPage must not swallow BreadcrumbList`);
+    assert.equal(graph.some((node) => node["@type"] === "ItemList"), false, `${file}: Events must stay top-level`);
 
     const events = graph.filter((node) => node["@type"] === "Event");
     assert.equal(events.length, 24, `${file}: Event count`);
@@ -93,8 +89,7 @@ test("built schedule archive pages emit valid CollectionPage, ItemList, Event, a
       const eventPath = new URL(event.url).pathname;
       const distTarget = `dist${eventPath}index.html`;
       assert.ok(existsSync(distTarget), `${file}: Event URL does not resolve to built page: ${event.url} (${distTarget})`);
-      const aboutPath = new URL(event.about["@id"]).pathname;
-      assert.ok(aboutPath.startsWith(trainingPrefix), `${file}: Event.about ${aboutPath} must start with ${trainingPrefix}`);
+      assert.equal("about" in event, false, `${file}: ${event["@id"]} must not emit dangling about stub`);
       if (event.url === canonical) {
         const fragment = new URL(event["@id"]).hash.slice(1);
         assert.ok(html.includes(`id="${fragment}"`), `${file}: missing DOM anchor id="${fragment}"`);
