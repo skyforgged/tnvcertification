@@ -61,7 +61,7 @@ test("content-section blocks contribute a WebPageElement anchored to the rendere
   assert.deepEqual(page.hasPart, [{ "@id": section["@id"] }]);
 });
 
-test("FAQ and HowTo @id fragments match their rendered section anchors", () => {
+test("FAQ and HowTo @id fragments match their rendered section anchors and stay top-level", () => {
   const entities = trainingPageJsonLd({
     name: "Pelatihan",
     description: "Deskripsi pelatihan.",
@@ -71,8 +71,12 @@ test("FAQ and HowTo @id fragments match their rendered section anchors", () => {
       { type: "howto", id: "tahapan-audit", steps: [{ title: "Satu", description: "Langkah pertama." }] },
     ],
   });
-  assert.equal(entities.find((e) => e["@type"] === "FAQPage")["@id"], `${url}#faq-utama`);
-  assert.equal(entities.find((e) => e["@type"] === "HowTo")["@id"], `${url}#tahapan-audit`);
+  const faq = entities.find((e) => e["@type"] === "FAQPage");
+  const howTo = entities.find((e) => e["@type"] === "HowTo");
+  const page = entities.find((e) => e["@type"] === "WebPage");
+  assert.equal(faq["@id"], `${url}#faq-utama`);
+  assert.equal(howTo["@id"], `${url}#tahapan-audit`);
+  assert.equal("hasPart" in page, false, "FAQPage and HowTo must stay top-level, not inside WebPage.hasPart");
 });
 
 test("blocks without an explicit id use a deterministic anchor derived from their title", () => {
@@ -370,10 +374,16 @@ test("built cGMP training pages emit DefinedTerm, Course, FAQPage, HowTo, Course
     assert.deepEqual(page.mainEntity, { "@id": `${canonical}#course` }, `${file}: WebPage mainEntity`);
     assert.deepEqual(page.about, { "@id": `${canonical}#defined-term` }, `${file}: WebPage about`);
 
-    assert.ok(nodes.some((node) => node["@type"] === "FAQPage"), `${file}: missing FAQPage`);
+    assert.equal(nodes.some((node) => "@context" in node), false, `${file}: nested @context inside @graph`);
+
+    const faq = nodes.find((node) => node["@type"] === "FAQPage");
+    assert.ok(faq, `${file}: missing FAQPage`);
     const howTo = nodes.find((node) => node["@type"] === "HowTo");
     assert.ok(howTo, `${file}: missing HowTo`);
     assert.equal(howTo.step.length, 6, `${file}: HowTo step count`);
+    const partIds = new Set((page.hasPart ?? []).map((part) => part["@id"]));
+    assert.equal(partIds.has(faq["@id"]), false, `${file}: FAQPage must be top-level, not inside WebPage.hasPart`);
+    assert.equal(partIds.has(howTo["@id"]), false, `${file}: HowTo must be top-level, not inside WebPage.hasPart`);
 
     const instances = nodes.filter((node) => node["@type"] === "CourseInstance");
     assert.equal(instances.length, 2, `${file}: CourseInstance count`);

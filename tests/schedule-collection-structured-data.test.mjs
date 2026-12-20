@@ -54,7 +54,7 @@ test("schedule hub graph emits CollectionPage, ItemList of years, HowTo, FAQPage
   assert.equal(page.description, "Panduan pendaftaran dan pilihan tahun Pelatihan Auditor Internal cGMP.");
   assert.deepEqual(page.about, { "@id": `${trainingUrl}#course` });
   assert.deepEqual(page.mainEntity, { "@id": `${hubUrl}#itemlist` });
-  assert.equal(page.hasPart.length, 3);
+  assert.deepEqual(page.hasPart, [{ "@id": `${hubUrl}#syarat-peserta` }]);
 
   const list = nodes.find((node) => node["@type"] === "ItemList");
   assert.equal(list.itemListElement.length, 1);

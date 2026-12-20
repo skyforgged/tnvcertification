@@ -37,5 +37,6 @@ test("article block nodes share the training anchor convention and stay in the g
   const graph = pageJsonLdGraph(entities);
   const page = graph["@graph"].find((e) => e["@type"] === "WebPage");
   assert.equal(page.description, input.metaDescription);
-  assert.deepEqual(page.hasPart, ids.map((id) => ({ "@id": id })));
+  assert.deepEqual(page.hasPart, [{ "@id": `${url}#teknik-pelaksanaan-audit` }]);
+  assert.equal(graph["@graph"].some((e) => "@context" in e), false);
 });

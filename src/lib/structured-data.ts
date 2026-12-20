@@ -173,9 +173,11 @@ export function serviceIndexJsonLd(
 
 /** One valid JSON-LD document containing the canonical organization and page graph. */
 export function pageJsonLdGraph(additionalEntities: unknown[] = []) {
+  const organizationNode: Record<string, unknown> = { ...organizationJsonLd() };
+  delete organizationNode["@context"];
   return {
     "@context": "https://schema.org",
-    "@graph": [organizationJsonLd(), ...additionalEntities],
+    "@graph": [organizationNode, ...additionalEntities],
   };
 }
 
@@ -220,6 +222,7 @@ function blockGraphNodes(
             : { hasPart: items }
           : {}),
       });
+      pageParts.push({ "@id": id });
     } else if (block.type === "faq" && Array.isArray(block.items) && block.items.length) {
       entities.push({
         "@type": "FAQPage",
@@ -243,11 +246,7 @@ function blockGraphNodes(
           ...(step.image?.src ? { image: new URL(step.image.src, siteSettings.url).toString() } : {}),
         })),
       });
-    } else {
-      return;
     }
-
-    pageParts.push({ "@id": id });
   });
 
   return { entities, pageParts };
