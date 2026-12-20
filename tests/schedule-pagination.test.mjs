@@ -50,3 +50,63 @@ test("English schedule pagination is localized and canonical", () => {
   assert.doesNotMatch(html, /href="\/trainings\//);
   assert.doesNotMatch(html, /Detail program|Pendaftaran dibuka|Pendaftaran ditutup|Kuota terpenuhi|Tatap muka/);
 });
+
+test("built schedule archive pages emit valid CollectionPage, ItemList, Event, and BreadcrumbList JSON-LD", () => {
+  const cases = [
+    { file: "dist/schedules/index.html", lang: "id", page: 1, trainingPrefix: "/trainings/" },
+    { file: "dist/schedules/page/2/index.html", lang: "id", page: 2, trainingPrefix: "/trainings/" },
+    { file: "dist/en/schedules/index.html", lang: "en", page: 1, trainingPrefix: "/en/trainings/" },
+    { file: "dist/en/schedules/page/2/index.html", lang: "en", page: 2, trainingPrefix: "/en/trainings/" },
+  ];
+
+  for (const { file, lang, page, trainingPrefix } of cases) {
+    const html = readFileSync(file, "utf8");
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    assert.ok(canonical, `${file}: missing canonical`);
+
+    const ldRaw = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+    assert.ok(ldRaw, `${file}: missing JSON-LD script`);
+    const graph = JSON.parse(ldRaw)["@graph"];
+    assert.ok(Array.isArray(graph), `${file}: JSON-LD @graph missing`);
+
+    assert.ok(graph.some((node) => node["@type"] === "Organization"), `${file}: missing Organization`);
+
+    const collection = graph.find((node) => node["@type"] === "CollectionPage");
+    assert.ok(collection, `${file}: missing CollectionPage`);
+    assert.equal(collection.inLanguage, lang, `${file}: CollectionPage inLanguage`);
+    assert.deepEqual(collection.mainEntity, { "@id": `${canonical}#itemlist` }, `${file}: CollectionPage mainEntity`);
+    assert.deepEqual(collection.breadcrumb, { "@id": `${canonical}#breadcrumb` }, `${file}: CollectionPage breadcrumb`);
+
+    const list = graph.find((node) => node["@type"] === "ItemList");
+    assert.ok(list, `${file}: missing ItemList`);
+    assert.equal(list.numberOfItems, 24, `${file}: ItemList numberOfItems`);
+    assert.equal(list.itemListElement.length, 24, `${file}: ItemList element count`);
+
+    const events = graph.filter((node) => node["@type"] === "Event");
+    assert.equal(events.length, 24, `${file}: Event count`);
+
+    const breadcrumb = graph.find((node) => node["@type"] === "BreadcrumbList");
+    assert.ok(breadcrumb, `${file}: missing BreadcrumbList`);
+    assert.equal(breadcrumb.itemListElement.length, page === 1 ? 2 : 3, `${file}: BreadcrumbList length`);
+
+    for (const event of events) {
+      const eventPath = new URL(event.url).pathname;
+      const distTarget = `dist${eventPath}index.html`;
+      assert.ok(existsSync(distTarget), `${file}: Event URL does not resolve to built page: ${event.url} (${distTarget})`);
+      const aboutPath = new URL(event.about["@id"]).pathname;
+      assert.ok(aboutPath.startsWith(trainingPrefix), `${file}: Event.about ${aboutPath} must start with ${trainingPrefix}`);
+      if (event.url === canonical) {
+        const fragment = new URL(event["@id"]).hash.slice(1);
+        assert.ok(html.includes(`id="${fragment}"`), `${file}: missing DOM anchor id="${fragment}"`);
+      }
+      assert.equal(event.eventAttendanceMode, "https://schema.org/OfflineEventAttendanceMode", `${file}: ${event["@id"]} eventAttendanceMode`);
+      assert.equal(event.location?.["@type"], "Place", `${file}: ${event["@id"]} location @type`);
+      assert.equal(event.location?.name, "IPSI Training Center 2", `${file}: ${event["@id"]} location name`);
+      assert.equal(event.location?.address?.addressLocality, "Jakarta Barat", `${file}: ${event["@id"]} location city`);
+      assert.equal(event.location?.address?.postalCode, "11750", `${file}: ${event["@id"]} location postalCode`);
+      assert.ok(typeof event.image === "string" && event.image.startsWith("https://"), `${file}: ${event["@id"]} image`);
+      assert.equal(event.performer?.["@id"], "https://www.tnv-certification.com/#organization", `${file}: ${event["@id"]} performer`);
+      assert.equal("offers" in event, false, `${file}: ${event["@id"]} must omit offers without price`);
+    }
+  }
+});

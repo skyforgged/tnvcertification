@@ -51,7 +51,7 @@ const structuredData = scheduleCollectionPageJsonLd({
   image: fallbackImage.src,
   lang: "id",
   breadcrumbs,
-  training: { name: training.data.title, path: trainingHref },
+  training: { name: training.data.title, path: trainingHref, image: training.data.featuredImage.src },
   blocks: remainingBlocks,
   schedules: schedules.map(({ data }) => data),
 });

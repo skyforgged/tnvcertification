@@ -11,9 +11,7 @@ import {
   type ListingBlock,
 } from "../../../data/pages";
 import { schedulePageAlternates } from "../../../lib/page-alternates";
-import { createPageGraph } from "../../../lib/structured-data";
-import { siteSettings } from "../../../site";
-import { schedulePath } from "../../../lib/schedule-routing";
+import { pageJsonLdGraph, scheduleArchivePageJsonLd } from "../../../lib/structured-data";
 import { trainingPath } from "../../../lib/training-routing";
 
 export async function getStaticPaths() {
@@ -31,17 +29,22 @@ const fallbackImage = { src: entry.data.featuredImage.src, alt: entry.data.featu
 const { page } = Astro.props;
 const { items, pageCount } = await getScheduleArchivePage("id", page);
 const title = `${hero?.title ?? entry.data.title} — Halaman ${page}`;
-const canonical = new URL(`/schedules/page/${page}/`, siteSettings.url).href;
-const jsonLd = createPageGraph({ url: canonical, title, description: hero?.description ?? entry.data.intro, pageType: "CollectionPage" });
-const definedTermSetId = `${canonical}#schedule-defined-terms`;
 const heroTerms = hero ? [{ title: hero.title, description: hero.description ?? entry.data.intro }, ...(hero.slides ?? [])] : [];
-(jsonLd["@graph"] as Record<string, unknown>[]).push({ "@type": "DefinedTermSet", "@id": definedTermSetId, name: entry.data.title, hasDefinedTerm: heroTerms.map((term, index) => ({ "@type": "DefinedTerm", "@id": `${canonical}#defined-term-${index + 1}`, name: term.title, description: term.description, inDefinedTermSet: { "@id": definedTermSetId } })) });
-const eventNodes = items.map(({ schedule, training }) => {
-  const eventUrl = new URL(schedulePath(schedule.data, "id"), siteSettings.url).href;
-  return { eventUrl, node: { "@type": "Event", "@id": `${eventUrl}#event`, name: `${training.data.title} — ${schedule.data.startDate ?? "Jadwal"}`, description: `Jadwal ${training.data.title} pada ${schedule.data.startDate ?? "tanggal yang ditentukan"}.`, url: eventUrl, ...(schedule.data.startDate ? { startDate: schedule.data.startDate } : {}), ...(schedule.data.endDate ? { endDate: schedule.data.endDate } : {}), eventStatus: "https://schema.org/EventScheduled", organizer: { "@id": `${new URL("/", siteSettings.url).href}#organization` }, about: { "@id": `${new URL(trainingPath(training.data), siteSettings.url).href}#course` } } };
-});
-(jsonLd["@graph"] as Record<string, unknown>[]).push({ "@type": "ItemList", "@id": `${canonical}#schedule-list`, name: `Jadwal pelatihan — halaman ${page}`, numberOfItems: eventNodes.length, itemListElement: eventNodes.map(({ eventUrl }, index) => ({ "@type": "ListItem", position: index + 1, item: { "@id": `${eventUrl}#event` } })) });
-(jsonLd["@graph"] as Record<string, unknown>[]).push(...eventNodes.map(({ node }) => node));
+const jsonLd = pageJsonLdGraph(scheduleArchivePageJsonLd({
+  name: title,
+  description: hero?.description ?? entry.data.intro,
+  metaDescription: entry.data.metaDescription,
+  path: `/schedules/page/${page}/`,
+  image: hero?.image ?? fallbackImage.src,
+  lang: "id",
+  page,
+  definedTerms: heroTerms,
+  definedTermsName: entry.data.title,
+  items: items.map(({ schedule, training }) => ({
+    schedule: schedule.data,
+    training: { title: training.data.title, path: trainingPath(training.data), image: training.data.featuredImage.src },
+  })),
+}));
 ---
 
 <ScheduleArchiveLayout

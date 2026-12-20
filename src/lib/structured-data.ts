@@ -571,7 +571,7 @@ export interface ScheduleCollectionStructuredDataInput {
   image?: string;
   lang?: string;
   breadcrumbs: Array<{ label: string; href?: string }>;
-  training: { name: string; path: string };
+  training: { name: string; path: string; image?: string };
   blocks: PageBlock[];
   yearLinks?: Array<{ name: string; path: string; description?: string }>;
   schedules?: Array<{
@@ -629,7 +629,9 @@ export function scheduleCollectionPageJsonLd(input: ScheduleCollectionStructured
       ...(schedule.endDate ? { endDate: schedule.endDate } : {}),
       eventStatus: scheduleEventStatus(schedule.registrationStatus),
       organizer: { "@id": ORGANIZATION_ID },
+      performer: { "@id": ORGANIZATION_ID },
       about: courseRef,
+      ...(input.training.image ? { image: new URL(input.training.image, siteSettings.url).toString() } : {}),
     };
     if (schedule.locationType) {
       event.eventAttendanceMode = scheduleAttendanceMode(schedule.locationType);
@@ -700,6 +702,199 @@ export function scheduleCollectionPageJsonLd(input: ScheduleCollectionStructured
       name: crumb.label,
       item: crumb.href ? new URL(crumb.href, siteSettings.url).toString() : url,
     })),
+  });
+
+  return entities;
+}
+
+export interface ScheduleArchiveStructuredDataInput {
+  name: string;
+  description: string;
+  metaDescription?: string;
+  path: string;
+  image?: string;
+  lang: "id" | "en";
+  page: number;
+  definedTerms?: Array<{ title: string; description: string }>;
+  definedTermsName?: string;
+  items: Array<{
+    schedule: {
+      id?: number | string;
+      slug: string;
+      startDate?: string;
+      endDate?: string;
+      locationType?: "offline" | "online" | "hybrid";
+      venueId?: string;
+      registrationStatus?: "open" | "closed" | "full" | "cancelled";
+      registrationUrl?: string;
+      schedulePagePath?: string;
+      price?: number;
+      currency?: string;
+    };
+    training: { title: string; path: string; image?: string };
+  }>;
+}
+
+/**
+ * CollectionPage graph for paginated training schedule archives (/schedules/,
+ * /schedules/page/N/, /en/schedules/, /en/schedules/page/N/).
+ * Only emits factual Event fields and links Event URLs/@ids to existing
+ * same-language schedule pages (falling back to the current archive page URL
+ * with `#event-<id>` when no dedicated page exists).
+ */
+export function scheduleArchivePageJsonLd(input: ScheduleArchiveStructuredDataInput) {
+  const url = new URL(input.path, siteSettings.url).toString();
+  const pageId = `${url}#webpage`;
+  const breadcrumbId = `${url}#breadcrumb`;
+  const itemListId = `${url}#itemlist`;
+  const entities: Array<Record<string, unknown>> = [];
+  const itemListElements: Array<Record<string, unknown>> = [];
+
+  for (const item of input.items) {
+    const schedule = item.schedule;
+    if (!schedule.startDate) continue;
+
+    const hasLocalizedSchedulePage = Boolean(
+      schedule.schedulePagePath &&
+      (input.lang === "en"
+        ? schedule.schedulePagePath.startsWith("/en/")
+        : !schedule.schedulePagePath.startsWith("/en/")),
+    );
+    const eventBaseUrl = hasLocalizedSchedulePage
+      ? new URL(schedule.schedulePagePath!, siteSettings.url).toString()
+      : url;
+    const eventId = `${eventBaseUrl}#event-${schedule.id ?? schedule.slug}`;
+    const hasRange = Boolean(schedule.endDate && schedule.endDate !== schedule.startDate);
+    const description = input.lang === "en"
+      ? hasRange
+        ? `Schedule for ${item.training.title} from ${schedule.startDate} to ${schedule.endDate}.`
+        : `Schedule for ${item.training.title} on ${schedule.startDate}.`
+      : hasRange
+        ? `Jadwal ${item.training.title} pada ${schedule.startDate} hingga ${schedule.endDate}.`
+        : `Jadwal ${item.training.title} pada ${schedule.startDate}.`;
+
+    const event: Record<string, unknown> = {
+      "@type": "Event",
+      "@id": eventId,
+      name: `${item.training.title} — ${schedule.startDate}`,
+      description,
+      url: eventBaseUrl,
+      startDate: schedule.startDate,
+      ...(schedule.endDate ? { endDate: schedule.endDate } : {}),
+      inLanguage: input.lang,
+      eventStatus: scheduleEventStatus(schedule.registrationStatus),
+      organizer: { "@id": ORGANIZATION_ID },
+      performer: { "@id": ORGANIZATION_ID },
+      about: { "@id": `${new URL(item.training.path, siteSettings.url).toString()}#course` },
+      ...(item.training.image ? { image: new URL(item.training.image, siteSettings.url).toString() } : {}),
+    };
+
+    if (schedule.locationType) {
+      event.eventAttendanceMode = scheduleAttendanceMode(schedule.locationType);
+      if (schedule.locationType !== "online") {
+        const venue = resolveTrainingVenue(schedule.venueId);
+        event.location = {
+          "@type": "Place",
+          name: venue.name,
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: venue.address.street,
+            addressLocality: venue.address.city,
+            addressRegion: venue.address.province,
+            postalCode: venue.address.postalCode,
+            addressCountry: venue.address.countryCode,
+          },
+        };
+      }
+    }
+
+    if (schedule.price !== undefined && schedule.currency) {
+      event.offers = {
+        "@type": "Offer",
+        price: schedule.price,
+        priceCurrency: schedule.currency,
+        url: schedule.registrationUrl ?? eventBaseUrl,
+      };
+    }
+
+    entities.push(event);
+    itemListElements.push({
+      "@type": "ListItem",
+      position: itemListElements.length + 1,
+      item: { "@id": eventId },
+    });
+  }
+
+  if (itemListElements.length > 0) {
+    entities.push({
+      "@type": "ItemList",
+      "@id": itemListId,
+      name: input.name,
+      numberOfItems: itemListElements.length,
+      itemListOrder: "https://schema.org/ItemListOrderAscending",
+      itemListElement: itemListElements,
+    });
+  }
+
+  if (input.definedTerms && input.definedTerms.length > 0) {
+    const definedTermSetId = `${url}#schedule-defined-terms`;
+    entities.push({
+      "@type": "DefinedTermSet",
+      "@id": definedTermSetId,
+      name: input.definedTermsName ?? input.name,
+      hasDefinedTerm: input.definedTerms.map((term, index) => ({
+        "@type": "DefinedTerm",
+        "@id": `${url}#defined-term-${index + 1}`,
+        name: term.title,
+        description: term.description,
+        inDefinedTermSet: { "@id": definedTermSetId },
+      })),
+    });
+  }
+
+  const homeCrumb = siteCrumb("/", input.lang);
+  const schedulesCrumb = siteCrumb("/schedules/", input.lang);
+  const breadcrumbItems: Array<Record<string, unknown>> = [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: homeCrumb.label,
+      item: new URL(homeCrumb.href, siteSettings.url).toString(),
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: schedulesCrumb.label,
+      item: new URL(schedulesCrumb.href, siteSettings.url).toString(),
+    },
+  ];
+  if (input.page > 1) {
+    breadcrumbItems.push({
+      "@type": "ListItem",
+      position: 3,
+      name: input.lang === "en" ? `Page ${input.page}` : `Halaman ${input.page}`,
+      item: url,
+    });
+  }
+
+  const collectionPage: Record<string, unknown> = {
+    "@type": "CollectionPage",
+    "@id": pageId,
+    url,
+    name: input.name,
+    description: input.metaDescription ?? input.description,
+    inLanguage: input.lang,
+    publisher: { "@id": ORGANIZATION_ID },
+    breadcrumb: { "@id": breadcrumbId },
+    ...(input.image ? { image: new URL(input.image, siteSettings.url).toString() } : {}),
+    ...(itemListElements.length > 0 ? { mainEntity: { "@id": itemListId } } : {}),
+  };
+
+  entities.unshift(collectionPage);
+  entities.push({
+    "@type": "BreadcrumbList",
+    "@id": breadcrumbId,
+    itemListElement: breadcrumbItems,
   });
 
   return entities;
