@@ -3,11 +3,11 @@ import { getCollection } from "astro:content";
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import type { HeroBlock, PageBlock } from "../../data/pages";
 import { siteCrumb } from "../../data/breadcrumbs";
-import { getPublishedArticles, hreflangAlternates } from "../../data/articles";
+import { getPublishedArticles, getRelatedArticlesByIds, hreflangAlternates } from "../../data/articles";
 import { getPublishedServices } from "../../data/services";
 import { articlePath } from "../../lib/article-routing";
 import { siteSettings } from "../../site";
-import { createArticleGraph } from "../../lib/structured-data";
+import { articlePageJsonLd, pageJsonLdGraph } from "../../lib/structured-data";
 
 export async function getStaticPaths() {
   const published = getPublishedArticles("id");
@@ -45,21 +45,39 @@ const matchedService = entry.data.serviceId
 if (entry.data.serviceId && !matchedService) {
   throw new Error(`Article "${entry.data.slug}" references missing or unpublished service ID "${entry.data.serviceId}".`);
 }
+const publishedArticles = getPublishedArticles("id");
+const requestedRelatedIds = entry.data.relatedArticleIds ?? [];
+const missingRelatedIds = requestedRelatedIds.filter(
+  (relatedId) => String(relatedId) !== String(entry.data.id) && !publishedArticles.some((candidate) => String(candidate.id) === String(relatedId)),
+);
+if (missingRelatedIds.length > 0) {
+  throw new Error(`Article "${entry.data.slug}" references missing or unpublished relatedArticleIds: ${missingRelatedIds.join(", ")}.`);
+}
+const relatedArticles = getRelatedArticlesByIds(publishedArticles, requestedRelatedIds, entry.data.id);
+const relatedArticlesHeading = siteSettings.ui.relatedArticles.id;
 const footerDescription = matchedService
   ? siteSettings.footer.serviceDescription(matchedService.data.title, lang)
   : undefined;
-const canonicalUrl = new URL(canonical, siteSettings.url).href;
-const jsonLd = createArticleGraph({
-  url: canonicalUrl,
-  title: entry.data.title,
-  description: entry.data.intro,
-  pubDate: pubDate.toISOString(),
-  updatedDate: (entry.data.updatedDate ?? pubDate).toISOString(),
-  author: siteSettings.title,
-  image: featuredImage.src,
-  lang: entry.data.lang,
-  definedTerm: { name: entry.data.title, description: entry.data.intro },
-});
+const jsonLd = pageJsonLdGraph(
+  articlePageJsonLd({
+    name: entry.data.title,
+    description: entry.data.intro,
+    metaDescription: entry.data.metaDescription,
+    path: canonical,
+    image: featuredImage.src,
+    lang: entry.data.lang,
+    datePublished: pubDate.toISOString(),
+    dateModified: (entry.data.updatedDate ?? pubDate).toISOString(),
+    blocks,
+    relatedServices: matchedService
+      ? [{
+          name: matchedService.data.title,
+          description: matchedService.data.intro,
+          path: `/services/${matchedService.data.slug}/`,
+        }]
+      : undefined,
+  }),
+);
 ---
 
 <ArticleLayout
@@ -74,6 +92,8 @@ const jsonLd = createArticleGraph({
   breadcrumbs={[siteCrumb("/", lang), siteCrumb("/articles/", lang), { label: entry.data.title }]}
   hero={hero}
   blocks={blocks}
+  relatedArticles={relatedArticles}
+  relatedArticlesHeading={relatedArticlesHeading}
   footerDescription={footerDescription}
   jsonLd={jsonLd}
  />

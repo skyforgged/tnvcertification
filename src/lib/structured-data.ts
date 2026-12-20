@@ -615,12 +615,14 @@ export interface ArticleStructuredDataInput {
 export function articlePageJsonLd(input: ArticleStructuredDataInput) {
   const url = new URL(input.path, siteSettings.url).toString();
   const articleId = `${url}#article`;
+  const termId = `${url}#defined-term`;
   const pageId = `${url}#webpage`;
   const breadcrumbId = `${url}#breadcrumb`;
-  const about: Array<{ "@id": string }> = [];
   const entities: Array<Record<string, unknown>> = [];
   const pageParts: Array<{ "@id": string }> = [];
   const pageDescription = input.metaDescription ?? input.description;
+  const homeCrumb = siteCrumb("/", input.lang);
+  const articlesCrumb = siteCrumb("/articles/", input.lang);
 
   for (const service of input.relatedServices ?? []) {
     const serviceUrl = new URL(service.path, siteSettings.url).toString();
@@ -633,7 +635,6 @@ export function articlePageJsonLd(input: ArticleStructuredDataInput) {
       url: serviceUrl,
       provider: { "@id": ORGANIZATION_ID },
     });
-    about.push({ "@id": id });
   }
   for (const course of input.relatedCourses ?? []) {
     const courseUrl = new URL(course.path, siteSettings.url).toString();
@@ -646,7 +647,6 @@ export function articlePageJsonLd(input: ArticleStructuredDataInput) {
       url: courseUrl,
       provider: { "@id": ORGANIZATION_ID },
     });
-    about.push({ "@id": id });
   }
 
   entities.push({
@@ -660,9 +660,17 @@ export function articlePageJsonLd(input: ArticleStructuredDataInput) {
     datePublished: input.datePublished,
     dateModified: input.dateModified,
     inLanguage: input.lang,
+    author: { "@id": ORGANIZATION_ID },
     publisher: { "@id": ORGANIZATION_ID },
     mainEntityOfPage: url,
-    ...(about.length ? { about } : {}),
+  });
+
+  entities.push({
+    "@type": "DefinedTerm",
+    "@id": termId,
+    name: input.name,
+    description: input.description,
+    url,
   });
 
   const { entities: blockEntities, pageParts: blockParts } = blockGraphNodes(input.blocks, url, input.name);
@@ -683,8 +691,8 @@ export function articlePageJsonLd(input: ArticleStructuredDataInput) {
       "@type": "BreadcrumbList",
       "@id": breadcrumbId,
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: input.lang === "en" ? "Home" : "Beranda", item: siteSettings.url },
-        { "@type": "ListItem", position: 2, name: input.lang === "en" ? "Articles" : "Artikel", item: new URL("/articles/", siteSettings.url).toString() },
+        { "@type": "ListItem", position: 1, name: homeCrumb.label, item: homeCrumb.href === "/" ? siteSettings.url : new URL(homeCrumb.href, siteSettings.url).toString() },
+        { "@type": "ListItem", position: 2, name: articlesCrumb.label, item: new URL(articlesCrumb.href, siteSettings.url).toString() },
         { "@type": "ListItem", position: 3, name: input.name, item: url },
       ],
     },

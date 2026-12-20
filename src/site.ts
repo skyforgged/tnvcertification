@@ -113,6 +113,7 @@ export const siteSettings = {
     mainNavigation: { id: "Navigasi utama", en: "Main navigation" },
     logoHome: { id: "beranda", en: "home" },
     backToTop: { id: "Kembali ke atas ↑", en: "Back to top ↑" },
+    relatedArticles: { id: "Artikel Terkait", en: "Related Articles" },
     footerDescription: {
       id: "PT. Inti Prima Sertifikasi melayani jasa TNV Certification secara profesional dan kredibel.",
       en: "PT. Inti Prima Sertifikasi provides professional and credible TNV Certification services.",

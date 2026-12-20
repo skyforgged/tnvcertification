@@ -2,8 +2,10 @@
 import Layout from "./Layout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import Container from "../components/Container.astro";
+import ArticleCard from "../components/ArticleCard.astro";
 import PageHero from "../components/page/PageHero.astro";
 import PageBlockRenderer from "../components/page/PageBlockRenderer.astro";
+import type { Article } from "../data/articles";
 import type { HeroBlock, PageBlock } from "../data/pages";
 import type { SeoAlternate } from "../lib/seo";
 interface Props {
@@ -18,6 +20,8 @@ interface Props {
   breadcrumbs?: Array<{ label: string; href?: string }>;
   hero: HeroBlock;
   blocks: PageBlock[];
+  relatedArticles?: Article[];
+  relatedArticlesHeading?: string;
   footerDescription?: string;
   jsonLd?: Record<string, unknown>;
 }
@@ -33,6 +37,8 @@ const {
   breadcrumbs = [],
   hero,
   blocks,
+  relatedArticles = [],
+  relatedArticlesHeading,
   footerDescription,
   jsonLd,
 } = Astro.props;
@@ -54,4 +60,14 @@ const dateFormatter = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "id-ID",
     <p class="text-sm text-ink-subtle"><time datetime={date.toISOString().slice(0, 10)}>{dateFormatter.format(date)}</time></p>
     <PageBlockRenderer blocks={blocks} fallbackImage={fallbackImage} lang={lang} />
   </Container>
+  {relatedArticles.length > 0 && relatedArticlesHeading && (
+    <Container variant="wide" gutter={false}>
+      <section class="mt-14 border-t border-border pt-12" aria-labelledby="artikel-terkait">
+        <h2 id="artikel-terkait" class="text-2xl font-semibold tracking-tight text-brand-deepblue">{relatedArticlesHeading}</h2>
+        <div class="mt-6 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {relatedArticles.map((article) => <ArticleCard article={article} />)}
+        </div>
+      </section>
+    </Container>
+  )}
 </Layout>
