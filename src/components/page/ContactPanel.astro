@@ -1,26 +1,27 @@
 ---
 import Section from "../Section.astro";
-import { organization } from "../../site";
+import { organization, trainingVenueIds, trainingVenues } from "../../site";
 import type { ContactBlock } from "../../data/pages";
 
 interface Props {
   block: ContactBlock;
+  lang?: string;
 }
 
-const { block } = Astro.props;
+const { block, lang = "id" } = Astro.props;
 const { email, phone, whatsapp, address, addressLabels } = organization.contact;
-const fullAddress = [
-  address.street,
-  address.city,
-  address.province,
-  address.postalCode,
-  addressLabels.country,
-].filter(Boolean).join(", ");
+const formatAddress = (
+  addr: { street: string; city: string; province: string; postalCode: string },
+  country: string,
+) => `${addr.street}, ${addr.city}, ${addr.province} ${addr.postalCode}, ${country}`;
+const fullAddress = formatAddress(address, addressLabels.country);
 const labels = {
   email: block.labels?.email ?? "Email",
   phone: block.labels?.phone ?? "Telepon",
   address: block.labels?.address ?? "Alamat",
 };
+const venuesTitle = block.trainingVenuesTitle ?? (lang === "en" ? "Training venues" : "Lokasi pelatihan");
+const venues = trainingVenueIds.map((id) => trainingVenues[id]);
 const headingId = block.id ? `${block.id}-heading` : undefined;
 ---
 
@@ -46,4 +47,20 @@ const headingId = block.id ? `${block.id}-heading` : undefined;
       <p class="mt-2 max-w-md leading-relaxed text-ink">{fullAddress}</p>
     </div>
   </address>
+
+  {block.showTrainingVenues && (
+    <div class="mt-8 border-t border-border pt-6">
+      <h3 class="text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">{venuesTitle}</h3>
+      <ul class="mt-4 grid gap-6 sm:grid-cols-2">
+        {venues.map((venue) => (
+          <li id={`venue-${venue.id}`}>
+            <p class="font-semibold text-ink">{venue.name}</p>
+            <p class="mt-1.5 max-w-md text-sm leading-relaxed text-ink-muted">
+              {formatAddress(venue.address, venue.addressCountry)}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
 </Section>

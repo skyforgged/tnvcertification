@@ -57,7 +57,7 @@ for (const block of blocks) {
     ) : group.kind === "link-grid" ? (
       <LinkGrid block={group.block} />
     ) : group.kind === "contact" ? (
-      <ContactPanel block={group.block} />
+      <ContactPanel block={group.block} lang={lang} />
     ) : (
       <BlockRenderer blocks={group.blocks} lang={lang} />
     )

@@ -22,6 +22,8 @@ test("service page graph links a visible service to the canonical organization",
   assert.equal(service.image, new URL("/images/iso-9001.jpg", siteSettings.url).toString());
   assert.ok(webPage);
   assert.equal(webPage.description, "Layanan sertifikasi ISO 9001 untuk menilai kesesuaian sistem manajemen mutu organisasi.");
+  assert.equal("mainEntity" in webPage, false);
+  assert.equal("breadcrumb" in webPage, false);
   assert.equal(graph.length, 3);
 });
 
@@ -77,6 +79,7 @@ test("service index mirrors visible hero copy and card descriptions", () => {
   assert.ok(page);
   assert.equal(page.name, "Layanan Kami");
   assert.equal(page.description, "Visible hero intro");
+  assert.equal("mainEntity" in page, false);
   const list = graph.find((item) => item["@type"] === "ItemList");
   assert.equal(list.itemListElement[0].item.description, "Visible card intro");
 });

@@ -130,6 +130,9 @@ export function parseFrontmatterContent(data: Record<string, unknown>): ParsedCo
     }
 
     if (sectionHeading) headings.push({ level: 2, text: sectionHeading });
+    if (type === "contact" && block.showTrainingVenues === true) {
+      headings.push({ level: 3, text: toStr(block.trainingVenuesTitle) || "Lokasi pelatihan" });
+    }
     for (const rawChild of children) {
       if (typeof rawChild !== "object" || rawChild === null || Array.isArray(rawChild)) continue;
       const child = rawChild as Record<string, unknown>;

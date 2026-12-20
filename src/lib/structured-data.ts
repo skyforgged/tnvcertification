@@ -2,7 +2,7 @@
  * Canonical JSON-LD entities. Organization is defined once from site.ts and
  * referenced by @id from other entity graphs (for example service pages).
  */
-import { organization, siteSettings } from "../site.ts";
+import { organization, siteSettings, trainingVenueIds, trainingVenues } from "../site.ts";
 import { siteCrumb } from "../data/breadcrumbs.ts";
 import { resolveTrainingVenue } from "../data/training-venues.ts";
 import type { PageBlock } from "../data/pages";
@@ -104,8 +104,6 @@ export function servicePageJsonLd(input: ServiceStructuredDataInput) {
       url,
       name: input.name,
       description: pageDescription,
-      mainEntity: { "@id": serviceId },
-      breadcrumb: { "@id": breadcrumbId },
       ...(pageParts.length ? { hasPart: pageParts } : {}),
     },
     service,
@@ -138,7 +136,6 @@ export function serviceIndexJsonLd(
       description: page?.description ?? (lang === "en"
         ? "Certification and assessment services."
         : "Daftar layanan yang tersedia."),
-      mainEntity: { "@id": `${url}#itemlist` },
     },
     {
       "@type": "ItemList",
@@ -173,9 +170,11 @@ export function serviceIndexJsonLd(
 
 /** One valid JSON-LD document containing the canonical organization and page graph. */
 export function pageJsonLdGraph(additionalEntities: unknown[] = []) {
+  const organizationNode: Record<string, unknown> = { ...organizationJsonLd() };
+  delete organizationNode["@context"];
   return {
     "@context": "https://schema.org",
-    "@graph": [organizationJsonLd(), ...additionalEntities],
+    "@graph": [organizationNode, ...additionalEntities],
   };
 }
 
@@ -192,34 +191,39 @@ function blockGraphNodes(
     const id = `${url}#${blockAnchorId(block, index)}`;
 
     if (block.type === "content-section") {
+      if (block.schema === "ItemList") {
+        if (!block.items?.length) return;
+        entities.push({
+          "@type": "ItemList",
+          "@id": id,
+          name: block.title ?? block.eyebrow ?? fallbackName,
+          ...(block.description ? { description: block.description } : {}),
+          numberOfItems: block.items.length,
+          itemListElement: block.items.map((item, itemIndex) => ({
+            "@type": "ListItem",
+            position: itemIndex + 1,
+            name: item.title,
+            description: item.description,
+          })),
+        });
+        return;
+      }
+
       const items = block.items?.length
-        ? block.schema === "ItemList"
-          ? {
-              "@type": "ItemList",
-              itemListElement: block.items.map((item, itemIndex) => ({
-                "@type": "ListItem",
-                position: itemIndex + 1,
-                name: item.title,
-                description: item.description,
-              })),
-            }
-          : block.items.map((item) => ({
-              "@type": "CreativeWork",
-              name: item.title,
-              description: item.description,
-            }))
+        ? block.items.map((item) => ({
+            "@type": "CreativeWork",
+            name: item.title,
+            description: item.description,
+          }))
         : undefined;
       entities.push({
         "@type": "WebPageElement",
         "@id": id,
         name: block.title ?? block.eyebrow ?? fallbackName,
         ...(block.description ? { description: block.description } : {}),
-        ...(items
-          ? block.schema === "ItemList"
-            ? { mainEntity: items }
-            : { hasPart: items }
-          : {}),
+        ...(items ? { hasPart: items } : {}),
       });
+      pageParts.push({ "@id": id });
     } else if (block.type === "faq" && Array.isArray(block.items) && block.items.length) {
       entities.push({
         "@type": "FAQPage",
@@ -243,11 +247,7 @@ function blockGraphNodes(
           ...(step.image?.src ? { image: new URL(step.image.src, siteSettings.url).toString() } : {}),
         })),
       });
-    } else {
-      return;
     }
-
-    pageParts.push({ "@id": id });
   });
 
   return { entities, pageParts };
@@ -278,7 +278,9 @@ export interface TrainingStructuredDataInput {
 /** Connected JSON-LD graph generated from published training content and schedules. */
 export function trainingPageJsonLd(input: TrainingStructuredDataInput) {
   const url = new URL(input.path, siteSettings.url).toString();
+  const lang = input.lang === "en" ? "en" : "id";
   const courseId = `${url}#course`;
+  const termId = `${url}#defined-term`;
   const breadcrumbId = `${url}#breadcrumb`;
   const entities: Array<Record<string, unknown>> = [];
   const pageParts: Array<{ "@id": string }> = [];
@@ -347,9 +349,20 @@ export function trainingPageJsonLd(input: TrainingStructuredDataInput) {
     ...(instances.length ? { hasCourseInstance: instances } : {}),
   });
 
+  entities.push({
+    "@type": "DefinedTerm",
+    "@id": termId,
+    name: input.name,
+    description: input.description,
+    url,
+  });
+
   const { entities: blockEntities, pageParts: blockParts } = blockGraphNodes(input.blocks, url, input.name);
   entities.push(...blockEntities);
   pageParts.push(...blockParts);
+
+  const homeCrumb = siteCrumb("/", lang);
+  const trainingsCrumb = siteCrumb("/trainings/", lang);
 
   entities.push(
     {
@@ -358,21 +371,128 @@ export function trainingPageJsonLd(input: TrainingStructuredDataInput) {
       url,
       name: input.name,
       description: pageDescription,
-      inLanguage: input.lang ?? "id",
-      mainEntity: { "@id": courseId },
-      breadcrumb: { "@id": breadcrumbId },
+      inLanguage: lang,
       ...(pageParts.length ? { hasPart: pageParts } : {}),
     },
     {
       "@type": "BreadcrumbList",
       "@id": breadcrumbId,
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: input.lang === "en" ? "Home" : "Beranda", item: siteSettings.url },
-        { "@type": "ListItem", position: 2, name: input.lang === "en" ? "Training" : "Pelatihan", item: new URL("/trainings/", siteSettings.url).toString() },
+        { "@type": "ListItem", position: 1, name: homeCrumb.label, item: homeCrumb.href === "/" ? siteSettings.url : new URL(homeCrumb.href, siteSettings.url).toString() },
+        { "@type": "ListItem", position: 2, name: trainingsCrumb.label, item: new URL(trainingsCrumb.href, siteSettings.url).toString() },
         { "@type": "ListItem", position: 3, name: input.name, item: url },
       ],
     },
   );
+  return entities;
+}
+
+export interface TrainingIndexStructuredDataInput {
+  name: string;
+  description: string;
+  metaDescription?: string;
+  path: string;
+  image?: string;
+  lang: "id" | "en";
+  definedTerms?: Array<{ title: string; description: string }>;
+  definedTermsName?: string;
+  trainings: Array<{ name: string; description: string; path: string; image?: string }>;
+}
+
+/**
+ * CollectionPage graph for the training catalogue index (/trainings/ and
+ * /en/trainings/). Emits a single ItemList of Course nodes; dated schedule
+ * Events live on the canonical /schedules/ archive pages to avoid competing
+ * ItemList nodes on the same URL.
+ */
+export function trainingIndexPageJsonLd(input: TrainingIndexStructuredDataInput) {
+  const url = new URL(input.path, siteSettings.url).toString();
+  const pageId = `${url}#webpage`;
+  const breadcrumbId = `${url}#breadcrumb`;
+  const itemListId = `${url}#training-list`;
+  const entities: Array<Record<string, unknown>> = [];
+  const courseListItems: Array<Record<string, unknown>> = [];
+
+  for (const training of input.trainings) {
+    const courseUrl = new URL(training.path, siteSettings.url).toString();
+    const courseId = `${courseUrl}#course`;
+    entities.push({
+      "@type": "Course",
+      "@id": courseId,
+      name: training.name,
+      description: training.description,
+      url: courseUrl,
+      ...(training.image ? { image: new URL(training.image, siteSettings.url).toString() } : {}),
+      provider: { "@id": ORGANIZATION_ID },
+      inLanguage: input.lang,
+    });
+    courseListItems.push({
+      "@type": "ListItem",
+      position: courseListItems.length + 1,
+      item: { "@id": courseId },
+    });
+  }
+
+  if (courseListItems.length > 0) {
+    entities.push({
+      "@type": "ItemList",
+      "@id": itemListId,
+      name: input.name,
+      numberOfItems: courseListItems.length,
+      itemListOrder: "https://schema.org/ItemListOrderAscending",
+      itemListElement: courseListItems,
+    });
+  }
+
+  if (input.definedTerms && input.definedTerms.length > 0) {
+    const definedTermSetId = `${url}#training-defined-terms`;
+    entities.push({
+      "@type": "DefinedTermSet",
+      "@id": definedTermSetId,
+      name: input.definedTermsName ?? input.name,
+      hasDefinedTerm: input.definedTerms.map((term, index) => ({
+        "@type": "DefinedTerm",
+        "@id": `${url}#defined-term-${index + 1}`,
+        name: term.title,
+        description: term.description,
+        inDefinedTermSet: { "@id": definedTermSetId },
+      })),
+    });
+  }
+
+  const homeCrumb = siteCrumb("/", input.lang);
+  const trainingsCrumb = siteCrumb("/trainings/", input.lang);
+  const collectionPage: Record<string, unknown> = {
+    "@type": "CollectionPage",
+    "@id": pageId,
+    url,
+    name: input.name,
+    description: input.metaDescription ?? input.description,
+    inLanguage: input.lang,
+    publisher: { "@id": ORGANIZATION_ID },
+    ...(input.image ? { image: new URL(input.image, siteSettings.url).toString() } : {}),
+  };
+
+  entities.unshift(collectionPage);
+  entities.push({
+    "@type": "BreadcrumbList",
+    "@id": breadcrumbId,
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: homeCrumb.label,
+        item: new URL(homeCrumb.href, siteSettings.url).toString(),
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: trainingsCrumb.label,
+        item: new URL(trainingsCrumb.href, siteSettings.url).toString(),
+      },
+    ],
+  });
+
   return entities;
 }
 
@@ -528,7 +648,7 @@ export function articlePageJsonLd(input: ArticleStructuredDataInput) {
     dateModified: input.dateModified,
     inLanguage: input.lang,
     publisher: { "@id": ORGANIZATION_ID },
-    mainEntityOfPage: { "@id": pageId },
+    mainEntityOfPage: url,
     ...(about.length ? { about } : {}),
   });
 
@@ -544,8 +664,6 @@ export function articlePageJsonLd(input: ArticleStructuredDataInput) {
       name: input.name,
       description: pageDescription,
       inLanguage: input.lang,
-      mainEntity: { "@id": articleId },
-      breadcrumb: { "@id": breadcrumbId },
       ...(pageParts.length ? { hasPart: pageParts } : {}),
     },
     {
@@ -571,7 +689,7 @@ export interface ScheduleCollectionStructuredDataInput {
   image?: string;
   lang?: string;
   breadcrumbs: Array<{ label: string; href?: string }>;
-  training: { name: string; path: string };
+  training: { name: string; path: string; description?: string; image?: string };
   blocks: PageBlock[];
   yearLinks?: Array<{ name: string; path: string; description?: string }>;
   schedules?: Array<{
@@ -598,8 +716,18 @@ export function scheduleCollectionPageJsonLd(input: ScheduleCollectionStructured
   const breadcrumbId = `${url}#breadcrumb`;
   const itemListId = `${url}#itemlist`;
   const trainingUrl = new URL(input.training.path, siteSettings.url).toString();
-  const courseRef = { "@id": `${trainingUrl}#course` };
-  const entities: Array<Record<string, unknown>> = [];
+  const entities: Array<Record<string, unknown>> = [
+    {
+      "@type": "Course",
+      "@id": `${trainingUrl}#course`,
+      name: input.training.name,
+      ...(input.training.description ? { description: input.training.description } : {}),
+      url: trainingUrl,
+      ...(input.training.image ? { image: new URL(input.training.image, siteSettings.url).toString() } : {}),
+      provider: { "@id": ORGANIZATION_ID },
+      inLanguage: input.lang ?? "id",
+    },
+  ];
   const itemListElements: Array<Record<string, unknown>> = [];
 
   for (const [index, yearLink] of (input.yearLinks ?? []).entries()) {
@@ -627,9 +755,11 @@ export function scheduleCollectionPageJsonLd(input: ScheduleCollectionStructured
       url,
       startDate: schedule.startDate,
       ...(schedule.endDate ? { endDate: schedule.endDate } : {}),
+      inLanguage: input.lang ?? "id",
       eventStatus: scheduleEventStatus(schedule.registrationStatus),
       organizer: { "@id": ORGANIZATION_ID },
-      about: courseRef,
+      performer: { "@id": ORGANIZATION_ID },
+      ...(input.training.image ? { image: new URL(input.training.image, siteSettings.url).toString() } : {}),
     };
     if (schedule.locationType) {
       event.eventAttendanceMode = scheduleAttendanceMode(schedule.locationType);
@@ -658,11 +788,6 @@ export function scheduleCollectionPageJsonLd(input: ScheduleCollectionStructured
       };
     }
     entities.push(event);
-    itemListElements.push({
-      "@type": "ListItem",
-      position: itemListElements.length + 1,
-      item: { "@id": eventId },
-    });
   }
 
   if (itemListElements.length > 0) {
@@ -683,10 +808,8 @@ export function scheduleCollectionPageJsonLd(input: ScheduleCollectionStructured
     name: input.name,
     description: input.metaDescription ?? input.description,
     inLanguage: input.lang ?? "id",
-    about: courseRef,
-    breadcrumb: { "@id": breadcrumbId },
+    publisher: { "@id": ORGANIZATION_ID },
     ...(input.image ? { image: new URL(input.image, siteSettings.url).toString() } : {}),
-    ...(itemListElements.length > 0 ? { mainEntity: { "@id": itemListId } } : {}),
     ...(pageParts.length > 0 ? { hasPart: pageParts } : {}),
   };
 
@@ -705,6 +828,198 @@ export function scheduleCollectionPageJsonLd(input: ScheduleCollectionStructured
   return entities;
 }
 
+export interface ScheduleArchiveStructuredDataInput {
+  name: string;
+  description: string;
+  metaDescription?: string;
+  path: string;
+  image?: string;
+  lang: "id" | "en";
+  page: number;
+  definedTerms?: Array<{ title: string; description: string }>;
+  definedTermsName?: string;
+  items: Array<{
+    schedule: {
+      id?: number | string;
+      slug: string;
+      startDate?: string;
+      endDate?: string;
+      locationType?: "offline" | "online" | "hybrid";
+      venueId?: string;
+      registrationStatus?: "open" | "closed" | "full" | "cancelled";
+      registrationUrl?: string;
+      schedulePagePath?: string;
+      price?: number;
+      currency?: string;
+    };
+    training: { title: string; path: string; image?: string };
+  }>;
+}
+
+/**
+ * CollectionPage graph for paginated training schedule archives (/schedules/,
+ * /schedules/page/N/, /en/schedules/, /en/schedules/page/N/).
+ * Only emits factual Event fields and links Event URLs/@ids to existing
+ * same-language schedule pages (falling back to the current archive page URL
+ * with `#event-<id>` when no dedicated page exists).
+ */
+export function scheduleArchivePageJsonLd(input: ScheduleArchiveStructuredDataInput) {
+  const url = new URL(input.path, siteSettings.url).toString();
+  const pageId = `${url}#webpage`;
+  const breadcrumbId = `${url}#breadcrumb`;
+  const entities: Array<Record<string, unknown>> = [];
+
+  for (const item of input.items) {
+    const schedule = item.schedule;
+    if (!schedule.startDate) continue;
+
+    const hasLocalizedSchedulePage = Boolean(
+      schedule.schedulePagePath &&
+      (input.lang === "en"
+        ? schedule.schedulePagePath.startsWith("/en/")
+        : !schedule.schedulePagePath.startsWith("/en/")),
+    );
+    const eventBaseUrl = hasLocalizedSchedulePage
+      ? new URL(schedule.schedulePagePath!, siteSettings.url).toString()
+      : url;
+    const eventId = `${eventBaseUrl}#event-${schedule.id ?? schedule.slug}`;
+    const hasRange = Boolean(schedule.endDate && schedule.endDate !== schedule.startDate);
+    const description = input.lang === "en"
+      ? hasRange
+        ? `Schedule for ${item.training.title} from ${schedule.startDate} to ${schedule.endDate}.`
+        : `Schedule for ${item.training.title} on ${schedule.startDate}.`
+      : hasRange
+        ? `Jadwal ${item.training.title} pada ${schedule.startDate} hingga ${schedule.endDate}.`
+        : `Jadwal ${item.training.title} pada ${schedule.startDate}.`;
+
+    const event: Record<string, unknown> = {
+      "@type": "Event",
+      "@id": eventId,
+      name: `${item.training.title} — ${schedule.startDate}`,
+      description,
+      url: eventBaseUrl,
+      startDate: schedule.startDate,
+      ...(schedule.endDate ? { endDate: schedule.endDate } : {}),
+      inLanguage: input.lang,
+      eventStatus: scheduleEventStatus(schedule.registrationStatus),
+      organizer: { "@id": ORGANIZATION_ID },
+      performer: { "@id": ORGANIZATION_ID },
+      ...(item.training.image ? { image: new URL(item.training.image, siteSettings.url).toString() } : {}),
+    };
+
+    if (schedule.locationType) {
+      event.eventAttendanceMode = scheduleAttendanceMode(schedule.locationType);
+      if (schedule.locationType !== "online") {
+        const venue = resolveTrainingVenue(schedule.venueId);
+        event.location = {
+          "@type": "Place",
+          name: venue.name,
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: venue.address.street,
+            addressLocality: venue.address.city,
+            addressRegion: venue.address.province,
+            postalCode: venue.address.postalCode,
+            addressCountry: venue.address.countryCode,
+          },
+        };
+      }
+    }
+
+    if (schedule.price !== undefined && schedule.currency) {
+      event.offers = {
+        "@type": "Offer",
+        price: schedule.price,
+        priceCurrency: schedule.currency,
+        url: schedule.registrationUrl ?? eventBaseUrl,
+      };
+    }
+
+    entities.push(event);
+  }
+
+  if (input.definedTerms && input.definedTerms.length > 0) {
+    const definedTermSetId = `${url}#schedule-defined-terms`;
+    entities.push({
+      "@type": "DefinedTermSet",
+      "@id": definedTermSetId,
+      name: input.definedTermsName ?? input.name,
+      hasDefinedTerm: input.definedTerms.map((term, index) => ({
+        "@type": "DefinedTerm",
+        "@id": `${url}#defined-term-${index + 1}`,
+        name: term.title,
+        description: term.description,
+        inDefinedTermSet: { "@id": definedTermSetId },
+      })),
+    });
+  }
+
+  const homeCrumb = siteCrumb("/", input.lang);
+  const schedulesCrumb = siteCrumb("/schedules/", input.lang);
+  const breadcrumbItems: Array<Record<string, unknown>> = [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: homeCrumb.label,
+      item: new URL(homeCrumb.href, siteSettings.url).toString(),
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: schedulesCrumb.label,
+      item: new URL(schedulesCrumb.href, siteSettings.url).toString(),
+    },
+  ];
+  if (input.page > 1) {
+    breadcrumbItems.push({
+      "@type": "ListItem",
+      position: 3,
+      name: input.lang === "en" ? `Page ${input.page}` : `Halaman ${input.page}`,
+      item: url,
+    });
+  }
+
+  const collectionPage: Record<string, unknown> = {
+    "@type": "CollectionPage",
+    "@id": pageId,
+    url,
+    name: input.name,
+    description: input.metaDescription ?? input.description,
+    inLanguage: input.lang,
+    publisher: { "@id": ORGANIZATION_ID },
+    ...(input.image ? { image: new URL(input.image, siteSettings.url).toString() } : {}),
+  };
+
+  entities.unshift(collectionPage);
+  entities.push({
+    "@type": "BreadcrumbList",
+    "@id": breadcrumbId,
+    itemListElement: breadcrumbItems,
+  });
+
+  return entities;
+}
+
+export function trainingVenuePlacesJsonLd(pageUrl: string): Record<string, unknown>[] {
+  const url = new URL(pageUrl, siteSettings.url).toString();
+  return trainingVenueIds.map((id) => {
+    const venue = trainingVenues[id];
+    return {
+      "@type": "Place",
+      "@id": `${url}#venue-${venue.id}`,
+      name: venue.name,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: venue.address.street,
+        addressLocality: venue.address.city,
+        addressRegion: venue.address.province,
+        postalCode: venue.address.postalCode,
+        addressCountry: venue.address.countryCode,
+      },
+    };
+  });
+}
+
 // Compatibility builders retained for pages from the JSON-LD research branch.
 // New routes should prefer the typed *PageJsonLd helpers above.
 export function createPageGraph(input: {
@@ -713,6 +1028,7 @@ export function createPageGraph(input: {
   description: string;
   pageType?: string;
   primaryEntity?: Record<string, unknown>;
+  extraEntities?: Record<string, unknown>[];
 }): Record<string, unknown> {
   const url = new URL(input.url, siteSettings.url).toString();
   const organizationNode: Record<string, unknown> = { ...organizationJsonLd() };
@@ -729,10 +1045,10 @@ export function createPageGraph(input: {
       name: input.title,
       description: input.description,
       publisher: { "@id": ORGANIZATION_ID },
-      ...(input.primaryEntity ? { mainEntity: { "@id": input.primaryEntity["@id"] } } : {}),
     },
   ];
   if (input.primaryEntity) graph.push(input.primaryEntity);
+  if (input.extraEntities?.length) graph.push(...input.extraEntities);
   return { "@context": "https://schema.org", "@graph": graph };
 }
 
@@ -744,6 +1060,7 @@ export function createArticleGraph(input: {
   updatedDate: string;
   author: string;
   image?: string;
+  lang?: "id" | "en";
   definedTerm: { name: string; description: string };
 }): Record<string, unknown> {
   const url = new URL(input.url, siteSettings.url).toString();
@@ -759,13 +1076,12 @@ export function createArticleGraph(input: {
       headline: input.title,
       description: input.description,
       url,
-      mainEntityOfPage: { "@id": `${url}#webpage` },
+      mainEntityOfPage: url,
       datePublished: input.pubDate,
       dateModified: input.updatedDate,
       author: { "@id": ORGANIZATION_ID },
       publisher: { "@id": ORGANIZATION_ID },
-      inLanguage: "id-ID",
-      about: { "@id": termId },
+      inLanguage: input.lang ?? "id",
       ...(input.image ? { image: new URL(input.image, siteSettings.url).href } : {}),
     },
   });
@@ -774,7 +1090,7 @@ export function createArticleGraph(input: {
     "@id": termId,
     name: input.definedTerm.name,
     description: input.definedTerm.description,
-    inDefinedTermSet: { "@id": `${new URL("/", siteSettings.url).href}#article-defined-terms` },
+    url,
   });
   return graph;
 }

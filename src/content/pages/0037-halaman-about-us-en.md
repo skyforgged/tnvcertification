@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-12-16T12:01:14Z"
+updatedDate: "2026-12-20T03:50:02Z"
 id: 37
 title: "About Inti Prima Sertifikasi"
 intro: "About Inti Prima Sertifikasi is the English overview of an organization focused on certification information, training, and conformity assessment. Clear process information, accurate descriptions, and responsible communication guide how the organization presents its work."
@@ -53,4 +53,6 @@ blocks:
       email: "Email"
       phone: "Phone"
       address: "Address"
+    showTrainingVenues: true
+    trainingVenuesTitle: "Training venues"
 ---

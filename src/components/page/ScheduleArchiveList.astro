@@ -47,7 +47,7 @@ const programHref = (training: CollectionEntry<"training">): string =>
     const scheduleContentHref = data.schedulePagePath;
     const trainingHref = programHref(training);
     return (
-      <article class="grid gap-4 py-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+      <article id={`event-${data.id ?? data.slug}`} class="grid gap-4 py-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
         <div>
             <p class="text-sm font-semibold text-ink-muted">
               {scheduleContentHref ? (

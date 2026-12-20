@@ -58,6 +58,7 @@ const jsonLd = createArticleGraph({
   updatedDate: (entry.data.updatedDate ?? pubDate).toISOString(),
   author: siteSettings.title,
   image: featuredImage.src,
+  lang: "en",
   definedTerm: { name: entry.data.title, description: entry.data.intro },
 });
 ---

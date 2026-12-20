@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-12-19T14:55:03Z"
+updatedDate: "2026-12-20T03:08:15Z"
 id: 56
 title: "Jadwal Pelatihan Auditor Internal cGMP 2027"
 intro: "Jadwal Pelatihan Auditor Internal cGMP 2027 adalah kalender operasional sesi pelatihan empat hari selama tahun 2027 pada zona waktu Asia/Jakarta (WIB) untuk membantu peserta memilih batch dan mengajukan pendaftaran secara tepat."
@@ -52,6 +52,7 @@ blocks:
     id: "checklist-pendaftaran-2027"
     surface: "cream"
     layout: "feature-list"
+    schema: "ItemList"
     eyebrow: "Persiapan registrasi"
     title: "Data yang disertakan saat mendaftar sesi 2027"
     description: "Sertakan informasi berikut pada pesan atau email pendaftaran agar tim administrasi dapat segera memproses konfirmasi sesi Anda."
