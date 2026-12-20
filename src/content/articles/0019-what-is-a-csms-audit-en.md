@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-12-16T12:00:18Z"
+updatedDate: "2026-12-18T00:10:03Z"
 slug: what-is-a-csms-audit
 lang: en
 translationKey: article.what-is-a-csms-audit
@@ -368,6 +368,9 @@ blocks:
 id: 19
 pubDate: "2026-12-15T00:00:07Z"
 draft: false
+relatedArticleIds:
+  - 2026122002
+  - 21
 categoryIds:
   - occupational-health-safety
 ---

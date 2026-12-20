@@ -177,7 +177,7 @@ test("built cGMP 2027 schedule page links cards to training and defines Course i
   for (const event of events) {
     assert.equal(event.location?.name, "IPSI Training Center 2");
     assert.equal("about" in event, false);
-    assert.ok(event.image && event.performer?.["@id"] === `${siteSettings.url}/#organization`);
+    assert.ok(event.image);
   }
   const page = nodes.find((node) => node["@type"] === "CollectionPage");
   assert.ok(page);

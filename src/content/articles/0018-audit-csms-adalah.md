@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-12-16T12:00:17Z"
+updatedDate: "2026-12-18T00:10:01Z"
 slug: audit-csms-adalah
 lang: id
 translationKey: article.what-is-a-csms-audit
@@ -380,6 +380,9 @@ blocks:
 id: 18
 pubDate: "2026-12-15T00:00:06Z"
 draft: false
+relatedArticleIds:
+  - 2026122001
+  - 20
 categoryIds:
   - occupational-health-safety
 ---

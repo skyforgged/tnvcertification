@@ -26,6 +26,7 @@ export interface Article {
   categoryIds: string[];
   categories: string[];
   serviceId?: number;
+  relatedArticleIds?: number[];
   body: string;
 }
 
@@ -84,6 +85,11 @@ function toArticle(data: Record<string, unknown>, body: string): Article | null 
   const categoryIds = Array.isArray(data.categoryIds)
     ? data.categoryIds.filter((value): value is string => typeof value === "string")
     : [];
+  const relatedArticleIds = Array.isArray(data.relatedArticleIds)
+    ? data.relatedArticleIds.filter(
+        (value): value is number => typeof value === "number" && Number.isInteger(value) && value > 0,
+      )
+    : [];
   return {
     id: numericEntryId(data),
     slug: data.slug,
@@ -103,6 +109,7 @@ function toArticle(data: Record<string, unknown>, body: string): Article | null 
     categoryIds,
     categories: categoryTitles(categoryIds, data.lang),
     ...(typeof data.serviceId === "number" ? { serviceId: data.serviceId } : {}),
+    ...(relatedArticleIds.length > 0 ? { relatedArticleIds } : {}),
     body,
   };
 }
@@ -143,6 +150,18 @@ export function getServiceIndexArticles(articles: Article[]): Article[] {
 /** Contextual section: only an explicit serviceId match counts. */
 export function getRelatedArticles(articles: Article[], serviceId: number): Article[] {
   return articles.filter((article) => article.serviceId === serviceId);
+}
+
+/** Explicit article-to-article links by canonical numeric article ID, preserving canonical order. */
+export function getRelatedArticlesByIds(
+  articles: Article[],
+  relatedArticleIds?: number[],
+  excludeArticleId?: number | string,
+): Article[] {
+  if (!relatedArticleIds?.length) return [];
+  const allowed = new Set(relatedArticleIds.map((id) => String(id)));
+  const exclude = excludeArticleId !== undefined ? String(excludeArticleId) : undefined;
+  return articles.filter((article) => allowed.has(String(article.id)) && String(article.id) !== exclude);
 }
 
 /** Reciprocal alternates derived from an explicit translationKey group. */
