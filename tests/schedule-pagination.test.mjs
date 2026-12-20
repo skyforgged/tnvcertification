@@ -51,7 +51,7 @@ test("English schedule pagination is localized and canonical", () => {
   assert.doesNotMatch(html, /Detail program|Pendaftaran dibuka|Pendaftaran ditutup|Kuota terpenuhi|Tatap muka/);
 });
 
-test("built schedule archive pages emit valid top-level CollectionPage, Event, and BreadcrumbList JSON-LD", () => {
+test("built schedule archives emit standalone events and a list of course references", () => {
   const cases = [
     { file: "dist/schedules/index.html", lang: "id", page: 1 },
     { file: "dist/schedules/page/2/index.html", lang: "id", page: 2 },
@@ -76,7 +76,14 @@ test("built schedule archive pages emit valid top-level CollectionPage, Event, a
     assert.equal(collection.inLanguage, lang, `${file}: CollectionPage inLanguage`);
     assert.equal("mainEntity" in collection, false, `${file}: CollectionPage must not swallow ItemList`);
     assert.equal("breadcrumb" in collection, false, `${file}: CollectionPage must not swallow BreadcrumbList`);
-    assert.equal(graph.some((node) => node["@type"] === "ItemList"), false, `${file}: Events must stay top-level`);
+    const courses = graph.filter((node) => node["@type"] === "Course");
+    const list = graph.find((node) => node["@type"] === "ItemList");
+    assert.ok(courses.length > 0 && list, `${file}: missing courses or ItemList`);
+    assert.deepEqual(
+      list.itemListElement.map(({ item }) => item),
+      courses.map((course) => ({ "@id": course["@id"] })),
+      `${file}: ItemList must reference standalone courses`,
+    );
 
     const events = graph.filter((node) => node["@type"] === "Event");
     assert.equal(events.length, 24, `${file}: Event count`);
@@ -100,7 +107,7 @@ test("built schedule archive pages emit valid top-level CollectionPage, Event, a
       assert.equal(event.location?.address?.addressLocality, "Jakarta Barat", `${file}: ${event["@id"]} location city`);
       assert.equal(event.location?.address?.postalCode, "11750", `${file}: ${event["@id"]} location postalCode`);
       assert.ok(typeof event.image === "string" && event.image.startsWith("https://"), `${file}: ${event["@id"]} image`);
-      assert.equal(event.performer?.["@id"], "https://www.tnv-certification.com/#organization", `${file}: ${event["@id"]} performer`);
+      assert.equal("performer" in event, false, `${file}: ${event["@id"]} must omit unverified performer`);
       assert.equal("offers" in event, false, `${file}: ${event["@id"]} must omit offers without price`);
     }
   }

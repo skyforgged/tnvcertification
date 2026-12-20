@@ -46,6 +46,9 @@ test("published article selector filters by language and keeps ID order", async 
   assert.deepEqual(
     id.map((article) => article.slug),
     [
+      "contractor-safety-management-system",
+      "sistem-manajemen-keselamatan-kontraktor",
+      "audit-csms-adalah",
       "tnv-indonesia-penilaian-kesesuaian",
       "tnv-certification-organisasi-indonesia",
       "tnv-indonesia",
@@ -53,8 +56,6 @@ test("published article selector filters by language and keeps ID order", async 
       "core-tools-iatf-16949-apqp-fmea-control-plan",
       "checklist-persiapan-audit-iatf-16949",
       "sertifikasi-iatf-16949",
-      "sistem-manajemen-keselamatan-kontraktor",
-      "audit-csms-adalah",
       "membangun-dan-mengembangkan-laboratorium-iso-15189",
       "sistem-manajemen-mutu-otomotif",
       "sertifikasi-iso-iec-20000-1",
