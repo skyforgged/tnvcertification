@@ -280,7 +280,6 @@ export function trainingPageJsonLd(input: TrainingStructuredDataInput) {
   const lang = input.lang === "en" ? "en" : "id";
   const courseId = `${url}#course`;
   const termId = `${url}#defined-term`;
-  const termSetUrl = new URL(lang === "en" ? "/en/trainings/" : "/trainings/", siteSettings.url).toString();
   const breadcrumbId = `${url}#breadcrumb`;
   const entities: Array<Record<string, unknown>> = [];
   const pageParts: Array<{ "@id": string }> = [];
@@ -355,7 +354,6 @@ export function trainingPageJsonLd(input: TrainingStructuredDataInput) {
     name: input.name,
     description: input.description,
     url,
-    inDefinedTermSet: { "@id": `${termSetUrl}#training-defined-terms` },
   });
 
   const { entities: blockEntities, pageParts: blockParts } = blockGraphNodes(input.blocks, url, input.name);
@@ -374,7 +372,6 @@ export function trainingPageJsonLd(input: TrainingStructuredDataInput) {
       description: pageDescription,
       inLanguage: lang,
       mainEntity: { "@id": courseId },
-      about: { "@id": termId },
       breadcrumb: { "@id": breadcrumbId },
       ...(pageParts.length ? { hasPart: pageParts } : {}),
     },

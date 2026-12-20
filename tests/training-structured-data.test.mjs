@@ -316,14 +316,12 @@ test("trainingPageJsonLd emits DefinedTerm from title/intro and localizes EN bre
   assert.equal(term.name, "cGMP Internal Auditor Training");
   assert.equal(term.description, "cGMP Internal Auditor Training is a learning program.");
   assert.equal(term.url, enUrl);
-  assert.deepEqual(term.inDefinedTermSet, {
-    "@id": `${new URL("/en/trainings/", siteSettings.url).toString()}#training-defined-terms`,
-  });
+  assert.equal("inDefinedTermSet" in term, false);
 
   const page = enEntities.find((node) => node["@type"] === "WebPage");
   assert.equal(page.inLanguage, "en");
   assert.deepEqual(page.mainEntity, { "@id": `${enUrl}#course` });
-  assert.deepEqual(page.about, { "@id": `${enUrl}#defined-term` });
+  assert.equal("about" in page, false);
 
   const breadcrumb = enEntities.find((node) => node["@type"] === "BreadcrumbList");
   assert.equal(breadcrumb.itemListElement[0].name, "Home");
@@ -340,9 +338,7 @@ test("trainingPageJsonLd emits DefinedTerm from title/intro and localizes EN bre
     blocks: [],
   });
   const idTerm = idEntities.find((node) => node["@type"] === "DefinedTerm");
-  assert.deepEqual(idTerm.inDefinedTermSet, {
-    "@id": `${new URL("/trainings/", siteSettings.url).toString()}#training-defined-terms`,
-  });
+  assert.equal("inDefinedTermSet" in idTerm, false);
 });
 
 test("built cGMP training pages emit DefinedTerm, Course, FAQPage, HowTo, CourseInstance, and localized BreadcrumbList", () => {
@@ -368,11 +364,12 @@ test("built cGMP training pages emit DefinedTerm, Course, FAQPage, HowTo, Course
     assert.ok(term, `${file}: missing DefinedTerm`);
     assert.equal(term["@id"], `${canonical}#defined-term`, `${file}: DefinedTerm @id`);
     assert.ok(term.name && term.description, `${file}: DefinedTerm name/description`);
-    assert.ok(term.inDefinedTermSet?.["@id"]?.endsWith("#training-defined-terms"), `${file}: DefinedTerm inDefinedTermSet`);
+    assert.equal("inDefinedTermSet" in term, false, `${file}: DefinedTerm must omit inDefinedTermSet`);
+    assert.equal(nodes.some((node) => node["@type"] === "DefinedTermSet"), false, `${file}: must not emit DefinedTermSet`);
 
     const page = nodes.find((node) => node["@type"] === "WebPage");
     assert.deepEqual(page.mainEntity, { "@id": `${canonical}#course` }, `${file}: WebPage mainEntity`);
-    assert.deepEqual(page.about, { "@id": `${canonical}#defined-term` }, `${file}: WebPage about`);
+    assert.equal("about" in page, false, `${file}: WebPage must not nest DefinedTerm under about`);
 
     assert.equal(nodes.some((node) => "@context" in node), false, `${file}: nested @context inside @graph`);
 
