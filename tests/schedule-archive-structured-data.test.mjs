@@ -62,13 +62,16 @@ test("ID schedule archive page 1 emits top-level CollectionPage, Event, DefinedT
   assert.equal("breadcrumb" in page, false);
   assert.equal(page.image, new URL("/images/jadwal-pelatihan-iso.webp", siteSettings.url).toString());
 
-  assert.equal(nodes.some((node) => node["@type"] === "ItemList"), false);
+  const courses = nodes.filter((node) => node["@type"] === "Course");
+  const list = nodes.find((node) => node["@type"] === "ItemList");
+  assert.equal(courses.length, 2);
+  assert.deepEqual(list.itemListElement.map(({ item }) => item), courses.map((course) => ({ "@id": course["@id"] })));
 
   const cgmpEvent = nodes.find((node) => node["@id"] === `${cgmpYearUrl}#event-2027001`);
   assert.equal(cgmpEvent.url, cgmpYearUrl);
   assert.equal(cgmpEvent.inLanguage, "id");
   assert.equal(cgmpEvent.description, "Jadwal Pelatihan Auditor Internal cGMP pada 2027-01-04 hingga 2027-01-07.");
-  assert.deepEqual(cgmpEvent.performer, { "@id": `${siteSettings.url}/#organization` });
+  assert.equal("performer" in cgmpEvent, false);
   assert.equal(cgmpEvent.image, new URL("/images/trainings/cgmp.webp", siteSettings.url).toString());
   assert.equal("about" in cgmpEvent, false);
 
@@ -80,7 +83,10 @@ test("ID schedule archive page 1 emits top-level CollectionPage, Event, DefinedT
 
   const termSet = nodes.find((node) => node["@type"] === "DefinedTermSet");
   assert.equal(termSet["@id"], `${pageUrl}#schedule-defined-terms`);
-  assert.equal(termSet.hasDefinedTerm.length, 1);
+  const term = nodes.find((node) => node["@type"] === "DefinedTerm");
+  assert.equal(term["@id"], `${pageUrl}#defined-term`);
+  assert.equal(term.url, pageUrl);
+  assert.deepEqual(termSet.hasDefinedTerm, [{ "@id": term["@id"] }]);
 
   const breadcrumb = nodes.find((node) => node["@type"] === "BreadcrumbList");
   assert.equal(breadcrumb.itemListElement.length, 2);
@@ -117,7 +123,7 @@ test("ID schedule archive page 2 uses self-canonical URL, 3-item breadcrumb, and
   assert.equal(page.url, pageUrl);
   assert.equal("mainEntity" in page, false);
   assert.equal("breadcrumb" in page, false);
-  assert.equal(entities.some((node) => node["@type"] === "ItemList"), false);
+  assert.equal(entities.some((node) => node["@type"] === "ItemList"), true);
 
   const event = entities.find((node) => node["@type"] === "Event");
   assert.equal(event["@id"], `${pageUrl}#event-2027025`);
@@ -243,7 +249,7 @@ test("schedule archive emits optional attendance mode, location, offers, and can
   assert.equal(offline.eventAttendanceMode, "https://schema.org/OfflineEventAttendanceMode");
   assert.equal(offline.location.name, "IPSI Training Center 2");
   assert.equal(offline.location.address.postalCode, "11750");
-  assert.deepEqual(offline.performer, { "@id": `${siteSettings.url}/#organization` });
+  assert.equal("performer" in offline, false);
   assert.equal(offline.image, new URL("/images/trainings/offline.webp", siteSettings.url).toString());
   assert.deepEqual(offline.offers, {
     "@type": "Offer",

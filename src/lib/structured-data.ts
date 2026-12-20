@@ -10,6 +10,28 @@ import { blockAnchorId } from "../lib/block-ids.ts";
 
 export const ORGANIZATION_ID = `${siteSettings.url}/#organization`;
 
+export function definedTermSetNodes(
+  id: string,
+  name: string,
+  termIdPrefix: string,
+  entries: ReadonlyArray<{ title: string; description?: string; url?: string }>,
+) {
+  if (!entries.length) return [];
+  const pageUrl = id.split("#")[0];
+  const terms = entries.map(({ title, description, url }, index) => ({
+    "@type": "DefinedTerm",
+    "@id": index === 0 ? termIdPrefix : `${termIdPrefix}-${index + 1}`,
+    name: title,
+    ...(description ? { description } : {}),
+    url: url ?? pageUrl,
+    inDefinedTermSet: { "@id": id },
+  }));
+  return [
+    { "@type": "DefinedTermSet", "@id": id, name, hasDefinedTerm: terms.map((term) => ({ "@id": term["@id"] })) },
+    ...terms,
+  ];
+}
+
 export function tnvCertificationDefinedTerm(description: string) {
   return {
     "@type": "DefinedTerm",
@@ -444,21 +466,12 @@ export function trainingIndexPageJsonLd(input: TrainingIndexStructuredDataInput)
     });
   }
 
-  if (input.definedTerms && input.definedTerms.length > 0) {
-    const definedTermSetId = `${url}#training-defined-terms`;
-    entities.push({
-      "@type": "DefinedTermSet",
-      "@id": definedTermSetId,
-      name: input.definedTermsName ?? input.name,
-      hasDefinedTerm: input.definedTerms.map((term, index) => ({
-        "@type": "DefinedTerm",
-        "@id": `${url}#defined-term-${index + 1}`,
-        name: term.title,
-        description: term.description,
-        inDefinedTermSet: { "@id": definedTermSetId },
-      })),
-    });
-  }
+  entities.push(...definedTermSetNodes(
+    `${url}#training-defined-terms`,
+    input.definedTermsName ?? input.name,
+    `${url}#defined-term`,
+    input.definedTerms ?? [],
+  ));
 
   const homeCrumb = siteCrumb("/", input.lang);
   const trainingsCrumb = siteCrumb("/trainings/", input.lang);
@@ -758,7 +771,6 @@ export function scheduleCollectionPageJsonLd(input: ScheduleCollectionStructured
       inLanguage: input.lang ?? "id",
       eventStatus: scheduleEventStatus(schedule.registrationStatus),
       organizer: { "@id": ORGANIZATION_ID },
-      performer: { "@id": ORGANIZATION_ID },
       ...(input.training.image ? { image: new URL(input.training.image, siteSettings.url).toString() } : {}),
     };
     if (schedule.locationType) {
@@ -800,6 +812,12 @@ export function scheduleCollectionPageJsonLd(input: ScheduleCollectionStructured
 
   const { entities: blockEntities, pageParts } = blockGraphNodes(input.blocks, url, input.name);
   entities.push(...blockEntities);
+  entities.push(...definedTermSetNodes(
+    `${url}#schedule-defined-terms`,
+    input.name,
+    `${url}#defined-term`,
+    [{ title: input.name, description: input.description }],
+  ));
 
   const collectionPage: Record<string, unknown> = {
     "@type": "CollectionPage",
@@ -868,10 +886,24 @@ export function scheduleArchivePageJsonLd(input: ScheduleArchiveStructuredDataIn
   const pageId = `${url}#webpage`;
   const breadcrumbId = `${url}#breadcrumb`;
   const entities: Array<Record<string, unknown>> = [];
+  const courses = new Map<string, Record<string, unknown>>();
 
   for (const item of input.items) {
     const schedule = item.schedule;
     if (!schedule.startDate) continue;
+
+    const courseUrl = new URL(item.training.path, siteSettings.url).href;
+    const courseId = `${courseUrl}#course`;
+    if (!courses.has(courseId)) {
+      courses.set(courseId, {
+        "@type": "Course",
+        "@id": courseId,
+        name: item.training.title,
+        url: courseUrl,
+        inLanguage: input.lang,
+        provider: { "@id": ORGANIZATION_ID },
+      });
+    }
 
     const hasLocalizedSchedulePage = Boolean(
       schedule.schedulePagePath &&
@@ -903,7 +935,6 @@ export function scheduleArchivePageJsonLd(input: ScheduleArchiveStructuredDataIn
       inLanguage: input.lang,
       eventStatus: scheduleEventStatus(schedule.registrationStatus),
       organizer: { "@id": ORGANIZATION_ID },
-      performer: { "@id": ORGANIZATION_ID },
       ...(item.training.image ? { image: new URL(item.training.image, siteSettings.url).toString() } : {}),
     };
 
@@ -938,21 +969,25 @@ export function scheduleArchivePageJsonLd(input: ScheduleArchiveStructuredDataIn
     entities.push(event);
   }
 
-  if (input.definedTerms && input.definedTerms.length > 0) {
-    const definedTermSetId = `${url}#schedule-defined-terms`;
-    entities.push({
-      "@type": "DefinedTermSet",
-      "@id": definedTermSetId,
-      name: input.definedTermsName ?? input.name,
-      hasDefinedTerm: input.definedTerms.map((term, index) => ({
-        "@type": "DefinedTerm",
-        "@id": `${url}#defined-term-${index + 1}`,
-        name: term.title,
-        description: term.description,
-        inDefinedTermSet: { "@id": definedTermSetId },
+  if (courses.size) {
+    entities.push(...courses.values(), {
+      "@type": "ItemList",
+      "@id": `${url}#itemlist`,
+      numberOfItems: courses.size,
+      itemListElement: [...courses.keys()].map((id, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: { "@id": id },
       })),
     });
   }
+
+  entities.push(...definedTermSetNodes(
+    `${url}#schedule-defined-terms`,
+    input.definedTermsName ?? input.name,
+    `${url}#defined-term`,
+    input.definedTerms ?? [],
+  ));
 
   const homeCrumb = siteCrumb("/", input.lang);
   const schedulesCrumb = siteCrumb("/schedules/", input.lang);
