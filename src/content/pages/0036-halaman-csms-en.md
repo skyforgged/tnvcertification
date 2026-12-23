@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-12-16T12:01:13Z"
+updatedDate: "2026-12-23T10:29:42Z"
 id: 36
 title: "CSMS Preparation Services"
 intro: "CSMS Preparation Services is a structured service for organizing contractor safety documents and readiness evidence against the requirements of an employer or project owner."
@@ -102,6 +102,8 @@ blocks:
     surface: "cream"
     title: "Common questions about CSMS"
     items:
+      - question: "What is a CSMS audit?"
+        answer: "A CSMS audit is a structured assessment of how well a contractor is prepared to manage occupational health and safety and how it applies its safety procedures. The assessment can take place before tendering or project start and while work is underway. The findings help the employer decide whether the contractor meets the requirements for working on the project site."
       - question: "Is CSMS the same as ISO 45001 certification?"
         answer: "No. ISO 45001 is an occupational health and safety management system standard, while CSMS follows criteria set by an employer or project owner. The two can complement each other, but neither replaces the other."
       - question: "Who sets CSMS requirements?"
