@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-12-18T00:10:01Z"
+updatedDate: "2026-12-23T10:03:56Z"
 slug: audit-csms-adalah
 lang: id
 translationKey: article.what-is-a-csms-audit
@@ -22,6 +22,21 @@ blocks:
       sistem manajemen keselamatan kontraktor untuk memastikan kebijakan, kompetensi, dan
       pengendalian risiko K3 sesuai dengan persyaratan pemilik pekerjaan serta risiko aktivitas yang
       akan dilaksanakan."
+  - type: content-section
+    id: audit-csms-adalah
+    title: Audit CSMS adalah
+    schema: ItemList
+    layout: numbered-grid
+    description: "Audit CSMS adalah pemeriksaan berbasis bukti untuk menilai apakah kontraktor siap mengendalikan risiko keselamatan dan kesehatan kerja (K3) sesuai kriteria pemberi kerja. Sebelum pekerjaan dimulai, auditor menilai kesiapan personel, peralatan, dan prosedur. Selama proyek berjalan, auditor menguji apakah pengendalian itu diterapkan di lapangan. Hasilnya membantu pemberi kerja mengambil keputusan tentang kelayakan kontraktor dan tindak lanjut atas temuan."
+    items:
+      - title: "Kesiapan personel dan peralatan"
+        description: "Periksa kompetensi pekerja, penunjukan penanggung jawab K3, dan kelayakan peralatan untuk pekerjaan yang direncanakan."
+      - title: "Pengendalian risiko pekerjaan"
+        description: "Telusuri hubungan antara bahaya, langkah pengendalian, prosedur kerja aman, dan kesiapan tanggap darurat."
+      - title: "Penerapan di lapangan"
+        description: "Cocokkan prosedur dan rekaman dengan hasil wawancara, observasi, serta sampel pekerjaan."
+      - title: "Temuan dan tindak lanjut"
+        description: "Tentukan tindakan atas kesenjangan yang ditemukan, siapa yang bertanggung jawab, dan bagaimana penyelesaiannya diverifikasi."
   - type: content-section
     id: bagian-1-audit-csms
     title: Pengertian Audit CSMS
