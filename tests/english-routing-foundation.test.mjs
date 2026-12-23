@@ -46,9 +46,9 @@ test("published article selector filters by language and keeps ID order", async 
   assert.deepEqual(
     id.map((article) => article.slug),
     [
+      "audit-csms-adalah",
       "contractor-safety-management-system",
       "sistem-manajemen-keselamatan-kontraktor",
-      "audit-csms-adalah",
       "tnv-indonesia-penilaian-kesesuaian",
       "tnv-certification-organisasi-indonesia",
       "tnv-indonesia",

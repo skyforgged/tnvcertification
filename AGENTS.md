@@ -159,3 +159,10 @@ This combined pattern is still in development and is not a final architecture de
 - Pagination is generated dynamically from the number of eligible published articles. Do not emit empty or out-of-range pages. First page canonical URL is `/articles/`; subsequent pages use `/articles/page/2/`, `/articles/page/3/`, etc.
 - Pagination links must be crawlable HTML anchors (Previous, page numbers, Next), with the current page clearly indicated and appropriately marked for assistive technology. Disable/omit Previous on the first page and Next on the last page. Provide correct page-specific metadata/canonical handling; do not canonicalize every page to the archive root.
 - The grid must adapt to screen sizes without forcing three columns on narrow viewports.
+
+## Tool optimasi gambar di server ini
+
+- CLI `imagemin` dan `sharp` tersedia untuk user `aapanel` di `/home/aapanel/.local/bin/` dan dapat dipakai dari repo ini. Periksa dengan `command -v imagemin` dan `command -v sharp`; gunakan path absolut bila `PATH` sesi tidak memuat direktori tersebut.
+- Ikuti skrip, pipeline, dan aturan aset gambar repo ini jika sudah ada. Gunakan CLI bersama untuk pekerjaan optimasi atau konversi gambar yang belum dicakup alur repo.
+- Tulis hasil ke path terpisah, periksa ukuran dan tampilan gambar, lalu pilih aset yang akan dipakai. Jangan menimpa gambar sumber tanpa kebutuhan yang jelas.
+- Instalasi ini hanya tersedia di server ini. Jika optimasi menjadi bagian dari build atau CI, catat dependensinya di repo agar proses dapat dijalankan di lingkungan lain.

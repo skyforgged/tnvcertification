@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-12-23T10:03:56Z"
+updatedDate: "2026-12-23T10:08:23Z"
 slug: audit-csms-adalah
 lang: id
 translationKey: article.what-is-a-csms-audit
@@ -11,9 +11,8 @@ intro: "Audit CSMS Adalah: Pengertian, Tahapan, dan Kriteria Penilaian adalah pr
   risiko K3 sesuai dengan persyaratan pemilik pekerjaan serta risiko aktivitas yang akan
   dilaksanakan."
 featuredImage:
-  src: /images/illustrations/article-csms-audit.webp
-  alt: "Audit CSMS Adalah: Pengertian, Tahapan, dan Kriteria Penilaian adalah penilaian pengendalian
-    keselamatan kontraktor."
+  src: /images/articles/audit-csms-lapangan.webp
+  alt: "Audit CSMS adalah penilaian keselamatan kontraktor, digambarkan oleh auditor dan pengawas yang meninjau catatan K3 di lokasi kerja."
 blocks:
   - type: hero
     id: hero-audit-csms-adalah
