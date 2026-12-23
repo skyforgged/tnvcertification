@@ -4,7 +4,7 @@ title: "CSMS (Contractor Safety Management System)"
 intro: "CSMS (Contractor Safety Management System) adalah sistem manajemen keselamatan dan kesehatan kerja (K3) yang dipakai perusahaan pemberi kerja untuk menyeleksi, mengawasi, dan mengevaluasi kontraktor, vendor, atau pemasok sejak tahap perencanaan hingga proyek selesai. Di Indonesia, sistem ini paling umum diterapkan di sektor berisiko tinggi seperti migas, pertambangan, konstruksi, dan manufaktur."
 metaDescription: "Pelajari CSMS (Contractor Safety Management System) dan Jasa Pembuatan CSMS dari PT. Inti Prima Sertifikasi untuk kesiapan prakualifikasi dan penilaian K3L kontraktor."
 pubDate: "2026-11-04T00:00:00Z"
-updatedDate: "2026-12-16T12:00:59Z"
+updatedDate: "2026-12-23T10:00:55Z"
 draft: false
 featuredImage:
   src: "/images/jasa-pembuatan-csms.webp"
@@ -115,6 +115,8 @@ blocks:
     surface: "cream"
     title: "Pertanyaan umum tentang CSMS"
     items:
+      - question: "Audit CSMS Adalah"
+        answer: "Audit CSMS adalah penilaian terstruktur atas kesiapan kontraktor dan pelaksanaan sistem keselamatan dan kesehatan kerja (K3). Pemeriksaan dapat dilakukan sebelum tender atau proyek dimulai dan selama pekerjaan berlangsung. Hasil audit membantu pemberi kerja menilai apakah kontraktor memenuhi syarat untuk bekerja di lokasi proyek."
       - question: "Apakah CSMS sama dengan sertifikasi ISO 45001?"
         answer: "Tidak. ISO 45001 adalah standar sistem manajemen K3, sedangkan CSMS mengikuti kriteria yang ditetapkan pemberi kerja atau pemilik proyek. Keduanya dapat saling melengkapi, tetapi tidak saling menggantikan."
       - question: "Siapa yang menetapkan persyaratan CSMS?"
