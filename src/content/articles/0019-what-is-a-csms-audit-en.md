@@ -1,5 +1,5 @@
 ---
-updatedDate: "2026-12-18T00:10:03Z"
+updatedDate: "2026-12-23T10:38:31Z"
 slug: what-is-a-csms-audit
 lang: en
 translationKey: article.what-is-a-csms-audit
@@ -10,9 +10,8 @@ intro: What Is a CSMS Audit? Definition, Process, and Assessment Criteria is an 
   contractor’s safety management system to determine whether its policies, competence, and OHS risk
   controls meet client requirements and the risks of the work to be performed.
 featuredImage:
-  src: /images/illustrations/article-en-csms-audit.webp
-  alt: What Is a CSMS Audit? Definition, Process, and Assessment Criteria is an assessment of
-    contractor safety controls.
+  src: /images/articles/what-is-a-csms-audit.webp
+  alt: "What Is a CSMS Audit? Definition, Process, and Assessment Criteria is illustrated by an auditor and technician examining a machine guard in a workshop."
 blocks:
   - type: hero
     id: hero-what-is-a-csms-audit
